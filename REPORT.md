@@ -3,7 +3,7 @@
 **Muhammad Zain Mushtaq — AI/ML Engineer & Data Scientist**
 **Live site:** https://zainmushtaq9.github.io/
 **Repository:** [ZainMushtaq9/ZainMushtaq9.github.io](https://github.com/ZainMushtaq9/ZainMushtaq9.github.io) (branch `main`, GitHub Pages, `/` root, HTTPS enforced)
-**Report date:** 3 December 2026
+**Report date:** 3 December 2026 — **updated 3 Dec 2026, 01:40 PKT, to the final live state** (QA fix round, 41 per-project pages, blog, photorealistic images, final live QA)
 **Local source folder:** `~/workspace/your_files/miladicode-style-portfolio-v2/`
 
 > Every number in this report was counted or read from the files in the source folder on 3 Dec 2026. Nothing is estimated and nothing is invented. The only accuracy figures stated anywhere are Aiclinix "up to 99%" (BS thesis, BZU) and gallstone test accuracy 0.86 / AUROC 0.91 (manuscript draft under supervisor review). No first-page ranking is claimed and no ranking date is promised.
@@ -12,7 +12,7 @@
 
 ## 1. Overview
 
-A personal branding portfolio for Muhammad Zain Mushtaq (BS Information Technology, Bahauddin Zakariya University, Multan, 2020–2025, CGPA 3.51/4.00, University Merit Award). It presents him as an AI/ML Engineer and Data Scientist working in healthcare AI and computational neuroscience — explainable AI/ML for healthcare diagnostics and neurodegenerative disease prediction, including early Alzheimer's diagnosis — with 41 curated ML projects, honestly labelled research in progress, work experience, skills, full certification names, a CV section with a downloadable CV PDF, and a free client-side "Ask Zain AI" chatbot that answers only from the site's professional content.
+A personal branding portfolio for Muhammad Zain Mushtaq (BS Information Technology, Bahauddin Zakariya University, Multan, 2020–2025, CGPA 3.51/4.00, University Merit Award). It presents him as an AI/ML Engineer and Data Scientist working in healthcare AI and computational neuroscience — explainable AI/ML for healthcare diagnostics and neurodegenerative disease prediction, including early Alzheimer's diagnosis — with 41 curated ML projects, each with its own dedicated report page, a blog with 3 posts, honestly labelled research in progress, work experience, skills, full certification names, a CV section with a downloadable CV PDF, and a free client-side "Ask Zain AI" chatbot that answers only from the site's professional content.
 
 **Design (v2, 100% fresh build):** light warm off-white background `#faf7f2`, ink `#141414`, one accent deep indigo `#4f46e5` (no lime, no dark page — a dark research band and an indigo contact band are the only dark contrast). Serif display headings (Georgia / Times New Roman), clean sans-serif body. Centred hero with the photo as a large rounded rectangle, sticky top nav with underline hover, section numbers on the left, indigo marquee ticker, 3-column project gallery grid. Original code written from scratch; inspired only by the *style* of the MiladiCode Animated-Portfolio template (modern, minimalist, responsive) — no third-party repo code was cloned, downloaded, copied or inspected, and no file was reused from the earlier dark-lime demo.
 
@@ -24,12 +24,14 @@ A personal branding portfolio for Muhammad Zain Mushtaq (BS Information Technolo
 | Projects shown | **41** | `index.html` FIELDS data (17 + 9 + 4 + 4 + 7) |
 | Project fields | **5** | Healthcare AI, Data Science & Business ML, Agriculture AI, Cybersecurity ML, GenAI / Chatbots / Apps |
 | GitHub repositories (account) | **61** | Hero counter (links to repositories tab) |
-| Project card images | **54 JPG files** (41 titles; 2 files reused for a 2nd card each) | `assets/img/projects/` on disk |
-| Project images total size | **18,197,722 bytes (17.35 MB)** | Counted on disk |
-| Site files total (local folder) | **~18.7 MB** | `du` of source folder (before this REPORT.md) |
+| Per-project report pages | **41** | `projects/` — one static HTML page per project (Overview, EDA, Model Training, Validation, tech stack, GitHub button, Back link) |
+| Blog posts | **3** | `blog/` — listing page + 3 posts, each with its own cover image and JSON-LD `BlogPosting` |
+| Project card images | **54 JPG files** (41 titles; 2 files reused for a 2nd card each) | `assets/img/projects/` on disk — all photorealistic professional photographs since 3 Dec 2026 |
+| Project images total size | **25,904,646 bytes (24.7 MB)** | Counted on disk |
+| Site files total (local folder) | **28,790,065 bytes (~27.5 MB)** | `du` of source folder (at this update) |
 | CV PDF | **2 pages, A4, 55,642 bytes** | `pdfinfo` on `assets/files/Muhammad_Zain_Mushtaq_CV.pdf` |
-| JSON-LD structured-data items | **41** (Person + WebSite + ItemList) | Parsed from `index.html` |
-| Sitemap URLs (local file) | **8** | `sitemap.xml` |
+| JSON-LD structured-data items | **41** (Person + WebSite + ItemList) | Parsed from `index.html` — 28 per-project repo links, 13 repositories-tab fallback, 0 mismatches vs `GH_MAP` (verified) |
+| Sitemap URLs (local file) | **53** | `sitemap.xml` — homepage + `#cv` + CV PDF + 5 field anchors + 41 project pages + blog index + 3 posts |
 | Counters on hero | 61 repos · 3.51 CGPA · 99% Aiclinix · +20% ERP/MRP | `index.html` hero |
 
 ---
@@ -40,86 +42,91 @@ Every file in the source folder, with the size measured on disk on 3 Dec 2026.
 
 | File | Size | Purpose |
 |---|---|---|
-| `index.html` | 280,918 bytes (274.3 KB), 1,919 lines | Main page — self-contained (inlined CSS + JS + photo as data URI). The live site. |
+| `index.html` | 312,110 bytes (304.8 KB), 2,215 lines | Main page — self-contained (inlined CSS + JS + photo as data URI). The live site. Cards link to `projects/<slug>.html`; the modal detail view was removed. |
 | `README.md` | 6,387 bytes | Short project readme (refreshed with this report) |
-| `REPORT.md` | 34,272 bytes (33.5 KB), 291 lines | Full report with tables, numbers and chart |
+| `REPORT.md` | This file — updated 3 Dec 2026, 01:40 PKT | Full report with tables, numbers and chart |
 | `SEO-NOTES.md` | 4,242 bytes | SEO work log, Search Console / Bing steps, honest ranking expectations |
-| `design-patch.md` | 35,001 bytes | Design-upgrade patch (replacement `<style>` block for `index.html`) — in progress, not yet applied |
-| `sitemap.xml` | 1,524 bytes | Sitemap: homepage + `#cv` + CV PDF + 5 field anchors (8 URLs) |
+| `design-patch.md` | 35,001 bytes | Design-upgrade patch (replacement `<style>` block for `index.html`) — **applied 3 Dec 2026** into the inlined `<style>` and synced to `assets/css/style.css`; kept here as a record |
+| `sitemap.xml` | 10,657 bytes | Sitemap: homepage + `#cv` + CV PDF + 5 field anchors + 41 project pages + blog index + 3 posts (53 URLs) |
 | `robots.txt` | 76 bytes | Allow all, points to the sitemap |
-| `llms.txt` | 3,169 bytes | Plain-text site summary for LLM/AI crawlers |
-| `assets/css/style.css` | 25,824 bytes (25.2 KB), 529 lines | Fresh v2 stylesheet (off-white / indigo, serif headings, gallery grid) |
-| `assets/js/main.js` | 22,035 bytes (21.5 KB), 231 lines | 41-project data array, filters, detail view, typewriter, counters, reveal, intro |
-| `assets/js/chatbot.js` | 4,122 bytes (4.0 KB), 39 lines | Free client-side "Ask Zain AI" chatbot |
+| `llms.txt` | 3,868 bytes, 92 lines | Plain-text site summary for LLM/AI crawlers, incl. a `## Blog` paragraph listing the 3 posts |
+| `projects/` | 41 HTML pages, 759 lines each | One dedicated report page per project (Overview, EDA, Model Training, Validation, tech stack, "View on GitHub →" at the end, "← Back to all projects"); own SEO head + JSON-LD `SoftwareSourceCode` per page. `PAGES.md` maps title → slug → image → GitHub link. `generate_pages.py` / `verify_pages.py` kept as build tooling. |
+| `blog/` | 4 HTML pages | `index.html` (3-post listing) + 3 posts (see Section 5, Blog). Each post has its own cover image and JSON-LD `BlogPosting`. |
+| `assets/css/style.css` | 26,410 bytes (25.8 KB), 538 lines | Fresh v2 stylesheet (off-white / indigo, serif headings, gallery grid) — QA fix round + design polish applied |
+| `assets/js/main.js` | 19,692 bytes (19.2 KB), 155 lines | 41-project data array (rewritten to the canonical `index.html` titles), filters, card links to project pages, whole-phrase role rotation, counters, reveal, intro. Modal code removed. `imgSrc` uses the per-project `IMG_MAP` file. Note: `index.html` does not load this file (fully self-contained) — kept in sync so both copies agree. |
+| `assets/js/chatbot.js` | 4,142 bytes (4.0 KB), 39 lines | Free client-side "Ask Zain AI" chatbot — QA fixes + full certification names; input placeholder shortened to "Ask about my work…" (was truncated) |
 | `assets/img/profile.jpg` | 32,677 bytes (31.9 KB), 696×696 | Professional headshot (suit + tie, white background) |
+| `assets/img/blog/notebooks-to-production-cover.jpg` | 449,203 bytes (438.7 KB), 1920×1280 | Photorealistic cover for blog post 3 (developer desk with notebooks + laptop) — post 3 no longer reuses the Aiclinix photo |
 | `assets/img/projects-per-field.svg` | 1,533 bytes | Bar chart for this report (Section 4) |
-| `assets/img/projects/MANIFEST.md` | 3,457 bytes | Title → image file mapping for all 41 cards |
-| `assets/files/Muhammad_Zain_Mushtaq_CV.pdf` | 55,642 bytes (54.3 KB), 2 pages A4 | Fresh general-purpose CV (new photo, ABIT Mar–Aug 2025), built with WeasyPrint 70.0 |
+| `assets/img/projects/MANIFEST.md` | 4,336 bytes | Title → image file mapping for all 41 cards; records the 3 Dec 2026 photorealistic regeneration (54/54) |
+| `assets/files/Muhammad_Zain_Mushtaq_CV.pdf` | 55,642 bytes (54.3 KB), 2 pages A4 | Fresh general-purpose CV (new photo, ABIT Mar–Aug 2025), built with WeasyPrint 70.0 — live, downloadable from the site |
 
-### Project card images (`assets/img/projects/` — 54 JPGs, 18,197,722 bytes total, all 1920×1280)
+### Project card images (`assets/img/projects/` — 54 JPGs, 25,904,646 bytes total, all 1920×1280)
 
-41 `pNN.jpg` files generated in `main.js` PROJECTS order (p01 = Aiclinix … p41 = AI Resume Analyzer) plus 13 slug-named files generated for `index.html` titles with no close `pNN` match. Two files are intentionally reused for a close-topic second card (`p01.jpg` for the Aiclinix Web Application, `p25.jpg` for Drug Review Sentiment Analysis and the Sentiment Analysis Dashboard), so the 41 titles map to **39 distinct files** (26 `pNN.jpg` files + 13 slug-named files). The other 15 `pNN.jpg` files on disk (`p02.jpg`, `p13.jpg`, `p14.jpg`, `p15.jpg`, `p16.jpg`, `p19.jpg`, `p22.jpg`, `p26.jpg`, `p29.jpg`, `p30.jpg`, `p37.jpg`, `p38.jpg`, `p39.jpg`, `p40.jpg`, `p41.jpg`) belong to the `main.js` title list and are used by the `assets/` copy of the site, not by `index.html`. All 41 mapped files were verified to exist on disk (0 missing).
+All 54 files were **regenerated on 3 Dec 2026 as photorealistic professional photographs** (DSLR style — natural light, realistic depth of field, real-world scenes, like photos taken with a camera), replacing the previous flat scientific illustrations. 49 files were regenerated first, then the last 5 (crop-recommendation-system, fruit-quality-grading, erp-mrp-automation-assistant, urdu-text-classification, ai-study-assistant-chatbot) after an HTTP 429 rate limit cleared — MANIFEST.md records 54/54 photorealistic. Same filenames, same title → file mapping, all 1920×1280 JPG, no text overlays, no watermarks, no faces. 41 `pNN.jpg` files in `main.js` PROJECTS order (p01 = Aiclinix … p41 = AI Resume Analyzer) plus 13 slug-named files for `index.html` titles with no close `pNN` match. Two files are intentionally reused for a close-topic second card (`p01.jpg` for the Aiclinix Web Application, `p25.jpg` for Drug Review Sentiment Analysis and the Sentiment Analysis Dashboard), so the 41 titles map to **39 distinct files** (26 `pNN.jpg` files + 13 slug-named files). The other 15 `pNN.jpg` files on disk (`p02.jpg`, `p13.jpg`, `p14.jpg`, `p15.jpg`, `p16.jpg`, `p19.jpg`, `p22.jpg`, `p26.jpg`, `p29.jpg`, `p30.jpg`, `p37.jpg`, `p38.jpg`, `p39.jpg`, `p40.jpg`, `p41.jpg`) belong to the `main.js` title list and are used by the `assets/` copy of the site, not by `index.html`. All 41 mapped files were verified to exist on disk (0 missing). Total of the 54 JPGs on disk: **25,904,646 bytes (24.7 MB)**.
 
-| `assets/img/projects/ai-study-assistant-chatbot.jpg` | 354,072 bytes (345.8 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/air-quality-prediction.jpg` | 321,880 bytes (314.3 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/crop-recommendation-system.jpg` | 359,801 bytes (351.4 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/customer-segmentation.jpg` | 317,283 bytes (309.8 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/ecommerce-recommendation.jpg` | 369,108 bytes (360.5 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/erp-mrp-automation-assistant.jpg` | 351,317 bytes (343.1 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/fruit-quality-grading.jpg` | 278,069 bytes (271.6 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/hospital-readmission-risk.jpg` | 343,223 bytes (335.2 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/medical-insurance-cost-regression.jpg` | 358,404 bytes (350.0 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/mental-health-text-screening.jpg` | 372,282 bytes (363.6 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/p01.jpg` | 329,014 bytes (321.3 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/p02.jpg` | 522,430 bytes (510.2 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/p03.jpg` | 321,477 bytes (313.9 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/p04.jpg` | 262,372 bytes (256.2 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/p05.jpg` | 375,559 bytes (366.8 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/p06.jpg` | 321,381 bytes (313.8 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/p07.jpg` | 328,412 bytes (320.7 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/p08.jpg` | 283,694 bytes (277.0 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/p09.jpg` | 320,817 bytes (313.3 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/p10.jpg` | 371,976 bytes (363.3 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/p11.jpg` | 354,458 bytes (346.2 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/p12.jpg` | 286,653 bytes (279.9 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/p13.jpg` | 369,156 bytes (360.5 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/p14.jpg` | 402,923 bytes (393.5 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/p15.jpg` | 328,952 bytes (321.2 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/p16.jpg` | 390,704 bytes (381.5 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/p17.jpg` | 354,805 bytes (346.5 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/p18.jpg` | 256,270 bytes (250.3 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/p19.jpg` | 353,498 bytes (345.2 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/p20.jpg` | 279,891 bytes (273.3 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/p21.jpg` | 315,357 bytes (308.0 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/p22.jpg` | 357,500 bytes (349.1 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/p23.jpg` | 240,053 bytes (234.4 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/p24.jpg` | 270,720 bytes (264.4 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/p25.jpg` | 295,296 bytes (288.4 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/p26.jpg` | 334,684 bytes (326.8 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/p27.jpg` | 352,921 bytes (344.6 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/p28.jpg` | 315,143 bytes (307.8 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/p29.jpg` | 449,426 bytes (438.9 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/p30.jpg` | 351,237 bytes (343.0 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/p31.jpg` | 327,509 bytes (319.8 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/p32.jpg` | 372,541 bytes (363.8 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/p33.jpg` | 251,416 bytes (245.5 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/p34.jpg` | 293,581 bytes (286.7 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/p35.jpg` | 331,853 bytes (324.1 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/p36.jpg` | 242,675 bytes (237.0 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/p37.jpg` | 320,393 bytes (312.9 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/p38.jpg` | 418,749 bytes (408.9 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/p39.jpg` | 314,954 bytes (307.6 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/p40.jpg` | 368,849 bytes (360.2 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/p41.jpg` | 344,214 bytes (336.1 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/parkinsons-voice-classification.jpg` | 374,937 bytes (366.1 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/stock-trend-classification.jpg` | 341,990 bytes (334.0 KB) | Project card illustration (1920×1280 JPG) |
-| `assets/img/projects/urdu-text-classification.jpg` | 371,843 bytes (363.1 KB) | Project card illustration (1920×1280 JPG) |
+| `assets/img/projects/ai-study-assistant-chatbot.jpg` | 492,724 bytes (481.2 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/air-quality-prediction.jpg` | 448,777 bytes (438.3 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/crop-recommendation-system.jpg` | 766,691 bytes (748.7 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/customer-segmentation.jpg` | 501,582 bytes (489.8 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/ecommerce-recommendation.jpg` | 461,473 bytes (450.7 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/erp-mrp-automation-assistant.jpg` | 710,759 bytes (694.1 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/fruit-quality-grading.jpg` | 510,428 bytes (498.5 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/hospital-readmission-risk.jpg` | 428,535 bytes (418.5 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/medical-insurance-cost-regression.jpg` | 410,619 bytes (401.0 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/mental-health-text-screening.jpg` | 455,907 bytes (445.2 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/p01.jpg` | 460,203 bytes (449.4 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/p02.jpg` | 423,408 bytes (413.5 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/p03.jpg` | 342,440 bytes (334.4 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/p04.jpg` | 426,373 bytes (416.4 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/p05.jpg` | 432,220 bytes (422.1 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/p06.jpg` | 394,921 bytes (385.7 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/p07.jpg` | 374,108 bytes (365.3 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/p08.jpg` | 451,631 bytes (441.0 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/p09.jpg` | 427,735 bytes (417.7 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/p10.jpg` | 582,543 bytes (568.9 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/p11.jpg` | 398,475 bytes (389.1 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/p12.jpg` | 497,585 bytes (485.9 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/p13.jpg` | 417,882 bytes (408.1 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/p14.jpg` | 336,328 bytes (328.4 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/p15.jpg` | 443,681 bytes (433.3 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/p16.jpg` | 367,186 bytes (358.6 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/p17.jpg` | 483,765 bytes (472.4 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/p18.jpg` | 378,049 bytes (369.2 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/p19.jpg` | 362,066 bytes (353.6 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/p20.jpg` | 432,068 bytes (421.9 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/p21.jpg` | 499,077 bytes (487.4 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/p22.jpg` | 407,707 bytes (398.2 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/p23.jpg` | 764,742 bytes (746.8 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/p24.jpg` | 517,524 bytes (505.4 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/p25.jpg` | 405,222 bytes (395.7 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/p26.jpg` | 359,714 bytes (351.3 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/p27.jpg` | 1,070,228 bytes (1045.1 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/p28.jpg` | 558,711 bytes (545.6 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/p29.jpg` | 581,251 bytes (567.6 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/p30.jpg` | 736,029 bytes (718.8 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/p31.jpg` | 598,853 bytes (584.8 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/p32.jpg` | 333,287 bytes (325.5 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/p33.jpg` | 338,771 bytes (330.8 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/p34.jpg` | 526,309 bytes (514.0 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/p35.jpg` | 403,663 bytes (394.2 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/p36.jpg` | 516,744 bytes (504.6 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/p37.jpg` | 418,979 bytes (409.2 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/p38.jpg` | 409,556 bytes (400.0 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/p39.jpg` | 574,600 bytes (561.1 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/p40.jpg` | 440,268 bytes (429.9 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/p41.jpg` | 417,691 bytes (407.9 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/parkinsons-voice-classification.jpg` | 363,039 bytes (354.5 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/stock-trend-classification.jpg` | 473,454 bytes (462.4 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `assets/img/projects/urdu-text-classification.jpg` | 569,065 bytes (555.7 KB) | Photorealistic photograph (1920×1280 JPG) |
 
 ---
 
 ## 3. Projects — all 41
 
 Titles are the `index.html` FIELDS titles — the ones the live site actually renders. Image filenames come from the explicit `IMG_MAP` in `index.html` (verified against files on disk). GitHub links come from `GH_MAP` in `index.html`: **28 projects have a per-project repo link; 13 fall back to the GitHub repositories tab** (those 13 have no matching repo slug in `main.js`). Counts: Healthcare AI 17 + Data Science & Business ML 9 + Agriculture AI 4 + Cybersecurity ML 4 + GenAI / Chatbots / Apps 7 = **41**. ✓
+
+Each project also has a **dedicated report page** under `projects/` — the full title → slug → image → GitHub mapping is in `projects/PAGES.md`. Clicking a card on the homepage opens its page — the old modal detail overlay was removed on 3 Dec 2026.
 
 | # | Project | Field | Image | GitHub |
 |---|---|---|---|---|
@@ -193,15 +200,27 @@ Titles are the `index.html` FIELDS titles — the ones the live site actually re
 | Intro photo-zoom animation | ✅ Live | Professional photo first appears large at top/centre, then zooms out over ~1.8 s and settles as the small circular logo in the top-left nav. 2.2 s safety timeout; skipped under `prefers-reduced-motion`. |
 | 5 separate field sections | ✅ Live | Healthcare AI (17), Data Science & Business ML (9), Agriculture AI (4), Cybersecurity ML (4), GenAI / Chatbots / Apps (7), each with section number 01–05, field description and count pill. |
 | 6 category filter buttons | ✅ Live | Static `<div class="project-cats">` in the body above `#projectFields`: All Projects + 5 fields. Clicking filters to that section and smooth-scrolls to it; "All" restores all 5. |
-| Project card images + animation | ✅ Live | Every card shows a real generated illustration (1920×1280 JPG), not initials/monograms. Ken Burns animation (`@keyframes kenburns`, 14 s, alternate direction on alternate cards, pauses on hover, disabled under `prefers-reduced-motion`). |
-| Click-to-open project detail reports | ✅ Live | Whole card is clickable (keyboard-accessible). Opens an overlay on the same site (URL stays on the homepage) with large animated image, field, title, summary, tags, and three sections — Exploratory Data Analysis (EDA), Model Training, Validation — expanded honestly from each project's summary. At the **very end**: "← Back to projects" + **"View on GitHub →"** (per-project repo for 28 projects, repositories tab for 13). Esc closes, backdrop click closes, back restores the filter and scroll position. |
-| Ask Zain AI chatbot | ✅ Live | Free, client-side, answers only from the site's professional content; refuses personal questions. Answers "What is Aiclinix?" and contact questions correctly (verified in headless tests). |
-| Animated counters | ✅ Live | 61 GitHub repositories · 3.51 CGPA / 4.00 · 99% Aiclinix accuracy (up to) · +20% ERP/MRP efficiency gain. |
-| Typewriter role line | ✅ Live | Rotates: ML Engineer → Data Scientist → Healthcare AI Researcher → Python & Flask Developer. |
-| CV section + downloadable CV PDF | ⚠️ Local only, not yet deployed | Section 04 (`id="cv"`) with keyword-rich CV summary. Hero "Download CV" button + Contact-grid CV item link to `assets/files/Muhammad_Zain_Mushtaq_CV.pdf` (fresh 2-page CV: new photo, ABIT Mar–Aug 2025 — the old file wrongly said "Current"). The live site still shows the pre-CV version until the next deploy. |
-| Full certification names | ⚠️ Local only, not yet deployed | Gemini Certified Educator — Google for Education (Oct 2025); Soft Skills — Overseas Employment Corporation (OEC) & International Centre for Migration Policy Development (ICMPD) (Oct 2025); Advanced Python Programming — National Vocational and Technical Training Commission (NAVTTC) (Sep 2024); PCAP — Certified Associate in Python Programming (Cisco) (Jul 2024). Updated in `index.html` and in the chatbot's answer. |
-| Responsive design | ⚠️ Live, but mobile needs work | Desktop 2-column hero and multi-column grids; tablet breakpoints at 1024/900 px; mobile single-column, 44 px touch targets, no horizontal overflow (verified in headless audit). **Open issue:** on a real phone the hero photo is too big and the floating "Ask Zain AI" button overlaps the "Open to Master's Research & ML Roles" pill — a full mobile polish pass is in progress (see Section 8). |
+| Project card images + animation | ✅ Live | Every card shows a **photorealistic professional photograph** (1920×1280 JPG, DSLR style), not initials/monograms and no longer flat illustrations (regenerated 3 Dec 2026, 54/54). Ken Burns animation (`@keyframes kenburns`, 14 s, alternate direction on alternate cards, pauses on hover, disabled under `prefers-reduced-motion`). All images carry descriptive alt text (verified: 45 rendered images, 0 without alt). |
+| Per-project report pages | ✅ Live | Each of the 41 projects has its **own page** under `projects/<slug>.html` — hero photo with alt text, field, title, tags, full report (Overview + Exploratory Data Analysis (EDA) + Model Training + Validation, 2–3 sentences per section, verified: 41 `DETAILS` entries, 123 sections, all within 2–4 sentences, nothing invented), tech stack, and **"View on GitHub →"** as the last element (per-project repo for 28 projects, repositories tab for 13) + "← Back to all projects". Own SEO head (title, description, canonical, Open Graph) + JSON-LD `SoftwareSourceCode` per page. Cards on the homepage are links to these pages; the old modal detail overlay, `openDetail`/`closeDetail` and the `#projectDetail` div were removed. |
+| Click a card → new page | ✅ Live | Whole card body is one link (`<a class="card-link" href="projects/<slug>.html">`); the GitHub link is a sibling, not nested (nested `<a>` is invalid HTML). 41 `SLUG` entries, 0 missing pages (verified). |
+| Blog | ✅ Live | `blog/` — listing page + 3 posts (see table below), each with its own photorealistic cover image, SEO head and JSON-LD `BlogPosting`; "Blog" link in the main nav (after Research). Post 3's cover is `assets/img/blog/notebooks-to-production-cover.jpg` (its own photo — it no longer reuses the Aiclinix image). |
+| Ask Zain AI chatbot | ✅ Live | Free, client-side, answers only from the site's professional content; refuses personal questions. Answers "What is Aiclinix?" and contact questions correctly (verified in headless tests and in the final live QA). Input placeholder shortened to "Ask about my work…" (the longer text was truncated in the field). |
+| Animated counters | ✅ Live | 61 GitHub repositories · 3.51 CGPA / 4.00 · 99% Aiclinix accuracy (up to) · +20% ERP/MRP efficiency gain. Known minor: at exactly 1000 px viewport height the counters sit 77 px below the fold (fully visible at 1080 px+). |
+| Typewriter role line | ✅ Live | Rotates whole phrases with a fade (ML Engineer → Data Scientist → Healthcare AI Researcher → Python & Flask Developer). Fixed 3 Dec 2026: the old char-by-char typing was frequently caught mid-word ("Data Scient"). |
+| CV section + downloadable CV PDF | ✅ Live | Section 04 (`id="cv"`) with keyword-rich CV summary. Hero "Download CV" button + Contact-grid CV item link to `assets/files/Muhammad_Zain_Mushtaq_CV.pdf` (fresh 2-page CV: new photo, ABIT Mar–Aug 2025). Live-verified 3 Dec 2026: the PDF viewer opens showing "1 / 2" pages. |
+| Full certification names | ✅ Live | Gemini Certified Educator — Google for Education (Oct 2025); Soft Skills — Overseas Employment Corporation (OEC) & International Centre for Migration Policy Development (ICMPD) (Oct 2025); Advanced Python Programming — National Vocational and Technical Training Commission (NAVTTC) (Sep 2024); PCAP — Certified Associate in Python Programming (Cisco) (Jul 2024). On the site and in the chatbot's answer. |
+| Responsive design | ✅ Live (desktop verified live; mobile/tablet verified headless) | Desktop 2-column hero and multi-column grids; tablet breakpoints at 1024/900 px; mobile single-column, 44 px touch targets. QA fix round (3 Dec 2026): hero photo capped at 200 px at ≤480 px, "Ask Zain AI" button 44 px on phones and no longer overlapping hero text, filter chips wrap (4 rows at 390 px, 2 rows at 820 px, 1 row at 1440 px), sticky header fixed (`overflow-x: clip` — `hidden` was breaking sticky in Chrome), skills grids `align-items: start` (no more ~350 px empty space). **Verified headless at exact 390×844, 820×1180, 1440×1000: zero horizontal overflow at all three.** The live browser's window is fixed at 1919 px and cannot be resized, so mobile/tablet widths could **not** be re-tested live — see Section 8. |
 | Light/dark | ✅ Live | Light off-white default with dark research band and indigo contact band as contrast. |
+
+### Blog posts (all dated 3 December 2026, author Muhammad Zain Mushtaq)
+
+| Post | Words* | Cover image |
+|---|---|---|
+| Aiclinix: Building a Multi-Disease Detection System with Python and Flask | 455 | Aiclinix project photo (`p01.jpg`) |
+| Healthcare AI in Pakistan: What I Learned Building 17 Medical ML Projects | 475 | Brain-age project photo (`p10.jpg`) |
+| From Notebooks to Production: What I Learned Shipping Real-World ML Projects | 451 | Own cover: `assets/img/blog/notebooks-to-production-cover.jpg` |
+
+\* Words counted in the `<article>` paragraphs on 3 Dec 2026. All three posts use verified facts only; in-progress work (e.g. the ADNI brain-age study) is labelled as such; no results are invented.
 
 ---
 
@@ -216,17 +235,17 @@ Titles are the `index.html` FIELDS titles — the ones the live site actually re
 | Open Graph | ✅ Live | og:title, og:description, og:type website, og:url, og:image = profile photo |
 | Twitter card | ✅ Live | `summary_large_image` |
 | Geo tags | ✅ Live | Multan, Punjab, Pakistan — 30.1575, 71.5249 |
-| JSON-LD `@graph` | ✅ Live | **Person** (jobTitle, email, alumniOf Bahauddin Zakariya University, address Multan, sameAs GitHub / LinkedIn / Google Scholar, knowsAbout ML / Deep Learning / Healthcare AI / NLP / Computer Vision / Data Science / Explainable AI / Flask / Python) + **WebSite** + **ItemList of 41 projects** (26 with per-project repo links, 15 pointing to the repositories tab) |
-| `sitemap.xml` | ✅ Live (6 URLs) / local file has 8 | Deployed version: homepage (1.0, weekly) + 5 field anchors `#field-health`, `#field-data`, `#field-agri`, `#field-cyber`, `#field-genai` (0.8, monthly). Local file additionally lists `#cv` and the CV PDF (0.9) — deploys with the next batch. Lastmod 2026-12-03. No per-project URLs: reports open as a JS overlay, not separate pages. |
+| JSON-LD `@graph` | ✅ Live | **Person** (jobTitle, email, alumniOf Bahauddin Zakariya University, address Multan, sameAs GitHub / LinkedIn / Google Scholar, knowsAbout ML / Deep Learning / Healthcare AI / NLP / Computer Vision / Data Science / Explainable AI / Flask / Python) + **WebSite** + **ItemList of 41 projects** (28 with per-project repo links, 13 pointing to the repositories tab — matches `GH_MAP` exactly, **0 mismatches**, verified 3 Dec 2026 by parsing the live `index.html`). Each project page also carries its own JSON-LD `SoftwareSourceCode` (`url` + `codeRepository`); each blog post carries JSON-LD `BlogPosting`. |
+| `sitemap.xml` | ✅ Live (53 URLs) | Homepage (1.0, weekly) + `#cv` (0.9) + CV PDF (0.9) + 5 field anchors `#field-health`, `#field-data`, `#field-agri`, `#field-cyber`, `#field-genai` (0.8, monthly) + 41 project pages (0.7, monthly) + blog index (0.8) + 3 blog posts (0.7). Lastmod 2026-12-03. XML parses cleanly; all 45 new URLs present. |
 | `robots.txt` | ✅ Live | Allow all; `Sitemap: https://zainmushtaq9.github.io/sitemap.xml` |
-| `llms.txt` | ✅ Live | 72-line plain-text summary for LLM/AI crawlers: who he is, CV, all 41 projects by field, contact links |
+| `llms.txt` | ✅ Live | 92-line plain-text summary for LLM/AI crawlers: who he is, CV, all 41 projects by field, contact links, plus a `## Blog` paragraph listing the 3 posts. |
 | Google Search Console | ⏳ User action needed | Add property `zainmushtaq9.github.io`, verify via the HTML-file method, submit `sitemap.xml`, then "Request indexing" for the homepage. Cannot be done from here. |
 | Bing Webmaster Tools | ⏳ User action needed | Same steps as Search Console. Bing also feeds ChatGPT/Copilot search. |
 | Backlink profiles | ⏳ Partly done | GitHub, LinkedIn, Google Scholar already exist. Still to create (priority order): ORCID → Kaggle → Hugging Face → ResearchGate → Medium/Dev.to posts linking back. See `SEO-NOTES.md`. |
 
-### Known SEO inconsistency (to fix)
+### SEO inconsistency found and fixed (verified 3 Dec 2026)
 
-`GH_MAP` in `index.html` gives per-project GitHub links for **28** titles, but the JSON-LD `ItemList` gives per-project links for only **26** — two titles have a per-project link in the detail view but point to the repositories tab in the structured data: "Drug Review Sentiment Analysis" (detail: `github.com/ZainMushtaq9/sentiment-analysis`) and "Credit Risk Scoring" (detail: `github.com/ZainMushtaq9/loan-default-prediction`). The JSON-LD should be aligned to the same 28 links.
+An earlier draft of this report noted that `GH_MAP` in `index.html` gave per-project GitHub links for **28** titles while the JSON-LD `ItemList` gave them for only **26** ("Drug Review Sentiment Analysis" and "Credit Risk Scoring"). The QA fix round aligned the structured data: the live `index.html` now has **28 per-project links in both `GH_MAP` and the JSON-LD `ItemList`** (13 titles point to the repositories tab in both), **0 mismatches** — verified by parsing the JSON-LD and comparing every `codeRepository`/`url` against `GH_MAP`.
 
 ---
 
@@ -239,7 +258,9 @@ Commits and times below are as reported by the browser deploy tasks (not indepen
 | 2 Dec 2026, 23:39 | **v2 deploy** — 100% fresh light/indigo design | Live-verified: light off-white + indigo, centred serif hero, intro photo animation, 41 projects. Repo: `ZainMushtaq9.github.io` only. |
 | 3 Dec 2026, 00:09 | **Images + detail-view deploy** — 5 field sections, 6 filter buttons, 54 project images, click-to-open detail reports | `c8823f5` (index.html), `a15d8e8` (style.css), `94ce204` (main.js), `a6b3ad1` (p01–p20), `a4a9bbb` (p21–p41 + 13 slug images). Pages: last deployed 3 Dec 2026, 00:08 PKT. Live-verified: all 41 cards with real images, Aiclinix report opened with EDA / Training / Validation and GitHub button at the end, chatbot answered correctly. |
 | 3 Dec 2026, 00:13 | **SEO deploy** — meta, JSON-LD, sitemap, robots, llms.txt | `95d4057` — one commit, 4 files (+775/−2). Live-verified: sitemap.xml, robots.txt and llms.txt all load; homepage renders with the new SEO title. (First sitemap load briefly 404'd, then loaded after Pages propagation — transient, not a missing file.) |
-| Not yet deployed | CV section + CV PDF + full certification names + design upgrade + this REPORT.md | Local only in this folder. Deploys in the next batch after the mobile test and design work finish. |
+| 3 Dec 2026, 00:48–01:16 | **QA fix round + project pages + blog deploy** — mobile hero/photo fixes, sticky header, filter wrap, expanded reports, alt text, JSON-LD alignment, CV section + CV PDF + full cert names, design polish, 41 per-project pages, blog | `1cfca4e` (index.html, README, REPORT, sitemap, llms.txt), `831a2c7` (style.css), `728e03c` (main.js, chatbot.js), `a7a13e8` (CV PDF), `bcdbb1f` (projects-per-field.svg — first attempt stalled on GitHub's "Processing your files…" page; retry landed after ~2 min), `1ca0994` / `d96061d` / `371cb8b` / `41e909a` (41 project pages in 4 batches + PAGES.md), `9ce4985` (blog index + 3 posts). 2 files failed in the first attempt (grant-ID errors) and were retried: `ff1da44` (mental-health-text-screening + sentiment-analysis-dashboard pages). Live-verified: homepage, Aiclinix project page, blog listing all load; blog briefly 404'd for a few minutes during Pages propagation, then loaded. |
+| 3 Dec 2026, 01:16–01:27 | **Photorealistic images deploy** — all 54 project images replaced with professional photographs | `7ffa0b3` (p01–p14), `3882ecb` (p15–p27), `8fc9c01` (p29–p41), `e603be1` (12 slug-named JPGs), `fdc80ac` (retry: p28 + stock-trend-classification — both failed first on grant-ID errors). Live-verified: homepage cards show photographs (Aiclinix lab tablet, ECG monitor, doctor viewing brain MRI); both retried images confirmed live at their URLs. Note: right after each push the Pages/CDN cache briefly served the old illustration for a few minutes — a hard refresh clears it. |
+| 3 Dec 2026, 01:32–01:39 | **Small fix deploy** — blog post 3 gets its own cover image; chatbot placeholder shortened | `1824d96` (cover image), `c711a44` (blog post HTML), `b4871c0` (index.html — current HEAD). Three commits instead of one because GitHub's web upload flow commits each folder upload separately. Live-verified: post 3's hero is the developer-desk photo, not the Aiclinix lab photo. Repo total: **54 commits** on `main`. |
 
 ---
 
@@ -249,42 +270,51 @@ Commits and times below are as reported by the browser deploy tasks (not indepen
 
 | Check | Result | How verified |
 |---|---|---|
-| `node --check` on `assets/js/main.js` | ✅ Pass | Run 3 Dec 2026 while writing this report |
+| `node --check` on `assets/js/main.js` | ✅ Pass | Run 3 Dec 2026 while writing this report; re-run after the rewrite — passes |
 | `node --check` on `assets/js/chatbot.js` | ✅ Pass | Run 3 Dec 2026 while writing this report |
-| HTML parse of `index.html` | ✅ Pass | `html.parser`: zero unclosed tags, zero mismatches (run 3 Dec 2026) |
-| Project counts | ✅ Pass | FIELDS 17+9+4+4+7 = 41; `main.js` PROJECTS = 41 entries; JSON-LD ItemList = 41 items; `IMG_MAP` = 41 entries |
-| Image files on disk | ✅ Pass | All 41 `IMG_MAP` files exist; 54 JPGs counted on disk; p01.jpg confirmed 1920×1280 JPEG |
-| Detail view | ✅ Pass | Headless Chrome smoke test (both copies): detail opened for one card per field with EDA/Training/Validation populated and the correct GitHub button; Esc closes; filter restores on close |
-| Filter buttons | ✅ Pass | Headless test: "agri" shows only `field-agri`; "All" restores all 5 sections; 6 chips present |
-| Chatbot | ✅ Pass | "What is Aiclinix?" answered correctly; "How can I contact him?" lists email/GitHub/LinkedIn/Scholar/WhatsApp/WeChat; personal question ("home address?") correctly refused |
-| Mobile overflow (headless) | ✅ Pass | Zero horizontal overflow at mobile width in the headless audit |
-| CV PDF | ✅ Pass | `pdfinfo`: 2 pages, A4, 55,642 bytes; text check: zero occurrences of "Current", DOB, gender, home address, volunteer section, scholarships/funding, MOI, IELTS, or professor-specific "Proposed Research Direction"; photo is the new headshot |
-| Sitemap / robots / llms.txt live | ✅ Pass | Live browser check 3 Dec 00:12 PKT: all three load with correct contents |
-| `sitemap.xml` well-formed | ✅ Pass | XML parse OK; 8 `<url>` entries in the local file |
+| HTML parse of `index.html` | ✅ Pass | `html.parser`: zero unclosed tags, zero mismatches (run 3 Dec 2026; re-checked after the card-link rewrite) |
+| Project counts | ✅ Pass | FIELDS 17+9+4+4+7 = 41; `main.js` PROJECTS = 41 entries; JSON-LD ItemList = 41 items; `IMG_MAP` = 41 entries; `SLUG` = 41 entries; 41 project pages on disk |
+| Image files on disk | ✅ Pass | All 41 `IMG_MAP` files exist; 54 JPGs counted on disk; all 1920×1280 JPEG (magic bytes `ffd8ff`); total 25,904,646 bytes |
+| Per-project pages | ✅ Pass | `verify_pages.py`: 46 pages parse with zero unclosed tags; all 41 `SLUG`-map and `main.js` card links resolve to existing files; all 41 GitHub buttons + JSON-LD `codeRepository` values match `GH_MAP`/fallback; every `<img>` on generated pages has a non-empty descriptive alt |
+| Detail reports (content) | ✅ Pass | `DETAILS`: 41 entries (`eda` / `train` / `val`), 123 sections, 2–3 sentences each — all within the 2–4 sentence rule; only allowed numbers: Aiclinix "up to 99%" (1 mention in its DETAILS), gallstone 0.86 / AUROC 0.91 |
+| Filter buttons | ✅ Pass | Headless test: "agri" shows only `field-agri`; "All" restores all 5 sections; 6 chips present; chips wrap (4 rows at 390 px, 2 rows at 820 px, 1 row at 1440 px) |
+| Chatbot | ✅ Pass | "What is Aiclinix?" answered correctly; "How can I contact him?" lists email/GitHub/LinkedIn/Scholar/WhatsApp/WeChat; personal question ("home address?") correctly refused; final live QA re-verified Aiclinix + CGPA answers against the CV |
+| Mobile overflow (headless, exact widths) | ✅ Pass | Zero horizontal overflow at **390×844, 820×1180, 1440×1000**; hero photo 200 px at 390 px; fab does not overlap the hero name at any width; header sticky (top 0 after scroll); chatbot opens cleanly at 390 px |
+| Alt text | ✅ Pass | 45 rendered images, **0 without alt** (fix-round headless check); 5 static `<img>` in `index.html` source all carry alt; detail-view image alt = title + field |
+| JSON-LD / GH_MAP alignment | ✅ Pass | 28 per-project links in both; 0 mismatches (verified by parsing the JSON-LD and comparing every entry) |
+| CV PDF | ✅ Pass | `pdfinfo`: 2 pages, A4, 55,642 bytes; text check: zero occurrences of "Current", DOB, gender, home address, volunteer section, scholarships/funding, MOI, IELTS, or professor-specific "Proposed Research Direction"; photo is the new headshot; live-verified: PDF viewer opens "1 / 2" |
+| Sitemap / robots / llms.txt live | ✅ Pass | Live browser check 3 Dec 00:12 PKT: all three load with correct contents; sitemap re-verified after the 53-URL update |
+| `sitemap.xml` well-formed | ✅ Pass | XML parse OK; **53** `<url>` entries in the local file |
+| Blog pages | ✅ Pass | `blog/index.html` lists all 3 posts; each post page parses, carries JSON-LD `BlogPosting`, and has its own cover image (post 3 verified live: developer-desk photo, correct alt text) |
+| Final live QA (desktop 1919×998, 3 Dec 2026, 01:27–01:31 PKT) | ✅ Pass (12 areas) | Homepage loads (hero, counters, no overlap, no overflow); sticky header incl. Blog link; all 6 filters work (41 = 17+9+4+4+7); 3 cards clicked → own project pages with full reports, no 404s; "← Back to all projects" returns home (tested twice); blog lists 3 posts, one post opened fully; CV PDF opens (2 pages); chatbot answers correct; both previously missing pages load; Stock Trend card shows a photograph; alt text present everywhere checked; **0 broken images** |
+
+### The two "illustration" flags — investigated and cleared
+
+The final live QA flagged two card images as flat illustrations, not photographs: **Plant Leaf Disease Classification** (`p28.jpg`) and **Mental-Health Text Screening** (`mental-health-text-screening.jpg`). Both were checked by downloading the live files and comparing MD5 hashes against the local photorealistic files: **byte-for-byte identical** (`p28.jpg` cfe26d87164e9726611cce1259599aae; `mental-health-text-screening.jpg` daf5812b571b5c914772dbb5e79fa6be — both 1920×1280 JPEG). The QA browser had been served the **old illustrations from the GitHub Pages CDN cache** under the same URLs, minutes after the image push. The live files are the new photographs; a hard refresh clears any stale cached copy.
 
 ### Open (not yet done)
 
 | Item | Status | Detail |
 |---|---|---|
-| Live mobile / tablet / desktop browser test | 🔄 Running | Live-browser task testing the deployed site at ~390 px, ~820 px and ~1440 px (hero size, nav, overflow, filters, detail view, chatbot, console errors). Report pending — fixes go in before the site is marked OK. |
-| Design upgrade | 🔄 In progress | `design-patch.md` (35,001 bytes) written; not yet applied to `index.html`. Covers: smaller hero photo on mobile, "Ask Zain AI" button no longer overlapping the Master's/ML-roles pill, full mobile polish (spacing, cards, chips, contact, nav), richer shadows/hover/typography. |
-| CV section + CV PDF + full cert names | ⏳ Local only | In `index.html` and `assets/files/`; deploys with the next batch (after the mobile test + design patch). |
-| JSON-LD / GH_MAP alignment | ⏳ To fix | 2 titles differ (see Section 6). |
-| Daily SEO check | ✅ Scheduled, running | Cron `portfolio-daily-seo-check`, daily ~10:52 PKT: checks indexing, keyword positions for 7 target keywords, compares with the previous day, reports in Roman Urdu, prepares on-page fixes (no auto-deploy). Log: `workspace/goals/personal-portfolio-website-seo-ranking/hidden_files/seo-daily-log.md`. |
+| Live mobile / tablet browser test | ⚠️ Not possible in the live browser | The cloud browser's window is fixed at 1919 px and cannot be resized (zoom and window-drag attempts failed). Mobile/tablet behaviour is verified **headless at exact 390/820/1440 px** (zero overflow, see above) — but that is not a live-browser pass. The owner should check the site on his own phone and report anything that looks wrong. |
+| Design upgrade | ✅ Done | `design-patch.md` applied 3 Dec 2026 into `index.html` and synced to `assets/css/style.css` (gradient buttons, counters card, gradient ticker, pill section numbers, card hover lift, sticky-bar fade mask, focus outlines, mobile polish). |
+| CV section + CV PDF + full cert names | ✅ Live | Deployed 3 Dec 2026 (commits `1cfca4e`, `a7a13e8`); live-verified. |
+| JSON-LD / GH_MAP alignment | ✅ Fixed + verified | 0 mismatches (see Section 6). |
+| Known minors (open) | ⏳ Open | (1) After a filter click, card images show gradient placeholders for ~5–6 s while the ~25 MB of photographs load. (2) On navigation to `#projects` and on fresh homepage loads, the viewport briefly shows a blank cream page (only the avatar) until the scroll-reveal animations run. (3) At exactly 1000 px viewport height the counters sit 77 px below the fold (fully visible at 1080 px+); fixing it would need the hero photo below ~200 px, a design change not made unilaterally. (4) Console errors could not be checked in the live browser (no DevTools access) — no page errors were visible and no images failed to load. |
+| Daily SEO check | ✅ Scheduled, running | Cron `portfolio-daily-seo-check`, daily ~10:52 PKT: checks indexing, keyword positions for 7 target keywords, compares with the previous day, reports in Roman Urdu, prepares on-page fixes (no auto-deploy). Log: `workspace/goals/personal-portfolio-website-seo-ranking/hidden_files/seo-daily-log.md`. First run: 3 Dec 2026, 10:52:40 PKT. |
 | Day-0 SEO baseline (3 Dec 2026, ~00:11 PKT) | 📊 Recorded | Site **not yet ranking** for its own name: "Muhammad Zain Mushtaq" top results are other people with the same name (a Karachi doctor, merit lists); "Muhammad Zain Mushtaq CV AI ML engineer" top results are a different Muhammad Zain (m-zain.com, Estonia) and others; "Aiclinix" top results are a different "AIclinix" Rails app and the aicliniq PyPI package. The site is 1 day old and not yet indexed — this is expected, not a failure. Realistic goal: rank for his exact name within weeks; generic terms ("AI ML engineer") are a months–years goal. |
 
 ---
 
 ## 9. Pending / next steps
 
-1. **Finish the live mobile/tablet/desktop test** — fix every issue it reports, re-test, and only then mark the site OK.
-2. **Apply `design-patch.md`** to `index.html` (replace the inlined `<style>` block verbatim) and sync `assets/css/style.css`; verify the mobile hero photo is smaller and the "Ask Zain AI" button no longer overlaps anything.
-3. **Deploy the next batch** to `ZainMushtaq9.github.io` only: updated `index.html` (CV section + full cert names + design patch), `assets/css/style.css`, `assets/files/Muhammad_Zain_Mushtaq_CV.pdf`, updated `sitemap.xml` (8 URLs), `llms.txt`, `README.md`, `REPORT.md`. Then live-verify the CV download works.
-4. **Fix the JSON-LD / GH_MAP mismatch** for "Drug Review Sentiment Analysis" and "Credit Risk Scoring" (give both the per-project link in the structured data).
-5. **User actions (cannot be done from here):** Google Search Console (add property, HTML-file verification, submit sitemap, request indexing) and Bing Webmaster Tools (same). Then the daily cron can measure real indexing.
-6. **Create the ranking profiles** in priority order: ORCID → Kaggle → Hugging Face → ResearchGate → Medium/Dev.to posts (one short post per major project, each linking back to the portfolio).
-7. **Keep the daily SEO check running** — keyword positions, indexing status, CSS/look improvements, and honest reporting (positions measured, never promised).
+1. **Owner check on a real phone** — the live browser cannot be resized, so mobile/tablet is verified headless only. The owner should open https://zainmushtaq9.github.io/ on his own phone, check the hero photo size, the "Ask Zain AI" button, filter wrapping and the chatbot dialog, and report anything that looks wrong.
+2. **User actions (cannot be done from here):** Google Search Console (add property `zainmushtaq9.github.io`, HTML-file verification, submit `sitemap.xml`, request indexing) and Bing Webmaster Tools (same). Then the daily cron can measure real indexing.
+3. **Create the ranking profiles** in priority order: ORCID → Kaggle → Hugging Face → ResearchGate → Medium/Dev.to posts (one short post per major project, each linking back to the portfolio).
+4. **Keep the daily SEO check running** — keyword positions, indexing status, CSS/look improvements, and honest reporting (positions measured, never promised).
+5. **Known minors to consider later:** gradient placeholders for ~5–6 s after a filter click (image weight ~25 MB); brief blank cream page until reveal animations run; counters 77 px below the fold at exactly 1000 px viewport height (needs a hero-photo design decision).
+6. **Deploy this updated REPORT.md + README.md** to the repo in the next batch (they are currently local-only; the live repo still has the first version of REPORT.md).
 
 ---
 
-*Report generated 3 Dec 2026 from the files in `~/workspace/your_files/miladicode-style-portfolio-v2/`. Counts were computed from `index.html`, `assets/js/main.js`, `assets/img/projects/MANIFEST.md`, `sitemap.xml` and the files on disk. Deploy history is as reported by the browser deploy tasks.*
+*Report first generated 3 Dec 2026, updated 3 Dec 2026, 01:40 PKT to the final live state, from the files in `~/workspace/your_files/miladicode-style-portfolio-v2/`. Counts were computed from `index.html`, `assets/js/main.js`, `assets/img/projects/MANIFEST.md`, `projects/PAGES.md`, `sitemap.xml`, `llms.txt` and the files on disk (re-counted at update time). Deploy history and live-QA results are as reported by the browser deploy/QA tasks; the two "illustration" flags were cleared by MD5 comparison of the live files against local files. Nothing is estimated and nothing is invented.*
