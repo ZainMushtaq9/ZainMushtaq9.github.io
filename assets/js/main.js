@@ -49,21 +49,135 @@ const PROJECTS = [
 ];
 const FIELD_LABELS={health:"Healthcare AI",data:"Data Science & Business ML",agri:"Agriculture AI",cyber:"Cybersecurity ML",genai:"GenAI / Chatbots / Apps"};
 const FIELD_ORDER=["health","data","agri","cyber","genai"];
+const FIELD_DESC={health:"Explainable AI for diagnostics, medical imaging and neurodegenerative disease.",data:"Business ML: churn, fraud, credit risk, forecasting and customer analytics.",agri:"AI for crops, plant health, soil and irrigation.",cyber:"ML for attack detection and network defence.",genai:"LLM apps, chatbots and retrieval-grounded assistants."};
+/* Images were generated one per PROJECTS entry, in PROJECTS order:
+   pNN.jpg where NN is the project's number (p01 = Aiclinix … p41 = AI Resume Analyzer). */
+function imgSrc(p){
+  return "assets/img/projects/p"+p.n+".jpg";
+}
+/* Fallback: hide a missing img so the indigo gradient behind shows. */
+function imgFallback(img){
+  img.style.display="none";
+}
+/* Split a project's "EDA: … Training: … Validation: …" summary into its three parts. */
+function splitReport(s){
+  const parts={eda:"",train:"",val:""};
+  const t=s.indexOf("Training:"), v=s.indexOf("Validation:");
+  if(t===-1||v===-1){ parts.eda=s.replace(/^EDA:\s*/,""); return parts; }
+  parts.eda=s.slice(0,t).replace(/^EDA:\s*/,"").trim();
+  parts.train=s.slice(t+9,v).trim();
+  parts.val=s.slice(v+11).trim();
+  return parts;
+}
 
-function cardHTML(p){
-  return `<article class="card reveal in"><div class="card-art ${p.art}"><span>${FIELD_LABELS[p.f]}</span></div>
+function cardHTML(p,idx){
+  const n=String(idx+1).padStart(2,"0");
+  return `<article class="card reveal in" tabindex="0" role="button" data-idx="${idx}" aria-label="View full report: ${p.t}"><div class="card-art ${p.art}"><img class="kb${idx%2?" kb-alt":""}" src="${imgSrc(p)}" alt="${p.t} — project illustration" loading="lazy" onerror="imgFallback(this)"></div>
   <div class="card-body"><h4><span class="num">${p.n} / 41</span>${p.t}</h4>
   <div>${p.tags.map(t=>`<span class="pill">${t}</span>`).join("")}</div>
-  <p>${p.s}</p><a href="${p.l}" target="_blank" rel="noopener">View on GitHub &rarr;</a></div></article>`;
+  <p>${p.s}</p><button type="button" class="report-link" data-idx="${idx}">View full report &rarr;</button><a href="${p.l}" target="_blank" rel="noopener">View on GitHub &rarr;</a></div></article>`;
 }
 function renderProjects(){
   const host=document.getElementById("project-fields"); if(!host) return;
-  host.innerHTML=FIELD_ORDER.map(f=>{
+  /* If the page already has the static .project-cats div (see index.html body),
+     use it and do not generate a second nav. Otherwise generate .cat-nav. */
+  const hasStaticCats=!!document.querySelector(".project-cats");
+  const nav=hasStaticCats?"":`<div class="cat-nav" role="group" aria-label="Filter projects by field">`+
+    `<button type="button" class="cat-chip active" data-field="all">All &middot; 41</button>`+
+    FIELD_ORDER.map((f,i)=>`<button type="button" class="cat-chip" data-field="${f}">${String(i+1).padStart(2,"0")} &middot; ${FIELD_LABELS[f]} &middot; ${PROJECTS.filter(p=>p.f===f).length}</button>`).join("")+
+    `</div>`;
+  host.innerHTML=nav+FIELD_ORDER.map((f,i)=>{
     const items=PROJECTS.filter(p=>p.f===f);
-    return `<div class="field"><h3>${FIELD_LABELS[f]} — ${items.length} projects</h3>
-    <p>${f==="health"?"Explainable AI for diagnostics, imaging and neurodegenerative disease.":f==="data"?"Business ML: churn, fraud, credit risk and forecasting.":f==="agri"?"AI for crops, plant health and irrigation.":f==="cyber"?"ML for attack detection and network defence.":"LLM apps, chatbots and retrieval-grounded assistants."}</p>
-    <div class="grid">${items.map(cardHTML).join("")}</div></div>`;
+    return `<section class="field-section" id="field-${f}" data-field="${f}" aria-label="${FIELD_LABELS[f]}">
+    <div class="field-head"><span class="field-num">${String(i+1).padStart(2,"0")}</span><div class="field-title"><h3>${FIELD_LABELS[f]}</h3><p>${FIELD_DESC[f]}</p></div><span class="count">${items.length} projects</span></div>
+    <div class="grid">${items.map(p=>cardHTML(p,PROJECTS.indexOf(p))).join("")}</div></section>`;
   }).join("");
+  ensureDetailShell();
+  /* whole-card click / keyboard opens the detail view; the GitHub link inside keeps working */
+  host.addEventListener("click",e=>{
+    if(e.target.closest("a")) return;
+    const card=e.target.closest(".card");
+    if(card) openDetail(parseInt(card.dataset.idx,10),card);
+  });
+  host.addEventListener("keydown",e=>{
+    if(e.key!=="Enter"&&e.key!==" ") return;
+    const card=e.target.closest(".card");
+    if(card&&e.target===card){ e.preventDefault(); openDetail(parseInt(card.dataset.idx,10),card); }
+  });
+}
+/* Category filter: chip scrolls to its section and shows only that section; All shows all. */
+let activeFilter="all";
+function setFilter(f,scroll){
+  activeFilter=f;
+  document.querySelectorAll(".cat-chip").forEach(b=>b.classList.toggle("active",b.dataset.field===f));
+  document.querySelectorAll(".field-section").forEach(s=>s.classList.toggle("hidden",!(f==="all"||s.dataset.field===f)));
+  if(scroll&&f!=="all"){ const sec=document.getElementById("field-"+f); if(sec) sec.scrollIntoView({behavior:"smooth",block:"start"}); }
+}
+function initCategoryFilter(){
+  document.addEventListener("click",e=>{
+    const btn=e.target.closest(".cat-chip"); if(!btn) return;
+    if(!btn.closest(".project-cats")&&!btn.closest("#project-fields")) return;
+    setFilter(btn.dataset.field,true);
+  });
+}
+
+/* ---------- project detail view (same site, overlay) ---------- */
+let detailEl=null,lastCard=null,lastScrollY=0;
+function ensureDetailShell(){
+  if(document.getElementById("projectDetail")) return;
+  const d=document.createElement("div");
+  d.id="projectDetail"; d.className="detail"; d.hidden=true;
+  d.setAttribute("role","dialog"); d.setAttribute("aria-modal","true"); d.setAttribute("aria-labelledby","detailTitle");
+  d.innerHTML=`<button type="button" class="detail-backdrop" aria-label="Close project report"></button>
+  <div class="detail-panel">
+    <button type="button" class="detail-close" id="detailClose" aria-label="Close project report">&times;</button>
+    <div class="detail-art" id="detailArt"></div>
+    <div class="detail-body">
+      <span class="detail-field" id="detailField"></span>
+      <h2 id="detailTitle"></h2>
+      <p class="lede" id="detailLede"></p>
+      <ul class="tags" id="detailTags"></ul>
+      <div class="detail-sec"><h3>Exploratory Data Analysis (EDA)</h3><p id="detailEda"></p></div>
+      <div class="detail-sec"><h3>Model Training</h3><p id="detailTrain"></p></div>
+      <div class="detail-sec"><h3>Validation</h3><p id="detailVal"></p></div>
+      <div class="detail-actions">
+        <button type="button" class="detail-back" id="detailBack">&larr; Back to projects</button>
+        <a class="btn btn-solid" id="detailGh" href="https://github.com/ZainMushtaq9?tab=repositories" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+      </div>
+    </div>
+  </div>`;
+  document.body.appendChild(d);
+  d.querySelector(".detail-backdrop").addEventListener("click",closeDetail);
+  d.querySelector("#detailClose").addEventListener("click",closeDetail);
+  d.querySelector("#detailBack").addEventListener("click",closeDetail);
+}
+function openDetail(idx,card){
+  const p=PROJECTS[idx]; if(!p) return;
+  ensureDetailShell();
+  const r=splitReport(p.s);
+  detailEl=document.getElementById("projectDetail");
+  lastCard=card||null; lastScrollY=window.scrollY;
+  document.getElementById("detailArt").innerHTML=`<img src="${imgSrc(p)}" alt="${p.t} — project illustration" onerror="this.style.display='none'">`;
+  document.getElementById("detailTitle").textContent=p.t;
+  document.getElementById("detailField").textContent=FIELD_LABELS[p.f];
+  document.getElementById("detailLede").textContent=p.s;
+  document.getElementById("detailTags").innerHTML=p.tags.map(t=>`<li>${t}</li>`).join("");
+  document.getElementById("detailEda").textContent=r.eda;
+  document.getElementById("detailTrain").textContent=r.train;
+  document.getElementById("detailVal").textContent=r.val;
+  document.getElementById("detailGh").href=p.l;
+  detailEl.hidden=false;
+  document.body.style.overflow="hidden";
+  detailEl.scrollTop=0;
+  document.getElementById("detailClose").focus();
+}
+function closeDetail(){
+  if(!detailEl||detailEl.hidden) return;
+  detailEl.hidden=true;
+  document.body.style.overflow="";
+  setFilter(activeFilter,false);
+  window.scrollTo(0,lastScrollY);
+  if(lastCard){ lastCard.focus(); lastCard=null; }
 }
 
 /* typewriter roles */
@@ -112,5 +226,6 @@ function initIntro(){
 }
 
 document.addEventListener("DOMContentLoaded",()=>{
-  renderProjects(); typeRole(); animateCounters(); initReveal(); initIntro();
+  renderProjects(); initCategoryFilter(); typeRole(); animateCounters(); initReveal(); initIntro();
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeDetail(); });
 });
