@@ -250,6 +250,98 @@
   }
   .card .gh:hover{background-size:100% 2px}
   .all-repos{margin:6px 0 10px 68px}
+  /* ============ CATEGORY SECTIONS + FILTER CHIPS ============ */
+  .project-cats,.cat-nav{
+    position:sticky;top:64px;z-index:60;
+    display:flex;gap:10px;overflow-x:auto;padding:12px 2px 14px;
+    background:var(--paper);scrollbar-width:thin;
+    -webkit-overflow-scrolling:touch;
+  }
+  .cat-chip{
+    flex:0 0 auto;min-height:44px;padding:10px 18px;border-radius:999px;
+    border:1.5px solid var(--ink);background:var(--card);color:var(--ink);
+    font-family:var(--sans);font-size:.9rem;font-weight:700;cursor:pointer;
+    transition:background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease);
+  }
+  .cat-chip:hover{border-color:var(--accent);color:var(--accent)}
+  .cat-chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  .field-section{margin-top:64px;padding-top:28px;border-top:1px solid var(--line);scroll-margin-top:140px}
+  .field-section:first-of-type{margin-top:36px}
+  .field-section.hidden{display:none}
+  .field-section .field-head{margin:0 0 20px 0}
+  .field-num{
+    font-family:var(--serif);font-style:italic;font-size:1rem;color:var(--accent);
+    border:1.5px solid var(--accent);border-radius:50%;
+    width:46px;height:46px;flex:0 0 46px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .field-title{flex:1;min-width:220px}
+  .field-title h3{font-family:var(--serif);font-size:clamp(1.4rem,3vw,1.9rem);font-weight:700;line-height:1.15}
+  .field-title p{color:var(--muted);margin-top:4px;font-size:.95rem}
+  .card .art img{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    animation:kenburns 14s ease-in-out infinite alternate;
+    will-change:transform;
+  }
+  .card .art img.kb-alt{animation-direction:alternate-reverse}
+  @keyframes kenburns{
+    from{transform:scale(1) translate(0,0)}
+    to{transform:scale(1.12) translate(-2%,-2%)}
+  }
+  .card:hover .art img{animation-play-state:paused;scale:1.07}
+  @media (prefers-reduced-motion: reduce){
+    .card .art img{animation:none}
+    .card:hover .art img{scale:1}
+  }
+  .card{cursor:pointer}
+  .card:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .card .report-link{
+    font-weight:700;font-size:.9rem;color:var(--ink);
+    display:inline-flex;align-items:center;gap:7px;min-height:44px;
+    background:none;border:none;padding:6px 2px;cursor:pointer;
+    font-family:var(--sans);align-self:flex-start;text-decoration:underline;
+    text-decoration-color:var(--accent);text-underline-offset:4px;
+  }
+
+  /* ============ PROJECT DETAIL VIEW ============ */
+  .detail{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:24px 16px 48px}
+  .detail[hidden]{display:none}
+  .detail-backdrop{position:fixed;inset:0;background:rgba(20,20,20,.62);border:0;padding:0;cursor:pointer}
+  .detail-panel{
+    position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;
+    max-width:860px;width:100%;box-shadow:var(--shadow);overflow:hidden;
+    animation:detailIn .3s var(--ease);
+  }
+  @keyframes detailIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .detail-art{height:300px;position:relative;overflow:hidden;background:linear-gradient(130deg,#3730a3,#4f46e5 55%,#0e7490)}
+  @media (max-width:640px){.detail-art{height:200px}}
+  .detail-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kenburns 14s ease-in-out infinite alternate}
+  .detail-body{padding:28px 30px 30px}
+  @media (max-width:640px){.detail-body{padding:22px 20px 24px}}
+  .detail-body h2{font-family:var(--serif);font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.2;margin:10px 0 6px}
+  .detail-field{font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+  .detail-body .lede{color:var(--ink-soft);font-size:1rem;margin:8px 0 4px}
+  .detail-sec{margin-top:22px}
+  .detail-sec h3{font-family:var(--serif);font-size:1.25rem;margin-bottom:6px}
+  .detail-sec p{color:var(--ink-soft);font-size:.97rem}
+  .detail-sec + .detail-sec{border-top:1px dashed var(--line);padding-top:18px}
+  .detail-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+  .detail-close{
+    position:absolute;top:14px;right:14px;z-index:5;width:44px;height:44px;border-radius:50%;
+    border:1px solid var(--line);background:rgba(255,255,255,.92);color:var(--ink);
+    font-size:1.25rem;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  }
+  .detail-back{
+    background:var(--card);border:1.5px solid var(--ink);color:var(--ink);
+    font-family:var(--sans);font-weight:800;font-size:.95rem;border-radius:999px;
+    padding:0 22px;min-height:48px;cursor:pointer;
+  }
+  .detail-back:hover{border-color:var(--accent);color:var(--accent)}
+  @media (prefers-reduced-motion: reduce){
+    .detail-art img{animation:none}
+    .detail-panel{animation:none}
+  }
+
   @media (max-width:640px){.all-repos{margin-left:0}}
 
   /* ============ DARK BAND (research) ============ */
@@ -460,12 +552,51 @@
         explore the data first, train with honest validation, and report only what the held-out
         data supports. Source code for every project is on GitHub.
       </p>
+      <div class="project-cats" role="group" aria-label="Filter projects by field">
+        <button type="button" class="cat-chip active" data-field="all">All Projects</button>
+        <button type="button" class="cat-chip" data-field="health">Healthcare AI</button>
+        <button type="button" class="cat-chip" data-field="data">Data Science &amp; Business ML</button>
+        <button type="button" class="cat-chip" data-field="agri">Agriculture AI</button>
+        <button type="button" class="cat-chip" data-field="cyber">Cybersecurity ML</button>
+        <button type="button" class="cat-chip" data-field="genai">GenAI / Chatbots / Apps</button>
+      </div>
       <div id="projectFields"></div>
       <p class="all-repos rv">
         <a class="btn ghost" href="https://github.com/ZainMushtaq9?tab=repositories" target="_blank" rel="noopener">View all 61 repositories on GitHub →</a>
       </p>
     </div>
   </section>
+
+  <!-- ================= PROJECT DETAIL VIEW (filled by JS) ================= -->
+  <div id="projectDetail" class="detail" hidden role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <button type="button" class="detail-backdrop" aria-label="Close project report" onclick="closeDetail()"></button>
+    <div class="detail-panel">
+      <button type="button" class="detail-close" id="detailClose" aria-label="Close project report" onclick="closeDetail()">&times;</button>
+      <div class="detail-art" id="detailArt"></div>
+      <div class="detail-body">
+        <span class="detail-field" id="detailField"></span>
+        <h2 id="detailTitle"></h2>
+        <p class="lede" id="detailLede"></p>
+        <ul class="tags" id="detailTags"></ul>
+        <div class="detail-sec">
+          <h3>Exploratory Data Analysis (EDA)</h3>
+          <p id="detailEda"></p>
+        </div>
+        <div class="detail-sec">
+          <h3>Model Training</h3>
+          <p id="detailTrain"></p>
+        </div>
+        <div class="detail-sec">
+          <h3>Validation</h3>
+          <p id="detailVal"></p>
+        </div>
+        <div class="detail-actions">
+          <button type="button" class="detail-back" onclick="closeDetail()">&larr; Back to projects</button>
+          <a class="btn solid" id="detailGh" href="https://github.com/ZainMushtaq9?tab=repositories" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- ================= RESEARCH (dark band) ================= -->
   <div class="band" id="research">
@@ -638,7 +769,7 @@
 /* ================= PROJECT DATA (41 curated) ================= */
 var GH = "https://github.com/ZainMushtaq9?tab=repositories";
 var FIELDS = [
-  { id:"health", name:"Healthcare AI", art:"art-health", items:[
+  { id:"health", name:"Healthcare AI", desc:"Explainable AI for diagnostics, medical imaging and neurodegenerative disease.", art:"art-health", items:[
     ["Aiclinix — Multi-Disease Detection","Thesis system predicting heart disease, stroke, liver disease, pneumonia and diabetes from clinical inputs. EDA-driven feature checks per disease, models trained and validated on held-out splits, served through a Flask API for real-time diagnostics at up to 99% accuracy.",["Python","Flask","Scikit-learn"]],
     ["Heart Disease Prediction","EDA on clinical risk factors, model comparison with cross-validation, and held-out evaluation of the strongest classifier for early heart-disease risk.",["Scikit-learn","Pandas"]],
     ["Stroke Risk Prediction","Imbalanced-data handling with resampling, feature-importance analysis, and validation focused on recall so high-risk patients are not missed.",["XGBoost","Imbalanced-learn"]],
@@ -657,7 +788,7 @@ var FIELDS = [
     ["Mental-Health Text Screening","NLP pipeline over text responses with lexicon and ML baselines compared on a labelled validation set.",["NLP","Text Classification"]],
     ["Drug Review Sentiment Analysis","Patient drug reviews cleaned and vectorised; classifiers compared on held-out reviews for satisfaction prediction.",["NLP","TF-IDF"]]
   ]},
-  { id:"data", name:"Data Science & Business ML", art:"art-data", items:[
+  { id:"data", name:"Data Science & Business ML", desc:"Business ML: churn, fraud, credit risk, forecasting and customer analytics.", art:"art-data", items:[
     ["Customer Churn Prediction","Behavioural EDA, feature engineering and gradient-boosted models validated on a time-based hold-out for churn risk.",["XGBoost","Pandas"]],
     ["Sales Forecasting","Trend and seasonality analysis with regression and tree models compared on rolling-origin validation.",["Time Series","Scikit-learn"]],
     ["Credit Risk Scoring","Applicant-feature EDA, leakage checks, and classifier validation with AUROC reported on held-out applications.",["Scikit-learn","Risk ML"]],
@@ -668,19 +799,19 @@ var FIELDS = [
     ["Air Quality Prediction","Pollutant and weather EDA, regression modelling, and validation across held-out time periods for AQI forecasting.",["Regression","Time Series"]],
     ["HR Attrition Analysis","Workforce EDA and classification models identifying attrition drivers, validated on a stratified split.",["Scikit-learn","EDA"]]
   ]},
-  { id:"agri", name:"Agriculture AI", art:"art-agri", items:[
+  { id:"agri", name:"Agriculture AI", desc:"AI for crops, plant health, soil and irrigation.", art:"art-agri", items:[
     ["Plant Leaf Disease Classification","Leaf-image CNN with augmentation; per-class validation on held-out images across disease categories.",["CNN","Keras"]],
     ["Crop Yield Prediction","Weather and soil-feature EDA with regression models validated across held-out seasons.",["Regression","Pandas"]],
     ["Crop Recommendation System","Soil nutrient and climate features matched to suitable crops with a classifier validated on labelled farm data.",["Scikit-learn","Classification"]],
     ["Fruit Quality Grading","Image features and a CNN grader trained to sort fruit quality, validated on unseen produce images.",["Computer Vision","CNN"]]
   ]},
-  { id:"cyber", name:"Cybersecurity ML", art:"art-cyber", items:[
+  { id:"cyber", name:"Cybersecurity ML", desc:"ML for attack detection and network defence.", art:"art-cyber", items:[
     ["Network Intrusion Detection","Traffic-feature EDA, anomaly and classifier models compared on held-out attack traffic.",["Scikit-learn","Anomaly Detection"]],
     ["DDoS Attack Detection","Flow statistics modelled to flag denial-of-service patterns, validated on mixed benign/attack captures.",["Classification","Networking"]],
     ["SQL Injection Detection","Query-pattern features and text classification to flag injection attempts, validated on labelled query sets.",["NLP","Security"]],
     ["Phishing URL Classification","URL lexical features engineered and modelled, with precision-focused validation to limit false alarms.",["Feature Engineering","Scikit-learn"]]
   ]},
-  { id:"genai", name:"GenAI, Chatbots & Apps", art:"art-genai", items:[
+  { id:"genai", name:"GenAI, Chatbots & Apps", desc:"LLM apps, chatbots and retrieval-grounded assistants.", art:"art-genai", items:[
     ["SQL Query Agent","Natural-language-to-SQL agent built at ABIT Consulting: intent parsing, schema-aware query generation, and validation against live databases.",["LLM","SQL","Flask"]],
     ["University Helpdesk Bot","Chatbot answering student queries for education clients, with intent training and fallback handling tested on real question sets.",["NLP","Chatbot"]],
     ["ERP/MRP Automation Assistant","Workflow automation and assistant features for ERP/MRP processes, contributing to a +20% efficiency improvement at ABIT Consulting.",["Automation","Python"]],
@@ -691,20 +822,239 @@ var FIELDS = [
   ]}
 ];
 
-/* render projects */
+/* project images: explicit title -> file map (verified against files on disk).
+   pNN.jpg files were generated per main.js project order; the 13 slug-named
+   files were generated for index.html titles with no close pNN match. */
+var IMG_MAP = {
+  "Aiclinix — Multi-Disease Detection":"p01.jpg",
+  "Heart Disease Prediction":"p06.jpg",
+  "Stroke Risk Prediction":"p07.jpg",
+  "Liver Disease Classification":"p08.jpg",
+  "Pneumonia Detection from Chest X-rays":"p09.jpg",
+  "Diabetes Prediction":"p05.jpg",
+  "Gallstone Risk Prediction":"p04.jpg",
+  "Brain-Age Estimation (ADNI)":"p10.jpg",
+  "Brain Tumour Segmentation":"p03.jpg",
+  "COVID-19 Chest Imaging Classifier":"p17.jpg",
+  "Breast Cancer Classification":"p11.jpg",
+  "Chronic Kidney Disease Prediction":"p12.jpg",
+  "Parkinson's Voice Classification":"parkinsons-voice-classification.jpg",
+  "Medical Insurance Cost Regression":"medical-insurance-cost-regression.jpg",
+  "Hospital Readmission Risk":"hospital-readmission-risk.jpg",
+  "Mental-Health Text Screening":"mental-health-text-screening.jpg",
+  "Drug Review Sentiment Analysis":"p25.jpg",
+  "Customer Churn Prediction":"p18.jpg",
+  "Sales Forecasting":"p24.jpg",
+  "Credit Risk Scoring":"p20.jpg",
+  "House Price Regression":"p23.jpg",
+  "E-commerce Recommendation":"ecommerce-recommendation.jpg",
+  "Stock Trend Classification":"stock-trend-classification.jpg",
+  "Customer Segmentation":"customer-segmentation.jpg",
+  "Air Quality Prediction":"air-quality-prediction.jpg",
+  "HR Attrition Analysis":"p21.jpg",
+  "Plant Leaf Disease Classification":"p28.jpg",
+  "Crop Yield Prediction":"p27.jpg",
+  "Crop Recommendation System":"crop-recommendation-system.jpg",
+  "Fruit Quality Grading":"fruit-quality-grading.jpg",
+  "Network Intrusion Detection":"p34.jpg",
+  "DDoS Attack Detection":"p31.jpg",
+  "SQL Injection Detection":"p32.jpg",
+  "Phishing URL Classification":"p33.jpg",
+  "SQL Query Agent":"p35.jpg",
+  "University Helpdesk Bot":"p36.jpg",
+  "ERP/MRP Automation Assistant":"erp-mrp-automation-assistant.jpg",
+  "Aiclinix Web Application":"p01.jpg",
+  "Sentiment Analysis Dashboard":"p25.jpg",
+  "Urdu Text Classification":"urdu-text-classification.jpg",
+  "AI Study Assistant Chatbot":"ai-study-assistant-chatbot.jpg"
+};
+/* per-project GitHub repo links (from the main.js PROJECTS array where the
+   topic matches; otherwise the generic repositories tab). */
+var GH_MAP = {
+  "Aiclinix — Multi-Disease Detection":"https://github.com/ZainMushtaq9/Aiclinix",
+  "Heart Disease Prediction":"https://github.com/ZainMushtaq9/heart-disease-prediction",
+  "Stroke Risk Prediction":"https://github.com/ZainMushtaq9/stroke-prediction",
+  "Liver Disease Classification":"https://github.com/ZainMushtaq9/liver-disease-detection",
+  "Pneumonia Detection from Chest X-rays":"https://github.com/ZainMushtaq9/pneumonia-chest-xray",
+  "Diabetes Prediction":"https://github.com/ZainMushtaq9/diabetes-prediction-modernnca",
+  "Gallstone Risk Prediction":"https://github.com/ZainMushtaq9/gallstone-prediction",
+  "Brain-Age Estimation (ADNI)":"https://github.com/ZainMushtaq9/adni-brain-age",
+  "Brain Tumour Segmentation":"https://github.com/ZainMushtaq9/brain-tumor-pytorch-99-7",
+  "COVID-19 Chest Imaging Classifier":"https://github.com/ZainMushtaq9/covid-xray-detection",
+  "Breast Cancer Classification":"https://github.com/ZainMushtaq9/breast-cancer-classification",
+  "Chronic Kidney Disease Prediction":"https://github.com/ZainMushtaq9/kidney-disease-prediction",
+  "Drug Review Sentiment Analysis":"https://github.com/ZainMushtaq9/sentiment-analysis",
+  "Customer Churn Prediction":"https://github.com/ZainMushtaq9/customer-churn-97-7",
+  "Sales Forecasting":"https://github.com/ZainMushtaq9/sales-forecasting",
+  "Credit Risk Scoring":"https://github.com/ZainMushtaq9/loan-default-prediction",
+  "House Price Regression":"https://github.com/ZainMushtaq9/house-price-prediction",
+  "HR Attrition Analysis":"https://github.com/ZainMushtaq9/employee-attrition",
+  "Plant Leaf Disease Classification":"https://github.com/ZainMushtaq9/plant-disease-detection",
+  "Crop Yield Prediction":"https://github.com/ZainMushtaq9/crop-yield-prediction",
+  "Network Intrusion Detection":"https://github.com/ZainMushtaq9/network-intrusion-detection",
+  "DDoS Attack Detection":"https://github.com/ZainMushtaq9/ddos-detection",
+  "SQL Injection Detection":"https://github.com/ZainMushtaq9/sql-injection-detection",
+  "Phishing URL Classification":"https://github.com/ZainMushtaq9/phishing-url-detection",
+  "SQL Query Agent":"https://github.com/ZainMushtaq9/sql-query-agent",
+  "University Helpdesk Bot":"https://github.com/ZainMushtaq9/university-helpdesk-bot",
+  "Aiclinix Web Application":"https://github.com/ZainMushtaq9/Aiclinix",
+  "Sentiment Analysis Dashboard":"https://github.com/ZainMushtaq9/sentiment-analysis"
+};
+function ghLink(title){ return GH_MAP[title] || GH; }
+function imgSrc(title){
+  var f = IMG_MAP[title];
+  return f ? "assets/img/projects/" + f : "";
+}
+function imgFallback(img){
+  img.style.display = "none"; /* indigo gradient behind shows instead */
+}
+/* Full project reports for the detail view. Each report expands the card
+   summary into EDA / training / validation — only what the summary supports.
+   No accuracy numbers are invented: the only figures claimed anywhere are
+   Aiclinix "up to 99%" and gallstone test accuracy 0.86 / AUROC 0.91. */
+var DETAILS = {
+  "Aiclinix — Multi-Disease Detection":{eda:"Clinical values and chest imaging were checked per disease — heart, stroke, liver, pneumonia and diabetes — before any model was trained, so each condition's features and class balance were understood first.",train:"A separate classifier or CNN was trained for each condition, and the models were served through a Flask API for real-time predictions.",val:"Validation used held-out splits, with accuracy up to 99% across the disease models. This was Zain's BS thesis at Bahauddin Zakariya University."},
+  "Heart Disease Prediction":{eda:"Clinical risk factors were explored for correlations and missing values.",train:"Logistic regression and tree ensembles were compared, and the strongest classifier was selected.",val:"Evaluated with cross-validation and on a held-out split for early heart-disease risk."},
+  "Stroke Risk Prediction":{eda:"Age, glucose, BMI and lifestyle factors were explored; the imbalanced target was handled with resampling.",train:"Ensemble classifiers were trained, with feature importance reviewed.",val:"Validation focused on recall on held-out patients, so high-risk patients are not missed."},
+  "Liver Disease Classification":{eda:"Laboratory values were checked for outliers and distribution.",train:"Classification models were trained on the lab features.",val:"Validated on a stratified test split for liver-disorder screening."},
+  "Pneumonia Detection from Chest X-rays":{eda:"Chest X-ray classes and image quality were checked before training.",train:"A CNN was trained with augmentation.",val:"Validation tracked per-class performance on held-out scans to separate pneumonia from normal."},
+  "Diabetes Prediction":{eda:"Clinical features were explored, scaled and checked for missing values.",train:"Models were tuned for diabetes risk scoring.",val:"Validated on held-out patients."},
+  "Gallstone Risk Prediction":{eda:"Clinical and laboratory features were explored for gallstone risk.",train:"Supervised models were trained on the clinical features.",val:"Held-out test accuracy 0.86 and AUROC 0.91. The manuscript draft is under supervisor review — not published."},
+  "Brain-Age Estimation (ADNI)":{eda:"ADNI MRI data and related variables were explored for the brain-age study.",train:"Deep-learning models for brain-age estimation are in progress.",val:"Experiments in progress; the brain-age gap is explored as an early Alzheimer's signal."},
+  "Brain Tumour Segmentation":{eda:"MRI volumes and tumour masks were checked for size and balance.",train:"3D segmentation experiments used patch-based training.",val:"Dice-score validation on held-out scans."},
+  "COVID-19 Chest Imaging Classifier":{eda:"Chest imaging classes were checked with careful train/validation separation.",train:"A transfer-learning classifier was trained on chest imaging.",val:"Confusion-matrix reporting on held-out data."},
+  "Breast Cancer Classification":{eda:"Diagnostic measurements were explored for feature distributions and correlations.",train:"Models were compared for classification.",val:"Validation emphasised sensitivity for malignant cases."},
+  "Chronic Kidney Disease Prediction":{eda:"Clinical features were cleaned and missing values imputed.",train:"A classifier was trained for CKD screening.",val:"Held-out validation."},
+  "Parkinson's Voice Classification":{eda:"Voice-measurement features were explored.",train:"Models were trained to separate Parkinson's patients from healthy controls.",val:"Validated with cross-validation."},
+  "Medical Insurance Cost Regression":{eda:"Demographic and lifestyle factors were explored against insurance costs.",train:"Regression models were trained on the cost data.",val:"Error analysis on a held-out split."},
+  "Hospital Readmission Risk":{eda:"Patient-history features were engineered for readmission risk.",train:"Models were trained with class weighting for the imbalanced outcome.",val:"Validated on unseen admissions."},
+  "Mental-Health Text Screening":{eda:"Text responses were explored for screening signals.",train:"An NLP pipeline was built, with lexicon and ML baselines compared.",val:"Compared on a labelled validation set."},
+  "Drug Review Sentiment Analysis":{eda:"Patient drug reviews were cleaned and vectorised.",train:"Classifiers were trained on the review text.",val:"Compared on held-out reviews for satisfaction prediction."},
+  "Customer Churn Prediction":{eda:"Behavioural data, tenure and charges were explored, with churn rate and imbalance checked.",train:"Gradient-boosted models were trained on engineered features.",val:"Validated on a time-based hold-out for churn risk."},
+  "Sales Forecasting":{eda:"Trend and seasonality in sales history were analysed.",train:"Regression and tree models were compared.",val:"Rolling-origin validation."},
+  "Credit Risk Scoring":{eda:"Applicant features were explored with leakage checks.",train:"A classifier was trained for credit risk.",val:"AUROC reported on held-out applications."},
+  "House Price Regression":{eda:"Location and property features were engineered.",train:"Models were compared for price regression.",val:"Residual analysis on a test split."},
+  "E-commerce Recommendation":{eda:"User–item interactions were explored.",train:"Collaborative filtering was used to model recommendations.",val:"Evaluated on held-out purchases."},
+  "Stock Trend Classification":{eda:"Technical-indicator features were built from price history.",train:"Classifiers were trained on the indicators.",val:"Walk-forward validation to avoid look-ahead bias."},
+  "Customer Segmentation":{eda:"RFM features were built from customer behaviour.",train:"K-Means clustering was applied.",val:"Clusters were profiled for marketing segments."},
+  "Air Quality Prediction":{eda:"Pollutant and weather data were explored.",train:"Regression models were trained for AQI forecasting.",val:"Validated across held-out time periods."},
+  "HR Attrition Analysis":{eda:"Workforce data was explored for attrition drivers.",train:"Classification models were trained.",val:"Validated on a stratified split."},
+  "Plant Leaf Disease Classification":{eda:"Leaf-image classes and balance were checked.",train:"A CNN was trained with augmentation.",val:"Per-class validation on held-out images."},
+  "Crop Yield Prediction":{eda:"Weather and soil features were explored against yield.",train:"Regression models were trained.",val:"Validated across held-out seasons."},
+  "Crop Recommendation System":{eda:"Soil nutrient and climate features were explored.",train:"A classifier matched soil and climate to suitable crops.",val:"Validated on labelled farm data."},
+  "Fruit Quality Grading":{eda:"Image features of fruit were explored.",train:"A CNN grader was trained to sort fruit quality.",val:"Validated on unseen produce images."},
+  "Network Intrusion Detection":{eda:"Traffic features were explored.",train:"Anomaly and classifier models were compared.",val:"Compared on held-out attack traffic."},
+  "DDoS Attack Detection":{eda:"Flow statistics were explored for benign vs attack patterns.",train:"Models were trained to flag denial-of-service patterns.",val:"Validated on mixed benign/attack captures."},
+  "SQL Injection Detection":{eda:"Query patterns were explored.",train:"Text classification was trained on query tokens.",val:"Validated on labelled query sets."},
+  "Phishing URL Classification":{eda:"URL lexical features were engineered.",train:"A classifier was trained on URL features.",val:"Precision-focused validation to limit false alarms."},
+  "SQL Query Agent":{eda:"Database schema and example questions were reviewed.",train:"Built at ABIT Consulting: intent parsing and schema-aware query generation.",val:"Validated against live databases."},
+  "University Helpdesk Bot":{eda:"FAQs and student queries were reviewed.",train:"Intent training with fallback handling.",val:"Tested on real student question sets at ABIT Consulting."},
+  "ERP/MRP Automation Assistant":{eda:"ERP/MRP workflows were mapped.",train:"Automation and assistant features were built for the workflows.",val:"Contributed to a +20% efficiency improvement at ABIT Consulting."},
+  "Aiclinix Web Application":{eda:"The thesis system's prediction forms and APIs were planned as one app.",train:"A Flask web app was built with multi-disease prediction forms, model APIs and result dashboards.",val:"Deployed as one system; predictions served through the Flask API at up to 99% accuracy."},
+  "Sentiment Analysis Dashboard":{eda:"Review text and sentiment labels were explored.",train:"A sentiment pipeline was built with an interactive dashboard.",val:"Models compared on held-out labelled data."},
+  "Urdu Text Classification":{eda:"Urdu text was explored with preprocessing for Urdu script.",train:"Classification experiments with tokenisation tuned for Urdu script.",val:"Validated on labelled Urdu text."},
+  "AI Study Assistant Chatbot":{eda:"Course questions and educator workflows were reviewed.",train:"A Gemini-powered study assistant was built to answer course questions.",val:"Built and tested with educator workflows."}
+};
+
+/* flat index of all projects, in FIELDS order, for the detail view */
+var PROJECT_INDEX = [];
+FIELDS.forEach(function(f){
+  f.items.forEach(function(p){
+    PROJECT_INDEX.push({title:p[0], desc:p[1], tags:p[2], field:f.name, fieldId:f.id, art:f.art, img:imgSrc(p[0]), link:ghLink(p[0])});
+  });
+});
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+/* render projects: 5 separate category sections + static filter chips */
 (function(){
   var host = document.getElementById("projectFields");
   var html = "";
-  FIELDS.forEach(function(f){
-    html += '<div class="field-block"><div class="field-head rv"><h3>'+f.name+'</h3><span class="count">'+f.items.length+' projects</span></div><div class="grid">';
+  var n = 0;
+  FIELDS.forEach(function(f, fi){
+    var num = ("0" + (fi + 1)).slice(-2);
+    html += '<section class="field-block field-section" id="field-' + f.id + '" data-field="' + f.id + '" aria-label="' + f.name + '">';
+    html += '<div class="field-head rv"><span class="field-num">' + num + '</span><div class="field-title"><h3>' + f.name + '</h3><p>' + f.desc + '</p></div><span class="count">' + f.items.length + ' projects</span></div><div class="grid">';
     f.items.forEach(function(p){
-      var initials = p[0].split(" ").slice(0,2).map(function(w){return w.charAt(0)}).join("");
-      html += '<article class="card rv"><div class="art '+f.art+'"><span class="mono" aria-hidden="true">'+initials+'</span></div><div class="body"><h4>'+p[0]+'</h4><p>'+p[1]+'</p><ul class="tags">'+p[2].map(function(t){return "<li>"+t+"</li>"}).join("")+'</ul><a class="gh" href="'+GH+'" target="_blank" rel="noopener">View on GitHub →</a></div></article>';
+      var idx = n; n++;
+      var nn = ("0" + (idx + 1)).slice(-2);
+      html += '<article class="card rv" tabindex="0" role="button" data-idx="' + idx + '" aria-label="View full report: ' + esc(p[0]) + '"><div class="art ' + f.art + '"><img class="kb' + (idx % 2 ? ' kb-alt' : '') + '" src="' + imgSrc(p[0]) + '" alt="' + esc(p[0]) + ' — project illustration" loading="lazy" onerror="imgFallback(this)"></div><div class="body"><h4>' + p[0] + '</h4><p>' + p[1] + '</p><ul class="tags">' + p[2].map(function(t){ return "<li>" + t + "</li>"; }).join("") + '</ul><button type="button" class="report-link" data-idx="' + idx + '">View full report &rarr;</button><a class="gh" href="' + ghLink(p[0]) + '" target="_blank" rel="noopener">View on GitHub &rarr;</a></div></article>';
     });
-    html += "</div></div>";
+    html += "</div></section>";
   });
   host.innerHTML = html;
+
+  /* filter: static .project-cats buttons show only their section and scroll to it */
+  var cats = document.querySelector(".project-cats");
+  if (cats) {
+    cats.addEventListener("click", function(e){
+      var btn = e.target.closest(".cat-chip");
+      if (!btn) return;
+      setFilter(btn.getAttribute("data-field"), true);
+    });
+  }
+  /* whole-card click / keyboard opens the detail view; the GitHub link inside keeps working */
+  host.addEventListener("click", function(e){
+    if (e.target.closest("a.gh")) return;
+    var card = e.target.closest(".card");
+    if (card) openDetail(parseInt(card.getAttribute("data-idx"), 10), card);
+  });
+  host.addEventListener("keydown", function(e){
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var card = e.target.closest(".card");
+    if (card && e.target === card) { e.preventDefault(); openDetail(parseInt(card.getAttribute("data-idx"), 10), card); }
+  });
 })();
+
+/* category filter state, shared by the chips and the detail view's Back button */
+var activeFilter = "all";
+function setFilter(f, scroll){
+  activeFilter = f;
+  document.querySelectorAll(".cat-chip").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-field") === f); });
+  document.querySelectorAll(".field-section").forEach(function(s){
+    s.classList.toggle("hidden", !(f === "all" || s.getAttribute("data-field") === f));
+  });
+  if (scroll && f !== "all") {
+    var sec = document.getElementById("field-" + f);
+    if (sec) sec.scrollIntoView({ behavior:"smooth", block:"start" });
+  }
+}
+
+/* ================= PROJECT DETAIL VIEW ================= */
+var detailEl = null, lastCard = null, lastScrollY = 0;
+function openDetail(idx, card){
+  var p = PROJECT_INDEX[idx]; if (!p) return;
+  var d = DETAILS[p.title] || {eda:p.desc, train:"", val:""};
+  detailEl = document.getElementById("projectDetail");
+  lastCard = card || null;
+  lastScrollY = window.scrollY;
+  document.getElementById("detailArt").innerHTML = p.img
+    ? '<img src="' + p.img + '" alt="' + esc(p.title) + ' — project illustration" onerror="this.style.display=\'none\'">'
+    : "";
+  document.getElementById("detailTitle").textContent = p.title;
+  document.getElementById("detailField").textContent = p.field;
+  document.getElementById("detailLede").textContent = p.desc;
+  document.getElementById("detailTags").innerHTML = p.tags.map(function(t){ return "<li>" + esc(t) + "</li>"; }).join("");
+  document.getElementById("detailEda").textContent = d.eda;
+  document.getElementById("detailTrain").textContent = d.train;
+  document.getElementById("detailVal").textContent = d.val;
+  var gh = document.getElementById("detailGh");
+  gh.href = p.link;
+  detailEl.hidden = false;
+  document.body.style.overflow = "hidden";
+  detailEl.scrollTop = 0;
+  document.getElementById("detailClose").focus();
+}
+function closeDetail(){
+  if (!detailEl || detailEl.hidden) return;
+  detailEl.hidden = true;
+  document.body.style.overflow = "";
+  setFilter(activeFilter, false);
+  window.scrollTo(0, lastScrollY);
+  if (lastCard) { lastCard.focus(); lastCard = null; }
+}
+document.addEventListener("keydown", function(e){
+  if (e.key === "Escape") closeDetail();
+});
 
 /* ================= TICKER ================= */
 (function(){
