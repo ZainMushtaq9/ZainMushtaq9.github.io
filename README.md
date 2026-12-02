@@ -1,170 +1,70 @@
-# Muhammad Zain Mushtaq — AI/ML Engineer & Data Scientist Portfolio (Codebase)
+# AI/ML Portfolio — Animated Demo
 
-Plain HTML/CSS/JS static site. No frameworks, no paid libraries, no API keys, no build step.
+Original static portfolio for **Muhammad Zain Mushtaq** — AI/ML Engineer & Data Scientist.
+Dark near-black + lime `#c8f542` style. Fully animated, no video files, no build step.
 
-## Final style (confirmed by the user, 2 Dec 2026)
+## What's inside
 
-CodeByUmar 3D-portfolio look, with Zain's own content only — no copied
-projects, clients, stats or text from Umar: predominantly black /
-near-black background, white headings, grey secondary text, ONE vivid
-lime/yellow-green accent (`#c8f542`) for buttons, section labels, stat
-numbers and sub-headings; warm golden glow only in the hero top.
-Very large bold tight sans-serif headings; hero name in two lines —
-first name solid bold white, surname in large hollow/outlined white
-letters, slightly offset. Pill buttons and pill tags. Numbered project
-rows (01, 02, 03…). Rounded dark cards with thin grey borders and a
-subtle 3D tilt/perspective (CSS only, disabled on mobile and for
-`prefers-reduced-motion`). Hero photo on the right inside a thin lime
-elliptical orbit ring, lime role line, lime pill button. Dark is the
-default and primary; a light theme exists via the header toggle.
-Sections in order: Hero, Projects (numbered, Aiclinix first),
-Creator/Research Work, Experience, Skills, Contact ("Tell me what
-you need" style heading).
-## Files
+| File | What it is |
+|---|---|
+| `index.html` | Self-contained main page (built page; open it to view the demo) |
+| `assets/css/style.css` | Editable source CSS — colours, layout, all animations incl. intro |
+| `assets/js/main.js` | Editable source JS — typewriter, neural-network canvas, counters, reveal, 3D tilt, 41-project data array |
+| `assets/js/chatbot.js` | Editable source JS — free client-side "Ask Zain AI" chatbot |
+| `assets/img/profile.jpg` | Professional headshot (suit + tie, white background) |
 
-```
-ai-ml-portfolio-codebase/
-├── index.html                  # Main page (self-contained export; works on its own)
-├── README.md                   # This file
-└── assets/
-    ├── css/
-    │   └── style.css           # All styling: responsive, light/dark mode
-    ├── js/
-    │   ├── main.js             # Neural-network canvas, globe, typewriter, counters, ECG
-    │   └── chatbot.js          # "Ask Zain AI" — free, client-side only
-    └── img/
-        └── profile.jpg         # Professional photo (696×696, white background)
-```
+**Note on keeping the two copies in sync:** `index.html` is the built, self-contained page; `assets/css/style.css` and `assets/js/main.js` / `chatbot.js` are the editable source. If you edit the source CSS/JS, make the same change in the matching inline code inside `index.html` (or re-export), and vice versa.
 
-`index.html` was produced via the Muse artifact builder and export (the runtime
-blocks writing a new `.html` file directly), so it is self-contained. The files
-under `assets/` are the editable source for the styling, animations and chatbot;
-edit them and the matching inline code in `index.html` together if you customise
-the site. The photo is the user's professional headshot supplied 1 Dec 2026
-(`user-profile-professional.jpg`); the old grey-background photo was NOT used.
+## Intro animation — photo → logo
 
-## What is on the site
+On page load the professional photo first appears **large, top-centre**, then smoothly
+zooms out / shrinks over ~1.8 seconds until it settles as the small circular logo in the
+top-left nav (`#introOverlay` / `#introPhoto` in CSS, `finishIntro()` in `main.js`).
+- Duration: ~1.5–2 s, `cubic-bezier(.4,0,.2,1)`
+- A 2.2 s safety timeout always removes the intro, so the page can never get stuck behind it
+- `prefers-reduced-motion`: the intro is skipped — the photo shows directly at final logo size
+- Mobile: the large photo is capped at `min(280px, 72vw)`, no horizontal overflow
 
-- Hero with animated neural-network particle canvas, rotating dotted world
-  globe (Multan labelled), typewriter role line, animated stat counters
-  (3.51/4.00, 61 public repos, Aiclinix up to 99% per CV)
-- AI in Motion section: Aiclinix pipeline animation + ECG line
-- 40 curated GitHub projects grouped by field, each with a concise
-  EDA / model training / validation summary and a GitHub link:
-  Healthcare AI (17), Data Science & Business ML (9), Agriculture AI (4),
-  Cybersecurity ML (4), GenAI/Chatbots/Apps (7)
-  — plus a link to view all 61 public repos on GitHub
-- Manuscripts in progress, labelled honestly (not published): zero-trust
-  manuscript completed Nov 2026, gallstone draft under supervisor review,
-  ADNI brain-age in progress, diabetes ModernNCA design-stage
-- Experience timeline Sep 2023 – Dec 2026: Freelance ML Engineer
-  Sep 2023–Mar 2025, ABIT Consulting Mar–Aug 2025, ongoing research/projects
-- Skills, certifications, languages (English C1/C1/B2/B2/B1)
-- Contact: email zainmushtaq5439@gmail.com, GitHub ZainMushtaq9,
-  LinkedIn, Google Scholar, WhatsApp +92 306 9750936
-- "Ask Zain AI" chatbot: free, client-side only, answers ONLY from a
-  hardcoded knowledge base built from this site's professional facts
-  (projects, education, experience, skills, contacts); it refuses
-  personal / external questions politely
+## Animations
 
-## Accuracy note
+- Live neural-network particle canvas in the hero (pauses off-screen)
+- Rotating dotted world globe with a Multan marker, typewriter role line
+- Animated counters: 61 repos, 3.51/4.00, 99%, +20%
+- Aiclinix pipeline lighting step by step + animated ECG line
+- Scrolling AI-topics ticker, scroll-reveal, animated language bars
+- Per-field looping animations (10–20 s): lungs scan, brain MRI, agriculture, cyber defence, churn/fraud chart bars, chatbot typing
+- Subtle CSS 3D tilt on cards — disabled on mobile and for `prefers-reduced-motion`
+- All animations respect `prefers-reduced-motion`
 
-Repo names are the repositories' own names; figures inside a repo name are
-that notebook's reported figure, not a separately verified claim here.
-The only accuracy stated as the owner's own on the site is Aiclinix
-"up to 99%" (from the CV) and gallstone prediction test accuracy 0.86,
-AUROC 0.91. Full validation details live in each linked repo.
+## Content
 
-## Verified (2 Dec 2026, after export)
+- **Projects:** 41 curated, built at runtime from the JS data array in `main.js` — Healthcare AI 17, Data Science & Business ML 9, Agriculture AI 4, Cybersecurity ML 4, GenAI/Chatbots/Apps 7. Each has a concise EDA / training / validation summary and a GitHub link. "View all 61 repos" → https://github.com/ZainMushtaq9?tab=repositories
+- **Research:** manuscripts honestly labelled in progress, never as published (zero-trust completed Nov 2026, gallstone under supervisor review — test acc 0.86, AUROC 0.91, ADNI brain-age in progress, diabetes ModernNCA design-stage)
+- **Experience:** Sep 2023–present (freelance, ABIT Consulting, BZU)
+- **Contact:** email, GitHub, LinkedIn, Google Scholar, WhatsApp +92 306 9750936, **WeChat Zainmushtaq5439** (also in the chatbot's contact answer)
+- Only accuracies claimed as his own: Aiclinix "up to 99%" and gallstone 0.86/0.91
 
-- `index.html` parses as HTML; all 40 curated repo names are present
-  (Aiclinix appears as "Aiclinix"); per-project animations use 10s/12s/14s/15s/16s loops
-- `assets/js/main.js` and `assets/js/chatbot.js` pass `node --check`
-- Builder's live audit passed: no console errors, no broken assets, mobile
-  page-level overflow 0, Ask Zain AI answered "What is Aiclinix?" correctly,
-  theme toggle dark→light works, all 41 project cards (40 curated + Aiclinix
-  flagship) render with EDA/training/validation text and GitHub links
-- No headless browser was available in this VM for a second local render
-  check; the builder's live audit above is the render verification
-- Total folder size: 174,182 bytes (index.html 101,512 bytes)
+## Chatbot — "Ask Zain AI"
+
+Free, client-side, no server. Answers only from this site's professional content
+(Aiclinix, projects, experience, skills, research, contact) and refuses personal
+questions. Try: *"What is Aiclinix?"*, *"What is your experience?"*, *"How can I contact him?"*
+
+## View locally
+
+Open `index.html` in a browser — no server needed.
 
 ## Deploy to GitHub Pages (free)
 
-### Option A — user site (recommended, `ZainMushtaq9.github.io`)
-1. Go to https://github.com/ZainMushtaq9/ZainMushtaq9.github.io
-   (create it if it does not exist: public repo named exactly
-   `ZainMushtaq9.github.io`).
-2. Upload the contents of this folder (index.html, README.md, assets/)
-   to the repo root, e.g. via the GitHub web UI "Add file → Upload files",
-   or with git:
-   ```bash
-   git clone https://github.com/ZainMushtaq9/ZainMushtaq9.github.io.git
-   cd ZainMushtaq9.github.io
-   cp -r /path/to/ai-ml-portfolio-codebase/* .
-   git add . && git commit -m "Portfolio site" && git push
-   ```
-3. Settings → Pages → Branch: `main`, folder `/ (root)` → Save.
-4. Your site is live at https://zainmushtaq9.github.io/ within a few minutes.
+1. Create a repo on GitHub (e.g. `ZainMushtaq9.github.io` for a user site, or any repo for a project site).
+2. Upload **all files in this folder to the repo root** (keep the `assets/` folder structure).
+3. Repo → Settings → Pages → Source: **Deploy from a branch**, Branch: `main`, Folder: `/ (root)` → Save.
+4. Wait a minute, then open the Pages URL shown there.
+5. To update: edit a file, commit, push — Pages rebuilds automatically.
 
-### Option B — project site
-Push the folder contents to any public repo, then Settings → Pages →
-Branch `main`, folder `/ (root)`. It will be live at
-`https://zainmushtaq9.github.io/<repo-name>/`.
+## Edit
 
-## Responsive
-
-- Mobile ≤640px: single column, full-width buttons, scrollable nav
-- Tablet 641–1024px: two-column grids, stacked hero with centred photo
-- Desktop >1024px: full two-column hero, three-column grids
-- No horizontal overflow on any width. Light/dark mode follows the
-  system preference, with a manual toggle in the header.
-- Animations pause under `prefers-reduced-motion`.
-
-## Gaps / things NOT included (do not invent)
-
-- **WeChat ID is missing.** It appears in no record (not the CV, not the
-  contact file). The site says "WeChat ID shared on request — please
-  message first on WhatsApp or email". Add the real ID when the user
-  provides it.
-- **No arXiv profile link.** No arXiv author ID was verified, so none
-  is linked. Manuscripts are listed as in progress only.
-- **No 16K images.** 16K images cannot load on the web; images are
-  web-optimised (profile photo 696×696) and the rest of the visuals
-  are CSS/SVG/canvas art.
-
-## Original code only — no copying
-
-CodeByUmar's source code is not public. Nothing here copies it: the
-visual style (black + lime, hollow surname, numbered rows, 3D tilt)
-was re-implemented from scratch in original CSS/JS in this folder.
-All text, projects, stats and contacts are Zain's own verified facts.
-
-## Per-project animations (10–20s loops, no video)
-
-Every project card has a `.project-visual` with its own short looping
-CSS/canvas animation — no heavy video files, so the site stays fast
-on mobile:
-
-- Lungs / pneumonia / chest X-ray — 15s scan animation: scan line
-  sweeps the frame with a highlighted region (`.anim-lungs`)
-- Brain MRI / brain tumour / Alzheimer's — 16s rotating/slicing
-  animation (`.anim-brain`)
-- Agriculture / crop — 18s growing-crop animation (`.anim-agri`)
-- Cybersecurity / intrusion / phishing — 14s shield pulse + network
-  sweep (`.anim-cyber`)
-- Churn / fraud / loan / tabular data science — 12s animated chart
-  bars (`.anim-chart`, five bars)
-- Chatbots / GenAI — 10s typing-dots animation (`.anim-chat`)
-
-All loops honour `prefers-reduced-motion` (animations stop) and the
-3D tilt is disabled on mobile. The hero neural-network canvas, globe,
-pipeline and ECG animations are in `assets/js/main.js`.
-
-## Deployment — prepared, NOT pushed
-
-This task only prepares the code. **Nothing has been pushed to
-GitHub here.** Deployment is a separate step, done in the browser
-once the user has reviewed the code: follow "Deploy to GitHub
-Pages" above (upload this folder's contents to the
-`ZainMushtaq9.github.io` repo, then Settings → Pages → Branch
-`main`, folder `/ (root)`).
+- Text/content: edit `index.html` (and the project array in `assets/js/main.js` for projects).
+- Colours: `--lime: #c8f542` and the other variables at the top of `assets/css/style.css`.
+- Photo: replace `assets/img/profile.jpg` (keep the same filename).
+- Chatbot answers: edit the `reply()` function in `assets/js/chatbot.js`.
