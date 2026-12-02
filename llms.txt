@@ -8,6 +8,17 @@
 > up to 99% accuracy. Work: AI and Chatbot Developer (Internship), ABIT Consulting, Multan, Mar-Aug 2025;
 > freelance ML Engineer, Sep 2023-Mar 2025.
 
+## Curriculum Vitae (CV)
+
+CV of Muhammad Zain Mushtaq, AI/ML Engineer & Data Scientist (Multan, Pakistan). BS Information
+Technology, Bahauddin Zakariya University (BZU), Multan, 2020-2025, CGPA 3.51/4.00, University Merit
+Award. Thesis: Aiclinix — multi-disease detection (heart, stroke, liver, pneumonia, diabetes), up to
+99% accuracy, Flask API. AI and Chatbot Developer (Internship), ABIT Consulting, Multan, Mar-Aug
+2025; freelance ML Engineer, Sep 2023-Mar 2025. Research: explainable AI for healthcare diagnostics
+and neurodegenerative disease prediction, including early Alzheimer's diagnosis. A downloadable PDF
+of the CV is available at https://zainmushtaq9.github.io/assets/files/Muhammad_Zain_Mushtaq_CV.pdf;
+the full CV summary is on the site's CV section.
+
 ## Projects (41)
 
 ### Healthcare AI (17)
@@ -70,3 +81,12 @@
 - Google Scholar: https://scholar.google.com/citations?user=PE3AYfQAAAAJ
 - WhatsApp: +92 306 9750936
 - WeChat: Zainmushtaq5439
+
+## Blog
+
+Notes from the work: short posts on building healthcare AI, learning from 41 machine learning
+projects, and taking models from notebooks to production. First posts, 3 Dec 2026.
+- Aiclinix: Building a Multi-Disease Detection System with Python and Flask — https://zainmushtaq9.github.io/blog/aiclinix-multi-disease-detection-system.html
+- Healthcare AI in Pakistan: What I Learned Building 17 Medical ML Projects — https://zainmushtaq9.github.io/blog/healthcare-ai-pakistan-lessons.html
+- From Notebooks to Production: Lessons from 41 Machine Learning Projects — https://zainmushtaq9.github.io/blog/notebooks-to-production-lessons.html
+All posts: https://zainmushtaq9.github.io/blog/
