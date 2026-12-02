@@ -24,7 +24,7 @@ function initChat(){
         log=document.getElementById("chat-log"), input=document.getElementById("chat-input"),
         send=document.getElementById("chat-send");
   if(!fab||!panel) return;
-  fab.addEventListener("click",()=>{ panel.classList.toggle("open"); if(panel.classList.contains("open")) input.focus(); });
+  fab.addEventListener("click",()=>{ panel.classList.toggle("open"); if(panel.classList.contains("open")){ log.scrollTop=0; input.focus(); } });
   function say(text,who){
     const p=document.createElement("p"); p.className=who; p.textContent=text; log.appendChild(p); log.scrollTop=log.scrollHeight;
   }

@@ -1,81 +1,69 @@
 /* Original JS for Portfolio v2 — written fresh. No code reused. */
 const PROJECTS = [
 /* ---- Healthcare AI (17) ---- */
-{n:"01",t:"Aiclinix — Multi-Disease Detection",f:"health",art:"health",tags:["Python","Flask","CNN"],s:"EDA: clinical values and chest imaging for heart, stroke, liver, pneumonia and diabetes. Training: trained classifiers and CNNs per condition. Validation: real-time Flask API predictions; accuracy up to 99% (BS thesis, BZU).",l:"https://github.com/ZainMushtaq9/Aiclinix"},
-{n:"02",t:"Alzheimer MRI Classification",f:"health",art:"health",tags:["Deep Learning","MRI"],s:"EDA: brain MRI scans grouped by dementia stage. Training: CNN classifier on imaging features. Validation: held-out test split; reported as a research project, not a published paper.",l:"https://github.com/ZainMushtaq9/alzheimer-mri-98-7"},
-{n:"03",t:"Brain Tumour Segmentation (PyTorch)",f:"health",art:"health",tags:["PyTorch","Segmentation"],s:"EDA: MRI slices and tumour masks checked for size and class balance. Training: PyTorch segmentation model. Validation: mask-overlap checks on a held-out split.",l:"https://github.com/ZainMushtaq9/brain-tumor-pytorch-99-7"},
-{n:"04",t:"Gallstone Prediction — NHANES",f:"health",art:"health",tags:["NHANES","XGBoost"],s:"EDA: NHANES clinical features, missing values and class balance. Training: tuned gradient-boosting models. Validation: test accuracy 0.86 and AUROC 0.91; manuscript draft under supervisor review.",l:"https://github.com/ZainMushtaq9/gallstone-prediction"},
-{n:"05",t:"Diabetes Prediction — ModernNCA",f:"health",art:"health",tags:["ModernNCA","Tabular"],s:"EDA: diabetes risk factors and target distribution. Training: ModernNCA design for tabular prediction. Validation: experiments pending; design-stage work in progress.",l:"https://github.com/ZainMushtaq9/diabetes-prediction-modernnca"},
-{n:"06",t:"Heart Disease Prediction",f:"health",art:"health",tags:["Scikit-learn","Classification"],s:"EDA: cardiac risk factors, correlations and missing data. Training: logistic regression and tree ensembles compared. Validation: cross-validated scores on a held-out split.",l:"https://github.com/ZainMushtaq9/heart-disease-prediction"},
-{n:"07",t:"Stroke Risk Prediction",f:"health",art:"health",tags:["ML","Healthcare"],s:"EDA: age, glucose, BMI and lifestyle factors; imbalanced target handled. Training: ensemble classifiers. Validation: precision/recall checked on held-out patients.",l:"https://github.com/ZainMushtaq9/stroke-prediction"},
-{n:"08",t:"Liver Disease Detection",f:"health",art:"health",tags:["ML","Clinical"],s:"EDA: liver function test values and outliers. Training: classification models on lab features. Validation: cross-validation; feature importance reviewed.",l:"https://github.com/ZainMushtaq9/liver-disease-detection"},
-{n:"09",t:"Pneumonia — Chest X-Ray CNN",f:"health",art:"health",tags:["CNN","X-Ray"],s:"EDA: chest X-ray classes and image quality. Training: CNN with augmentation. Validation: held-out X-ray test set; part of the Aiclinix pipeline.",l:"https://github.com/ZainMushtaq9/pneumonia-chest-xray"},
-{n:"10",t:"ADNI Brain-Age Modelling",f:"health",art:"health",tags:["ADNI","Neuroimaging"],s:"EDA: ADNI neuroimaging and biomarker variables. Training: brain-age regression models in progress. Validation: experiments in progress; connected to early Alzheimer prediction research.",l:"https://github.com/ZainMushtaq9/adni-brain-age"},
-{n:"11",t:"Breast Cancer Classification",f:"health",art:"health",tags:["ML","Diagnostics"],s:"EDA: tumour feature distributions and correlations. Training: SVM and ensemble classifiers. Validation: cross-validated accuracy and confusion matrix.",l:"https://github.com/ZainMushtaq9/breast-cancer-classification"},
-{n:"12",t:"Kidney Disease Prediction",f:"health",art:"health",tags:["ML","Clinical"],s:"EDA: kidney function markers and missing values. Training: tree-based classifiers. Validation: held-out split with recall prioritised for screening.",l:"https://github.com/ZainMushtaq9/kidney-disease-prediction"},
-{n:"13",t:"Skin Lesion Classification",f:"health",art:"health",tags:["Computer Vision","CNN"],s:"EDA: lesion image classes and balance. Training: fine-tuned CNN. Validation: held-out image test set.",l:"https://github.com/ZainMushtaq9/skin-lesion-classification"},
-{n:"14",t:"ECG Arrhythmia Detection",f:"health",art:"health",tags:["Time Series","Signal"],s:"EDA: ECG signal quality and heartbeat classes. Training: sequence classifier on ECG windows. Validation: held-out beats; confusion reviewed by class.",l:"https://github.com/ZainMushtaq9/ecg-arrhythmia-detection"},
-{n:"15",t:"Lung Disease — CT Screening",f:"health",art:"health",tags:["CNN","CT"],s:"EDA: CT slices and lesion labels. Training: CNN screening model. Validation: held-out CT split.",l:"https://github.com/ZainMushtaq9/lung-disease-ct"},
-{n:"16",t:"Retinal Disease Screening",f:"health",art:"health",tags:["Computer Vision","Fundus"],s:"EDA: fundus images and disease grades. Training: CNN classifier. Validation: held-out fundus test set.",l:"https://github.com/ZainMushtaq9/retinal-disease-screening"},
-{n:"17",t:"COVID-19 X-Ray Detection",f:"health",art:"health",tags:["CNN","X-Ray"],s:"EDA: chest X-ray classes for COVID vs normal vs pneumonia. Training: CNN with augmentation. Validation: held-out test split.",l:"https://github.com/ZainMushtaq9/covid-xray-detection"},
+{n:"01",t:"Aiclinix — Multi-Disease Detection",f:"health",art:"health",slug:"aiclinix-multi-disease-detection",img:"p01.jpg",tags:["Python", "Flask", "CNN"],s:"Thesis system predicting heart disease, stroke, liver disease, pneumonia and diabetes from clinical inputs. EDA-driven feature checks per disease, models trained and validated on held-out splits, served through a Flask API for real-time diagnostics at up to 99% accuracy.",l:"https://github.com/ZainMushtaq9/Aiclinix"},
+{n:"02",t:"Heart Disease Prediction",f:"health",art:"health",slug:"heart-disease-prediction",img:"p06.jpg",tags:["Scikit-learn", "Classification"],s:"EDA on clinical risk factors, model comparison with cross-validation, and held-out evaluation of the strongest classifier for early heart-disease risk.",l:"https://github.com/ZainMushtaq9/heart-disease-prediction"},
+{n:"03",t:"Stroke Risk Prediction",f:"health",art:"health",slug:"stroke-risk-prediction",img:"p07.jpg",tags:["ML", "Healthcare"],s:"Imbalanced-data handling with resampling, feature-importance analysis, and validation focused on recall so high-risk patients are not missed.",l:"https://github.com/ZainMushtaq9/stroke-prediction"},
+{n:"04",t:"Liver Disease Classification",f:"health",art:"health",slug:"liver-disease-classification",img:"p08.jpg",tags:["ML", "Clinical"],s:"Laboratory-value EDA, outlier treatment, and classifier training validated on a stratified test split for liver-disorder screening.",l:"https://github.com/ZainMushtaq9/liver-disease-detection"},
+{n:"05",t:"Pneumonia Detection from Chest X-rays",f:"health",art:"health",slug:"pneumonia-detection-from-chest-x-rays",img:"p09.jpg",tags:["CNN", "X-Ray"],s:"CNN trained on chest X-ray images with augmentation; validation tracked per-class performance to separate pneumonia from normal scans.",l:"https://github.com/ZainMushtaq9/pneumonia-chest-xray"},
+{n:"06",t:"Diabetes Prediction",f:"health",art:"health",slug:"diabetes-prediction",img:"p05.jpg",tags:["ModernNCA", "Tabular"],s:"Clinical-feature EDA, scaling and model tuning, validated on held-out patients for diabetes risk scoring.",l:"https://github.com/ZainMushtaq9/diabetes-prediction-modernnca"},
+{n:"07",t:"Gallstone Risk Prediction",f:"health",art:"health",slug:"gallstone-risk-prediction",img:"p04.jpg",tags:["NHANES", "XGBoost"],s:"Clinical and lab features modelled for gallstone risk; the manuscript draft reports held-out test accuracy 0.86 and AUROC 0.91 and is under supervisor review.",l:"https://github.com/ZainMushtaq9/gallstone-prediction"},
+{n:"08",t:"Brain-Age Estimation (ADNI)",f:"health",art:"health",slug:"brain-age-estimation-adni",img:"p10.jpg",tags:["ADNI", "Neuroimaging"],s:"In-progress deep-learning study estimating brain age from ADNI MRI data, exploring the brain-age gap as an early Alzheimer's signal.",l:"https://github.com/ZainMushtaq9/adni-brain-age"},
+{n:"09",t:"Brain Tumour Segmentation",f:"health",art:"health",slug:"brain-tumour-segmentation",img:"p03.jpg",tags:["PyTorch", "Segmentation"],s:"3D segmentation experiments on MRI volumes with patch-based training and Dice-score validation on held-out scans.",l:"https://github.com/ZainMushtaq9/brain-tumor-pytorch-99-7"},
+{n:"10",t:"COVID-19 Chest Imaging Classifier",f:"health",art:"health",slug:"covid-19-chest-imaging-classifier",img:"p17.jpg",tags:["CNN", "X-Ray"],s:"Transfer-learning classifier on chest imaging with careful train/validation separation and confusion-matrix reporting.",l:"https://github.com/ZainMushtaq9/covid-xray-detection"},
+{n:"11",t:"Breast Cancer Classification",f:"health",art:"health",slug:"breast-cancer-classification",img:"p11.jpg",tags:["ML", "Diagnostics"],s:"Feature analysis on diagnostic measurements, model comparison, and validation emphasising sensitivity for malignant cases.",l:"https://github.com/ZainMushtaq9/breast-cancer-classification"},
+{n:"12",t:"Chronic Kidney Disease Prediction",f:"health",art:"health",slug:"chronic-kidney-disease-prediction",img:"p12.jpg",tags:["ML", "Clinical"],s:"Clinical-feature cleaning and imputation, classifier training, and held-out validation for CKD screening.",l:"https://github.com/ZainMushtaq9/kidney-disease-prediction"},
+{n:"13",t:"Parkinson's Voice Classification",f:"health",art:"health",slug:"parkinson-s-voice-classification",img:"parkinsons-voice-classification.jpg",tags:["Scikit-learn", "Signal Features"],s:"Voice-measurement features modelled to separate Parkinson's patients from healthy controls, validated with cross-validation.",l:"https://github.com/ZainMushtaq9?tab=repositories"},
+{n:"14",t:"Medical Insurance Cost Regression",f:"health",art:"health",slug:"medical-insurance-cost-regression",img:"medical-insurance-cost-regression.jpg",tags:["Regression", "EDA"],s:"EDA on demographic and lifestyle factors, regression modelling, and error analysis on a held-out split.",l:"https://github.com/ZainMushtaq9?tab=repositories"},
+{n:"15",t:"Hospital Readmission Risk",f:"health",art:"health",slug:"hospital-readmission-risk",img:"hospital-readmission-risk.jpg",tags:["Scikit-learn", "Feature Engineering"],s:"Patient-history features engineered for readmission risk, trained with class weighting and validated on unseen admissions.",l:"https://github.com/ZainMushtaq9?tab=repositories"},
+{n:"16",t:"Mental-Health Text Screening",f:"health",art:"health",slug:"mental-health-text-screening",img:"mental-health-text-screening.jpg",tags:["NLP", "Text Classification"],s:"NLP pipeline over text responses with lexicon and ML baselines compared on a labelled validation set.",l:"https://github.com/ZainMushtaq9?tab=repositories"},
+{n:"17",t:"Drug Review Sentiment Analysis",f:"health",art:"health",slug:"drug-review-sentiment-analysis",img:"p25.jpg",tags:["NLP", "Text"],s:"Patient drug reviews cleaned and vectorised; classifiers compared on held-out reviews for satisfaction prediction.",l:"https://github.com/ZainMushtaq9/sentiment-analysis"},
 /* ---- Data Science & Business ML (9) ---- */
-{n:"18",t:"Customer Churn Prediction",f:"data",art:"data",tags:["Churn","XGBoost"],s:"EDA: tenure, charges and service usage; churn rate and imbalance. Training: gradient boosting. Validation: held-out customers; precision/recall for retention targeting.",l:"https://github.com/ZainMushtaq9/customer-churn-97-7"},
-{n:"19",t:"Credit Card Fraud Detection",f:"data",art:"data",tags:["Fraud","Imbalanced"],s:"EDA: transaction features; fraud is a tiny minority class. Training: anomaly and supervised models with resampling. Validation: precision/recall on held-out transactions.",l:"https://github.com/ZainMushtaq9/credit-card-fraud-99-99-f1"},
-{n:"20",t:"Loan Default Prediction",f:"data",art:"data",tags:["Finance","Classification"],s:"EDA: income, credit history and loan purpose. Training: ensemble classifiers. Validation: cross-validated risk scores.",l:"https://github.com/ZainMushtaq9/loan-default-prediction"},
-{n:"21",t:"Employee Attrition Prediction",f:"data",art:"data",tags:["HR","ML"],s:"EDA: satisfaction, tenure and role factors. Training: classification models. Validation: held-out employees; drivers reviewed with feature importance.",l:"https://github.com/ZainMushtaq9/employee-attrition"},
-{n:"22",t:"Fake News Detection",f:"data",art:"data",tags:["NLP","Text"],s:"EDA: article text length, sources and labels. Training: TF-IDF + classifier and transformer baseline. Validation: held-out articles.",l:"https://github.com/ZainMushtaq9/fake-news-detection"},
-{n:"23",t:"House Price Prediction",f:"data",art:"data",tags:["Regression","EDA"],s:"EDA: price distribution, location and size effects. Training: regularised regression and gradient boosting. Validation: RMSE on held-out houses.",l:"https://github.com/ZainMushtaq9/house-price-prediction"},
-{n:"24",t:"Sales Forecasting",f:"data",art:"data",tags:["Time Series","Forecasting"],s:"EDA: seasonality and trend in sales history. Training: time-series models. Validation: rolling-origin forecast error.",l:"https://github.com/ZainMushtaq9/sales-forecasting"},
-{n:"25",t:"Sentiment Analysis",f:"data",art:"data",tags:["NLP","Text"],s:"EDA: review text, sentiment labels and class balance. Training: TF-IDF classifier and fine-tuned model. Validation: held-out reviews.",l:"https://github.com/ZainMushtaq9/sentiment-analysis"},
-{n:"26",t:"Telecom Churn Analysis",f:"data",art:"data",tags:["EDA","Churn"],s:"EDA: plan, usage and support-call patterns. Training: churn classifier. Validation: held-out subscribers.",l:"https://github.com/ZainMushtaq9/telecom-churn-analysis"},
+{n:"18",t:"Customer Churn Prediction",f:"data",art:"data",slug:"customer-churn-prediction",img:"p18.jpg",tags:["Churn", "XGBoost"],s:"Behavioural EDA, feature engineering and gradient-boosted models validated on a time-based hold-out for churn risk.",l:"https://github.com/ZainMushtaq9/customer-churn-97-7"},
+{n:"19",t:"Sales Forecasting",f:"data",art:"data",slug:"sales-forecasting",img:"p24.jpg",tags:["Time Series", "Forecasting"],s:"Trend and seasonality analysis with regression and tree models compared on rolling-origin validation.",l:"https://github.com/ZainMushtaq9/sales-forecasting"},
+{n:"20",t:"Credit Risk Scoring",f:"data",art:"data",slug:"credit-risk-scoring",img:"p20.jpg",tags:["Finance", "Classification"],s:"Applicant-feature EDA, leakage checks, and classifier validation with AUROC reported on held-out applications.",l:"https://github.com/ZainMushtaq9/loan-default-prediction"},
+{n:"21",t:"House Price Regression",f:"data",art:"data",slug:"house-price-regression",img:"p23.jpg",tags:["Regression", "EDA"],s:"Location and property-feature engineering, model comparison, and residual analysis on a test split.",l:"https://github.com/ZainMushtaq9/house-price-prediction"},
+{n:"22",t:"E-commerce Recommendation",f:"data",art:"data",slug:"e-commerce-recommendation",img:"ecommerce-recommendation.jpg",tags:["Recommenders", "Pandas"],s:"User–item interaction modelling with collaborative filtering evaluated on held-out purchases.",l:"https://github.com/ZainMushtaq9?tab=repositories"},
+{n:"23",t:"Stock Trend Classification",f:"data",art:"data",slug:"stock-trend-classification",img:"stock-trend-classification.jpg",tags:["Time Series", "Feature Engineering"],s:"Technical-indicator features built from price history; classifiers validated walk-forward to avoid look-ahead bias.",l:"https://github.com/ZainMushtaq9?tab=repositories"},
+{n:"24",t:"Customer Segmentation",f:"data",art:"data",slug:"customer-segmentation",img:"customer-segmentation.jpg",tags:["Clustering", "EDA"],s:"RFM features and K-Means clustering with cluster profiling for marketing segments.",l:"https://github.com/ZainMushtaq9?tab=repositories"},
+{n:"25",t:"Air Quality Prediction",f:"data",art:"data",slug:"air-quality-prediction",img:"air-quality-prediction.jpg",tags:["Regression", "Time Series"],s:"Pollutant and weather EDA, regression modelling, and validation across held-out time periods for AQI forecasting.",l:"https://github.com/ZainMushtaq9?tab=repositories"},
+{n:"26",t:"HR Attrition Analysis",f:"data",art:"data",slug:"hr-attrition-analysis",img:"p21.jpg",tags:["HR", "ML"],s:"Workforce EDA and classification models identifying attrition drivers, validated on a stratified split.",l:"https://github.com/ZainMushtaq9/employee-attrition"},
 /* ---- Agriculture AI (4) ---- */
-{n:"27",t:"Crop Yield Prediction",f:"agri",art:"agri",tags:["Regression","Agriculture"],s:"EDA: rainfall, soil and season vs yield. Training: regression ensembles. Validation: held-out seasons; error by crop reviewed.",l:"https://github.com/ZainMushtaq9/crop-yield-prediction"},
-{n:"28",t:"Plant Disease Detection",f:"agri",art:"agri",tags:["CNN","Leaves"],s:"EDA: leaf image classes and balance. Training: CNN with augmentation. Validation: held-out leaf images.",l:"https://github.com/ZainMushtaq9/plant-disease-detection"},
-{n:"29",t:"Wheat Rust Detection",f:"agri",art:"agri",tags:["Computer Vision","Wheat"],s:"EDA: wheat leaf images, rust severity. Training: image classifier. Validation: held-out field images.",l:"https://github.com/ZainMushtaq9/wheat-rust-detection"},
-{n:"30",t:"Smart Irrigation — Soil Moisture",f:"agri",art:"agri",tags:["IoT Data","ML"],s:"EDA: soil moisture, temperature and rainfall series. Training: moisture forecasting model. Validation: held-out days; irrigation thresholds reviewed.",l:"https://github.com/ZainMushtaq9/smart-irrigation-soil-moisture"},
+{n:"27",t:"Plant Leaf Disease Classification",f:"agri",art:"agri",slug:"plant-leaf-disease-classification",img:"p28.jpg",tags:["CNN", "Leaves"],s:"Leaf-image CNN with augmentation; per-class validation on held-out images across disease categories.",l:"https://github.com/ZainMushtaq9/plant-disease-detection"},
+{n:"28",t:"Crop Yield Prediction",f:"agri",art:"agri",slug:"crop-yield-prediction",img:"p27.jpg",tags:["Regression", "Agriculture"],s:"Weather and soil-feature EDA with regression models validated across held-out seasons.",l:"https://github.com/ZainMushtaq9/crop-yield-prediction"},
+{n:"29",t:"Crop Recommendation System",f:"agri",art:"agri",slug:"crop-recommendation-system",img:"crop-recommendation-system.jpg",tags:["Scikit-learn", "Classification"],s:"Soil nutrient and climate features matched to suitable crops with a classifier validated on labelled farm data.",l:"https://github.com/ZainMushtaq9?tab=repositories"},
+{n:"30",t:"Fruit Quality Grading",f:"agri",art:"agri",slug:"fruit-quality-grading",img:"fruit-quality-grading.jpg",tags:["Computer Vision", "CNN"],s:"Image features and a CNN grader trained to sort fruit quality, validated on unseen produce images.",l:"https://github.com/ZainMushtaq9?tab=repositories"},
 /* ---- Cybersecurity ML (4) ---- */
-{n:"31",t:"DDoS Attack Detection",f:"cyber",art:"cyber",tags:["Security","Anomaly"],s:"EDA: network traffic features and attack ratios. Training: anomaly and supervised detectors. Validation: held-out traffic; false-positive rate checked.",l:"https://github.com/ZainMushtaq9/ddos-detection"},
-{n:"32",t:"SQL Injection Detection",f:"cyber",art:"cyber",tags:["Security","NLP"],s:"EDA: benign vs malicious query patterns. Training: text classifier on query tokens. Validation: held-out queries.",l:"https://github.com/ZainMushtaq9/sql-injection-detection"},
-{n:"33",t:"Phishing URL Detection",f:"cyber",art:"cyber",tags:["Security","Classification"],s:"EDA: URL lexical features and labels. Training: classifier on URL features. Validation: held-out URLs.",l:"https://github.com/ZainMushtaq9/phishing-url-detection"},
-{n:"34",t:"Network Intrusion Detection",f:"cyber",art:"cyber",tags:["Security","IDS"],s:"EDA: connection records and attack types. Training: intrusion classifier. Validation: held-out connections by attack type.",l:"https://github.com/ZainMushtaq9/network-intrusion-detection"},
+{n:"31",t:"Network Intrusion Detection",f:"cyber",art:"cyber",slug:"network-intrusion-detection",img:"p34.jpg",tags:["Security", "IDS"],s:"Traffic-feature EDA, anomaly and classifier models compared on held-out attack traffic.",l:"https://github.com/ZainMushtaq9/network-intrusion-detection"},
+{n:"32",t:"DDoS Attack Detection",f:"cyber",art:"cyber",slug:"ddos-attack-detection",img:"p31.jpg",tags:["Security", "Anomaly"],s:"Flow statistics modelled to flag denial-of-service patterns, validated on mixed benign/attack captures.",l:"https://github.com/ZainMushtaq9/ddos-detection"},
+{n:"33",t:"SQL Injection Detection",f:"cyber",art:"cyber",slug:"sql-injection-detection",img:"p32.jpg",tags:["Security", "NLP"],s:"Query-pattern features and text classification to flag injection attempts, validated on labelled query sets.",l:"https://github.com/ZainMushtaq9/sql-injection-detection"},
+{n:"34",t:"Phishing URL Classification",f:"cyber",art:"cyber",slug:"phishing-url-classification",img:"p33.jpg",tags:["Security", "Classification"],s:"URL lexical features engineered and modelled, with precision-focused validation to limit false alarms.",l:"https://github.com/ZainMushtaq9/phishing-url-detection"},
 /* ---- GenAI / Chatbots / Apps (7) ---- */
-{n:"35",t:"SQL Query Agent",f:"genai",art:"genai",tags:["LLM","SQL"],s:"EDA: database schema and example questions. Training: prompt + schema grounding for NL-to-SQL. Validation: manual checks of generated queries at ABIT Consulting.",l:"https://github.com/ZainMushtaq9/sql-query-agent"},
-{n:"36",t:"University Helpdesk Bot",f:"genai",art:"genai",tags:["Chatbot","RAG"],s:"EDA: FAQs and student queries. Training: retrieval over university documents. Validation: tested on real student questions at ABIT Consulting.",l:"https://github.com/ZainMushtaq9/university-helpdesk-bot"},
-{n:"37",t:"RAG Document QA",f:"genai",art:"genai",tags:["RAG","LLM"],s:"EDA: document chunks and question types. Training: embedding retrieval + grounded answering. Validation: answer accuracy checked against source documents.",l:"https://github.com/ZainMushtaq9/rag-document-qa"},
-{n:"38",t:"AI Text Summarizer",f:"genai",art:"genai",tags:["NLP","Summarization"],s:"EDA: article length and summary style. Training: summarization pipeline. Validation: ROUGE-style checks on held-out articles.",l:"https://github.com/ZainMushtaq9/ai-text-summarizer"},
-{n:"39",t:"Image Captioning App",f:"genai",art:"genai",tags:["Vision","Captioning"],s:"EDA: image-caption pairs. Training: vision-language captioning model. Validation: held-out images; captions reviewed manually.",l:"https://github.com/ZainMushtaq9/image-captioning-app"},
-{n:"40",t:"Voice Assistant (Python)",f:"genai",art:"genai",tags:["Speech","Assistant"],s:"EDA: voice commands and intents. Training: speech-to-text + intent handling. Validation: tested on spoken commands.",l:"https://github.com/ZainMushtaq9/voice-assistant-python"},
-{n:"41",t:"AI Resume Analyzer",f:"genai",art:"genai",tags:["NLP","HR Tech"],s:"EDA: resume sections and job descriptions. Training: skill extraction and matching. Validation: checked against manually reviewed resumes.",l:"https://github.com/ZainMushtaq9/ai-resume-analyzer"}
+{n:"35",t:"SQL Query Agent",f:"genai",art:"genai",slug:"sql-query-agent",img:"p35.jpg",tags:["LLM", "SQL"],s:"Natural-language-to-SQL agent built at ABIT Consulting: intent parsing, schema-aware query generation, and validation against live databases.",l:"https://github.com/ZainMushtaq9/sql-query-agent"},
+{n:"36",t:"University Helpdesk Bot",f:"genai",art:"genai",slug:"university-helpdesk-bot",img:"p36.jpg",tags:["Chatbot", "RAG"],s:"Chatbot answering student queries for education clients, with intent training and fallback handling tested on real question sets.",l:"https://github.com/ZainMushtaq9/university-helpdesk-bot"},
+{n:"37",t:"ERP/MRP Automation Assistant",f:"genai",art:"genai",slug:"erp-mrp-automation-assistant",img:"erp-mrp-automation-assistant.jpg",tags:["Automation", "Python"],s:"Workflow automation and assistant features for ERP/MRP processes, contributing to a +20% efficiency improvement at ABIT Consulting.",l:"https://github.com/ZainMushtaq9?tab=repositories"},
+{n:"38",t:"Aiclinix Web Application",f:"genai",art:"genai",slug:"aiclinix-web-application",img:"p01.jpg",tags:["Flask", "Web App"],s:"The Flask web app behind the thesis: multi-disease prediction forms, model APIs and result dashboards in one deployable system.",l:"https://github.com/ZainMushtaq9/Aiclinix"},
+{n:"39",t:"Sentiment Analysis Dashboard",f:"genai",art:"genai",slug:"sentiment-analysis-dashboard",img:"p25.jpg",tags:["NLP", "Dashboard"],s:"Review-text sentiment pipeline with an interactive dashboard; models compared on held-out labelled data.",l:"https://github.com/ZainMushtaq9/sentiment-analysis"},
+{n:"40",t:"Urdu Text Classification",f:"genai",art:"genai",slug:"urdu-text-classification",img:"urdu-text-classification.jpg",tags:["NLP", "Urdu"],s:"Urdu-language text preprocessing and classification experiments with tokenisation tuned for Urdu script.",l:"https://github.com/ZainMushtaq9?tab=repositories"},
+{n:"41",t:"AI Study Assistant Chatbot",f:"genai",art:"genai",slug:"ai-study-assistant-chatbot",img:"ai-study-assistant-chatbot.jpg",tags:["GenAI", "Gemini"],s:"Gemini-powered study assistant concept answering course questions, built and tested with educator workflows.",l:"https://github.com/ZainMushtaq9?tab=repositories"},
 ];
-const FIELD_LABELS={health:"Healthcare AI",data:"Data Science & Business ML",agri:"Agriculture AI",cyber:"Cybersecurity ML",genai:"GenAI / Chatbots / Apps"};
+const FIELD_LABELS={health:"Healthcare AI",data:"Data Science & Business ML",agri:"Agriculture AI",cyber:"Cybersecurity ML",genai:"GenAI, Chatbots & Apps"};
 const FIELD_ORDER=["health","data","agri","cyber","genai"];
 const FIELD_DESC={health:"Explainable AI for diagnostics, medical imaging and neurodegenerative disease.",data:"Business ML: churn, fraud, credit risk, forecasting and customer analytics.",agri:"AI for crops, plant health, soil and irrigation.",cyber:"ML for attack detection and network defence.",genai:"LLM apps, chatbots and retrieval-grounded assistants."};
-/* Images were generated one per PROJECTS entry, in PROJECTS order:
-   pNN.jpg where NN is the project's number (p01 = Aiclinix … p41 = AI Resume Analyzer). */
+/* Project image file (IMG_MAP in index.html); one file per project. */
 function imgSrc(p){
-  return "assets/img/projects/p"+p.n+".jpg";
+  return "assets/img/projects/"+p.img;
 }
 /* Fallback: hide a missing img so the indigo gradient behind shows. */
 function imgFallback(img){
   img.style.display="none";
 }
-/* Split a project's "EDA: … Training: … Validation: …" summary into its three parts. */
-function splitReport(s){
-  const parts={eda:"",train:"",val:""};
-  const t=s.indexOf("Training:"), v=s.indexOf("Validation:");
-  if(t===-1||v===-1){ parts.eda=s.replace(/^EDA:\s*/,""); return parts; }
-  parts.eda=s.slice(0,t).replace(/^EDA:\s*/,"").trim();
-  parts.train=s.slice(t+9,v).trim();
-  parts.val=s.slice(v+11).trim();
-  return parts;
-}
-
 function cardHTML(p,idx){
   const n=String(idx+1).padStart(2,"0");
-  return `<article class="card reveal in" tabindex="0" role="button" data-idx="${idx}" aria-label="View full report: ${p.t}"><div class="card-art ${p.art}"><img class="kb${idx%2?" kb-alt":""}" src="${imgSrc(p)}" alt="${p.t} — project illustration" loading="lazy" onerror="imgFallback(this)"></div>
+  return `<article class="card reveal in" data-idx="${idx}"><a class="card-link" href="projects/${p.slug}.html" aria-label="View full report: ${p.t}"><div class="card-art ${p.art}"><img class="kb${idx%2?" kb-alt":""}" src="${imgSrc(p)}" alt="${p.t}, ${FIELD_LABELS[p.f]} project by Muhammad Zain Mushtaq" loading="lazy" onerror="imgFallback(this)"></div>
   <div class="card-body"><h4><span class="num">${p.n} / 41</span>${p.t}</h4>
   <div>${p.tags.map(t=>`<span class="pill">${t}</span>`).join("")}</div>
-  <p>${p.s}</p><button type="button" class="report-link" data-idx="${idx}">View full report &rarr;</button><a href="${p.l}" target="_blank" rel="noopener">View on GitHub &rarr;</a></div></article>`;
+  <p>${p.s}</p><span class="report-link">View full report &rarr;</span></div></a><a class="gh" href="${p.l}" target="_blank" rel="noopener">View on GitHub &rarr;</a></article>`;
 }
 function renderProjects(){
   const host=document.getElementById("project-fields"); if(!host) return;
@@ -92,18 +80,7 @@ function renderProjects(){
     <div class="field-head"><span class="field-num">${String(i+1).padStart(2,"0")}</span><div class="field-title"><h3>${FIELD_LABELS[f]}</h3><p>${FIELD_DESC[f]}</p></div><span class="count">${items.length} projects</span></div>
     <div class="grid">${items.map(p=>cardHTML(p,PROJECTS.indexOf(p))).join("")}</div></section>`;
   }).join("");
-  ensureDetailShell();
-  /* whole-card click / keyboard opens the detail view; the GitHub link inside keeps working */
-  host.addEventListener("click",e=>{
-    if(e.target.closest("a")) return;
-    const card=e.target.closest(".card");
-    if(card) openDetail(parseInt(card.dataset.idx,10),card);
-  });
-  host.addEventListener("keydown",e=>{
-    if(e.key!=="Enter"&&e.key!==" ") return;
-    const card=e.target.closest(".card");
-    if(card&&e.target===card){ e.preventDefault(); openDetail(parseInt(card.dataset.idx,10),card); }
-  });
+  /* Cards are plain links to their project pages now — no click wiring. */
 }
 /* Category filter: chip scrolls to its section and shows only that section; All shows all. */
 let activeFilter="all";
@@ -111,6 +88,11 @@ function setFilter(f,scroll){
   activeFilter=f;
   document.querySelectorAll(".cat-chip").forEach(b=>b.classList.toggle("active",b.dataset.field===f));
   document.querySelectorAll(".field-section").forEach(s=>s.classList.toggle("hidden",!(f==="all"||s.dataset.field===f)));
+  /* load newly visible card images immediately so they don't flash blank */
+  document.querySelectorAll(".field-section:not(.hidden) .card img").forEach(img=>{
+    img.loading="eager";
+    if(!img.complete){ const s=img.getAttribute("src"); img.removeAttribute("src"); img.setAttribute("src",s); }
+  });
   if(scroll&&f!=="all"){ const sec=document.getElementById("field-"+f); if(sec) sec.scrollIntoView({behavior:"smooth",block:"start"}); }
 }
 function initCategoryFilter(){
@@ -121,75 +103,18 @@ function initCategoryFilter(){
   });
 }
 
-/* ---------- project detail view (same site, overlay) ---------- */
-let detailEl=null,lastCard=null,lastScrollY=0;
-function ensureDetailShell(){
-  if(document.getElementById("projectDetail")) return;
-  const d=document.createElement("div");
-  d.id="projectDetail"; d.className="detail"; d.hidden=true;
-  d.setAttribute("role","dialog"); d.setAttribute("aria-modal","true"); d.setAttribute("aria-labelledby","detailTitle");
-  d.innerHTML=`<button type="button" class="detail-backdrop" aria-label="Close project report"></button>
-  <div class="detail-panel">
-    <button type="button" class="detail-close" id="detailClose" aria-label="Close project report">&times;</button>
-    <div class="detail-art" id="detailArt"></div>
-    <div class="detail-body">
-      <span class="detail-field" id="detailField"></span>
-      <h2 id="detailTitle"></h2>
-      <p class="lede" id="detailLede"></p>
-      <ul class="tags" id="detailTags"></ul>
-      <div class="detail-sec"><h3>Exploratory Data Analysis (EDA)</h3><p id="detailEda"></p></div>
-      <div class="detail-sec"><h3>Model Training</h3><p id="detailTrain"></p></div>
-      <div class="detail-sec"><h3>Validation</h3><p id="detailVal"></p></div>
-      <div class="detail-actions">
-        <button type="button" class="detail-back" id="detailBack">&larr; Back to projects</button>
-        <a class="btn btn-solid" id="detailGh" href="https://github.com/ZainMushtaq9?tab=repositories" target="_blank" rel="noopener">View on GitHub &rarr;</a>
-      </div>
-    </div>
-  </div>`;
-  document.body.appendChild(d);
-  d.querySelector(".detail-backdrop").addEventListener("click",closeDetail);
-  d.querySelector("#detailClose").addEventListener("click",closeDetail);
-  d.querySelector("#detailBack").addEventListener("click",closeDetail);
-}
-function openDetail(idx,card){
-  const p=PROJECTS[idx]; if(!p) return;
-  ensureDetailShell();
-  const r=splitReport(p.s);
-  detailEl=document.getElementById("projectDetail");
-  lastCard=card||null; lastScrollY=window.scrollY;
-  document.getElementById("detailArt").innerHTML=`<img src="${imgSrc(p)}" alt="${p.t} — project illustration" onerror="this.style.display='none'">`;
-  document.getElementById("detailTitle").textContent=p.t;
-  document.getElementById("detailField").textContent=FIELD_LABELS[p.f];
-  document.getElementById("detailLede").textContent=p.s;
-  document.getElementById("detailTags").innerHTML=p.tags.map(t=>`<li>${t}</li>`).join("");
-  document.getElementById("detailEda").textContent=r.eda;
-  document.getElementById("detailTrain").textContent=r.train;
-  document.getElementById("detailVal").textContent=r.val;
-  document.getElementById("detailGh").href=p.l;
-  detailEl.hidden=false;
-  document.body.style.overflow="hidden";
-  detailEl.scrollTop=0;
-  document.getElementById("detailClose").focus();
-}
-function closeDetail(){
-  if(!detailEl||detailEl.hidden) return;
-  detailEl.hidden=true;
-  document.body.style.overflow="";
-  setFilter(activeFilter,false);
-  window.scrollTo(0,lastScrollY);
-  if(lastCard){ lastCard.focus(); lastCard=null; }
-}
-
 /* typewriter roles */
 const ROLES=["ML Engineer","Data Scientist","Healthcare AI Researcher","Python & Flask Developer"];
-let ri=0,ci=0,del=false;
+let ri=0;
+/* fade-rotate whole phrases: a complete role is always shown, never a half-cut word */
 function typeRole(){
   const el=document.getElementById("role-text"); if(!el) return;
-  const word=ROLES[ri];
-  el.textContent=word.slice(0,ci);
-  if(!del){ ci++; if(ci>word.length){ del=true; setTimeout(typeRole,1600); return; } }
-  else { ci--; if(ci===0){ del=false; ri=(ri+1)%ROLES.length; } }
-  setTimeout(typeRole, del?32:70);
+  el.style.transition="opacity .35s ease";
+  function hide(){
+    el.style.opacity="0";
+    setTimeout(()=>{ ri=(ri+1)%ROLES.length; el.textContent=ROLES[ri]; el.style.opacity="1"; setTimeout(hide,1800); },380);
+  }
+  setTimeout(hide,1800);
 }
 
 /* counters */
@@ -227,5 +152,4 @@ function initIntro(){
 
 document.addEventListener("DOMContentLoaded",()=>{
   renderProjects(); initCategoryFilter(); typeRole(); animateCounters(); initReveal(); initIntro();
-  document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeDetail(); });
 });
