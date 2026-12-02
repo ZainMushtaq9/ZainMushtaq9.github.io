@@ -1,48 +1,54 @@
-# Muhammad Zain Mushtaq — ML Engineer & Data Scientist Portfolio
+# MiladiCode-Style Portfolio v2 — Muhammad Zain Mushtaq
 
-Original animated portfolio website, written from scratch in HTML, CSS and JavaScript.
+Original code, written 100% fresh for this build. Inspired by the MiladiCode
+Animated-Portfolio template *style* (modern, minimalist, responsive, sleek
+navbar + header, project gallery, smooth animations, flexbox/grid) — **NOT a
+copy**. No third-party repo code was cloned, downloaded, copied or inspected.
+No file was reused from the previous demos.
 
-**Style inspiration:** the MiladiCode Animated-Portfolio *style* — modern, minimalist, responsive, with a sleek navbar and header, a gallery for work, smooth animations and hover effects, flexbox/grid layout and media queries. This is **original code, not a copy** of that repo: no third-party repository was cloned, downloaded, copied or inspected to build this site. All HTML, CSS and JavaScript here was written for this portfolio.
+## What is different from the previous dark-lime demo
 
-## What is in this folder
+| | Previous demo | This v2 |
+|---|---|---|
+| Palette | Near-black background, lime accent `#c8f542` | Light warm off-white `#faf7f2`, ink `#141414`, indigo accent `#4f46e5` |
+| Typography | Huge bold tight sans headings | Serif display headings (Georgia / Times New Roman), clean sans body |
+| Layout | 2-column hero, photo in lime orbit ring | Centred hero, photo as a large rounded rectangle |
+| Projects | Numbered rows | 3-column gallery grid, CSS gradient art cards per field |
+| Nav | Dark nav | Sticky light nav, underline hover animation |
+| Bands | Dark page | Light page, indigo marquee ticker + indigo contact band, dark research band only as contrast |
+| Animations | Neural-network canvas, globe | Fade/slide-up on scroll, card hover lift + zoom, gradient blob, marquee ticker |
 
-| File | What it is |
-|---|---|
-| `index.html` | Self-contained main page — open it in a browser to view the demo |
-| `assets/css/style.css` | Editable source CSS — dark lime style, all animations incl. intro |
-| `assets/js/main.js` | Editable source JS — typewriter, neural-network canvas, globe, counters, reveal, 3D tilt, 41-project data array |
-| `assets/js/chatbot.js` | Editable source JS — free client-side "Ask Zain AI" chatbot |
-| `assets/img/profile.jpg` | Professional headshot (suit + tie, white background) |
-| `README.md` | This file |
+The intro effect is kept, restyled: the photo first appears large and centred,
+then zooms out over ~1.8 s and settles as the small circular logo in the
+top-left nav (2.2 s safety timeout; skipped under `prefers-reduced-motion`).
 
-**Sync note:** `index.html` is self-contained/inlined, so its internal code differs in detail from `assets/` (for example its canvas id is not `nnCanvas`), while `assets/css/style.css` and `assets/js/main.js` / `chatbot.js` are the hand-written editable source. Edit both copies, or re-export after editing the source.
+## Files
 
-## Features
+- `index.html` — main page (exported from the built page; self-contained)
+- `assets/css/style.css` — **fresh CSS, written for v2** (off-white / indigo,
+  serif headings, gallery grid — no `#c8f542`, no dark hero)
+- `assets/js/main.js` — fresh JS: 41-project data array, typewriter roles,
+  animated counters, scroll reveal, language bars, intro timing
+- `assets/js/chatbot.js` — fresh JS: free client-side "Ask Zain AI"
+- `assets/img/profile.jpg` — professional headshot (suit + tie, white background)
 
-- **Intro animation:** the professional photo first appears large at the top/centre, then smoothly zooms out / shrinks over ~1.8s and settles as the small circular logo in the top-left nav. A 2.2s safety timeout always removes the intro, and under `prefers-reduced-motion` it is skipped (photo shows directly at final logo size). Mobile-safe.
-- Dark near-black background, white headings, grey secondary text, one lime accent `#c8f542`, golden glow only in the hero top, large bold tight sans-serif headings, first name solid white, surname hollow/outlined, pill buttons/tags.
-- Numbered project gallery: 41 curated projects in field sections — Healthcare AI 17, Data Science & Business ML 9, Agriculture AI 4, Cybersecurity ML 4, GenAI/Chatbots/Apps 7 — each with a concise EDA / training / validation summary and GitHub link, plus "View all 61 repos" → https://github.com/ZainMushtaq9?tab=repositories
-- Live neural-network particle canvas, rotating dotted globe with a Multan marker, typewriter roles, animated counters (61 repos, 3.51 CGPA, 99% Aiclinix, +20% ERP/MRP), Aiclinix pipeline lighting step-by-step + animated ECG line, AI-topics ticker, scroll-reveal, animated language bars. No video files. Animations pause off-screen and respect `prefers-reduced-motion`.
-- Research in progress (honestly labelled, never as published): zero-trust manuscript completed Nov 2026, gallstone draft under supervisor review (test accuracy 0.86, AUROC 0.91), ADNI brain-age in progress, diabetes ModernNCA design-stage.
-- Experience Sep 2023–present, Skills, Contact ("Tell me what you need") with verified contacts only: email zainmushtaq5439@gmail.com, GitHub, LinkedIn, Google Scholar, WhatsApp +92 306 9750936, WeChat Zainmushtaq5439.
-- Free client-side "Ask Zain AI" chatbot: answers only from the site's professional content and refuses personal questions.
-- Dark default with a light theme toggle. Fully responsive: desktop 2-column hero, tablet breakpoints 1024px / 900px, mobile single-column, 44px touch targets, no horizontal overflow.
+## Sync note
+
+`index.html` is self-contained/inlined, so its internal code differs in detail
+from `assets/` (the editable source). Edit both copies, or re-export after
+editing the source.
 
 ## How to edit
 
-- **Text / projects:** edit the project data array in `assets/js/main.js` and the matching content in `index.html`.
-- **Photo:** replace `assets/img/profile.jpg` (keep the same filename).
-- **Colours:** change `--accent` (`#c8f542`) in `assets/css/style.css`.
-- **Contact details:** search for `zainmushtaq5439@gmail.com` / `Zainmushtaq5439` in `index.html` and `assets/js/chatbot.js`.
+- Text / projects: edit the `PROJECTS` array in `assets/js/main.js` and the
+  matching copy in `index.html`.
+- Colours: change `--bg`, `--ink`, `--accent` at the top of
+  `assets/css/style.css`.
+- Photo: replace `assets/img/profile.jpg` (keep the same filename).
 
-## Deploy to GitHub Pages (free)
+## Deploy to GitHub Pages
 
-1. Create a repository named `ZainMushtaq9.github.io` on GitHub (or use an existing Pages repo).
-2. Upload the contents of this folder to the repo root (`index.html` at root, `assets/` alongside it).
-3. Commit to the `main` branch.
-4. Repo → Settings → Pages → Source: **Deploy from a branch**, Branch: `main`, Folder: `/ (root)`, HTTPS enforced.
-5. Open `https://ZainMushtaq9.github.io/` — the site goes live in a minute or two.
-
-## Content honesty
-
-Only two accuracies are claimed as the owner's own: Aiclinix "up to 99%" (from his CV) and gallstone test accuracy 0.86 / AUROC 0.91. All other project entries are repo work with EDA / training / validation summaries, not claimed publication results.
+1. Upload `index.html`, `README.md` and the whole `assets/` folder to the
+   root of the `ZainMushtaq9.github.io` repository (main branch).
+2. Settings → Pages → Deploy from a branch, main, `/ (root)`, HTTPS enforced.
+3. Open https://zainmushtaq9.github.io/ — the site goes live in a few minutes.
