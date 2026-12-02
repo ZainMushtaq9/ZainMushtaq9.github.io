@@ -1,0 +1,72 @@
+# Muhammad Zain Mushtaq — AI/ML Engineer & Data Scientist
+
+> Personal portfolio of Muhammad Zain Mushtaq, an AI/ML Engineer and Data Scientist from Multan, Pakistan.
+> BS Information Technology, Bahauddin Zakariya University (BZU), Multan, 2020-2025, CGPA 3.51/4.00.
+> Research interests: AI in healthcare and computational neuroscience — explainable AI/ML for healthcare
+> diagnostics and neurodegenerative disease prediction, including early Alzheimer's diagnosis.
+> Thesis: Aiclinix — multi-disease detection (heart, stroke, liver, pneumonia, diabetes) with a Flask API,
+> up to 99% accuracy. Work: AI and Chatbot Developer (Internship), ABIT Consulting, Multan, Mar-Aug 2025;
+> freelance ML Engineer, Sep 2023-Mar 2025.
+
+## Projects (41)
+
+### Healthcare AI (17)
+- Aiclinix — Multi-Disease Detection
+- Heart Disease Prediction
+- Stroke Risk Prediction
+- Liver Disease Classification
+- Pneumonia Detection from Chest X-rays
+- Diabetes Prediction
+- Gallstone Risk Prediction
+- Brain-Age Estimation (ADNI)
+- Brain Tumour Segmentation
+- COVID-19 Chest Imaging Classifier
+- Breast Cancer Classification
+- Chronic Kidney Disease Prediction
+- Parkinson's Voice Classification
+- Medical Insurance Cost Regression
+- Hospital Readmission Risk
+- Mental-Health Text Screening
+- Drug Review Sentiment Analysis
+
+### Data Science & Business ML (9)
+- Customer Churn Prediction
+- Sales Forecasting
+- Credit Risk Scoring
+- House Price Regression
+- E-commerce Recommendation
+- Stock Trend Classification
+- Customer Segmentation
+- Air Quality Prediction
+- HR Attrition Analysis
+
+### Agriculture AI (4)
+- Plant Leaf Disease Classification
+- Crop Yield Prediction
+- Crop Recommendation System
+- Fruit Quality Grading
+
+### Cybersecurity ML (4)
+- Network Intrusion Detection
+- DDoS Attack Detection
+- SQL Injection Detection
+- Phishing URL Classification
+
+### GenAI / Chatbots / Apps (7)
+- SQL Query Agent
+- University Helpdesk Bot
+- ERP/MRP Automation Assistant
+- Aiclinix Web Application
+- Sentiment Analysis Dashboard
+- Urdu Text Classification
+- AI Study Assistant Chatbot
+
+## Contact
+
+- Website: https://zainmushtaq9.github.io/
+- Email: zainmushtaq5439@gmail.com
+- GitHub: https://github.com/ZainMushtaq9
+- LinkedIn: https://www.linkedin.com/in/muhammad-zain-mushtaq-ab54871b2
+- Google Scholar: https://scholar.google.com/citations?user=PE3AYfQAAAAJ
+- WhatsApp: +92 306 9750936
+- WeChat: Zainmushtaq5439
