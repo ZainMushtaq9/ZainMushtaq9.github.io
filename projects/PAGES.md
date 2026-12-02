@@ -1,0 +1,45 @@
+# Project pages (41)
+
+Title → page → image → GitHub link, one line per project.
+
+- Aiclinix — Multi-Disease Detection → projects/aiclinix-multi-disease-detection.html → assets/img/projects/p01.jpg → https://github.com/ZainMushtaq9/Aiclinix
+- Heart Disease Prediction → projects/heart-disease-prediction.html → assets/img/projects/p06.jpg → https://github.com/ZainMushtaq9/heart-disease-prediction
+- Stroke Risk Prediction → projects/stroke-risk-prediction.html → assets/img/projects/p07.jpg → https://github.com/ZainMushtaq9/stroke-prediction
+- Liver Disease Classification → projects/liver-disease-classification.html → assets/img/projects/p08.jpg → https://github.com/ZainMushtaq9/liver-disease-detection
+- Pneumonia Detection from Chest X-rays → projects/pneumonia-detection-from-chest-x-rays.html → assets/img/projects/p09.jpg → https://github.com/ZainMushtaq9/pneumonia-chest-xray
+- Diabetes Prediction → projects/diabetes-prediction.html → assets/img/projects/p05.jpg → https://github.com/ZainMushtaq9/diabetes-prediction-modernnca
+- Gallstone Risk Prediction → projects/gallstone-risk-prediction.html → assets/img/projects/p04.jpg → https://github.com/ZainMushtaq9/gallstone-prediction
+- Brain-Age Estimation (ADNI) → projects/brain-age-estimation-adni.html → assets/img/projects/p10.jpg → https://github.com/ZainMushtaq9/adni-brain-age
+- Brain Tumour Segmentation → projects/brain-tumour-segmentation.html → assets/img/projects/p03.jpg → https://github.com/ZainMushtaq9/brain-tumor-pytorch-99-7
+- COVID-19 Chest Imaging Classifier → projects/covid-19-chest-imaging-classifier.html → assets/img/projects/p17.jpg → https://github.com/ZainMushtaq9/covid-xray-detection
+- Breast Cancer Classification → projects/breast-cancer-classification.html → assets/img/projects/p11.jpg → https://github.com/ZainMushtaq9/breast-cancer-classification
+- Chronic Kidney Disease Prediction → projects/chronic-kidney-disease-prediction.html → assets/img/projects/p12.jpg → https://github.com/ZainMushtaq9/kidney-disease-prediction
+- Parkinson's Voice Classification → projects/parkinson-s-voice-classification.html → assets/img/projects/parkinsons-voice-classification.jpg → https://github.com/ZainMushtaq9?tab=repositories
+- Medical Insurance Cost Regression → projects/medical-insurance-cost-regression.html → assets/img/projects/medical-insurance-cost-regression.jpg → https://github.com/ZainMushtaq9?tab=repositories
+- Hospital Readmission Risk → projects/hospital-readmission-risk.html → assets/img/projects/hospital-readmission-risk.jpg → https://github.com/ZainMushtaq9?tab=repositories
+- Mental-Health Text Screening → projects/mental-health-text-screening.html → assets/img/projects/mental-health-text-screening.jpg → https://github.com/ZainMushtaq9?tab=repositories
+- Drug Review Sentiment Analysis → projects/drug-review-sentiment-analysis.html → assets/img/projects/p25.jpg → https://github.com/ZainMushtaq9/sentiment-analysis
+- Customer Churn Prediction → projects/customer-churn-prediction.html → assets/img/projects/p18.jpg → https://github.com/ZainMushtaq9/customer-churn-97-7
+- Sales Forecasting → projects/sales-forecasting.html → assets/img/projects/p24.jpg → https://github.com/ZainMushtaq9/sales-forecasting
+- Credit Risk Scoring → projects/credit-risk-scoring.html → assets/img/projects/p20.jpg → https://github.com/ZainMushtaq9/loan-default-prediction
+- House Price Regression → projects/house-price-regression.html → assets/img/projects/p23.jpg → https://github.com/ZainMushtaq9/house-price-prediction
+- E-commerce Recommendation → projects/e-commerce-recommendation.html → assets/img/projects/ecommerce-recommendation.jpg → https://github.com/ZainMushtaq9?tab=repositories
+- Stock Trend Classification → projects/stock-trend-classification.html → assets/img/projects/stock-trend-classification.jpg → https://github.com/ZainMushtaq9?tab=repositories
+- Customer Segmentation → projects/customer-segmentation.html → assets/img/projects/customer-segmentation.jpg → https://github.com/ZainMushtaq9?tab=repositories
+- Air Quality Prediction → projects/air-quality-prediction.html → assets/img/projects/air-quality-prediction.jpg → https://github.com/ZainMushtaq9?tab=repositories
+- HR Attrition Analysis → projects/hr-attrition-analysis.html → assets/img/projects/p21.jpg → https://github.com/ZainMushtaq9/employee-attrition
+- Plant Leaf Disease Classification → projects/plant-leaf-disease-classification.html → assets/img/projects/p28.jpg → https://github.com/ZainMushtaq9/plant-disease-detection
+- Crop Yield Prediction → projects/crop-yield-prediction.html → assets/img/projects/p27.jpg → https://github.com/ZainMushtaq9/crop-yield-prediction
+- Crop Recommendation System → projects/crop-recommendation-system.html → assets/img/projects/crop-recommendation-system.jpg → https://github.com/ZainMushtaq9?tab=repositories
+- Fruit Quality Grading → projects/fruit-quality-grading.html → assets/img/projects/fruit-quality-grading.jpg → https://github.com/ZainMushtaq9?tab=repositories
+- Network Intrusion Detection → projects/network-intrusion-detection.html → assets/img/projects/p34.jpg → https://github.com/ZainMushtaq9/network-intrusion-detection
+- DDoS Attack Detection → projects/ddos-attack-detection.html → assets/img/projects/p31.jpg → https://github.com/ZainMushtaq9/ddos-detection
+- SQL Injection Detection → projects/sql-injection-detection.html → assets/img/projects/p32.jpg → https://github.com/ZainMushtaq9/sql-injection-detection
+- Phishing URL Classification → projects/phishing-url-classification.html → assets/img/projects/p33.jpg → https://github.com/ZainMushtaq9/phishing-url-detection
+- SQL Query Agent → projects/sql-query-agent.html → assets/img/projects/p35.jpg → https://github.com/ZainMushtaq9/sql-query-agent
+- University Helpdesk Bot → projects/university-helpdesk-bot.html → assets/img/projects/p36.jpg → https://github.com/ZainMushtaq9/university-helpdesk-bot
+- ERP/MRP Automation Assistant → projects/erp-mrp-automation-assistant.html → assets/img/projects/erp-mrp-automation-assistant.jpg → https://github.com/ZainMushtaq9?tab=repositories
+- Aiclinix Web Application → projects/aiclinix-web-application.html → assets/img/projects/p01.jpg → https://github.com/ZainMushtaq9/Aiclinix
+- Sentiment Analysis Dashboard → projects/sentiment-analysis-dashboard.html → assets/img/projects/p25.jpg → https://github.com/ZainMushtaq9/sentiment-analysis
+- Urdu Text Classification → projects/urdu-text-classification.html → assets/img/projects/urdu-text-classification.jpg → https://github.com/ZainMushtaq9?tab=repositories
+- AI Study Assistant Chatbot → projects/ai-study-assistant-chatbot.html → assets/img/projects/ai-study-assistant-chatbot.jpg → https://github.com/ZainMushtaq9?tab=repositories
