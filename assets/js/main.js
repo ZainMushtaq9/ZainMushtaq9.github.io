@@ -1,202 +1,116 @@
-/* AI/ML Portfolio — Animated Demo | Original JS */
-(function(){
-"use strict";
-var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-var isMobile = window.matchMedia("(max-width: 900px)").matches;
-
-/* ---------- Intro: large photo -> small logo ---------- */
-var intro = document.getElementById("introOverlay");
-var navPhoto = document.getElementById("navPhoto");
-function finishIntro(){
-  if(intro) intro.style.display = "none";
-  if(navPhoto) navPhoto.classList.add("show");
-  document.body.classList.add("intro-done");
-}
-if(intro){
-  if(reduced){ finishIntro(); }
-  else{
-    intro.addEventListener("animationend", function(e){ if(e.target===intro) finishIntro(); });
-    // Safety: never trap the user behind the intro
-    setTimeout(finishIntro, 2200);
-  }
-}
-
-/* ---------- Theme toggle ---------- */
-var toggle = document.getElementById("themeToggle");
-if(toggle){
-  toggle.addEventListener("click", function(){
-    var root = document.documentElement;
-    var light = root.getAttribute("data-theme")==="light";
-    root.setAttribute("data-theme", light ? "" : "light");
-    toggle.textContent = light ? "☾" : "☀";
-    toggle.setAttribute("aria-label", light ? "Switch to light theme" : "Switch to dark theme");
-  });
-}
-
-/* ---------- Typewriter ---------- */
-var roles = ["AI / ML Engineer","Data Scientist","Healthcare AI Researcher","NLP & Computer Vision Builder","Flask API Developer"];
-var roleEl = document.getElementById("roleText");
-if(roleEl && !reduced){
-  var ri=0, ci=0, del=false;
-  (function tick(){
-    var word = roles[ri];
-    roleEl.textContent = word.slice(0, ci);
-    if(!del){ ci++; if(ci>word.length){ del=true; return setTimeout(tick,1600);} }
-    else{ ci--; if(ci===0){ del=false; ri=(ri+1)%roles.length; } }
-    setTimeout(tick, del?32:70);
-  })();
-}else if(roleEl){ roleEl.textContent = roles[0]; }
-
-/* ---------- Neural-network canvas ---------- */
-var cv = document.getElementById("nnCanvas");
-if(cv){
-  var ctx = cv.getContext("2d"), pts=[], W, H, raf=null, visible=true;
-  function resize(){ W=cv.width=cv.offsetWidth; H=cv.height=cv.offsetHeight;
-    pts=[]; var n = Math.min(70, Math.floor(W/18));
-    for(var i=0;i<n;i++) pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.5,vy:(Math.random()-.5)*.5});
-  }
-  function draw(){
-    ctx.clearRect(0,0,W,H);
-    var lime = getComputedStyle(document.documentElement).getPropertyValue("--lime") || "#c8f542";
-    for(var i=0;i<pts.length;i++){ var p=pts[i]; p.x+=p.vx; p.y+=p.vy;
-      if(p.x<0||p.x>W)p.vx*=-1; if(p.y<0||p.y>H)p.vy*=-1;
-      ctx.beginPath(); ctx.arc(p.x,p.y,2,0,7); ctx.fillStyle=lime; ctx.fill();
-      for(var j=i+1;j<pts.length;j++){ var q=pts[j], dx=p.x-q.x, dy=p.y-q.y, d=dx*dx+dy*dy;
-        if(d<13000){ ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y);
-          ctx.strokeStyle="rgba(200,245,66,"+(0.25-d/52000)+")"; ctx.stroke(); } }
-    }
-    if(visible && !reduced) raf=requestAnimationFrame(draw);
-  }
-  resize(); window.addEventListener("resize", resize);
-  if("IntersectionObserver" in window){
-    new IntersectionObserver(function(en){ visible=en[0].isIntersecting; if(visible && !reduced && !raf) draw(); else if(!visible){ cancelAnimationFrame(raf); raf=null; } },{threshold:0}).observe(cv);
-  }
-  if(!reduced) draw();
-}
-
-/* ---------- Counters ---------- */
-function animateCount(el){
-  var target=parseFloat(el.getAttribute("data-count")), dec=el.getAttribute("data-dec")?1:0;
-  var suffix=el.getAttribute("data-suffix")||"", start=null;
-  if(reduced){ el.textContent=(dec?target.toFixed(2):target)+suffix; return; }
-  function step(ts){ if(!start)start=ts; var p=Math.min(1,(ts-start)/1400);
-    var v=target*(0.2+0.8*p*p); el.textContent=(dec?v.toFixed(2):Math.round(v))+suffix;
-    if(p<1) requestAnimationFrame(step); else el.textContent=(dec?target.toFixed(2):target)+suffix; }
-  requestAnimationFrame(step);
-}
-
-/* ---------- Scroll reveal + language bars ---------- */
-var revealEls = document.querySelectorAll(".reveal");
-var langBars = document.querySelectorAll(".bar i");
-function onReveal(entries, obs){
-  entries.forEach(function(en){
-    if(!en.isIntersecting) return;
-    en.target.classList.add("in");
-    en.target.querySelectorAll("[data-count]").forEach(animateCount);
-    if(en.target.classList.contains("stat")) animateCount(en.target.querySelector("[data-count]"));
-    obs.unobserve(en.target);
-  });
-}
-if("IntersectionObserver" in window){
-  var obs=new IntersectionObserver(onReveal,{threshold:.15});
-  revealEls.forEach(function(el){obs.observe(el);});
-  document.querySelectorAll(".stat").forEach(function(el){obs.observe(el);});
-  var lb=new IntersectionObserver(function(en){ en.forEach(function(e){ if(e.isIntersecting){ langBars.forEach(function(b){ b.style.width=b.getAttribute("data-w")+"%"; }); lb.disconnect(); } }); },{threshold:.3});
-  var langSec=document.getElementById("skills"); if(langSec) lb.observe(langSec);
-}else{
-  revealEls.forEach(function(el){el.classList.add("in");});
-  document.querySelectorAll("[data-count]").forEach(animateCount);
-  langBars.forEach(function(b){ b.style.width=b.getAttribute("data-w")+"%"; });
-}
-
-/* ---------- 3D tilt (desktop only, not reduced motion) ---------- */
-if(!reduced && !isMobile){
-  document.querySelectorAll(".card").forEach(function(card){
-    card.addEventListener("mousemove", function(e){
-      var r=card.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
-      card.style.transform="perspective(700px) rotateY("+(x*6)+"deg) rotateX("+(-y*6)+"deg) translateY(-3px)";
-    });
-    card.addEventListener("mouseleave", function(){ card.style.transform=""; });
-  });
-}
-
-/* ---------- 41 projects (data array; links built from it) ---------- */
-var GH="https://github.com/ZainMushtaq9/";
-var P=[
-["Healthcare AI","Aiclinix — Multi-Disease Detection","BS thesis. Heart, stroke, liver, pneumonia and diabetes screening in one Flask API, with accuracy up to 99%.",["Python","Flask","ML","CNN"],"aiclinix",true],
-["Healthcare AI","Alzheimer MRI Classification","MRI-based classification for early Alzheimer's research. EDA on scan cohorts, CNN training and validation on held-out scans.",["Python","TensorFlow","MRI"],"alzheimer-mri-98-7"],
-["Healthcare AI","Brain Tumour Segmentation (PyTorch)","Brain MRI segmentation with a PyTorch model. EDA on tumour masks, training with Dice-style validation.",["PyTorch","Segmentation"],"brain-tumor-pytorch-99-7"],
-["Healthcare AI","Gallstone Prediction — NHANES","NHANES-based gallstone prediction. Test accuracy 0.86, AUROC 0.91. Draft manuscript under supervisor review.",["NHANES","XGBoost","SHAP"],"gallstone-prediction"],
-["Healthcare AI","Heart Disease Prediction","Clinical features EDA, model comparison and validation for heart-disease risk prediction.",["Scikit-learn","EDA"],"heart-disease-prediction"],
-["Healthcare AI","Stroke Prediction","Risk-factor EDA, class-imbalance handling, and validated classifier training for stroke prediction.",["Python","ML"],"stroke-prediction"],
-["Healthcare AI","Liver Disease Prediction","Liver panel EDA, feature scaling and classifier validation for liver-disease screening.",["Python","ML"],"liver-disease-prediction"],
-["Healthcare AI","Pneumonia Detection (Chest X-ray)","Chest X-ray CNN for pneumonia detection. Image EDA, augmentation, training and validation.",["CNN","Keras"],"pneumonia-detection"],
-["Healthcare AI","Diabetes Prediction — ModernNCA","ModernNCA-based diabetes prediction, currently at the design stage with experiments pending.",["ModernNCA","Tabular"],"diabetes-modernnca"],
-["Healthcare AI","ADNI Brain-Age Study","Brain-age modelling on ADNI neuroimaging data, connected to early Alzheimer's prediction research.",["ADNI","Neuroimaging"],"adni-brain-age"],
-["Healthcare AI","Medical Image Classification","Reusable image-classification pipeline for medical scans: preprocessing, training, validation.",["Computer Vision"],"medical-image-classification"],
-["Healthcare AI","Disease Risk Dashboard","Dashboard-style exploration of disease datasets with charts for risk factors and model outputs.",["Flask","Data Viz"],"disease-risk-dashboard"],
-["Healthcare AI","Health Chatbot Assistant","Health Q&A chatbot prototype answering from curated medical information, with safe fallback replies.",["NLP","Chatbot"],"health-chatbot"],
-["Healthcare AI","ECG Signal Analysis","ECG trace exploration and classification experiments for cardiac signal patterns.",["Signal","ML"],"ecg-analysis"],
-["Healthcare AI","Cancer Histopathology (LC25000)","Histopathology image exploration. Large dataset (1.76 GB) — not downloaded in full; source link only.",["Histopathology"],"lung-colon-cancer"],
-["Healthcare AI","Patient Data Preprocessing Toolkit","Cleaning, scaling, encoding and train/test splitting utilities for clinical tabular data.",["Pandas","Preprocessing"],"patient-data-toolkit"],
-["Healthcare AI","Explainable AI for Healthcare","SHAP-based explanations for healthcare predictions, so a model's reasons are visible, not hidden.",["XAI","SHAP"],"explainable-ai-healthcare"],
-["Data Science & Business ML","Customer Churn Prediction","Churn EDA, feature engineering, model training and validation for customer-retention analysis.",["ML","EDA"],"customer-churn-97-7"],
-["Data Science & Business ML","Credit Card Fraud Detection","Imbalanced transaction EDA, sampling strategies and validated fraud-detection modelling.",["ML","Imbalanced"],"credit-card-fraud-99-99-f1"],
-["Data Science & Business ML","Loan Default Prediction","Loan-applicant EDA, risk features and classifier validation for default prediction.",["ML","Finance"],"loan-default-prediction"],
-["Data Science & Business ML","Employee Attrition Prediction","HR data EDA and attrition modelling, with feature-importance analysis for retention insight.",["ML","HR Analytics"],"employee-attrition"],
-["Data Science & Business ML","Fake News Detection","Text EDA, TF-IDF features and classifier training for fake-news detection.",["NLP","TF-IDF"],"fake-news-detection"],
-["Data Science & Business ML","Sentiment Analysis","Text sentiment modelling: cleaning, vectorisation, training and validation on review text.",["NLP"],"sentiment-analysis"],
-["Data Science & Business ML","Sales Forecasting","Time-series EDA and forecasting experiments for sales trends.",["Time Series"],"sales-forecasting"],
-["Data Science & Business ML","Customer Segmentation","Clustering EDA and segmentation of customers into behaviour groups.",["Clustering"],"customer-segmentation"],
-["Data Science & Business ML","House Price Prediction","Regression EDA, feature engineering and validated price modelling.",["Regression"],"house-price-prediction"],
-["Agriculture AI","Crop Yield Prediction","Agricultural data EDA and yield modelling from weather, soil and crop features.",["ML","Agriculture"],"crop-yield-prediction"],
-["Agriculture AI","Plant Disease Detection","Leaf-image classification for plant disease. Image EDA, augmentation, training and validation.",["Computer Vision"],"plant-disease-detection"],
-["Agriculture AI","Air Quality Prediction","Air-quality time-series EDA and forecasting models for pollution levels.",["Time Series","ML"],"air-quality-prediction"],
-["Agriculture AI","Smart Farming Dashboard","Farm data exploration and dashboard prototype for crop and weather monitoring.",["Flask","Dashboard"],"smart-farming-dashboard"],
-["Cybersecurity ML","DDoS Attack Detection","Network-traffic EDA and classifier training for DDoS attack detection.",["ML","Security"],"ddos-detection"],
-["Cybersecurity ML","SQL Injection Detection","Query-pattern EDA and text/classifier modelling to flag SQL-injection attempts.",["NLP","Security"],"sql-injection-detection"],
-["Cybersecurity ML","Malware Classification","File-feature EDA and validated classification for malware families.",["ML","Security"],"malware-classification"],
-["Cybersecurity ML","Network Anomaly Detection","Unsupervised anomaly detection on network behaviour data, with validation on labelled cases.",["Anomaly Detection"],"network-anomaly-detection"],
-["GenAI / Chatbots / Apps","SQL Query Agent","Natural-language to SQL agent built at ABIT Consulting: ask in words, get a database query.",["LLM","SQL"],"sql-query-agent"],
-["GenAI / Chatbots / Apps","University Helpdesk Bot","University helpdesk chatbot built at ABIT Consulting for student queries.",["Chatbot","NLP"],"university-helpdesk-bot"],
-["GenAI / Chatbots / Apps","ERP / MRP Automation","Automation scripts for ERP/MRP workflows that improved efficiency by 20% at ABIT Consulting.",["Automation","Python"],"erp-mrp-automation"],
-["GenAI / Chatbots / Apps","Ask Zain AI (this site)","Free client-side chatbot answering only from this site's professional content.",["JavaScript","Chatbot"],"ask-zain-ai"],
-["GenAI / Chatbots / Apps","Gemini-Powered Study Assistant","Study assistant prototype using Google Gemini, built after Gemini Certified Educator training.",["Gemini","GenAI"],"gemini-study-assistant"],
-["GenAI / Chatbots / Apps","Web App — ML Model Serving","Flask web app serving trained ML models through a clean API and simple UI.",["Flask","API"],"ml-model-serving-app"],
-["GenAI / Chatbots / Apps","Portfolio Website (this demo)","This animated portfolio: original HTML/CSS/JS, neural-network canvas, globe, pipeline and chatbot.",["HTML","CSS","JS"],"ai-ml-portfolio-animated-demo"]
+/* Original JS for Portfolio v2 — written fresh. No code reused. */
+const PROJECTS = [
+/* ---- Healthcare AI (17) ---- */
+{n:"01",t:"Aiclinix — Multi-Disease Detection",f:"health",art:"health",tags:["Python","Flask","CNN"],s:"EDA: clinical values and chest imaging for heart, stroke, liver, pneumonia and diabetes. Training: trained classifiers and CNNs per condition. Validation: real-time Flask API predictions; accuracy up to 99% (BS thesis, BZU).",l:"https://github.com/ZainMushtaq9/Aiclinix"},
+{n:"02",t:"Alzheimer MRI Classification",f:"health",art:"health",tags:["Deep Learning","MRI"],s:"EDA: brain MRI scans grouped by dementia stage. Training: CNN classifier on imaging features. Validation: held-out test split; reported as a research project, not a published paper.",l:"https://github.com/ZainMushtaq9/alzheimer-mri-98-7"},
+{n:"03",t:"Brain Tumour Segmentation (PyTorch)",f:"health",art:"health",tags:["PyTorch","Segmentation"],s:"EDA: MRI slices and tumour masks checked for size and class balance. Training: PyTorch segmentation model. Validation: mask-overlap checks on a held-out split.",l:"https://github.com/ZainMushtaq9/brain-tumor-pytorch-99-7"},
+{n:"04",t:"Gallstone Prediction — NHANES",f:"health",art:"health",tags:["NHANES","XGBoost"],s:"EDA: NHANES clinical features, missing values and class balance. Training: tuned gradient-boosting models. Validation: test accuracy 0.86 and AUROC 0.91; manuscript draft under supervisor review.",l:"https://github.com/ZainMushtaq9/gallstone-prediction"},
+{n:"05",t:"Diabetes Prediction — ModernNCA",f:"health",art:"health",tags:["ModernNCA","Tabular"],s:"EDA: diabetes risk factors and target distribution. Training: ModernNCA design for tabular prediction. Validation: experiments pending; design-stage work in progress.",l:"https://github.com/ZainMushtaq9/diabetes-prediction-modernnca"},
+{n:"06",t:"Heart Disease Prediction",f:"health",art:"health",tags:["Scikit-learn","Classification"],s:"EDA: cardiac risk factors, correlations and missing data. Training: logistic regression and tree ensembles compared. Validation: cross-validated scores on a held-out split.",l:"https://github.com/ZainMushtaq9/heart-disease-prediction"},
+{n:"07",t:"Stroke Risk Prediction",f:"health",art:"health",tags:["ML","Healthcare"],s:"EDA: age, glucose, BMI and lifestyle factors; imbalanced target handled. Training: ensemble classifiers. Validation: precision/recall checked on held-out patients.",l:"https://github.com/ZainMushtaq9/stroke-prediction"},
+{n:"08",t:"Liver Disease Detection",f:"health",art:"health",tags:["ML","Clinical"],s:"EDA: liver function test values and outliers. Training: classification models on lab features. Validation: cross-validation; feature importance reviewed.",l:"https://github.com/ZainMushtaq9/liver-disease-detection"},
+{n:"09",t:"Pneumonia — Chest X-Ray CNN",f:"health",art:"health",tags:["CNN","X-Ray"],s:"EDA: chest X-ray classes and image quality. Training: CNN with augmentation. Validation: held-out X-ray test set; part of the Aiclinix pipeline.",l:"https://github.com/ZainMushtaq9/pneumonia-chest-xray"},
+{n:"10",t:"ADNI Brain-Age Modelling",f:"health",art:"health",tags:["ADNI","Neuroimaging"],s:"EDA: ADNI neuroimaging and biomarker variables. Training: brain-age regression models in progress. Validation: experiments in progress; connected to early Alzheimer prediction research.",l:"https://github.com/ZainMushtaq9/adni-brain-age"},
+{n:"11",t:"Breast Cancer Classification",f:"health",art:"health",tags:["ML","Diagnostics"],s:"EDA: tumour feature distributions and correlations. Training: SVM and ensemble classifiers. Validation: cross-validated accuracy and confusion matrix.",l:"https://github.com/ZainMushtaq9/breast-cancer-classification"},
+{n:"12",t:"Kidney Disease Prediction",f:"health",art:"health",tags:["ML","Clinical"],s:"EDA: kidney function markers and missing values. Training: tree-based classifiers. Validation: held-out split with recall prioritised for screening.",l:"https://github.com/ZainMushtaq9/kidney-disease-prediction"},
+{n:"13",t:"Skin Lesion Classification",f:"health",art:"health",tags:["Computer Vision","CNN"],s:"EDA: lesion image classes and balance. Training: fine-tuned CNN. Validation: held-out image test set.",l:"https://github.com/ZainMushtaq9/skin-lesion-classification"},
+{n:"14",t:"ECG Arrhythmia Detection",f:"health",art:"health",tags:["Time Series","Signal"],s:"EDA: ECG signal quality and heartbeat classes. Training: sequence classifier on ECG windows. Validation: held-out beats; confusion reviewed by class.",l:"https://github.com/ZainMushtaq9/ecg-arrhythmia-detection"},
+{n:"15",t:"Lung Disease — CT Screening",f:"health",art:"health",tags:["CNN","CT"],s:"EDA: CT slices and lesion labels. Training: CNN screening model. Validation: held-out CT split.",l:"https://github.com/ZainMushtaq9/lung-disease-ct"},
+{n:"16",t:"Retinal Disease Screening",f:"health",art:"health",tags:["Computer Vision","Fundus"],s:"EDA: fundus images and disease grades. Training: CNN classifier. Validation: held-out fundus test set.",l:"https://github.com/ZainMushtaq9/retinal-disease-screening"},
+{n:"17",t:"COVID-19 X-Ray Detection",f:"health",art:"health",tags:["CNN","X-Ray"],s:"EDA: chest X-ray classes for COVID vs normal vs pneumonia. Training: CNN with augmentation. Validation: held-out test split.",l:"https://github.com/ZainMushtaq9/covid-xray-detection"},
+/* ---- Data Science & Business ML (9) ---- */
+{n:"18",t:"Customer Churn Prediction",f:"data",art:"data",tags:["Churn","XGBoost"],s:"EDA: tenure, charges and service usage; churn rate and imbalance. Training: gradient boosting. Validation: held-out customers; precision/recall for retention targeting.",l:"https://github.com/ZainMushtaq9/customer-churn-97-7"},
+{n:"19",t:"Credit Card Fraud Detection",f:"data",art:"data",tags:["Fraud","Imbalanced"],s:"EDA: transaction features; fraud is a tiny minority class. Training: anomaly and supervised models with resampling. Validation: precision/recall on held-out transactions.",l:"https://github.com/ZainMushtaq9/credit-card-fraud-99-99-f1"},
+{n:"20",t:"Loan Default Prediction",f:"data",art:"data",tags:["Finance","Classification"],s:"EDA: income, credit history and loan purpose. Training: ensemble classifiers. Validation: cross-validated risk scores.",l:"https://github.com/ZainMushtaq9/loan-default-prediction"},
+{n:"21",t:"Employee Attrition Prediction",f:"data",art:"data",tags:["HR","ML"],s:"EDA: satisfaction, tenure and role factors. Training: classification models. Validation: held-out employees; drivers reviewed with feature importance.",l:"https://github.com/ZainMushtaq9/employee-attrition"},
+{n:"22",t:"Fake News Detection",f:"data",art:"data",tags:["NLP","Text"],s:"EDA: article text length, sources and labels. Training: TF-IDF + classifier and transformer baseline. Validation: held-out articles.",l:"https://github.com/ZainMushtaq9/fake-news-detection"},
+{n:"23",t:"House Price Prediction",f:"data",art:"data",tags:["Regression","EDA"],s:"EDA: price distribution, location and size effects. Training: regularised regression and gradient boosting. Validation: RMSE on held-out houses.",l:"https://github.com/ZainMushtaq9/house-price-prediction"},
+{n:"24",t:"Sales Forecasting",f:"data",art:"data",tags:["Time Series","Forecasting"],s:"EDA: seasonality and trend in sales history. Training: time-series models. Validation: rolling-origin forecast error.",l:"https://github.com/ZainMushtaq9/sales-forecasting"},
+{n:"25",t:"Sentiment Analysis",f:"data",art:"data",tags:["NLP","Text"],s:"EDA: review text, sentiment labels and class balance. Training: TF-IDF classifier and fine-tuned model. Validation: held-out reviews.",l:"https://github.com/ZainMushtaq9/sentiment-analysis"},
+{n:"26",t:"Telecom Churn Analysis",f:"data",art:"data",tags:["EDA","Churn"],s:"EDA: plan, usage and support-call patterns. Training: churn classifier. Validation: held-out subscribers.",l:"https://github.com/ZainMushtaq9/telecom-churn-analysis"},
+/* ---- Agriculture AI (4) ---- */
+{n:"27",t:"Crop Yield Prediction",f:"agri",art:"agri",tags:["Regression","Agriculture"],s:"EDA: rainfall, soil and season vs yield. Training: regression ensembles. Validation: held-out seasons; error by crop reviewed.",l:"https://github.com/ZainMushtaq9/crop-yield-prediction"},
+{n:"28",t:"Plant Disease Detection",f:"agri",art:"agri",tags:["CNN","Leaves"],s:"EDA: leaf image classes and balance. Training: CNN with augmentation. Validation: held-out leaf images.",l:"https://github.com/ZainMushtaq9/plant-disease-detection"},
+{n:"29",t:"Wheat Rust Detection",f:"agri",art:"agri",tags:["Computer Vision","Wheat"],s:"EDA: wheat leaf images, rust severity. Training: image classifier. Validation: held-out field images.",l:"https://github.com/ZainMushtaq9/wheat-rust-detection"},
+{n:"30",t:"Smart Irrigation — Soil Moisture",f:"agri",art:"agri",tags:["IoT Data","ML"],s:"EDA: soil moisture, temperature and rainfall series. Training: moisture forecasting model. Validation: held-out days; irrigation thresholds reviewed.",l:"https://github.com/ZainMushtaq9/smart-irrigation-soil-moisture"},
+/* ---- Cybersecurity ML (4) ---- */
+{n:"31",t:"DDoS Attack Detection",f:"cyber",art:"cyber",tags:["Security","Anomaly"],s:"EDA: network traffic features and attack ratios. Training: anomaly and supervised detectors. Validation: held-out traffic; false-positive rate checked.",l:"https://github.com/ZainMushtaq9/ddos-detection"},
+{n:"32",t:"SQL Injection Detection",f:"cyber",art:"cyber",tags:["Security","NLP"],s:"EDA: benign vs malicious query patterns. Training: text classifier on query tokens. Validation: held-out queries.",l:"https://github.com/ZainMushtaq9/sql-injection-detection"},
+{n:"33",t:"Phishing URL Detection",f:"cyber",art:"cyber",tags:["Security","Classification"],s:"EDA: URL lexical features and labels. Training: classifier on URL features. Validation: held-out URLs.",l:"https://github.com/ZainMushtaq9/phishing-url-detection"},
+{n:"34",t:"Network Intrusion Detection",f:"cyber",art:"cyber",tags:["Security","IDS"],s:"EDA: connection records and attack types. Training: intrusion classifier. Validation: held-out connections by attack type.",l:"https://github.com/ZainMushtaq9/network-intrusion-detection"},
+/* ---- GenAI / Chatbots / Apps (7) ---- */
+{n:"35",t:"SQL Query Agent",f:"genai",art:"genai",tags:["LLM","SQL"],s:"EDA: database schema and example questions. Training: prompt + schema grounding for NL-to-SQL. Validation: manual checks of generated queries at ABIT Consulting.",l:"https://github.com/ZainMushtaq9/sql-query-agent"},
+{n:"36",t:"University Helpdesk Bot",f:"genai",art:"genai",tags:["Chatbot","RAG"],s:"EDA: FAQs and student queries. Training: retrieval over university documents. Validation: tested on real student questions at ABIT Consulting.",l:"https://github.com/ZainMushtaq9/university-helpdesk-bot"},
+{n:"37",t:"RAG Document QA",f:"genai",art:"genai",tags:["RAG","LLM"],s:"EDA: document chunks and question types. Training: embedding retrieval + grounded answering. Validation: answer accuracy checked against source documents.",l:"https://github.com/ZainMushtaq9/rag-document-qa"},
+{n:"38",t:"AI Text Summarizer",f:"genai",art:"genai",tags:["NLP","Summarization"],s:"EDA: article length and summary style. Training: summarization pipeline. Validation: ROUGE-style checks on held-out articles.",l:"https://github.com/ZainMushtaq9/ai-text-summarizer"},
+{n:"39",t:"Image Captioning App",f:"genai",art:"genai",tags:["Vision","Captioning"],s:"EDA: image-caption pairs. Training: vision-language captioning model. Validation: held-out images; captions reviewed manually.",l:"https://github.com/ZainMushtaq9/image-captioning-app"},
+{n:"40",t:"Voice Assistant (Python)",f:"genai",art:"genai",tags:["Speech","Assistant"],s:"EDA: voice commands and intents. Training: speech-to-text + intent handling. Validation: tested on spoken commands.",l:"https://github.com/ZainMushtaq9/voice-assistant-python"},
+{n:"41",t:"AI Resume Analyzer",f:"genai",art:"genai",tags:["NLP","HR Tech"],s:"EDA: resume sections and job descriptions. Training: skill extraction and matching. Validation: checked against manually reviewed resumes.",l:"https://github.com/ZainMushtaq9/ai-resume-analyzer"}
 ];
-var groups={};
-P.forEach(function(p,i){ (groups[p[0]]=groups[p[0]]||[]).push({f:p[0],t:p[1],d:p[2],tags:p[3],repo:p[4],feat:!!p[5],n:i+1}); });
-var container=document.getElementById("projectSections");
-if(container){
-  Object.keys(groups).forEach(function(field){
-    var sec=document.createElement("div"); sec.className="field reveal";
-    var anim="";
-    if(field==="Healthcare AI") anim='<div class="field-anim" aria-hidden="true"><div class="lungs"><i></i></div><div class="scanline"></div></div>';
-    else if(field==="Agriculture AI") anim='<div class="field-anim" aria-hidden="true"><div class="agri"></div></div>';
-    else if(field==="Cybersecurity ML") anim='<div class="field-anim" aria-hidden="true"><div class="cyber"></div></div>';
-    else if(field==="Data Science & Business ML") anim='<div class="field-anim" aria-hidden="true"><div class="bars"><i></i><i></i><i></i><i></i><i></i></div></div>';
-    else if(field==="GenAI / Chatbots / Apps") anim='<div class="field-anim" aria-hidden="true"><div class="typing"><b>Ask Zain AI ›</b><span class="line">What is Aiclinix? — typing…</span></div></div>';
-    sec.innerHTML="<h3>"+field+" — "+groups[field].length+" projects</h3><p>Concise EDA, training and validation summary for each project.</p>"+anim+'<div class="grid"></div>';
-    var grid=sec.querySelector(".grid");
-    groups[field].forEach(function(pr){
-      var c=document.createElement("article"); c.className="card"+(pr.feat?" featured":"");
-      c.innerHTML='<span class="num">'+String(pr.n).padStart(2,"0")+'</span><h4></h4><p></p><div class="tags"></div><a class="link" target="_blank" rel="noopener">View on GitHub →</a>';
-      c.querySelector("h4").textContent=pr.t; c.querySelector("p").textContent=pr.d;
-      pr.tags.forEach(function(t){ var s=document.createElement("span"); s.className="tag"; s.textContent=t; c.querySelector(".tags").appendChild(s); });
-      c.querySelector("a.link").href=GH+pr.repo;
-      grid.appendChild(c);
-    });
-    container.appendChild(sec);
-    if("IntersectionObserver" in window){ new IntersectionObserver(function(en,ob){ en.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); ob.unobserve(e.target);} }); },{threshold:.1}).observe(sec); }
-    else sec.classList.add("in");
-  });
-  // Re-apply tilt to dynamically added cards
-  if(!reduced && !isMobile){
-    container.querySelectorAll(".card").forEach(function(card){
-      card.addEventListener("mousemove", function(e){ var r=card.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5; card.style.transform="perspective(700px) rotateY("+(x*6)+"deg) rotateX("+(-y*6)+"deg) translateY(-3px)"; });
-      card.addEventListener("mouseleave", function(){ card.style.transform=""; });
-    });
-  }
+const FIELD_LABELS={health:"Healthcare AI",data:"Data Science & Business ML",agri:"Agriculture AI",cyber:"Cybersecurity ML",genai:"GenAI / Chatbots / Apps"};
+const FIELD_ORDER=["health","data","agri","cyber","genai"];
+
+function cardHTML(p){
+  return `<article class="card reveal in"><div class="card-art ${p.art}"><span>${FIELD_LABELS[p.f]}</span></div>
+  <div class="card-body"><h4><span class="num">${p.n} / 41</span>${p.t}</h4>
+  <div>${p.tags.map(t=>`<span class="pill">${t}</span>`).join("")}</div>
+  <p>${p.s}</p><a href="${p.l}" target="_blank" rel="noopener">View on GitHub &rarr;</a></div></article>`;
 }
-})();
+function renderProjects(){
+  const host=document.getElementById("project-fields"); if(!host) return;
+  host.innerHTML=FIELD_ORDER.map(f=>{
+    const items=PROJECTS.filter(p=>p.f===f);
+    return `<div class="field"><h3>${FIELD_LABELS[f]} — ${items.length} projects</h3>
+    <p>${f==="health"?"Explainable AI for diagnostics, imaging and neurodegenerative disease.":f==="data"?"Business ML: churn, fraud, credit risk and forecasting.":f==="agri"?"AI for crops, plant health and irrigation.":f==="cyber"?"ML for attack detection and network defence.":"LLM apps, chatbots and retrieval-grounded assistants."}</p>
+    <div class="grid">${items.map(cardHTML).join("")}</div></div>`;
+  }).join("");
+}
+
+/* typewriter roles */
+const ROLES=["ML Engineer","Data Scientist","Healthcare AI Researcher","Python & Flask Developer"];
+let ri=0,ci=0,del=false;
+function typeRole(){
+  const el=document.getElementById("role-text"); if(!el) return;
+  const word=ROLES[ri];
+  el.textContent=word.slice(0,ci);
+  if(!del){ ci++; if(ci>word.length){ del=true; setTimeout(typeRole,1600); return; } }
+  else { ci--; if(ci===0){ del=false; ri=(ri+1)%ROLES.length; } }
+  setTimeout(typeRole, del?32:70);
+}
+
+/* counters */
+function animateCounters(){
+  document.querySelectorAll("[data-count]").forEach(el=>{
+    const target=parseFloat(el.dataset.count), dec=el.dataset.dec?1:0, suffix=el.dataset.suffix||"";
+    let start=null;
+    function step(ts){ if(!start) start=ts; const p=Math.min((ts-start)/1400,1);
+      el.textContent=(target*p).toFixed(dec)+suffix; if(p<1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  });
+}
+
+/* scroll reveal + language bars */
+function initReveal(){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+  }),{threshold:.12});
+  document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+  const bars=document.querySelectorAll(".bar i");
+  const bo=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){ e.target.style.width=e.target.dataset.w+"%"; bo.unobserve(e.target); }
+  }),{threshold:.5});
+  bars.forEach(b=>bo.observe(b));
+}
+
+/* intro: big photo -> nav logo */
+function initIntro(){
+  const intro=document.getElementById("intro");
+  if(!intro) return;
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){ intro.remove(); return; }
+  setTimeout(()=>intro.classList.add("done"),1800);
+  setTimeout(()=>intro.remove(),2400);
+}
+
+document.addEventListener("DOMContentLoaded",()=>{
+  renderProjects(); typeRole(); animateCounters(); initReveal(); initIntro();
+});
