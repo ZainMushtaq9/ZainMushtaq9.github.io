@@ -95,8 +95,43 @@ the full CV summary is on the site's CV section.
 ## Blog
 
 Notes from the work: short posts on building healthcare AI, learning from 51 machine learning
-projects, and taking models from notebooks to production. First posts, 3 Dec 2026.
+projects, and taking models from notebooks to production. First posts, 3 Dec 2026. Per-project posts (30), 3 Dec 2026 — one post per notebook project, with the full results and graphs.
 - Aiclinix: Building a Multi-Disease Detection System with Python and Flask — https://zainmushtaq9.github.io/blog/aiclinix-multi-disease-detection-system.html
 - Healthcare AI in Pakistan: What I Learned Building 17 Medical ML Projects — https://zainmushtaq9.github.io/blog/healthcare-ai-pakistan-lessons.html
 - From Notebooks to Production: Lessons from 41 Machine Learning Projects — https://zainmushtaq9.github.io/blog/notebooks-to-production-lessons.html
+- Heart Disease Prediction — https://zainmushtaq9.github.io/blog/heart-disease-prediction.html
+- Stroke Risk Prediction — https://zainmushtaq9.github.io/blog/stroke-risk-prediction.html
+- Liver Disease Classification — https://zainmushtaq9.github.io/blog/liver-disease-classification.html
+- Pneumonia Detection from Chest X-rays — https://zainmushtaq9.github.io/blog/pneumonia-detection-from-chest-x-rays.html
+- Diabetes Prediction — https://zainmushtaq9.github.io/blog/diabetes-prediction.html
+- Gallstone Risk Prediction — https://zainmushtaq9.github.io/blog/gallstone-risk-prediction.html
+- Brain Tumour Segmentation — https://zainmushtaq9.github.io/blog/brain-tumour-segmentation.html
+- Breast Cancer Classification — https://zainmushtaq9.github.io/blog/breast-cancer-classification.html
+- Chronic Kidney Disease Prediction — https://zainmushtaq9.github.io/blog/chronic-kidney-disease-prediction.html
+- Parkinson's Voice Classification — https://zainmushtaq9.github.io/blog/parkinson-s-voice-classification.html
+- Medical Image 3D Segmentation — https://zainmushtaq9.github.io/blog/medical-image-3d-segmentation.html
+- Single-Cell RNA-Seq — https://zainmushtaq9.github.io/blog/single-cell-rna-seq.html
+- Privacy-Preserving ML on Health Data — https://zainmushtaq9.github.io/blog/privacy-preserving-ml-on-health-data.html
+- Customer Churn Prediction — https://zainmushtaq9.github.io/blog/customer-churn-prediction.html
+- Credit Risk Scoring — https://zainmushtaq9.github.io/blog/credit-risk-scoring.html
+- Air Quality Prediction — https://zainmushtaq9.github.io/blog/air-quality-prediction.html
+- HR Attrition Analysis — https://zainmushtaq9.github.io/blog/hr-attrition-analysis.html
+- Bearing Fault Diagnosis — https://zainmushtaq9.github.io/blog/bearing-fault-diagnosis.html
+- Time-Series Anomaly Detection — https://zainmushtaq9.github.io/blog/time-series-anomaly-detection.html
+- Financial Sentiment and Market Behaviour — https://zainmushtaq9.github.io/blog/financial-sentiment-and-market-behaviour.html
+- Agent-Based Energy Modelling — https://zainmushtaq9.github.io/blog/agent-based-energy-modelling.html
+- Plant Leaf Disease Classification — https://zainmushtaq9.github.io/blog/plant-leaf-disease-classification.html
+- Crop Yield Prediction — https://zainmushtaq9.github.io/blog/crop-yield-prediction.html
+- Crop Recommendation System — https://zainmushtaq9.github.io/blog/crop-recommendation-system.html
+- Knowledge-Graph Trust Scoring — https://zainmushtaq9.github.io/blog/knowledge-graph-trust-scoring.html
+- Network Intrusion Detection — https://zainmushtaq9.github.io/blog/network-intrusion-detection.html
+- DDoS Attack Detection — https://zainmushtaq9.github.io/blog/ddos-attack-detection.html
+- Phishing URL Classification — https://zainmushtaq9.github.io/blog/phishing-url-classification.html
+- Zero-Trust Network Scoring — https://zainmushtaq9.github.io/blog/zero-trust-network-scoring.html
+- Human-Factor Cyber Risk — https://zainmushtaq9.github.io/blog/human-factor-cyber-risk.html
 All posts: https://zainmushtaq9.github.io/blog/
+
+## Full profile (for AI answers)
+
+The complete biography, all 51 projects, research, skills and contact details are in
+https://zainmushtaq9.github.io/llms-full.txt
