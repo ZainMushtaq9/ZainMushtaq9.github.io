@@ -101,6 +101,15 @@
   }
   nav.links a:hover::after,nav.links a:focus-visible::after{transform:scaleX(1)}
   nav.links a:hover{color:var(--accent);text-decoration:none}
+  /* hamburger — hidden on desktop, shown at ≤700px (see media query below) */
+  .nav-toggle{
+    display:none;margin-left:auto;min-width:44px;min-height:44px;
+    padding:10px 11px;background:none;border:1px solid var(--line);border-radius:4px;
+    cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px;
+  }
+  .nav-toggle span{display:block;width:22px;height:2px;background:var(--ink)}
+  .nav-toggle:hover{border-color:var(--accent)}
+  @keyframes navSlide{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
 
   /* ============ LAYOUT ============ */
   .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
@@ -114,11 +123,49 @@
   .sec-lede{max-width:720px;color:var(--ink-soft);margin:0 0 34px 52px}
   @media (max-width:640px){.sec-lede{margin-left:0}}
 
-  /* reveal on scroll (kept subtle; safety timeout in JS guarantees visibility) */
-  .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  /* reveal on scroll — fade + 12px rise, 600ms ease-out, once per element;
+     safety timeout in JS guarantees visibility */
+  .rv{opacity:0;transform:translateY(12px);transition:opacity .6s ease-out,transform .6s ease-out}
   .rv.in{opacity:1;transform:none}
+  /* hero entrance — fade-and-rise on load, staggered; no zoom, no overlay */
+  @keyframes heroRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+  .hero .ha{animation:heroRise .45s ease-out both}
+  .hero-photo.ha{animation-delay:0ms}
+  .hero-text .avail.ha{animation-delay:80ms}
+  .hero-text h1.ha{animation-delay:160ms}
+  .hero-text .roles.ha{animation-delay:240ms}
+  .hero-text .affil.ha{animation-delay:320ms}
+  .hero-text .bio.ha{animation-delay:400ms}
+  .hero-text .hero-cta.ha{animation-delay:480ms}
+  .hero-text .hero-links.ha{animation-delay:560ms}
+  /* role typewriter caret — blinking indigo, fades out when typing completes */
+  @keyframes caretBlink{0%,100%{opacity:1}50%{opacity:0}}
+  .hero .roles{min-height:1.7em}
+  .hero .roles .caret{display:inline-block;width:2px;height:1.05em;background:var(--accent);vertical-align:-.15em;margin-left:2px;animation:caretBlink .9s step-end infinite}
+  .hero .roles .caret.done{animation:none;opacity:0;transition:opacity .4s ease}
+  /* chatbot typing dots — 3 indigo dots, shown ~600ms before each answer */
+  @keyframes typingDot{0%,100%{opacity:.35;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+  .msg.typing{display:inline-flex;gap:5px;align-items:center}
+  .msg.typing i{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:typingDot 1s ease-in-out infinite}
+  .msg.typing i:nth-child(2){animation-delay:.15s}
+  .msg.typing i:nth-child(3){animation-delay:.3s}
+  /* footer wave — thin indigo line, draws itself once on scroll into view */
+  .foot-wave{max-width:1180px;margin:0 auto;padding:0 22px}
+  .foot-wave svg{display:block;width:100%;height:64px}
+  .foot-wave .wave-line{fill:none;stroke:var(--accent);stroke-width:1.5;opacity:.35;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1.2s ease-out}
+  .foot-wave.in .wave-line{stroke-dashoffset:0}
+  .foot-wave .wave-line:nth-child(2){opacity:.22;transition-delay:.12s}
+  .foot-wave .wave-line:nth-child(3){opacity:.15;transition-delay:.24s}
   @media (prefers-reduced-motion: reduce){
     .rv{opacity:1;transform:none;transition:none}
+    .hero .ha{animation:none}
+    .hero .roles .caret{display:none}
+    .msg.typing i{animation:none;opacity:1;transform:none}
+    .foot-wave .wave-line{stroke-dashoffset:0;transition:none}
+    .card,.card .art img{transition:none}
+    .card:hover{transform:none}
+    .card:hover .art img{transform:none}
+    nav.links.open{animation:none}
   }
 
   /* ============ HERO — academic masthead ============ */
@@ -207,12 +254,15 @@
   .field-head h3{font-family:var(--serif);font-size:1.45rem;font-weight:700}
   .field-head .count{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-deep)}
   .grid{display:grid;grid-template-columns:1fr;gap:0}
+  /* filter changes crossfade the list (opacity, 300ms total) */
+  #projectFields{transition:opacity .15s ease}
   .card{
     background:var(--card);border-bottom:1px solid var(--line);
     display:flex;flex-direction:row;align-items:stretch;
+    transition:transform .3s ease,border-color .3s ease;
   }
   .card:first-child{border-top:1px solid var(--line)}
-  .card:hover{border-bottom-color:var(--accent)}
+  .card:hover{transform:translateY(-3px);border-bottom-color:var(--accent)}
   a.card:hover{text-decoration:none}
   .card:hover h4{color:var(--accent-deep)}
   .card-link{display:flex;flex-direction:row;flex:1;color:inherit;min-width:0}
@@ -220,7 +270,9 @@
   .card .art{width:168px;flex:0 0 168px;position:relative;overflow:hidden;background:var(--accent)}
   .card .art img{
     position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    transition:transform .3s ease;
   }
+  .card:hover .art img{transform:scale(1.03)}
   .art-health{background:#4f46e5}
   .art-data{background:#1e3a5f}
   .art-agri{background:#14532d}
@@ -483,10 +535,17 @@
   @media (max-width:700px){
     .wrap{padding:0 20px}
     section{padding:52px 0 8px}
-    /* nav: brand row + all 7 links wrap to two rows — nothing hidden off-screen */
+    /* nav: hamburger on phones — 3-line button opens a slide-down panel;
+       links stay visible inline on desktop */
     .nav-inner{gap:8px;padding:10px 16px}
-    nav.links{flex-wrap:wrap;overflow-x:visible;max-width:100%}
-    nav.links a{flex:0 1 auto;padding:9px 10px;font-size:.9rem}
+    .nav-toggle{display:inline-flex}
+    nav.links{
+      display:none;flex-basis:100%;flex-direction:column;align-items:stretch;
+      gap:0;margin-left:0;padding:6px 0 10px;
+    }
+    nav.links.open{display:flex;animation:navSlide .25s ease-out}
+    nav.links a{padding:11px 4px;min-height:44px;border-top:1px solid var(--line)}
+    nav.links a::after{display:none}
     /* counters stay 2x2 on phones */
     .counter{padding:6px 12px 6px 0}
     /* project list: stacked cards on phones */
@@ -542,7 +601,8 @@
 <style>
   /* ---- subpage additions (project + blog pages) ---- */
   .brand img{opacity:1;transform:none}
-  /* subpages run no reveal JS: nothing copied from the home page may stay hidden */
+  /* blog pages run no reveal JS: nothing copied from the home page may stay hidden.
+     Project pages re-enable .rv in V2_CSS and run PAGE_SCRIPT. */
   .rv{opacity:1;transform:none;transition:none}
   .page{padding:40px 0 8px}
   .crumb{margin:0 0 18px;font-weight:700;font-size:.95rem}
@@ -573,7 +633,19 @@
 .report h3{font-family:var(--serif);font-size:1.18rem;margin:20px 0 6px}
 .table-scroll{overflow-x:auto;margin:8px 0 6px}
 .data-table{width:100%;border-collapse:collapse;font-size:.92rem;margin:12px 0 4px}
-.data-table caption{text-align:left;font-weight:700;font-size:.92rem;color:var(--ink);padding:0 0 8px;line-height:1.5}
+/* table caption sits ABOVE the scroll wrapper: full width, wraps normally */
+.table-cap{text-align:left;font-weight:700;font-size:.92rem;color:var(--ink);margin:12px 0 0;line-height:1.5}
+/* swipe hint under scrollable tables — shown only on small screens, only
+   when the table actually overflows (JS adds .scrollable); fades out after
+   the user first scrolls the table */
+.scroll-hint{display:none}
+@media (max-width:640px){
+  .data-table{font-size:.82rem}
+  .data-table thead th,.data-table tbody td{padding:7px 8px 7px 0}
+  .data-table thead th{letter-spacing:.03em}
+  .table-scroll.scrollable + .scroll-hint{display:block;text-align:right;font-size:.82rem;color:var(--muted);margin:2px 0 10px;opacity:1;transition:opacity .4s ease}
+  .table-scroll.scrolled + .scroll-hint{opacity:0;pointer-events:none}
+}
 .data-table thead th{border:none;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);padding:9px 12px 9px 0;text-align:left;vertical-align:bottom;line-height:1.5;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;background:none;color:var(--ink)}
 .data-table tbody td{border:none;border-bottom:1px solid var(--line);padding:9px 12px 9px 0;text-align:left;vertical-align:top;line-height:1.5}
 .data-table tbody tr:last-child td{border-bottom:2px solid var(--ink)}
@@ -588,6 +660,17 @@
 .note{background:var(--accent-soft);border:1px solid rgba(79,70,229,.35);border-radius:4px;padding:14px 16px;margin:16px 0;font-size:.96rem;line-height:1.65}
 .note strong{color:var(--accent-deep)}
 .references{font-size:.9rem;color:var(--muted);line-height:1.6}
+/* ---- project-page motion (restrained, professorial; honours reduced motion) ---- */
+/* sections fade in on scroll — same .rv pattern as the home page */
+.rv{opacity:0;transform:translateY(12px);transition:opacity .6s ease-out,transform .6s ease-out}
+.rv.in{opacity:1;transform:none}
+/* chart bars grow from 0 to their real width when scrolled into view */
+.chart-svg .chart-bar{transition:width .7s ease-out}
+@media (prefers-reduced-motion: reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .chart-svg .chart-bar{transition:none}
+  .foot-wave .wave-line{stroke-dashoffset:0;transition:none}
+}
 </style>
 </head>
 <body>
@@ -597,7 +680,8 @@
       <img id="navLogo" src="../assets/img/profile.jpg" alt="Portrait of Muhammad Zain Mushtaq" />
       <span><span class="bname">Zain Mushtaq</span><br /><span class="brole">ML Engineer · Data Scientist</span></span>
     </a>
-    <nav class="links" aria-label="Main">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <nav class="links" id="mainNav" aria-label="Main">
       <a href="../#projects">Projects</a>
       <a href="../#research">Research</a>
       <a href="../blog/">Blog</a>
@@ -612,26 +696,34 @@
   <div class="wrap page">
     <p class="crumb"><a href="https://zainmushtaq9.github.io/#projects">&larr; Back to all projects</a></p>
     <article class="report">
-      <div class="detail-art page-hero"><img src="../assets/img/projects/p28.jpg" alt="Plant Leaf Disease Classification — Agriculture AI machine learning project" /></div>
+      <div class="detail-art page-hero"><img src="../assets/img/projects/p28.jpg" alt="Plant Leaf Disease Classification — Agriculture AI machine learning project" width="1200" height="800" decoding="async" fetchpriority="high" /></div>
       <span class="detail-field">Agriculture AI</span>
       <h1>Plant Leaf Disease Classification</h1>
       <p class="byline">Muhammad Zain Mushtaq — Bahauddin Zakariya University, Multan</p>
             <ul class="tags"><li>CNN</li><li>Leaves</li></ul>
-      <div class="detail-sec abstract"><h2>1. Abstract</h2><p>Leaf-image CNN with augmentation; per-class validation on held-out images across disease categories. Built on PlantVillage — potato-leaf subset only (Potato___Early_blight, Potato___Late_blight, Potato___healthy) (2,152 rows). The target was leaf class: Potato___Early_blight, Potato___Late_blight, or Potato___healthy (3 classes). Models trained: Logistic Regression; SVM-RBF; MLP. Best verified result: SVM-RBF — verified test accuracy 0.9074 (n = 216), validation accuracy 0.8791, macro F1 0.8672; this is the best model of the verified scikit-learn run, not a CNN result.</p></div>
-      <div class="detail-sec"><h2>2. Exploratory Data Analysis (EDA)</h2><p>Leaf-image classes and balance were checked. The check covered which disease categories were present and how many images each had. Knowing the balance mattered because some diseases had far fewer examples than others.</p><ul class="facts"><li>Early blight was brightest (mean intensity 136.88), late blight darkest (117.80), healthy in between (127.71).</li><li>Early blight had strongest edges (Sobel 101.03), late blight weakest (74.66).</li><li>Healthy leaves were greenest (green share 0.3817), late blight least green (0.3625).</li><li>There were 0 byte-identical duplicates among all 2,152 images.</li><li>All images are exactly 256x256 RGB, aspect ratio 1.0 everywhere.</li><li>Late-blight files were smallest on average (16.1 KB vs about 19.5 KB).</li></ul><div class="table-scroll"><table class="data-table"><caption>File size (KB) by class. Source: Section 2, file-sizes table.</caption><thead><tr><th>Class</th><th>Mean</th><th>Std</th><th>Min</th><th>Median</th><th>Max</th></tr></thead><tbody><tr><td>Early blight</td><td>19.5</td><td>1.7</td><td>14.5</td><td>19.5</td><td>24.6</td></tr><tr><td>Late blight</td><td>16.1</td><td>2.3</td><td>9.2</td><td>16.0</td><td>22.5</td></tr><tr><td>Healthy</td><td>19.6</td><td>2.4</td><td>11.8</td><td>19.4</td><td>24.0</td></tr></tbody></table></div></div>
-      <div class="detail-sec"><h2>3. Methodology</h2><ol class="method"><li>Step 1: Use the three potato folders from PlantVillage (2,152 JPG images, 256x256 RGB).</li><li>Step 2: Extract 1,054 handcrafted features per image — 32x32 grayscale pixels (1,024) plus RGB histograms (24) and colour mean/std per channel (6).</li><li>Step 3: Make a stratified 80/10/10 train/validation/test split with seed 42 (train 1,721; validation 215; test 216).</li><li>Step 4: Apply StandardScaler (fit on train only) plus PCA to 0.95 variance, giving 233 components.</li><li>Step 5: Train Logistic Regression, SVM-RBF and MLP classifiers on the PCA features.</li><li>Step 6: Select the best model by validation accuracy, then report it on the untouched test set.</li></ol></div>
-      <div class="detail-sec"><h2>4. Model Training</h2><p>A leaf-image CNN was trained with augmentation. Augmentation created varied versions of the leaf images, expanding the training set and making the model more robust to lighting and angle changes. The CNN learned visual disease patterns directly from the images.</p><p><strong>Models trained:</strong> Logistic Regression; SVM-RBF; MLP.</p><p><strong>Split:</strong> Stratified 80/10/10, seed 42 (train 1,721; validation 215; test 216; test has only 16 healthy images).</p><p>The source 6-layer CNN (40 epochs) was NOT retrained — no TensorFlow/torch or GPU in the environment — so the verified numbers come from the smaller CPU-only scikit-learn run described above.</p></div>
-      <div class="detail-sec"><h2>5. Validation &amp; Results</h2><p>Per-class validation was carried out on held-out images across disease categories. Checking each disease separately showed whether the model worked for all categories or only the common ones. The held-out images were not used during training.</p><div class="table-scroll"><table class="data-table"><caption>Verified results of the handcrafted-feature scikit-learn run, NOT the CNN. Source: Section 5, results table.</caption><thead><tr><th>Model</th><th>Train accuracy</th><th>Validation accuracy</th><th>Test accuracy</th><th>Test precision (macro)</th><th>Test recall (macro)</th><th>Test F1 (macro)</th></tr></thead><tbody><tr><td>Logistic Regression</td><td>0.9983</td><td>0.8465</td><td>0.8657</td><td>0.8806</td><td>0.8158</td><td>0.8427</td></tr><tr><td>SVM-RBF</td><td>1.0000</td><td>0.8791</td><td>0.9074</td><td>0.9352</td><td>0.8283</td><td>0.8672</td></tr><tr><td>MLP</td><td>1.0000</td><td>0.8605</td><td>0.8750</td><td>0.8750</td><td>0.7525</td><td>0.7892</td></tr></tbody></table></div><div class="chart"><svg class="chart-svg" viewBox="0 0 640 172" role="img" aria-label="Test accuracy (%) — verified scikit-learn run, not CNN: SVM-RBF 90.74%, MLP 87.5%, Logistic Regression 86.57%" xmlns="http://www.w3.org/2000/svg"><text x="0" y="20" class="chart-title">Test accuracy (%) — verified scikit-learn run, not CNN</text><text x="0" y="34" class="chart-label">SVM-RBF</text><rect x="0" y="40" width="517" height="14" rx="3" class="chart-bar"/><text x="525" y="52" class="chart-value">90.74%</text><text x="0" y="80" class="chart-label">MLP</text><rect x="0" y="86" width="498" height="14" rx="3" class="chart-bar"/><text x="506" y="98" class="chart-value">87.5%</text><text x="0" y="126" class="chart-label">Logistic Regression</text><rect x="0" y="132" width="493" height="14" rx="3" class="chart-bar"/><text x="501" y="144" class="chart-value">86.57%</text></svg></div><p class="fig-cap"><strong>Figure 1.</strong> Test accuracy (%) — verified scikit-learn run, not CNN.</p><div class="note"><strong>Read this honestly:</strong> The &#x27;97-100%&#x27; claim exists only as words in the source notebook title and conclusion; the source file has no stored outputs and its model was evaluated on training data only, never on the test split. The CNN was not retrained here, so 0.9074 is what the handcrafted-feature SVM scores — it says nothing about what the CNN would score.</div></div>
-      <div class="detail-sec"><h2>6. Limitations</h2><ul class="facts"><li>The notebook CNN was not retrained; the verified numbers come from a much weaker handcrafted-feature model.</li><li>Severe overfitting in the verified run: train accuracy 0.9983-1.0000 while validation is 0.8465-0.8791.</li><li>Tiny healthy class: 152 healthy images total, 15 in validation and 16 in test; healthy recall is 0.3333 (validation) / 0.6250 (test), poor and noisily estimated.</li></ul><p><strong>Caveats:</strong></p><ul class="facts"><li>Do not claim 97-100% accuracy — it is title-only, never measured on a test set in the source file.</li><li>Do not present 0.9074 as a CNN score; it is the SVM-RBF score on handcrafted features.</li><li>Do not claim reliable healthy-leaf detection; healthy recall is poor and based on 15-16 images per split.</li></ul></div>
+      <div class="detail-sec abstract rv"><h2>1. Abstract</h2><p>Leaf-image CNN with augmentation; per-class validation on held-out images across disease categories. Built on PlantVillage — potato-leaf subset only (Potato___Early_blight, Potato___Late_blight, Potato___healthy) (2,152 rows). The target was leaf class: Potato___Early_blight, Potato___Late_blight, or Potato___healthy (3 classes). Models trained: Logistic Regression; SVM-RBF; MLP. Best verified result: SVM-RBF — verified test accuracy 0.9074 (n = 216), validation accuracy 0.8791, macro F1 0.8672; this is the best model of the verified scikit-learn run, not a CNN result.</p></div>
+      <div class="detail-sec rv"><h2>2. Exploratory Data Analysis (EDA)</h2><p>Leaf-image classes and balance were checked. The check covered which disease categories were present and how many images each had. Knowing the balance mattered because some diseases had far fewer examples than others.</p><ul class="facts"><li>Early blight was brightest (mean intensity 136.88), late blight darkest (117.80), healthy in between (127.71).</li><li>Early blight had strongest edges (Sobel 101.03), late blight weakest (74.66).</li><li>Healthy leaves were greenest (green share 0.3817), late blight least green (0.3625).</li><li>There were 0 byte-identical duplicates among all 2,152 images.</li><li>All images are exactly 256x256 RGB, aspect ratio 1.0 everywhere.</li><li>Late-blight files were smallest on average (16.1 KB vs about 19.5 KB).</li></ul><p class="table-cap">File size (KB) by class. Source: Section 2, file-sizes table.</p><div class="table-scroll"><table class="data-table" aria-label="File size (KB) by class. Source: Section 2, file-sizes table."><thead><tr><th>Class</th><th>Mean</th><th>Std</th><th>Min</th><th>Median</th><th>Max</th></tr></thead><tbody><tr><td>Early blight</td><td>19.5</td><td>1.7</td><td>14.5</td><td>19.5</td><td>24.6</td></tr><tr><td>Late blight</td><td>16.1</td><td>2.3</td><td>9.2</td><td>16.0</td><td>22.5</td></tr><tr><td>Healthy</td><td>19.6</td><td>2.4</td><td>11.8</td><td>19.4</td><td>24.0</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p></div>
+      <div class="detail-sec rv"><h2>3. Methodology</h2><ol class="method"><li>Step 1: Use the three potato folders from PlantVillage (2,152 JPG images, 256x256 RGB).</li><li>Step 2: Extract 1,054 handcrafted features per image — 32x32 grayscale pixels (1,024) plus RGB histograms (24) and colour mean/std per channel (6).</li><li>Step 3: Make a stratified 80/10/10 train/validation/test split with seed 42 (train 1,721; validation 215; test 216).</li><li>Step 4: Apply StandardScaler (fit on train only) plus PCA to 0.95 variance, giving 233 components.</li><li>Step 5: Train Logistic Regression, SVM-RBF and MLP classifiers on the PCA features.</li><li>Step 6: Select the best model by validation accuracy, then report it on the untouched test set.</li></ol></div>
+      <div class="detail-sec rv"><h2>4. Model Training</h2><p>A leaf-image CNN was trained with augmentation. Augmentation created varied versions of the leaf images, expanding the training set and making the model more robust to lighting and angle changes. The CNN learned visual disease patterns directly from the images.</p><p><strong>Models trained:</strong> Logistic Regression; SVM-RBF; MLP.</p><p><strong>Split:</strong> Stratified 80/10/10, seed 42 (train 1,721; validation 215; test 216; test has only 16 healthy images).</p><p>The source 6-layer CNN (40 epochs) was NOT retrained — no TensorFlow/torch or GPU in the environment — so the verified numbers come from the smaller CPU-only scikit-learn run described above.</p></div>
+      <div class="detail-sec rv"><h2>5. Validation &amp; Results</h2><p>Per-class validation was carried out on held-out images across disease categories. Checking each disease separately showed whether the model worked for all categories or only the common ones. The held-out images were not used during training.</p><p class="table-cap">Verified results of the handcrafted-feature scikit-learn run, NOT the CNN. Source: Section 5, results table.</p><div class="table-scroll"><table class="data-table" aria-label="Verified results of the handcrafted-feature scikit-learn run, NOT the CNN. Source: Section 5, result…"><thead><tr><th>Model</th><th>Train accuracy</th><th>Validation accuracy</th><th>Test accuracy</th><th>Test precision (macro)</th><th>Test recall (macro)</th><th>Test F1 (macro)</th></tr></thead><tbody><tr><td>Logistic Regression</td><td>0.9983</td><td>0.8465</td><td>0.8657</td><td>0.8806</td><td>0.8158</td><td>0.8427</td></tr><tr><td>SVM-RBF</td><td>1.0000</td><td>0.8791</td><td>0.9074</td><td>0.9352</td><td>0.8283</td><td>0.8672</td></tr><tr><td>MLP</td><td>1.0000</td><td>0.8605</td><td>0.8750</td><td>0.8750</td><td>0.7525</td><td>0.7892</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><div class="chart"><svg class="chart-svg" viewBox="0 0 640 172" role="img" aria-label="Test accuracy (%) — verified scikit-learn run, not CNN: SVM-RBF 90.74%, MLP 87.5%, Logistic Regression 86.57%" xmlns="http://www.w3.org/2000/svg"><text x="0" y="20" class="chart-title">Test accuracy (%) — verified scikit-learn run, not CNN</text><text x="0" y="34" class="chart-label">SVM-RBF</text><rect x="0" y="40" width="517" height="14" rx="3" class="chart-bar"/><text x="525" y="52" class="chart-value">90.74%</text><text x="0" y="80" class="chart-label">MLP</text><rect x="0" y="86" width="498" height="14" rx="3" class="chart-bar"/><text x="506" y="98" class="chart-value">87.5%</text><text x="0" y="126" class="chart-label">Logistic Regression</text><rect x="0" y="132" width="493" height="14" rx="3" class="chart-bar"/><text x="501" y="144" class="chart-value">86.57%</text></svg></div><p class="fig-cap"><strong>Figure 1.</strong> Test accuracy (%) — verified scikit-learn run, not CNN.</p><div class="note"><strong>Read this honestly:</strong> The &#x27;97-100%&#x27; claim exists only as words in the source notebook title and conclusion; the source file has no stored outputs and its model was evaluated on training data only, never on the test split. The CNN was not retrained here, so 0.9074 is what the handcrafted-feature SVM scores — it says nothing about what the CNN would score.</div></div>
+      <div class="detail-sec rv"><h2>6. Limitations</h2><ul class="facts"><li>The notebook CNN was not retrained; the verified numbers come from a much weaker handcrafted-feature model.</li><li>Severe overfitting in the verified run: train accuracy 0.9983-1.0000 while validation is 0.8465-0.8791.</li><li>Tiny healthy class: 152 healthy images total, 15 in validation and 16 in test; healthy recall is 0.3333 (validation) / 0.6250 (test), poor and noisily estimated.</li></ul><p><strong>Caveats:</strong></p><ul class="facts"><li>Do not claim 97-100% accuracy — it is title-only, never measured on a test set in the source file.</li><li>Do not present 0.9074 as a CNN score; it is the SVM-RBF score on handcrafted features.</li><li>Do not claim reliable healthy-leaf detection; healthy recall is poor and based on 15-16 images per split.</li></ul></div>
       <p class="tech"><strong>Tech stack:</strong> CNN · Leaves</p>
       <div class="page-actions">
         <a class="btn solid" href="https://github.com/ZainMushtaq9/plant-disease-detection" target="_blank" rel="noopener">View on GitHub &rarr;</a>
         <a class="btn ghost" href="https://zainmushtaq9.github.io/#projects">&larr; Back to all projects</a>
       </div>
-      <div class="detail-sec"><h2>7. References</h2><p class="references">Sources: results and numbers on this page come from the project report: github-200-notebooks/24-potato-leaf-disease-97-100/REPORT.md.</p></div>
+      <div class="detail-sec rv"><h2>7. References</h2><p class="references">Sources: results and numbers on this page come from the project report: github-200-notebooks/24-potato-leaf-disease-97-100/REPORT.md.</p></div>
     </article>
   </div>
 </main>
+
+<div class="foot-wave" aria-hidden="true">
+  <svg viewBox="0 0 1200 64" preserveAspectRatio="none" focusable="false">
+    <path class="wave-line" d="M0,32 C150,14 300,50 450,32 S750,14 900,32 S1100,50 1200,32" pathLength="100" />
+    <path class="wave-line" d="M0,44 C180,28 320,58 480,44 S780,28 940,44 S1120,58 1200,44" pathLength="100" />
+    <path class="wave-line" d="M0,20 C120,8 280,36 460,20 S760,8 920,20 S1100,36 1200,20" pathLength="100" />
+  </svg>
+</div>
 <footer class="contact" id="contact">
   <div class="contact-in">
     <div class="sec-head rv"><span class="sec-num">06</span><h2>Let's build something measurable.</h2></div>
@@ -651,5 +743,82 @@
     </div>
   </div>
 </footer>
+
+<script>
+/* mobile nav: hamburger toggle — panel opens on tap, closes on link tap / Escape */
+(function(){
+  var btn = document.querySelector(".nav-toggle");
+  var nav = document.getElementById("mainNav");
+  if (!btn || !nav) return;
+  function closeNav(){ nav.classList.remove("open"); btn.setAttribute("aria-expanded","false"); btn.setAttribute("aria-label","Open menu"); }
+  btn.addEventListener("click", function(){
+    var open = nav.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  });
+  nav.addEventListener("click", function(e){ if (e.target.closest("a")) closeNav(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeNav(); });
+})();
+</script>
+
+<script>
+/* project-page motion: section reveal, chart bars, footer wave, table swipe hint */
+(function(){
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* sections fade in on scroll (same .rv pattern as the home page) */
+  var els = document.querySelectorAll(".rv");
+  if (reduced || !("IntersectionObserver" in window)) {
+    els.forEach(function(e){ e.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: .05, rootMargin: "0px 0px 350px 0px" });
+    els.forEach(function(e){ io.observe(e); });
+    setTimeout(function(){ els.forEach(function(e){ e.classList.add("in"); }); }, 2600);
+  }
+  /* chart bars grow from 0 to their real width when scrolled into view */
+  var bars = document.querySelectorAll(".chart-svg .chart-bar");
+  if (!reduced && bars.length && ("IntersectionObserver" in window)) {
+    bars.forEach(function(b){ b.dataset.w = b.getAttribute("width"); b.setAttribute("width", "0"); });
+    var bo = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { var b = en.target; b.setAttribute("width", b.dataset.w); bo.unobserve(b); }
+      });
+    }, { threshold: .3 });
+    bars.forEach(function(b){ bo.observe(b); });
+  }
+  /* footer wave draws itself once on scroll into view */
+  var wave = document.querySelector(".foot-wave");
+  if (wave) {
+    if (reduced || !("IntersectionObserver" in window)) { wave.classList.add("in"); }
+    else {
+      var wo = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if (en.isIntersecting) { wave.classList.add("in"); wo.disconnect(); }
+        });
+      }, { threshold: .3 });
+      wo.observe(wave);
+    }
+  }
+  /* table swipe hint: show only when the table actually overflows; fade out
+     after the user first scrolls the table */
+  document.querySelectorAll(".table-scroll").forEach(function(w){
+    if (w.scrollWidth > w.clientWidth + 1) {
+      w.classList.add("scrollable");
+      var hint = w.nextElementSibling;
+      w.addEventListener("scroll", function(){
+        if (w.classList.contains("scrolled")) return;
+        w.classList.add("scrolled");
+        if (hint && hint.classList.contains("scroll-hint")) {
+          setTimeout(function(){ hint.style.display = "none"; }, 450);
+        }
+      }, { once: true });
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
