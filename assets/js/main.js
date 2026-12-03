@@ -60,7 +60,7 @@ function imgFallback(img){
 }
 function cardHTML(p,idx){
   const n=String(idx+1).padStart(2,"0");
-  return `<article class="card reveal in" data-idx="${idx}"><a class="card-link" href="projects/${p.slug}.html" aria-label="View full report: ${p.t}"><div class="card-art ${p.art}"><img src="${imgSrc(p)}" alt="${p.t}, ${FIELD_LABELS[p.f]} project by Muhammad Zain Mushtaq" loading="lazy" onerror="imgFallback(this)"></div>
+  return `<article class="card reveal in" data-idx="${idx}"><a class="card-link" href="projects/${p.slug}.html" aria-label="View full report: ${p.t}"><div class="card-art ${p.art}"><img src="${imgSrc(p)}" alt="${p.t}, ${FIELD_LABELS[p.f]} project by Muhammad Zain Mushtaq" loading="lazy" decoding="async" onerror="imgFallback(this)"></div>
   <div class="card-body"><h4><span class="num">${p.n} / 41</span>${p.t}</h4>
   <div>${p.tags.map(t=>`<span class="pill">${t}</span>`).join("")}</div>
   <p>${p.s}</p><span class="report-link">View full report &rarr;</span></div></a><a class="gh" href="${p.l}" target="_blank" rel="noopener">View on GitHub &rarr;</a></article>`;
@@ -87,13 +87,21 @@ let activeFilter="all";
 function setFilter(f,scroll){
   activeFilter=f;
   document.querySelectorAll(".cat-chip").forEach(b=>b.classList.toggle("active",b.dataset.field===f));
-  document.querySelectorAll(".field-section").forEach(s=>s.classList.toggle("hidden",!(f==="all"||s.dataset.field===f)));
-  /* load newly visible card images immediately so they don't flash blank */
-  document.querySelectorAll(".field-section:not(.hidden) .card img").forEach(img=>{
-    img.loading="eager";
-    if(!img.complete){ const s=img.getAttribute("src"); img.removeAttribute("src"); img.setAttribute("src",s); }
-  });
-  if(scroll&&f!=="all"){ const sec=document.getElementById("field-"+f); if(sec) sec.scrollIntoView({behavior:"smooth",block:"start"}); }
+  const host=document.getElementById("project-fields");
+  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function swap(){
+    document.querySelectorAll(".field-section").forEach(s=>s.classList.toggle("hidden",!(f==="all"||s.dataset.field===f)));
+    /* load newly visible card images immediately so they don't flash blank */
+    document.querySelectorAll(".field-section:not(.hidden) .card img").forEach(img=>{
+      img.loading="eager";
+      if(!img.complete){ const s=img.getAttribute("src"); img.removeAttribute("src"); img.setAttribute("src",s); }
+    });
+    if(scroll&&f!=="all"){ const sec=document.getElementById("field-"+f); if(sec) sec.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"}); }
+  }
+  if(reduced||!host){ swap(); return; }
+  /* crossfade the list: fade out 150ms, swap, fade in 150ms */
+  host.style.opacity="0";
+  setTimeout(()=>{ swap(); host.style.opacity="1"; },150);
 }
 function initCategoryFilter(){
   document.addEventListener("click",e=>{
@@ -103,18 +111,70 @@ function initCategoryFilter(){
   });
 }
 
-/* role line is static now (professorial: no rotating roles) */
+/* role line: typewriter cycling 4 real roles, loops — type, pause, delete, next */
 function typeRole(){
   const el=document.getElementById("role-text"); if(!el) return;
-  el.textContent="ML Engineer · Data Scientist";
+  const roles=["AI Engineer","ML Engineer","Data Scientist","NLP Chatbot Developer"];
+  const STATIC="ML Engineer · Data Scientist";
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){ el.textContent=STATIC; return; }
+  el.textContent="";
+  const typed=document.createElement("span"); el.appendChild(typed);
+  const caret=document.createElement("span"); caret.className="caret"; caret.setAttribute("aria-hidden","true"); el.appendChild(caret);
+  let ri=0, ci=0, deleting=false;
+  function tick(){
+    const role=roles[ri];
+    if(!deleting){
+      ci++; typed.textContent=role.slice(0,ci);
+      if(ci===role.length){ deleting=true; setTimeout(tick,1600); return; }
+      setTimeout(tick,45);
+    } else {
+      ci--; typed.textContent=role.slice(0,ci);
+      if(ci===0){ deleting=false; ri=(ri+1)%roles.length; setTimeout(tick,350); return; }
+      setTimeout(tick,25);
+    }
+  }
+  setTimeout(tick,350);
 }
 
-/* counters are static now (professorial: no count-up animation) */
-function animateCounters(){
-  document.querySelectorAll("[data-count]").forEach(el=>{
-    const target=parseFloat(el.dataset.count), dec=el.dataset.dec?1:0, suffix=el.dataset.suffix||"";
-    el.textContent=target.toFixed(dec)+suffix;
+/* mobile nav: hamburger toggle — panel opens on tap, closes on link tap / Escape */
+function initNav(){
+  const btn=document.querySelector(".nav-toggle");
+  const nav=document.getElementById("mainNav");
+  if(!btn||!nav) return;
+  function closeNav(){ nav.classList.remove("open"); btn.setAttribute("aria-expanded","false"); btn.setAttribute("aria-label","Open menu"); }
+  btn.addEventListener("click",()=>{
+    const open=nav.classList.toggle("open");
+    btn.setAttribute("aria-expanded",open?"true":"false");
+    btn.setAttribute("aria-label",open?"Close menu":"Open menu");
   });
+  nav.addEventListener("click",e=>{ if(e.target.closest("a")) closeNav(); });
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeNav(); });
+}
+
+/* counters count up from 0 to their final values over ~1s, once, when scrolled into view */
+function animateCounters(){
+  const els=document.querySelectorAll("[data-count]"); if(!els.length) return;
+  function setFinal(el){
+    const target=parseFloat(el.dataset.count), dec=el.dataset.dec?1:0;
+    el.textContent=target.toFixed(dec);
+  }
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){ els.forEach(setFinal); return; }
+  if(!("IntersectionObserver" in window)){ els.forEach(setFinal); return; }
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting) return;
+    const el=e.target; io.unobserve(el);
+    const target=parseFloat(el.dataset.count), dec=el.dataset.dec?1:0;
+    let start=null; const dur=1000;
+    function step(ts){
+      if(!start) start=ts;
+      const p=Math.min(1,(ts-start)/dur);
+      const ease=1-Math.pow(1-p,3);
+      el.textContent=(target*ease).toFixed(dec);
+      if(p<1) requestAnimationFrame(step); else el.textContent=target.toFixed(dec);
+    }
+    requestAnimationFrame(step);
+  }),{threshold:.4});
+  els.forEach(el=>io.observe(el));
 }
 
 /* scroll reveal + language bars */
@@ -123,6 +183,8 @@ function initReveal(){
     if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
   }),{threshold:.12});
   document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+  /* safety: content must never stay hidden if the observer misses a beat */
+  setTimeout(()=>document.querySelectorAll(".reveal").forEach(el=>el.classList.add("in")),2600);
   const bars=document.querySelectorAll(".bar i");
   const bo=new IntersectionObserver(es=>es.forEach(e=>{
     if(e.isIntersecting){ e.target.style.width=e.target.dataset.w+"%"; bo.unobserve(e.target); }
@@ -134,5 +196,5 @@ function initReveal(){
 function initIntro(){ return; }
 
 document.addEventListener("DOMContentLoaded",()=>{
-  renderProjects(); initCategoryFilter(); typeRole(); animateCounters(); initReveal(); initIntro();
+  renderProjects(); initCategoryFilter(); initNav(); typeRole(); animateCounters(); initReveal(); initIntro();
 });

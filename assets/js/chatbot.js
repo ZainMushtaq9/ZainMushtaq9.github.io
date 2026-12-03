@@ -30,7 +30,12 @@ function initChat(){
   }
   function ask(){
     const q=input.value.trim(); if(!q) return;
-    say(q,"me"); input.value=""; say(chatbotAnswer(q),"bot");
+    say(q,"me"); input.value="";
+    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){ say(chatbotAnswer(q),"bot"); return; }
+    const t=document.createElement("p"); t.className="bot typing"; t.setAttribute("aria-label","Typing");
+    t.innerHTML="<span></span><span></span><span></span>";
+    log.appendChild(t); log.scrollTop=log.scrollHeight;
+    setTimeout(()=>{ if(t.parentNode) t.parentNode.removeChild(t); say(chatbotAnswer(q),"bot"); },600);
   }
   send.addEventListener("click",ask);
   input.addEventListener("keydown",e=>{ if(e.key==="Enter") ask(); });
