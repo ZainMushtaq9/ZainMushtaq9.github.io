@@ -102,6 +102,15 @@
   }
   nav.links a:hover::after,nav.links a:focus-visible::after{transform:scaleX(1)}
   nav.links a:hover{color:var(--accent);text-decoration:none}
+  /* hamburger — hidden on desktop, shown at ≤700px (see media query below) */
+  .nav-toggle{
+    display:none;margin-left:auto;min-width:44px;min-height:44px;
+    padding:10px 11px;background:none;border:1px solid var(--line);border-radius:4px;
+    cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px;
+  }
+  .nav-toggle span{display:block;width:22px;height:2px;background:var(--ink)}
+  .nav-toggle:hover{border-color:var(--accent)}
+  @keyframes navSlide{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
 
   /* ============ LAYOUT ============ */
   .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
@@ -115,11 +124,49 @@
   .sec-lede{max-width:720px;color:var(--ink-soft);margin:0 0 34px 52px}
   @media (max-width:640px){.sec-lede{margin-left:0}}
 
-  /* reveal on scroll (kept subtle; safety timeout in JS guarantees visibility) */
-  .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  /* reveal on scroll — fade + 12px rise, 600ms ease-out, once per element;
+     safety timeout in JS guarantees visibility */
+  .rv{opacity:0;transform:translateY(12px);transition:opacity .6s ease-out,transform .6s ease-out}
   .rv.in{opacity:1;transform:none}
+  /* hero entrance — fade-and-rise on load, staggered; no zoom, no overlay */
+  @keyframes heroRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+  .hero .ha{animation:heroRise .45s ease-out both}
+  .hero-photo.ha{animation-delay:0ms}
+  .hero-text .avail.ha{animation-delay:80ms}
+  .hero-text h1.ha{animation-delay:160ms}
+  .hero-text .roles.ha{animation-delay:240ms}
+  .hero-text .affil.ha{animation-delay:320ms}
+  .hero-text .bio.ha{animation-delay:400ms}
+  .hero-text .hero-cta.ha{animation-delay:480ms}
+  .hero-text .hero-links.ha{animation-delay:560ms}
+  /* role typewriter caret — blinking indigo, fades out when typing completes */
+  @keyframes caretBlink{0%,100%{opacity:1}50%{opacity:0}}
+  .hero .roles{min-height:1.7em}
+  .hero .roles .caret{display:inline-block;width:2px;height:1.05em;background:var(--accent);vertical-align:-.15em;margin-left:2px;animation:caretBlink .9s step-end infinite}
+  .hero .roles .caret.done{animation:none;opacity:0;transition:opacity .4s ease}
+  /* chatbot typing dots — 3 indigo dots, shown ~600ms before each answer */
+  @keyframes typingDot{0%,100%{opacity:.35;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+  .msg.typing{display:inline-flex;gap:5px;align-items:center}
+  .msg.typing i{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:typingDot 1s ease-in-out infinite}
+  .msg.typing i:nth-child(2){animation-delay:.15s}
+  .msg.typing i:nth-child(3){animation-delay:.3s}
+  /* footer wave — thin indigo line, draws itself once on scroll into view */
+  .foot-wave{max-width:1180px;margin:0 auto;padding:0 22px}
+  .foot-wave svg{display:block;width:100%;height:64px}
+  .foot-wave .wave-line{fill:none;stroke:var(--accent);stroke-width:1.5;opacity:.35;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1.2s ease-out}
+  .foot-wave.in .wave-line{stroke-dashoffset:0}
+  .foot-wave .wave-line:nth-child(2){opacity:.22;transition-delay:.12s}
+  .foot-wave .wave-line:nth-child(3){opacity:.15;transition-delay:.24s}
   @media (prefers-reduced-motion: reduce){
     .rv{opacity:1;transform:none;transition:none}
+    .hero .ha{animation:none}
+    .hero .roles .caret{display:none}
+    .msg.typing i{animation:none;opacity:1;transform:none}
+    .foot-wave .wave-line{stroke-dashoffset:0;transition:none}
+    .card,.card .art img{transition:none}
+    .card:hover{transform:none}
+    .card:hover .art img{transform:none}
+    nav.links.open{animation:none}
   }
 
   /* ============ HERO — academic masthead ============ */
@@ -208,12 +255,15 @@
   .field-head h3{font-family:var(--serif);font-size:1.45rem;font-weight:700}
   .field-head .count{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-deep)}
   .grid{display:grid;grid-template-columns:1fr;gap:0}
+  /* filter changes crossfade the list (opacity, 300ms total) */
+  #projectFields{transition:opacity .15s ease}
   .card{
     background:var(--card);border-bottom:1px solid var(--line);
     display:flex;flex-direction:row;align-items:stretch;
+    transition:transform .3s ease,border-color .3s ease;
   }
   .card:first-child{border-top:1px solid var(--line)}
-  .card:hover{border-bottom-color:var(--accent)}
+  .card:hover{transform:translateY(-3px);border-bottom-color:var(--accent)}
   a.card:hover{text-decoration:none}
   .card:hover h4{color:var(--accent-deep)}
   .card-link{display:flex;flex-direction:row;flex:1;color:inherit;min-width:0}
@@ -221,7 +271,9 @@
   .card .art{width:168px;flex:0 0 168px;position:relative;overflow:hidden;background:var(--accent)}
   .card .art img{
     position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    transition:transform .3s ease;
   }
+  .card:hover .art img{transform:scale(1.03)}
   .art-health{background:#4f46e5}
   .art-data{background:#1e3a5f}
   .art-agri{background:#14532d}
@@ -484,10 +536,17 @@
   @media (max-width:700px){
     .wrap{padding:0 20px}
     section{padding:52px 0 8px}
-    /* nav: brand row + all 7 links wrap to two rows — nothing hidden off-screen */
+    /* nav: hamburger on phones — 3-line button opens a slide-down panel;
+       links stay visible inline on desktop */
     .nav-inner{gap:8px;padding:10px 16px}
-    nav.links{flex-wrap:wrap;overflow-x:visible;max-width:100%}
-    nav.links a{flex:0 1 auto;padding:9px 10px;font-size:.9rem}
+    .nav-toggle{display:inline-flex}
+    nav.links{
+      display:none;flex-basis:100%;flex-direction:column;align-items:stretch;
+      gap:0;margin-left:0;padding:6px 0 10px;
+    }
+    nav.links.open{display:flex;animation:navSlide .25s ease-out}
+    nav.links a{padding:11px 4px;min-height:44px;border-top:1px solid var(--line)}
+    nav.links a::after{display:none}
     /* counters stay 2x2 on phones */
     .counter{padding:6px 12px 6px 0}
     /* project list: stacked cards on phones */
@@ -543,7 +602,8 @@
 <style>
   /* ---- subpage additions (project + blog pages) ---- */
   .brand img{opacity:1;transform:none}
-  /* subpages run no reveal JS: nothing copied from the home page may stay hidden */
+  /* blog pages run no reveal JS: nothing copied from the home page may stay hidden.
+     Project pages re-enable .rv in V2_CSS and run PAGE_SCRIPT. */
   .rv{opacity:1;transform:none;transition:none}
   .page{padding:40px 0 8px}
   .crumb{margin:0 0 18px;font-weight:700;font-size:.95rem}
@@ -571,7 +631,8 @@
       <img id="navLogo" src="../assets/img/profile.jpg" alt="Portrait of Muhammad Zain Mushtaq" />
       <span><span class="bname">Zain Mushtaq</span><br /><span class="brole">ML Engineer · Data Scientist</span></span>
     </a>
-    <nav class="links" aria-label="Main">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <nav class="links" id="mainNav" aria-label="Main">
       <a href="../#projects">Projects</a>
       <a href="../#research">Research</a>
       <a href="./" aria-current="page">Blog</a>
@@ -597,6 +658,14 @@
     </article>
   </div>
 </main>
+
+<div class="foot-wave" aria-hidden="true">
+  <svg viewBox="0 0 1200 64" preserveAspectRatio="none" focusable="false">
+    <path class="wave-line" d="M0,32 C150,14 300,50 450,32 S750,14 900,32 S1100,50 1200,32" pathLength="100" />
+    <path class="wave-line" d="M0,44 C180,28 320,58 480,44 S780,28 940,44 S1120,58 1200,44" pathLength="100" />
+    <path class="wave-line" d="M0,20 C120,8 280,36 460,20 S760,8 920,20 S1100,36 1200,20" pathLength="100" />
+  </svg>
+</div>
 <footer class="contact" id="contact">
   <div class="contact-in">
     <div class="sec-head rv"><span class="sec-num">06</span><h2>Let's build something measurable.</h2></div>
@@ -616,5 +685,82 @@
     </div>
   </div>
 </footer>
+
+<script>
+/* mobile nav: hamburger toggle — panel opens on tap, closes on link tap / Escape */
+(function(){
+  var btn = document.querySelector(".nav-toggle");
+  var nav = document.getElementById("mainNav");
+  if (!btn || !nav) return;
+  function closeNav(){ nav.classList.remove("open"); btn.setAttribute("aria-expanded","false"); btn.setAttribute("aria-label","Open menu"); }
+  btn.addEventListener("click", function(){
+    var open = nav.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  });
+  nav.addEventListener("click", function(e){ if (e.target.closest("a")) closeNav(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeNav(); });
+})();
+</script>
+
+<script>
+/* project-page motion: section reveal, chart bars, footer wave, table swipe hint */
+(function(){
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* sections fade in on scroll (same .rv pattern as the home page) */
+  var els = document.querySelectorAll(".rv");
+  if (reduced || !("IntersectionObserver" in window)) {
+    els.forEach(function(e){ e.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: .05, rootMargin: "0px 0px 350px 0px" });
+    els.forEach(function(e){ io.observe(e); });
+    setTimeout(function(){ els.forEach(function(e){ e.classList.add("in"); }); }, 2600);
+  }
+  /* chart bars grow from 0 to their real width when scrolled into view */
+  var bars = document.querySelectorAll(".chart-svg .chart-bar");
+  if (!reduced && bars.length && ("IntersectionObserver" in window)) {
+    bars.forEach(function(b){ b.dataset.w = b.getAttribute("width"); b.setAttribute("width", "0"); });
+    var bo = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { var b = en.target; b.setAttribute("width", b.dataset.w); bo.unobserve(b); }
+      });
+    }, { threshold: .3 });
+    bars.forEach(function(b){ bo.observe(b); });
+  }
+  /* footer wave draws itself once on scroll into view */
+  var wave = document.querySelector(".foot-wave");
+  if (wave) {
+    if (reduced || !("IntersectionObserver" in window)) { wave.classList.add("in"); }
+    else {
+      var wo = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if (en.isIntersecting) { wave.classList.add("in"); wo.disconnect(); }
+        });
+      }, { threshold: .3 });
+      wo.observe(wave);
+    }
+  }
+  /* table swipe hint: show only when the table actually overflows; fade out
+     after the user first scrolls the table */
+  document.querySelectorAll(".table-scroll").forEach(function(w){
+    if (w.scrollWidth > w.clientWidth + 1) {
+      w.classList.add("scrollable");
+      var hint = w.nextElementSibling;
+      w.addEventListener("scroll", function(){
+        if (w.classList.contains("scrolled")) return;
+        w.classList.add("scrolled");
+        if (hint && hint.classList.contains("scroll-hint")) {
+          setTimeout(function(){ hint.style.display = "none"; }, 450);
+        }
+      }, { once: true });
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
