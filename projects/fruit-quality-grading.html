@@ -635,20 +635,30 @@
 .data-table{width:100%;border-collapse:collapse;font-size:.92rem;margin:12px 0 4px}
 /* table caption sits ABOVE the scroll wrapper: full width, wraps normally */
 .table-cap{text-align:left;font-weight:700;font-size:.92rem;color:var(--ink);margin:12px 0 0;line-height:1.5}
+/* header / cell abbreviations: full form on desktop, short form on phones */
+.th-abbr{display:none}
+.cell-abbr{display:none}
 /* swipe hint under scrollable tables — shown only on small screens, only
    when the table actually overflows (JS adds .scrollable); fades out after
    the user first scrolls the table */
 .scroll-hint{display:none}
-@media (max-width:640px){
-  .data-table{font-size:.82rem}
-  .data-table thead th,.data-table tbody td{padding:7px 8px 7px 0}
-  .data-table thead th{letter-spacing:.03em}
-  .table-scroll.scrollable + .scroll-hint{display:block;text-align:right;font-size:.82rem;color:var(--muted);margin:2px 0 10px;opacity:1;transition:opacity .4s ease}
-  .table-scroll.scrolled + .scroll-hint{opacity:0;pointer-events:none}
-}
 .data-table thead th{border:none;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);padding:9px 12px 9px 0;text-align:left;vertical-align:bottom;line-height:1.5;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;background:none;color:var(--ink)}
 .data-table tbody td{border:none;border-bottom:1px solid var(--line);padding:9px 12px 9px 0;text-align:left;vertical-align:top;line-height:1.5}
 .data-table tbody tr:last-child td{border-bottom:2px solid var(--ink)}
+/* NOTE: this mobile block MUST stay after the base thead th / tbody td
+   rules above — same selectors, so source order decides, and the mobile
+   font-size / padding / letter-spacing only win if they come later. */
+@media (max-width:640px){
+  .data-table{font-size:.78rem}
+  .data-table thead th,.data-table tbody td{padding:6px 6px 6px 0}
+  .data-table thead th{font-size:.74rem;letter-spacing:.02em}
+  .th-full{display:none}
+  .th-abbr{display:inline}
+  .cell-full{display:none}
+  .cell-abbr{display:inline}
+  .table-scroll.scrollable + .scroll-hint{display:block;text-align:right;font-size:.82rem;color:var(--muted);margin:2px 0 10px;opacity:1;transition:opacity .4s ease}
+  .table-scroll.scrolled + .scroll-hint{opacity:0;pointer-events:none}
+}
 .chart{margin:16px 0 6px}
 .chart-svg{width:100%;height:auto;display:block}
 .chart-svg .chart-title{font-size:15px;font-weight:800;fill:var(--ink)}
