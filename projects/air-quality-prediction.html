@@ -101,6 +101,15 @@
   }
   nav.links a:hover::after,nav.links a:focus-visible::after{transform:scaleX(1)}
   nav.links a:hover{color:var(--accent);text-decoration:none}
+  /* hamburger — hidden on desktop, shown at ≤700px (see media query below) */
+  .nav-toggle{
+    display:none;margin-left:auto;min-width:44px;min-height:44px;
+    padding:10px 11px;background:none;border:1px solid var(--line);border-radius:4px;
+    cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px;
+  }
+  .nav-toggle span{display:block;width:22px;height:2px;background:var(--ink)}
+  .nav-toggle:hover{border-color:var(--accent)}
+  @keyframes navSlide{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
 
   /* ============ LAYOUT ============ */
   .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
@@ -114,11 +123,49 @@
   .sec-lede{max-width:720px;color:var(--ink-soft);margin:0 0 34px 52px}
   @media (max-width:640px){.sec-lede{margin-left:0}}
 
-  /* reveal on scroll (kept subtle; safety timeout in JS guarantees visibility) */
-  .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  /* reveal on scroll — fade + 12px rise, 600ms ease-out, once per element;
+     safety timeout in JS guarantees visibility */
+  .rv{opacity:0;transform:translateY(12px);transition:opacity .6s ease-out,transform .6s ease-out}
   .rv.in{opacity:1;transform:none}
+  /* hero entrance — fade-and-rise on load, staggered; no zoom, no overlay */
+  @keyframes heroRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+  .hero .ha{animation:heroRise .45s ease-out both}
+  .hero-photo.ha{animation-delay:0ms}
+  .hero-text .avail.ha{animation-delay:80ms}
+  .hero-text h1.ha{animation-delay:160ms}
+  .hero-text .roles.ha{animation-delay:240ms}
+  .hero-text .affil.ha{animation-delay:320ms}
+  .hero-text .bio.ha{animation-delay:400ms}
+  .hero-text .hero-cta.ha{animation-delay:480ms}
+  .hero-text .hero-links.ha{animation-delay:560ms}
+  /* role typewriter caret — blinking indigo, fades out when typing completes */
+  @keyframes caretBlink{0%,100%{opacity:1}50%{opacity:0}}
+  .hero .roles{min-height:1.7em}
+  .hero .roles .caret{display:inline-block;width:2px;height:1.05em;background:var(--accent);vertical-align:-.15em;margin-left:2px;animation:caretBlink .9s step-end infinite}
+  .hero .roles .caret.done{animation:none;opacity:0;transition:opacity .4s ease}
+  /* chatbot typing dots — 3 indigo dots, shown ~600ms before each answer */
+  @keyframes typingDot{0%,100%{opacity:.35;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+  .msg.typing{display:inline-flex;gap:5px;align-items:center}
+  .msg.typing i{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:typingDot 1s ease-in-out infinite}
+  .msg.typing i:nth-child(2){animation-delay:.15s}
+  .msg.typing i:nth-child(3){animation-delay:.3s}
+  /* footer wave — thin indigo line, draws itself once on scroll into view */
+  .foot-wave{max-width:1180px;margin:0 auto;padding:0 22px}
+  .foot-wave svg{display:block;width:100%;height:64px}
+  .foot-wave .wave-line{fill:none;stroke:var(--accent);stroke-width:1.5;opacity:.35;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1.2s ease-out}
+  .foot-wave.in .wave-line{stroke-dashoffset:0}
+  .foot-wave .wave-line:nth-child(2){opacity:.22;transition-delay:.12s}
+  .foot-wave .wave-line:nth-child(3){opacity:.15;transition-delay:.24s}
   @media (prefers-reduced-motion: reduce){
     .rv{opacity:1;transform:none;transition:none}
+    .hero .ha{animation:none}
+    .hero .roles .caret{display:none}
+    .msg.typing i{animation:none;opacity:1;transform:none}
+    .foot-wave .wave-line{stroke-dashoffset:0;transition:none}
+    .card,.card .art img{transition:none}
+    .card:hover{transform:none}
+    .card:hover .art img{transform:none}
+    nav.links.open{animation:none}
   }
 
   /* ============ HERO — academic masthead ============ */
@@ -207,12 +254,15 @@
   .field-head h3{font-family:var(--serif);font-size:1.45rem;font-weight:700}
   .field-head .count{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-deep)}
   .grid{display:grid;grid-template-columns:1fr;gap:0}
+  /* filter changes crossfade the list (opacity, 300ms total) */
+  #projectFields{transition:opacity .15s ease}
   .card{
     background:var(--card);border-bottom:1px solid var(--line);
     display:flex;flex-direction:row;align-items:stretch;
+    transition:transform .3s ease,border-color .3s ease;
   }
   .card:first-child{border-top:1px solid var(--line)}
-  .card:hover{border-bottom-color:var(--accent)}
+  .card:hover{transform:translateY(-3px);border-bottom-color:var(--accent)}
   a.card:hover{text-decoration:none}
   .card:hover h4{color:var(--accent-deep)}
   .card-link{display:flex;flex-direction:row;flex:1;color:inherit;min-width:0}
@@ -220,7 +270,9 @@
   .card .art{width:168px;flex:0 0 168px;position:relative;overflow:hidden;background:var(--accent)}
   .card .art img{
     position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    transition:transform .3s ease;
   }
+  .card:hover .art img{transform:scale(1.03)}
   .art-health{background:#4f46e5}
   .art-data{background:#1e3a5f}
   .art-agri{background:#14532d}
@@ -483,10 +535,17 @@
   @media (max-width:700px){
     .wrap{padding:0 20px}
     section{padding:52px 0 8px}
-    /* nav: brand row + all 7 links wrap to two rows — nothing hidden off-screen */
+    /* nav: hamburger on phones — 3-line button opens a slide-down panel;
+       links stay visible inline on desktop */
     .nav-inner{gap:8px;padding:10px 16px}
-    nav.links{flex-wrap:wrap;overflow-x:visible;max-width:100%}
-    nav.links a{flex:0 1 auto;padding:9px 10px;font-size:.9rem}
+    .nav-toggle{display:inline-flex}
+    nav.links{
+      display:none;flex-basis:100%;flex-direction:column;align-items:stretch;
+      gap:0;margin-left:0;padding:6px 0 10px;
+    }
+    nav.links.open{display:flex;animation:navSlide .25s ease-out}
+    nav.links a{padding:11px 4px;min-height:44px;border-top:1px solid var(--line)}
+    nav.links a::after{display:none}
     /* counters stay 2x2 on phones */
     .counter{padding:6px 12px 6px 0}
     /* project list: stacked cards on phones */
@@ -542,7 +601,8 @@
 <style>
   /* ---- subpage additions (project + blog pages) ---- */
   .brand img{opacity:1;transform:none}
-  /* subpages run no reveal JS: nothing copied from the home page may stay hidden */
+  /* blog pages run no reveal JS: nothing copied from the home page may stay hidden.
+     Project pages re-enable .rv in V2_CSS and run PAGE_SCRIPT. */
   .rv{opacity:1;transform:none;transition:none}
   .page{padding:40px 0 8px}
   .crumb{margin:0 0 18px;font-weight:700;font-size:.95rem}
@@ -573,7 +633,19 @@
 .report h3{font-family:var(--serif);font-size:1.18rem;margin:20px 0 6px}
 .table-scroll{overflow-x:auto;margin:8px 0 6px}
 .data-table{width:100%;border-collapse:collapse;font-size:.92rem;margin:12px 0 4px}
-.data-table caption{text-align:left;font-weight:700;font-size:.92rem;color:var(--ink);padding:0 0 8px;line-height:1.5}
+/* table caption sits ABOVE the scroll wrapper: full width, wraps normally */
+.table-cap{text-align:left;font-weight:700;font-size:.92rem;color:var(--ink);margin:12px 0 0;line-height:1.5}
+/* swipe hint under scrollable tables — shown only on small screens, only
+   when the table actually overflows (JS adds .scrollable); fades out after
+   the user first scrolls the table */
+.scroll-hint{display:none}
+@media (max-width:640px){
+  .data-table{font-size:.82rem}
+  .data-table thead th,.data-table tbody td{padding:7px 8px 7px 0}
+  .data-table thead th{letter-spacing:.03em}
+  .table-scroll.scrollable + .scroll-hint{display:block;text-align:right;font-size:.82rem;color:var(--muted);margin:2px 0 10px;opacity:1;transition:opacity .4s ease}
+  .table-scroll.scrolled + .scroll-hint{opacity:0;pointer-events:none}
+}
 .data-table thead th{border:none;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);padding:9px 12px 9px 0;text-align:left;vertical-align:bottom;line-height:1.5;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;background:none;color:var(--ink)}
 .data-table tbody td{border:none;border-bottom:1px solid var(--line);padding:9px 12px 9px 0;text-align:left;vertical-align:top;line-height:1.5}
 .data-table tbody tr:last-child td{border-bottom:2px solid var(--ink)}
@@ -588,6 +660,17 @@
 .note{background:var(--accent-soft);border:1px solid rgba(79,70,229,.35);border-radius:4px;padding:14px 16px;margin:16px 0;font-size:.96rem;line-height:1.65}
 .note strong{color:var(--accent-deep)}
 .references{font-size:.9rem;color:var(--muted);line-height:1.6}
+/* ---- project-page motion (restrained, professorial; honours reduced motion) ---- */
+/* sections fade in on scroll — same .rv pattern as the home page */
+.rv{opacity:0;transform:translateY(12px);transition:opacity .6s ease-out,transform .6s ease-out}
+.rv.in{opacity:1;transform:none}
+/* chart bars grow from 0 to their real width when scrolled into view */
+.chart-svg .chart-bar{transition:width .7s ease-out}
+@media (prefers-reduced-motion: reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .chart-svg .chart-bar{transition:none}
+  .foot-wave .wave-line{stroke-dashoffset:0;transition:none}
+}
 </style>
 </head>
 <body>
@@ -597,7 +680,8 @@
       <img id="navLogo" src="../assets/img/profile.jpg" alt="Portrait of Muhammad Zain Mushtaq" />
       <span><span class="bname">Zain Mushtaq</span><br /><span class="brole">ML Engineer · Data Scientist</span></span>
     </a>
-    <nav class="links" aria-label="Main">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <nav class="links" id="mainNav" aria-label="Main">
       <a href="../#projects">Projects</a>
       <a href="../#research">Research</a>
       <a href="../blog/">Blog</a>
@@ -612,26 +696,34 @@
   <div class="wrap page">
     <p class="crumb"><a href="https://zainmushtaq9.github.io/#projects">&larr; Back to all projects</a></p>
     <article class="report">
-      <div class="detail-art page-hero"><img src="../assets/img/projects/air-quality-prediction.jpg" alt="Air Quality Prediction — Data Science &amp; Business ML machine learning project" /></div>
+      <div class="detail-art page-hero"><img src="../assets/img/projects/air-quality-prediction.jpg" alt="Air Quality Prediction — Data Science &amp; Business ML machine learning project" width="1200" height="800" decoding="async" fetchpriority="high" /></div>
       <span class="detail-field">Data Science &amp; Business ML</span>
       <h1>Air Quality Prediction</h1>
       <p class="byline">Muhammad Zain Mushtaq — Bahauddin Zakariya University, Multan</p>
             <ul class="tags"><li>Regression</li><li>Time Series</li></ul>
-      <div class="detail-sec abstract"><h2>1. Abstract</h2><p>Pollutant and weather EDA, regression modelling, and validation across held-out time periods for AQI forecasting. Built on Two datasets: Global Air Quality (2023), 6 cities (repo 42) and India Air Quality Index Dataset (repo 43) — different tasks, not one combined dataset. The target was repo 42: AQI (continuous). Repo 43: next day&#x27;s air_quality_status category (Good, Satisfactory, Moderate, Poor, Very Poor, Severe). Models trained: Random Forest; AdaBoost; XGBoost; Gradient Boosting; MLP Regressor; Linear Regression; Ridge; Lasso; Linear SVR; HistGradientBoostingClassifier (repo 43). Best verified result: Random Forest (repo 42) — test R2 0.9022, RMSE 7.7331, MAE 4.5710, explaining 90.22% of AQI variance on unseen hours.</p></div>
-      <div class="detail-sec"><h2>2. Exploratory Data Analysis (EDA)</h2><p>Pollutant and weather data were explored. The exploration looked at pollutant levels alongside weather conditions and how they varied over time. This step showed which variables were related to air quality.</p><ul class="facts"><li>Repo 42: PM10 correlates with AQI at +0.8330 and PM2.5 at +0.8174 overall.</li><li>Repo 42: Dubai mean AQI was 79.98, London 24.79; Dubai PM10 mean was about 10x Brasilia&#x27;s.</li><li>Repo 42: In Brasilia AQI tracks ozone (+0.8529) while particles correlate negatively.</li><li>Repo 43: Winter was worst (November mean AQI 161.2) and July cleanest (62.8).</li><li>Repo 43: Delhi averaged 206.4 and had 46.9% of days Poor or worse.</li><li>Repo 43: Today&#x27;s AQI value correlates +0.926 with today&#x27;s status code, so the task is next-day prediction.</li></ul><div class="table-scroll"><table class="data-table"><caption>Descriptive statistics for repo 42 (Global Air Quality 2023). Source: repo 42, Section 2, descriptive statistics table.</caption><thead><tr><th>Column</th><th>Mean</th><th>Std</th><th>Min</th><th>Median</th><th>Max</th></tr></thead><tbody><tr><td>CO</td><td>273.37</td><td>171.58</td><td>48.00</td><td>224.00</td><td>2145.00</td></tr><tr><td>NO2</td><td>28.93</td><td>25.47</td><td>0.00</td><td>22.10</td><td>251.90</td></tr><tr><td>SO2</td><td>12.05</td><td>14.68</td><td>0.00</td><td>5.80</td><td>200.80</td></tr><tr><td>O3</td><td>55.30</td><td>36.94</td><td>0.00</td><td>51.00</td><td>425.00</td></tr><tr><td>PM2.5</td><td>18.62</td><td>15.90</td><td>0.00</td><td>13.40</td><td>143.40</td></tr><tr><td>PM10</td><td>35.51</td><td>41.87</td><td>0.10</td><td>20.80</td><td>550.00</td></tr><tr><td>AQI</td><td>41.94</td><td>24.99</td><td>8.00</td><td>32.40</td><td>188.32</td></tr></tbody></table></div></div>
-      <div class="detail-sec"><h2>3. Methodology</h2><ol class="method"><li>Step 1: Repo 42 — load Global Air Quality 2023 (52,560 hourly rows, 9 columns, 8,760 per city); repo 43 — load India AQI (235,785 rows as shipped, 1 Apr 2022 to 30 Apr 2025, 291 cities).</li><li>Step 2: Repo 42 — no missing values or duplicates; drop Date and EDA helper columns. Repo 43 — drop two constant columns and 780 duplicated (area, date) rows, leaving 235,005 rows.</li><li>Step 3: Repo 42 — log1p on six pollutant columns, standard scaling, one-hot encoding of City. Repo 43 — build per-city lags (1, 3, 7 days), 7/14-day rolling means and 7-day rolling std, month sine/cosine and day of week.</li><li>Step 4: Repo 42 — random 80/20 split, seed 42 (train 42,048; test 10,512). Repo 43 — time-based split, test is the final 90 days (train 212,296; test 20,381).</li><li>Step 5: Repo 42 — train nine regressors (Linear, Ridge, Lasso, Random Forest, Linear SVR, Gradient Boosting, AdaBoost, XGBoost, MLP Regressor). Repo 43 — train HistGradientBoostingClassifier (max_iter 350, learning_rate 0.06, l2 1.0, class_weight balanced).</li><li>Step 6: Repo 42 — evaluate with test R2, MSE, RMSE and MAE plus 3-fold CV. Repo 43 — evaluate next-day category accuracy, macro F1 and balanced accuracy against a persistence baseline.</li></ol></div>
-      <div class="detail-sec"><h2>4. Model Training</h2><p>Regression models were trained for AQI forecasting. The models learned to predict the air quality index from pollutant and weather inputs. Training covered the relationships between conditions and the resulting AQI.</p><p><strong>Models trained:</strong> Random Forest; AdaBoost; XGBoost; Gradient Boosting; MLP Regressor; Linear Regression; Ridge; Lasso; Linear SVR; HistGradientBoostingClassifier (repo 43).</p><p><strong>Split:</strong> Repo 42: random 80/20, seed 42 (train 42,048; test 10,512). Repo 43: time-based, test = final 90 days (train 212,296; test 20,381)..</p><p>Repo 42 used no hyperparameter tuning beyond the stated settings; repo 43 used balanced class weights because Severe is only 0.24% of days.</p></div>
-      <div class="detail-sec"><h2>5. Validation &amp; Results</h2><p>The models were validated across held-out time periods. Holding out whole time periods, rather than random days, tests whether the model generalises to new conditions. This is the relevant test for a forecasting system used over time.</p><div class="table-scroll"><table class="data-table"><caption>Repo 42 regression results on the held-out test set (n = 10,512). Source: repo 42, Section 5, results table. Repo 43 is a different (classification) task and is reported in honest_note, not merged into this table.</caption><thead><tr><th>Model</th><th>Test R2</th><th>MSE</th><th>RMSE</th><th>MAE</th></tr></thead><tbody><tr><td>Random Forest</td><td>0.9022</td><td>59.8004</td><td>7.7331</td><td>4.5710</td></tr><tr><td>AdaBoost</td><td>0.8999</td><td>61.2106</td><td>7.8237</td><td>4.0044</td></tr><tr><td>XGBoost</td><td>0.8917</td><td>66.1826</td><td>8.1353</td><td>4.9834</td></tr><tr><td>Gradient Boosting</td><td>0.8890</td><td>67.8647</td><td>8.2380</td><td>5.0404</td></tr><tr><td>MLP Regressor (neural net)</td><td>0.8841</td><td>70.8573</td><td>8.4177</td><td>5.1776</td></tr><tr><td>Linear Regression</td><td>0.8413</td><td>97.0288</td><td>9.8503</td><td>7.0753</td></tr><tr><td>Ridge</td><td>0.8413</td><td>97.0288</td><td>9.8503</td><td>7.0753</td></tr><tr><td>Lasso</td><td>0.8411</td><td>97.1017</td><td>9.8540</td><td>7.0827</td></tr><tr><td>Linear SVR</td><td>0.8255</td><td>106.6426</td><td>10.3268</td><td>6.7752</td></tr></tbody></table></div><div class="chart"><svg class="chart-svg" viewBox="0 0 640 310" role="img" aria-label="Test R2 (%) — repo 42: Random Forest 90.22%, AdaBoost 89.99%, XGBoost 89.17%, Gradient Boosting 88.9%, MLP Regressor 88.41%, Linear Regression 84.13%" xmlns="http://www.w3.org/2000/svg"><text x="0" y="20" class="chart-title">Test R2 (%) — repo 42</text><text x="0" y="34" class="chart-label">Random Forest</text><rect x="0" y="40" width="514" height="14" rx="3" class="chart-bar"/><text x="522" y="52" class="chart-value">90.22%</text><text x="0" y="80" class="chart-label">AdaBoost</text><rect x="0" y="86" width="512" height="14" rx="3" class="chart-bar"/><text x="520" y="98" class="chart-value">89.99%</text><text x="0" y="126" class="chart-label">XGBoost</text><rect x="0" y="132" width="508" height="14" rx="3" class="chart-bar"/><text x="516" y="144" class="chart-value">89.17%</text><text x="0" y="172" class="chart-label">Gradient Boosting</text><rect x="0" y="178" width="506" height="14" rx="3" class="chart-bar"/><text x="514" y="190" class="chart-value">88.9%</text><text x="0" y="218" class="chart-label">MLP Regressor</text><rect x="0" y="224" width="503" height="14" rx="3" class="chart-bar"/><text x="511" y="236" class="chart-value">88.41%</text><text x="0" y="264" class="chart-label">Linear Regression</text><rect x="0" y="270" width="479" height="14" rx="3" class="chart-bar"/><text x="487" y="282" class="chart-value">84.13%</text></svg></div><p class="fig-cap"><strong>Figure 1.</strong> Test R2 (%) — repo 42.</p><div class="note"><strong>Read this honestly:</strong> Repo 43 is a separate next-day classification task and must not be merged with repo 42&#x27;s R2: its HistGradientBoosting model scored test accuracy 0.7179 (14,631/20,381) and macro F1 0.5655, and did NOT beat the persistence baseline on plain accuracy (0.7238), though it beat persistence on macro F1 (0.5655 vs 0.4846) and balanced accuracy (0.6192 vs 0.486). Its Severe-class scores rest on only 2 test days and should not be quoted. Repo 42&#x27;s baseline states no headline figure, so 0.9022 has no baseline number to check against.</div></div>
-      <div class="detail-sec"><h2>6. Limitations</h2><ul class="facts"><li>Repo 42: the split is random, not time-based, so the test score measures interpolation within 2023, not forecasting into a future year.</li><li>Repo 42: the worst pollution hours are worst predicted (residuals reach +104.96) and only 20 hours exceed AQI 150.</li><li>Repo 43: Severe days are rare (554 of 235,005, 0.24%) and the test set is a single 90-day window, so a different season would give different numbers.</li></ul><p><strong>Caveats:</strong></p><ul class="facts"><li>Do not combine repo 42&#x27;s R2 (0.9022) with repo 43&#x27;s accuracy (0.7179) into one accuracy claim — they are different tasks and metrics.</li><li>Do not claim repo 43 beats persistence on accuracy; it does not (0.7179 vs 0.7238).</li><li>Do not quote repo 43 Severe-class precision/recall/F1; they rest on 2 test days.</li></ul></div>
+      <div class="detail-sec abstract rv"><h2>1. Abstract</h2><p>Pollutant and weather EDA, regression modelling, and validation across held-out time periods for AQI forecasting. Built on Two datasets: Global Air Quality (2023), 6 cities (repo 42) and India Air Quality Index Dataset (repo 43) — different tasks, not one combined dataset. The target was repo 42: AQI (continuous). Repo 43: next day&#x27;s air_quality_status category (Good, Satisfactory, Moderate, Poor, Very Poor, Severe). Models trained: Random Forest; AdaBoost; XGBoost; Gradient Boosting; MLP Regressor; Linear Regression; Ridge; Lasso; Linear SVR; HistGradientBoostingClassifier (repo 43). Best verified result: Random Forest (repo 42) — test R2 0.9022, RMSE 7.7331, MAE 4.5710, explaining 90.22% of AQI variance on unseen hours.</p></div>
+      <div class="detail-sec rv"><h2>2. Exploratory Data Analysis (EDA)</h2><p>Pollutant and weather data were explored. The exploration looked at pollutant levels alongside weather conditions and how they varied over time. This step showed which variables were related to air quality.</p><ul class="facts"><li>Repo 42: PM10 correlates with AQI at +0.8330 and PM2.5 at +0.8174 overall.</li><li>Repo 42: Dubai mean AQI was 79.98, London 24.79; Dubai PM10 mean was about 10x Brasilia&#x27;s.</li><li>Repo 42: In Brasilia AQI tracks ozone (+0.8529) while particles correlate negatively.</li><li>Repo 43: Winter was worst (November mean AQI 161.2) and July cleanest (62.8).</li><li>Repo 43: Delhi averaged 206.4 and had 46.9% of days Poor or worse.</li><li>Repo 43: Today&#x27;s AQI value correlates +0.926 with today&#x27;s status code, so the task is next-day prediction.</li></ul><p class="table-cap">Descriptive statistics for repo 42 (Global Air Quality 2023). Source: repo 42, Section 2, descriptive statistics table.</p><div class="table-scroll"><table class="data-table" aria-label="Descriptive statistics for repo 42 (Global Air Quality 2023). Source: repo 42, Section 2, descriptiv…"><thead><tr><th>Column</th><th>Mean</th><th>Std</th><th>Min</th><th>Median</th><th>Max</th></tr></thead><tbody><tr><td>CO</td><td>273.37</td><td>171.58</td><td>48.00</td><td>224.00</td><td>2145.00</td></tr><tr><td>NO2</td><td>28.93</td><td>25.47</td><td>0.00</td><td>22.10</td><td>251.90</td></tr><tr><td>SO2</td><td>12.05</td><td>14.68</td><td>0.00</td><td>5.80</td><td>200.80</td></tr><tr><td>O3</td><td>55.30</td><td>36.94</td><td>0.00</td><td>51.00</td><td>425.00</td></tr><tr><td>PM2.5</td><td>18.62</td><td>15.90</td><td>0.00</td><td>13.40</td><td>143.40</td></tr><tr><td>PM10</td><td>35.51</td><td>41.87</td><td>0.10</td><td>20.80</td><td>550.00</td></tr><tr><td>AQI</td><td>41.94</td><td>24.99</td><td>8.00</td><td>32.40</td><td>188.32</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p></div>
+      <div class="detail-sec rv"><h2>3. Methodology</h2><ol class="method"><li>Step 1: Repo 42 — load Global Air Quality 2023 (52,560 hourly rows, 9 columns, 8,760 per city); repo 43 — load India AQI (235,785 rows as shipped, 1 Apr 2022 to 30 Apr 2025, 291 cities).</li><li>Step 2: Repo 42 — no missing values or duplicates; drop Date and EDA helper columns. Repo 43 — drop two constant columns and 780 duplicated (area, date) rows, leaving 235,005 rows.</li><li>Step 3: Repo 42 — log1p on six pollutant columns, standard scaling, one-hot encoding of City. Repo 43 — build per-city lags (1, 3, 7 days), 7/14-day rolling means and 7-day rolling std, month sine/cosine and day of week.</li><li>Step 4: Repo 42 — random 80/20 split, seed 42 (train 42,048; test 10,512). Repo 43 — time-based split, test is the final 90 days (train 212,296; test 20,381).</li><li>Step 5: Repo 42 — train nine regressors (Linear, Ridge, Lasso, Random Forest, Linear SVR, Gradient Boosting, AdaBoost, XGBoost, MLP Regressor). Repo 43 — train HistGradientBoostingClassifier (max_iter 350, learning_rate 0.06, l2 1.0, class_weight balanced).</li><li>Step 6: Repo 42 — evaluate with test R2, MSE, RMSE and MAE plus 3-fold CV. Repo 43 — evaluate next-day category accuracy, macro F1 and balanced accuracy against a persistence baseline.</li></ol></div>
+      <div class="detail-sec rv"><h2>4. Model Training</h2><p>Regression models were trained for AQI forecasting. The models learned to predict the air quality index from pollutant and weather inputs. Training covered the relationships between conditions and the resulting AQI.</p><p><strong>Models trained:</strong> Random Forest; AdaBoost; XGBoost; Gradient Boosting; MLP Regressor; Linear Regression; Ridge; Lasso; Linear SVR; HistGradientBoostingClassifier (repo 43).</p><p><strong>Split:</strong> Repo 42: random 80/20, seed 42 (train 42,048; test 10,512). Repo 43: time-based, test = final 90 days (train 212,296; test 20,381)..</p><p>Repo 42 used no hyperparameter tuning beyond the stated settings; repo 43 used balanced class weights because Severe is only 0.24% of days.</p></div>
+      <div class="detail-sec rv"><h2>5. Validation &amp; Results</h2><p>The models were validated across held-out time periods. Holding out whole time periods, rather than random days, tests whether the model generalises to new conditions. This is the relevant test for a forecasting system used over time.</p><p class="table-cap">Repo 42 regression results on the held-out test set (n = 10,512). Source: repo 42, Section 5, results table. Repo 43 is a different (classification) task and is reported in honest_note, not merged into this table.</p><div class="table-scroll"><table class="data-table" aria-label="Repo 42 regression results on the held-out test set (n = 10,512). Source: repo 42, Section 5, result…"><thead><tr><th>Model</th><th>Test R2</th><th>MSE</th><th>RMSE</th><th>MAE</th></tr></thead><tbody><tr><td>Random Forest</td><td>0.9022</td><td>59.8004</td><td>7.7331</td><td>4.5710</td></tr><tr><td>AdaBoost</td><td>0.8999</td><td>61.2106</td><td>7.8237</td><td>4.0044</td></tr><tr><td>XGBoost</td><td>0.8917</td><td>66.1826</td><td>8.1353</td><td>4.9834</td></tr><tr><td>Gradient Boosting</td><td>0.8890</td><td>67.8647</td><td>8.2380</td><td>5.0404</td></tr><tr><td>MLP Regressor (neural net)</td><td>0.8841</td><td>70.8573</td><td>8.4177</td><td>5.1776</td></tr><tr><td>Linear Regression</td><td>0.8413</td><td>97.0288</td><td>9.8503</td><td>7.0753</td></tr><tr><td>Ridge</td><td>0.8413</td><td>97.0288</td><td>9.8503</td><td>7.0753</td></tr><tr><td>Lasso</td><td>0.8411</td><td>97.1017</td><td>9.8540</td><td>7.0827</td></tr><tr><td>Linear SVR</td><td>0.8255</td><td>106.6426</td><td>10.3268</td><td>6.7752</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><div class="chart"><svg class="chart-svg" viewBox="0 0 640 310" role="img" aria-label="Test R2 (%) — repo 42: Random Forest 90.22%, AdaBoost 89.99%, XGBoost 89.17%, Gradient Boosting 88.9%, MLP Regressor 88.41%, Linear Regression 84.13%" xmlns="http://www.w3.org/2000/svg"><text x="0" y="20" class="chart-title">Test R2 (%) — repo 42</text><text x="0" y="34" class="chart-label">Random Forest</text><rect x="0" y="40" width="514" height="14" rx="3" class="chart-bar"/><text x="522" y="52" class="chart-value">90.22%</text><text x="0" y="80" class="chart-label">AdaBoost</text><rect x="0" y="86" width="512" height="14" rx="3" class="chart-bar"/><text x="520" y="98" class="chart-value">89.99%</text><text x="0" y="126" class="chart-label">XGBoost</text><rect x="0" y="132" width="508" height="14" rx="3" class="chart-bar"/><text x="516" y="144" class="chart-value">89.17%</text><text x="0" y="172" class="chart-label">Gradient Boosting</text><rect x="0" y="178" width="506" height="14" rx="3" class="chart-bar"/><text x="514" y="190" class="chart-value">88.9%</text><text x="0" y="218" class="chart-label">MLP Regressor</text><rect x="0" y="224" width="503" height="14" rx="3" class="chart-bar"/><text x="511" y="236" class="chart-value">88.41%</text><text x="0" y="264" class="chart-label">Linear Regression</text><rect x="0" y="270" width="479" height="14" rx="3" class="chart-bar"/><text x="487" y="282" class="chart-value">84.13%</text></svg></div><p class="fig-cap"><strong>Figure 1.</strong> Test R2 (%) — repo 42.</p><div class="note"><strong>Read this honestly:</strong> Repo 43 is a separate next-day classification task and must not be merged with repo 42&#x27;s R2: its HistGradientBoosting model scored test accuracy 0.7179 (14,631/20,381) and macro F1 0.5655, and did NOT beat the persistence baseline on plain accuracy (0.7238), though it beat persistence on macro F1 (0.5655 vs 0.4846) and balanced accuracy (0.6192 vs 0.486). Its Severe-class scores rest on only 2 test days and should not be quoted. Repo 42&#x27;s baseline states no headline figure, so 0.9022 has no baseline number to check against.</div></div>
+      <div class="detail-sec rv"><h2>6. Limitations</h2><ul class="facts"><li>Repo 42: the split is random, not time-based, so the test score measures interpolation within 2023, not forecasting into a future year.</li><li>Repo 42: the worst pollution hours are worst predicted (residuals reach +104.96) and only 20 hours exceed AQI 150.</li><li>Repo 43: Severe days are rare (554 of 235,005, 0.24%) and the test set is a single 90-day window, so a different season would give different numbers.</li></ul><p><strong>Caveats:</strong></p><ul class="facts"><li>Do not combine repo 42&#x27;s R2 (0.9022) with repo 43&#x27;s accuracy (0.7179) into one accuracy claim — they are different tasks and metrics.</li><li>Do not claim repo 43 beats persistence on accuracy; it does not (0.7179 vs 0.7238).</li><li>Do not quote repo 43 Severe-class precision/recall/F1; they rest on 2 test days.</li></ul></div>
       <p class="tech"><strong>Tech stack:</strong> Regression · Time Series</p>
       <div class="page-actions">
         <a class="btn solid" href="https://github.com/ZainMushtaq9?tab=repositories" target="_blank" rel="noopener">View on GitHub &rarr;</a>
         <a class="btn ghost" href="https://zainmushtaq9.github.io/#projects">&larr; Back to all projects</a>
       </div>
-      <div class="detail-sec"><h2>7. References</h2><p class="references">Sources: results and numbers on this page come from the project report: github-200-notebooks/42-aqi-prediction-ml-dl/REPORT.md; github-200-notebooks/43-india-aqi-prediction/REPORT.md.</p></div>
+      <div class="detail-sec rv"><h2>7. References</h2><p class="references">Sources: results and numbers on this page come from the project report: github-200-notebooks/42-aqi-prediction-ml-dl/REPORT.md; github-200-notebooks/43-india-aqi-prediction/REPORT.md.</p></div>
     </article>
   </div>
 </main>
+
+<div class="foot-wave" aria-hidden="true">
+  <svg viewBox="0 0 1200 64" preserveAspectRatio="none" focusable="false">
+    <path class="wave-line" d="M0,32 C150,14 300,50 450,32 S750,14 900,32 S1100,50 1200,32" pathLength="100" />
+    <path class="wave-line" d="M0,44 C180,28 320,58 480,44 S780,28 940,44 S1120,58 1200,44" pathLength="100" />
+    <path class="wave-line" d="M0,20 C120,8 280,36 460,20 S760,8 920,20 S1100,36 1200,20" pathLength="100" />
+  </svg>
+</div>
 <footer class="contact" id="contact">
   <div class="contact-in">
     <div class="sec-head rv"><span class="sec-num">06</span><h2>Let's build something measurable.</h2></div>
@@ -651,5 +743,82 @@
     </div>
   </div>
 </footer>
+
+<script>
+/* mobile nav: hamburger toggle — panel opens on tap, closes on link tap / Escape */
+(function(){
+  var btn = document.querySelector(".nav-toggle");
+  var nav = document.getElementById("mainNav");
+  if (!btn || !nav) return;
+  function closeNav(){ nav.classList.remove("open"); btn.setAttribute("aria-expanded","false"); btn.setAttribute("aria-label","Open menu"); }
+  btn.addEventListener("click", function(){
+    var open = nav.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  });
+  nav.addEventListener("click", function(e){ if (e.target.closest("a")) closeNav(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeNav(); });
+})();
+</script>
+
+<script>
+/* project-page motion: section reveal, chart bars, footer wave, table swipe hint */
+(function(){
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* sections fade in on scroll (same .rv pattern as the home page) */
+  var els = document.querySelectorAll(".rv");
+  if (reduced || !("IntersectionObserver" in window)) {
+    els.forEach(function(e){ e.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: .05, rootMargin: "0px 0px 350px 0px" });
+    els.forEach(function(e){ io.observe(e); });
+    setTimeout(function(){ els.forEach(function(e){ e.classList.add("in"); }); }, 2600);
+  }
+  /* chart bars grow from 0 to their real width when scrolled into view */
+  var bars = document.querySelectorAll(".chart-svg .chart-bar");
+  if (!reduced && bars.length && ("IntersectionObserver" in window)) {
+    bars.forEach(function(b){ b.dataset.w = b.getAttribute("width"); b.setAttribute("width", "0"); });
+    var bo = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { var b = en.target; b.setAttribute("width", b.dataset.w); bo.unobserve(b); }
+      });
+    }, { threshold: .3 });
+    bars.forEach(function(b){ bo.observe(b); });
+  }
+  /* footer wave draws itself once on scroll into view */
+  var wave = document.querySelector(".foot-wave");
+  if (wave) {
+    if (reduced || !("IntersectionObserver" in window)) { wave.classList.add("in"); }
+    else {
+      var wo = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if (en.isIntersecting) { wave.classList.add("in"); wo.disconnect(); }
+        });
+      }, { threshold: .3 });
+      wo.observe(wave);
+    }
+  }
+  /* table swipe hint: show only when the table actually overflows; fade out
+     after the user first scrolls the table */
+  document.querySelectorAll(".table-scroll").forEach(function(w){
+    if (w.scrollWidth > w.clientWidth + 1) {
+      w.classList.add("scrollable");
+      var hint = w.nextElementSibling;
+      w.addEventListener("scroll", function(){
+        if (w.classList.contains("scrolled")) return;
+        w.classList.add("scrolled");
+        if (hint && hint.classList.contains("scroll-hint")) {
+          setTimeout(function(){ hint.style.display = "none"; }, 450);
+        }
+      }, { once: true });
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
