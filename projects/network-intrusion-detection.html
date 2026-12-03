@@ -101,6 +101,15 @@
   }
   nav.links a:hover::after,nav.links a:focus-visible::after{transform:scaleX(1)}
   nav.links a:hover{color:var(--accent);text-decoration:none}
+  /* hamburger — hidden on desktop, shown at ≤700px (see media query below) */
+  .nav-toggle{
+    display:none;margin-left:auto;min-width:44px;min-height:44px;
+    padding:10px 11px;background:none;border:1px solid var(--line);border-radius:4px;
+    cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px;
+  }
+  .nav-toggle span{display:block;width:22px;height:2px;background:var(--ink)}
+  .nav-toggle:hover{border-color:var(--accent)}
+  @keyframes navSlide{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
 
   /* ============ LAYOUT ============ */
   .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
@@ -114,11 +123,49 @@
   .sec-lede{max-width:720px;color:var(--ink-soft);margin:0 0 34px 52px}
   @media (max-width:640px){.sec-lede{margin-left:0}}
 
-  /* reveal on scroll (kept subtle; safety timeout in JS guarantees visibility) */
-  .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  /* reveal on scroll — fade + 12px rise, 600ms ease-out, once per element;
+     safety timeout in JS guarantees visibility */
+  .rv{opacity:0;transform:translateY(12px);transition:opacity .6s ease-out,transform .6s ease-out}
   .rv.in{opacity:1;transform:none}
+  /* hero entrance — fade-and-rise on load, staggered; no zoom, no overlay */
+  @keyframes heroRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+  .hero .ha{animation:heroRise .45s ease-out both}
+  .hero-photo.ha{animation-delay:0ms}
+  .hero-text .avail.ha{animation-delay:80ms}
+  .hero-text h1.ha{animation-delay:160ms}
+  .hero-text .roles.ha{animation-delay:240ms}
+  .hero-text .affil.ha{animation-delay:320ms}
+  .hero-text .bio.ha{animation-delay:400ms}
+  .hero-text .hero-cta.ha{animation-delay:480ms}
+  .hero-text .hero-links.ha{animation-delay:560ms}
+  /* role typewriter caret — blinking indigo, fades out when typing completes */
+  @keyframes caretBlink{0%,100%{opacity:1}50%{opacity:0}}
+  .hero .roles{min-height:1.7em}
+  .hero .roles .caret{display:inline-block;width:2px;height:1.05em;background:var(--accent);vertical-align:-.15em;margin-left:2px;animation:caretBlink .9s step-end infinite}
+  .hero .roles .caret.done{animation:none;opacity:0;transition:opacity .4s ease}
+  /* chatbot typing dots — 3 indigo dots, shown ~600ms before each answer */
+  @keyframes typingDot{0%,100%{opacity:.35;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+  .msg.typing{display:inline-flex;gap:5px;align-items:center}
+  .msg.typing i{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:typingDot 1s ease-in-out infinite}
+  .msg.typing i:nth-child(2){animation-delay:.15s}
+  .msg.typing i:nth-child(3){animation-delay:.3s}
+  /* footer wave — thin indigo line, draws itself once on scroll into view */
+  .foot-wave{max-width:1180px;margin:0 auto;padding:0 22px}
+  .foot-wave svg{display:block;width:100%;height:64px}
+  .foot-wave .wave-line{fill:none;stroke:var(--accent);stroke-width:1.5;opacity:.35;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1.2s ease-out}
+  .foot-wave.in .wave-line{stroke-dashoffset:0}
+  .foot-wave .wave-line:nth-child(2){opacity:.22;transition-delay:.12s}
+  .foot-wave .wave-line:nth-child(3){opacity:.15;transition-delay:.24s}
   @media (prefers-reduced-motion: reduce){
     .rv{opacity:1;transform:none;transition:none}
+    .hero .ha{animation:none}
+    .hero .roles .caret{display:none}
+    .msg.typing i{animation:none;opacity:1;transform:none}
+    .foot-wave .wave-line{stroke-dashoffset:0;transition:none}
+    .card,.card .art img{transition:none}
+    .card:hover{transform:none}
+    .card:hover .art img{transform:none}
+    nav.links.open{animation:none}
   }
 
   /* ============ HERO — academic masthead ============ */
@@ -207,12 +254,15 @@
   .field-head h3{font-family:var(--serif);font-size:1.45rem;font-weight:700}
   .field-head .count{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-deep)}
   .grid{display:grid;grid-template-columns:1fr;gap:0}
+  /* filter changes crossfade the list (opacity, 300ms total) */
+  #projectFields{transition:opacity .15s ease}
   .card{
     background:var(--card);border-bottom:1px solid var(--line);
     display:flex;flex-direction:row;align-items:stretch;
+    transition:transform .3s ease,border-color .3s ease;
   }
   .card:first-child{border-top:1px solid var(--line)}
-  .card:hover{border-bottom-color:var(--accent)}
+  .card:hover{transform:translateY(-3px);border-bottom-color:var(--accent)}
   a.card:hover{text-decoration:none}
   .card:hover h4{color:var(--accent-deep)}
   .card-link{display:flex;flex-direction:row;flex:1;color:inherit;min-width:0}
@@ -220,7 +270,9 @@
   .card .art{width:168px;flex:0 0 168px;position:relative;overflow:hidden;background:var(--accent)}
   .card .art img{
     position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    transition:transform .3s ease;
   }
+  .card:hover .art img{transform:scale(1.03)}
   .art-health{background:#4f46e5}
   .art-data{background:#1e3a5f}
   .art-agri{background:#14532d}
@@ -483,10 +535,17 @@
   @media (max-width:700px){
     .wrap{padding:0 20px}
     section{padding:52px 0 8px}
-    /* nav: brand row + all 7 links wrap to two rows — nothing hidden off-screen */
+    /* nav: hamburger on phones — 3-line button opens a slide-down panel;
+       links stay visible inline on desktop */
     .nav-inner{gap:8px;padding:10px 16px}
-    nav.links{flex-wrap:wrap;overflow-x:visible;max-width:100%}
-    nav.links a{flex:0 1 auto;padding:9px 10px;font-size:.9rem}
+    .nav-toggle{display:inline-flex}
+    nav.links{
+      display:none;flex-basis:100%;flex-direction:column;align-items:stretch;
+      gap:0;margin-left:0;padding:6px 0 10px;
+    }
+    nav.links.open{display:flex;animation:navSlide .25s ease-out}
+    nav.links a{padding:11px 4px;min-height:44px;border-top:1px solid var(--line)}
+    nav.links a::after{display:none}
     /* counters stay 2x2 on phones */
     .counter{padding:6px 12px 6px 0}
     /* project list: stacked cards on phones */
@@ -542,7 +601,8 @@
 <style>
   /* ---- subpage additions (project + blog pages) ---- */
   .brand img{opacity:1;transform:none}
-  /* subpages run no reveal JS: nothing copied from the home page may stay hidden */
+  /* blog pages run no reveal JS: nothing copied from the home page may stay hidden.
+     Project pages re-enable .rv in V2_CSS and run PAGE_SCRIPT. */
   .rv{opacity:1;transform:none;transition:none}
   .page{padding:40px 0 8px}
   .crumb{margin:0 0 18px;font-weight:700;font-size:.95rem}
@@ -573,7 +633,19 @@
 .report h3{font-family:var(--serif);font-size:1.18rem;margin:20px 0 6px}
 .table-scroll{overflow-x:auto;margin:8px 0 6px}
 .data-table{width:100%;border-collapse:collapse;font-size:.92rem;margin:12px 0 4px}
-.data-table caption{text-align:left;font-weight:700;font-size:.92rem;color:var(--ink);padding:0 0 8px;line-height:1.5}
+/* table caption sits ABOVE the scroll wrapper: full width, wraps normally */
+.table-cap{text-align:left;font-weight:700;font-size:.92rem;color:var(--ink);margin:12px 0 0;line-height:1.5}
+/* swipe hint under scrollable tables — shown only on small screens, only
+   when the table actually overflows (JS adds .scrollable); fades out after
+   the user first scrolls the table */
+.scroll-hint{display:none}
+@media (max-width:640px){
+  .data-table{font-size:.82rem}
+  .data-table thead th,.data-table tbody td{padding:7px 8px 7px 0}
+  .data-table thead th{letter-spacing:.03em}
+  .table-scroll.scrollable + .scroll-hint{display:block;text-align:right;font-size:.82rem;color:var(--muted);margin:2px 0 10px;opacity:1;transition:opacity .4s ease}
+  .table-scroll.scrolled + .scroll-hint{opacity:0;pointer-events:none}
+}
 .data-table thead th{border:none;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);padding:9px 12px 9px 0;text-align:left;vertical-align:bottom;line-height:1.5;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;background:none;color:var(--ink)}
 .data-table tbody td{border:none;border-bottom:1px solid var(--line);padding:9px 12px 9px 0;text-align:left;vertical-align:top;line-height:1.5}
 .data-table tbody tr:last-child td{border-bottom:2px solid var(--ink)}
@@ -588,6 +660,17 @@
 .note{background:var(--accent-soft);border:1px solid rgba(79,70,229,.35);border-radius:4px;padding:14px 16px;margin:16px 0;font-size:.96rem;line-height:1.65}
 .note strong{color:var(--accent-deep)}
 .references{font-size:.9rem;color:var(--muted);line-height:1.6}
+/* ---- project-page motion (restrained, professorial; honours reduced motion) ---- */
+/* sections fade in on scroll — same .rv pattern as the home page */
+.rv{opacity:0;transform:translateY(12px);transition:opacity .6s ease-out,transform .6s ease-out}
+.rv.in{opacity:1;transform:none}
+/* chart bars grow from 0 to their real width when scrolled into view */
+.chart-svg .chart-bar{transition:width .7s ease-out}
+@media (prefers-reduced-motion: reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .chart-svg .chart-bar{transition:none}
+  .foot-wave .wave-line{stroke-dashoffset:0;transition:none}
+}
 </style>
 </head>
 <body>
@@ -597,7 +680,8 @@
       <img id="navLogo" src="../assets/img/profile.jpg" alt="Portrait of Muhammad Zain Mushtaq" />
       <span><span class="bname">Zain Mushtaq</span><br /><span class="brole">ML Engineer · Data Scientist</span></span>
     </a>
-    <nav class="links" aria-label="Main">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <nav class="links" id="mainNav" aria-label="Main">
       <a href="../#projects">Projects</a>
       <a href="../#research">Research</a>
       <a href="../blog/">Blog</a>
@@ -612,26 +696,34 @@
   <div class="wrap page">
     <p class="crumb"><a href="https://zainmushtaq9.github.io/#projects">&larr; Back to all projects</a></p>
     <article class="report">
-      <div class="detail-art page-hero"><img src="../assets/img/projects/p34.jpg" alt="Network Intrusion Detection — Cybersecurity ML machine learning project" /></div>
+      <div class="detail-art page-hero"><img src="../assets/img/projects/p34.jpg" alt="Network Intrusion Detection — Cybersecurity ML machine learning project" width="1200" height="800" decoding="async" fetchpriority="high" /></div>
       <span class="detail-field">Cybersecurity ML</span>
       <h1>Network Intrusion Detection</h1>
       <p class="byline">Muhammad Zain Mushtaq — Bahauddin Zakariya University, Multan</p>
             <ul class="tags"><li>Security</li><li>IDS</li></ul>
-      <div class="detail-sec abstract"><h2>1. Abstract</h2><p>Traffic-feature EDA, anomaly and classifier models compared on held-out attack traffic. Built on Two datasets: KDD Cup 1999, 10% subset (repo 26) and NSL-KDD KDDTrain+/KDDTest+ (repo 25) — related benchmarks, not one combined dataset. The target was repo 26: label, 23 values (normal plus 22 attack types). Repo 25: is_intrusion, 0 = normal, 1 = attack, plus 5-way attack class (Normal/DoS/Probe/R2L/U2R). Models trained: Random Forest (n_estimators=1000); Decision Tree; k-NN (k=7). Best verified result: Random Forest (repo 26) — test accuracy 0.9667 on the random 70/30 split; on the NSL-KDD honest KDDTest+ (repo 25) the best model was Decision Tree at 0.8090, with Random Forest at 0.7775.</p></div>
-      <div class="detail-sec"><h2>2. Exploratory Data Analysis (EDA)</h2><p>Traffic features were explored. The exploration covered the features of network traffic and how they differed between normal and attack traffic. This step showed which features carried signal for intrusion detection.</p><ul class="facts"><li>Repo 26: 348,435 rows (70.53%) were exact duplicates; dedup left 145,585 rows.</li><li>Repo 26: After dedup smurf fell from 56.84% of raw rows to 0.44%.</li><li>Repo 26: Attacks averaged count 411.76 versus 8.16 for normal traffic.</li><li>Repo 25: 17 attack types in KDDTest+ never appear in training (3,750 rows).</li><li>Repo 25: R2L rose from 0.79% of training data to 12.22% of the test set.</li><li>Repo 25: The strongest signals are rates (same_srv_rate -0.752), not raw byte counts.</li></ul><div class="table-scroll"><table class="data-table"><caption>Attack categories in repo 26 (KDD Cup 1999, raw file). Source: repo 26, Section 2, attack-categories table.</caption><thead><tr><th>Attack category</th><th>Count</th><th>Share</th></tr></thead><tbody><tr><td>DoS</td><td>391458</td><td>79.24%</td></tr><tr><td>Normal</td><td>97277</td><td>19.69%</td></tr><tr><td>Probe</td><td>4107</td><td>0.83%</td></tr><tr><td>R2L</td><td>1126</td><td>0.23%</td></tr><tr><td>U2R</td><td>52</td><td>0.01%</td></tr></tbody></table></div></div>
-      <div class="detail-sec"><h2>3. Methodology</h2><ol class="method"><li>Step 1: Repo 26 — load KDD Cup 1999 10% subset (494,020 rows, 42 columns); drop duplicates, leaving 145,585 rows.</li><li>Step 2: Repo 26 — MinMaxScaler fitted on the whole frame before splitting (kept as in the baseline; test rows inform the scaler ranges).</li><li>Step 3: Repo 26 — reuse one LabelEncoder for label, protocol_type, service and flag; drop duration from features (columns[1:-1]).</li><li>Step 4: Repo 26 — random 70/30 split, not stratified, seed 42 (train 101,909; test 43,676).</li><li>Step 5: Repo 26 — SelectFromModel with a 5-tree Random Forest selects 4 features (same_srv_rate, diff_srv_rate, serror_rate, dst_host_diff_srv_rate).</li><li>Step 6: Train Random Forest (n_estimators 1000), Decision Tree and k-NN (k=7) on the 4 selected features.</li><li>Step 7: Repo 25 companion check — train 7 models on KDDTrain+ and test on the official KDDTest+, which contains 17 unseen attack types.</li></ol></div>
-      <div class="detail-sec"><h2>4. Model Training</h2><p>Anomaly and classifier models were compared. The anomaly approach learned what normal traffic looks like and flagged deviations, while the classifiers learned directly from labelled attack traffic. Comparing the two showed which detected intrusions more reliably.</p><p><strong>Models trained:</strong> Random Forest (n_estimators=1000); Decision Tree; k-NN (k=7).</p><p><strong>Split:</strong> Repo 26: 70/30, not stratified, seed 42 (train 101,909; test 43,676). Repo 25: official KDDTrain+ (125,973) / KDDTest+ (22,544), not a random split..</p><p>No tuning was done in repo 26; the Decision Tree has no random_state, so its accuracy jitters by a few rows between runs (0.96641 here, 0.96648 in one intermediate run).</p></div>
-      <div class="detail-sec"><h2>5. Validation &amp; Results</h2><p>The models were compared on held-out attack traffic. Held-out attack traffic was not used during training, so the comparison reflects detection ability on new attacks. This is the relevant test for a system that must catch intrusions it has not seen before.</p><div class="table-scroll"><table class="data-table"><caption>Repo 26 verified accuracy on the test set (n = 43,676, 4 features). Source: repo 26, Section 5, results table. Repo 25 honest-test numbers are in honest_note, not merged into this table.</caption><thead><tr><th>Model</th><th>Test accuracy</th><th>Precision (macro)</th><th>Recall (macro)</th><th>F1 (macro)</th></tr></thead><tbody><tr><td>Random Forest</td><td>0.9667</td><td>0.3309</td><td>0.1763</td><td>0.1975</td></tr><tr><td>Decision Tree</td><td>0.9664</td><td>0.3281</td><td>0.1749</td><td>0.1955</td></tr><tr><td>k-NN (k=7)</td><td>0.9662</td><td>0.2884</td><td>0.2150</td><td>0.2173</td></tr></tbody></table></div><div class="chart"><svg class="chart-svg" viewBox="0 0 640 172" role="img" aria-label="Test accuracy (%) — repo 26: Random Forest 96.67%, Decision Tree 96.64%, k-NN (k=7) 96.62%" xmlns="http://www.w3.org/2000/svg"><text x="0" y="20" class="chart-title">Test accuracy (%) — repo 26</text><text x="0" y="34" class="chart-label">Random Forest</text><rect x="0" y="40" width="551" height="14" rx="3" class="chart-bar"/><text x="559" y="52" class="chart-value">96.67%</text><text x="0" y="80" class="chart-label">Decision Tree</text><rect x="0" y="86" width="550" height="14" rx="3" class="chart-bar"/><text x="558" y="98" class="chart-value">96.64%</text><text x="0" y="126" class="chart-label">k-NN (k=7)</text><rect x="0" y="132" width="550" height="14" rx="3" class="chart-bar"/><text x="558" y="144" class="chart-value">96.62%</text></svg></div><p class="fig-cap"><strong>Figure 1.</strong> Test accuracy (%) — repo 26.</p><div class="note"><strong>Read this honestly:</strong> The &#x27;99%&#x27; title is headline-only; re-running repo 26&#x27;s own code gives 96.67% (Random Forest), and the author&#x27;s own write-up claims only 97.65% for a different 7-feature pipeline. Accuracy is misleading here: 95.9% of test rows are just normal and neptune, while macro recall is only 0.18-0.22 and R2L/U2R recall is 0.0000 for all three models. Repo 25 shows the other side: the same kind of Random Forest scores 0.9988 on an internal train split but 0.7775 on KDDTest+ and 0.2997 on unseen-attack rows alone — a 22.13-point illusion gap.</div></div>
-      <div class="detail-sec"><h2>6. Limitations</h2><ul class="facts"><li>Rare attacks are never detected: R2L recall 0.0000 and U2R recall 0.0000 for all three repo-26 models; 12 of 23 classes have recall 0.0000 for Random Forest.</li><li>Only four rate features are used; 36 of 40 features are discarded, including all byte counts and duration.</li><li>Scaler leakage and a non-stratified split in repo 26: MinMaxScaler is fitted on the full data before splitting, and phf and spy have no test rows at all.</li></ul><p><strong>Caveats:</strong></p><ul class="facts"><li>Do not claim 99% accuracy for this notebook; the verified number is 0.9667 and the author&#x27;s own write-up claims only 97.65% for a different feature set.</li><li>Do not claim the model detects new or unseen attacks — repo 25 shows accuracy collapses to 0.2997 on unseen-attack rows.</li><li>Do not present 0.9667 accuracy as a working intrusion detector; it misses every R2L and U2R attack in the test set.</li></ul></div>
+      <div class="detail-sec abstract rv"><h2>1. Abstract</h2><p>Traffic-feature EDA, anomaly and classifier models compared on held-out attack traffic. Built on Two datasets: KDD Cup 1999, 10% subset (repo 26) and NSL-KDD KDDTrain+/KDDTest+ (repo 25) — related benchmarks, not one combined dataset. The target was repo 26: label, 23 values (normal plus 22 attack types). Repo 25: is_intrusion, 0 = normal, 1 = attack, plus 5-way attack class (Normal/DoS/Probe/R2L/U2R). Models trained: Random Forest (n_estimators=1000); Decision Tree; k-NN (k=7). Best verified result: Random Forest (repo 26) — test accuracy 0.9667 on the random 70/30 split; on the NSL-KDD honest KDDTest+ (repo 25) the best model was Decision Tree at 0.8090, with Random Forest at 0.7775.</p></div>
+      <div class="detail-sec rv"><h2>2. Exploratory Data Analysis (EDA)</h2><p>Traffic features were explored. The exploration covered the features of network traffic and how they differed between normal and attack traffic. This step showed which features carried signal for intrusion detection.</p><ul class="facts"><li>Repo 26: 348,435 rows (70.53%) were exact duplicates; dedup left 145,585 rows.</li><li>Repo 26: After dedup smurf fell from 56.84% of raw rows to 0.44%.</li><li>Repo 26: Attacks averaged count 411.76 versus 8.16 for normal traffic.</li><li>Repo 25: 17 attack types in KDDTest+ never appear in training (3,750 rows).</li><li>Repo 25: R2L rose from 0.79% of training data to 12.22% of the test set.</li><li>Repo 25: The strongest signals are rates (same_srv_rate -0.752), not raw byte counts.</li></ul><p class="table-cap">Attack categories in repo 26 (KDD Cup 1999, raw file). Source: repo 26, Section 2, attack-categories table.</p><div class="table-scroll"><table class="data-table" aria-label="Attack categories in repo 26 (KDD Cup 1999, raw file). Source: repo 26, Section 2, attack-categories…"><thead><tr><th>Attack category</th><th>Count</th><th>Share</th></tr></thead><tbody><tr><td>DoS</td><td>391458</td><td>79.24%</td></tr><tr><td>Normal</td><td>97277</td><td>19.69%</td></tr><tr><td>Probe</td><td>4107</td><td>0.83%</td></tr><tr><td>R2L</td><td>1126</td><td>0.23%</td></tr><tr><td>U2R</td><td>52</td><td>0.01%</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p></div>
+      <div class="detail-sec rv"><h2>3. Methodology</h2><ol class="method"><li>Step 1: Repo 26 — load KDD Cup 1999 10% subset (494,020 rows, 42 columns); drop duplicates, leaving 145,585 rows.</li><li>Step 2: Repo 26 — MinMaxScaler fitted on the whole frame before splitting (kept as in the baseline; test rows inform the scaler ranges).</li><li>Step 3: Repo 26 — reuse one LabelEncoder for label, protocol_type, service and flag; drop duration from features (columns[1:-1]).</li><li>Step 4: Repo 26 — random 70/30 split, not stratified, seed 42 (train 101,909; test 43,676).</li><li>Step 5: Repo 26 — SelectFromModel with a 5-tree Random Forest selects 4 features (same_srv_rate, diff_srv_rate, serror_rate, dst_host_diff_srv_rate).</li><li>Step 6: Train Random Forest (n_estimators 1000), Decision Tree and k-NN (k=7) on the 4 selected features.</li><li>Step 7: Repo 25 companion check — train 7 models on KDDTrain+ and test on the official KDDTest+, which contains 17 unseen attack types.</li></ol></div>
+      <div class="detail-sec rv"><h2>4. Model Training</h2><p>Anomaly and classifier models were compared. The anomaly approach learned what normal traffic looks like and flagged deviations, while the classifiers learned directly from labelled attack traffic. Comparing the two showed which detected intrusions more reliably.</p><p><strong>Models trained:</strong> Random Forest (n_estimators=1000); Decision Tree; k-NN (k=7).</p><p><strong>Split:</strong> Repo 26: 70/30, not stratified, seed 42 (train 101,909; test 43,676). Repo 25: official KDDTrain+ (125,973) / KDDTest+ (22,544), not a random split..</p><p>No tuning was done in repo 26; the Decision Tree has no random_state, so its accuracy jitters by a few rows between runs (0.96641 here, 0.96648 in one intermediate run).</p></div>
+      <div class="detail-sec rv"><h2>5. Validation &amp; Results</h2><p>The models were compared on held-out attack traffic. Held-out attack traffic was not used during training, so the comparison reflects detection ability on new attacks. This is the relevant test for a system that must catch intrusions it has not seen before.</p><p class="table-cap">Repo 26 verified accuracy on the test set (n = 43,676, 4 features). Source: repo 26, Section 5, results table. Repo 25 honest-test numbers are in honest_note, not merged into this table.</p><div class="table-scroll"><table class="data-table" aria-label="Repo 26 verified accuracy on the test set (n = 43,676, 4 features). Source: repo 26, Section 5, resu…"><thead><tr><th>Model</th><th>Test accuracy</th><th>Precision (macro)</th><th>Recall (macro)</th><th>F1 (macro)</th></tr></thead><tbody><tr><td>Random Forest</td><td>0.9667</td><td>0.3309</td><td>0.1763</td><td>0.1975</td></tr><tr><td>Decision Tree</td><td>0.9664</td><td>0.3281</td><td>0.1749</td><td>0.1955</td></tr><tr><td>k-NN (k=7)</td><td>0.9662</td><td>0.2884</td><td>0.2150</td><td>0.2173</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><div class="chart"><svg class="chart-svg" viewBox="0 0 640 172" role="img" aria-label="Test accuracy (%) — repo 26: Random Forest 96.67%, Decision Tree 96.64%, k-NN (k=7) 96.62%" xmlns="http://www.w3.org/2000/svg"><text x="0" y="20" class="chart-title">Test accuracy (%) — repo 26</text><text x="0" y="34" class="chart-label">Random Forest</text><rect x="0" y="40" width="551" height="14" rx="3" class="chart-bar"/><text x="559" y="52" class="chart-value">96.67%</text><text x="0" y="80" class="chart-label">Decision Tree</text><rect x="0" y="86" width="550" height="14" rx="3" class="chart-bar"/><text x="558" y="98" class="chart-value">96.64%</text><text x="0" y="126" class="chart-label">k-NN (k=7)</text><rect x="0" y="132" width="550" height="14" rx="3" class="chart-bar"/><text x="558" y="144" class="chart-value">96.62%</text></svg></div><p class="fig-cap"><strong>Figure 1.</strong> Test accuracy (%) — repo 26.</p><div class="note"><strong>Read this honestly:</strong> The &#x27;99%&#x27; title is headline-only; re-running repo 26&#x27;s own code gives 96.67% (Random Forest), and the author&#x27;s own write-up claims only 97.65% for a different 7-feature pipeline. Accuracy is misleading here: 95.9% of test rows are just normal and neptune, while macro recall is only 0.18-0.22 and R2L/U2R recall is 0.0000 for all three models. Repo 25 shows the other side: the same kind of Random Forest scores 0.9988 on an internal train split but 0.7775 on KDDTest+ and 0.2997 on unseen-attack rows alone — a 22.13-point illusion gap.</div></div>
+      <div class="detail-sec rv"><h2>6. Limitations</h2><ul class="facts"><li>Rare attacks are never detected: R2L recall 0.0000 and U2R recall 0.0000 for all three repo-26 models; 12 of 23 classes have recall 0.0000 for Random Forest.</li><li>Only four rate features are used; 36 of 40 features are discarded, including all byte counts and duration.</li><li>Scaler leakage and a non-stratified split in repo 26: MinMaxScaler is fitted on the full data before splitting, and phf and spy have no test rows at all.</li></ul><p><strong>Caveats:</strong></p><ul class="facts"><li>Do not claim 99% accuracy for this notebook; the verified number is 0.9667 and the author&#x27;s own write-up claims only 97.65% for a different feature set.</li><li>Do not claim the model detects new or unseen attacks — repo 25 shows accuracy collapses to 0.2997 on unseen-attack rows.</li><li>Do not present 0.9667 accuracy as a working intrusion detector; it misses every R2L and U2R attack in the test set.</li></ul></div>
       <p class="tech"><strong>Tech stack:</strong> Security · IDS</p>
       <div class="page-actions">
         <a class="btn solid" href="https://github.com/ZainMushtaq9/network-intrusion-detection" target="_blank" rel="noopener">View on GitHub &rarr;</a>
         <a class="btn ghost" href="https://zainmushtaq9.github.io/#projects">&larr; Back to all projects</a>
       </div>
-      <div class="detail-sec"><h2>7. References</h2><p class="references">Sources: results and numbers on this page come from the project report: github-200-notebooks/26-intrusion-detection-99/REPORT.md; github-200-notebooks/25-nsl-kdd-99-illusion/REPORT.md.</p></div>
+      <div class="detail-sec rv"><h2>7. References</h2><p class="references">Sources: results and numbers on this page come from the project report: github-200-notebooks/26-intrusion-detection-99/REPORT.md; github-200-notebooks/25-nsl-kdd-99-illusion/REPORT.md.</p></div>
     </article>
   </div>
 </main>
+
+<div class="foot-wave" aria-hidden="true">
+  <svg viewBox="0 0 1200 64" preserveAspectRatio="none" focusable="false">
+    <path class="wave-line" d="M0,32 C150,14 300,50 450,32 S750,14 900,32 S1100,50 1200,32" pathLength="100" />
+    <path class="wave-line" d="M0,44 C180,28 320,58 480,44 S780,28 940,44 S1120,58 1200,44" pathLength="100" />
+    <path class="wave-line" d="M0,20 C120,8 280,36 460,20 S760,8 920,20 S1100,36 1200,20" pathLength="100" />
+  </svg>
+</div>
 <footer class="contact" id="contact">
   <div class="contact-in">
     <div class="sec-head rv"><span class="sec-num">06</span><h2>Let's build something measurable.</h2></div>
@@ -651,5 +743,82 @@
     </div>
   </div>
 </footer>
+
+<script>
+/* mobile nav: hamburger toggle — panel opens on tap, closes on link tap / Escape */
+(function(){
+  var btn = document.querySelector(".nav-toggle");
+  var nav = document.getElementById("mainNav");
+  if (!btn || !nav) return;
+  function closeNav(){ nav.classList.remove("open"); btn.setAttribute("aria-expanded","false"); btn.setAttribute("aria-label","Open menu"); }
+  btn.addEventListener("click", function(){
+    var open = nav.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  });
+  nav.addEventListener("click", function(e){ if (e.target.closest("a")) closeNav(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeNav(); });
+})();
+</script>
+
+<script>
+/* project-page motion: section reveal, chart bars, footer wave, table swipe hint */
+(function(){
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* sections fade in on scroll (same .rv pattern as the home page) */
+  var els = document.querySelectorAll(".rv");
+  if (reduced || !("IntersectionObserver" in window)) {
+    els.forEach(function(e){ e.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: .05, rootMargin: "0px 0px 350px 0px" });
+    els.forEach(function(e){ io.observe(e); });
+    setTimeout(function(){ els.forEach(function(e){ e.classList.add("in"); }); }, 2600);
+  }
+  /* chart bars grow from 0 to their real width when scrolled into view */
+  var bars = document.querySelectorAll(".chart-svg .chart-bar");
+  if (!reduced && bars.length && ("IntersectionObserver" in window)) {
+    bars.forEach(function(b){ b.dataset.w = b.getAttribute("width"); b.setAttribute("width", "0"); });
+    var bo = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { var b = en.target; b.setAttribute("width", b.dataset.w); bo.unobserve(b); }
+      });
+    }, { threshold: .3 });
+    bars.forEach(function(b){ bo.observe(b); });
+  }
+  /* footer wave draws itself once on scroll into view */
+  var wave = document.querySelector(".foot-wave");
+  if (wave) {
+    if (reduced || !("IntersectionObserver" in window)) { wave.classList.add("in"); }
+    else {
+      var wo = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if (en.isIntersecting) { wave.classList.add("in"); wo.disconnect(); }
+        });
+      }, { threshold: .3 });
+      wo.observe(wave);
+    }
+  }
+  /* table swipe hint: show only when the table actually overflows; fade out
+     after the user first scrolls the table */
+  document.querySelectorAll(".table-scroll").forEach(function(w){
+    if (w.scrollWidth > w.clientWidth + 1) {
+      w.classList.add("scrollable");
+      var hint = w.nextElementSibling;
+      w.addEventListener("scroll", function(){
+        if (w.classList.contains("scrolled")) return;
+        w.classList.add("scrolled");
+        if (hint && hint.classList.contains("scroll-hint")) {
+          setTimeout(function(){ hint.style.display = "none"; }, 450);
+        }
+      }, { once: true });
+    }
+  });
+})();
+</script>
+
 </body>
 </html>

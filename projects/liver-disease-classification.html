@@ -101,6 +101,15 @@
   }
   nav.links a:hover::after,nav.links a:focus-visible::after{transform:scaleX(1)}
   nav.links a:hover{color:var(--accent);text-decoration:none}
+  /* hamburger — hidden on desktop, shown at ≤700px (see media query below) */
+  .nav-toggle{
+    display:none;margin-left:auto;min-width:44px;min-height:44px;
+    padding:10px 11px;background:none;border:1px solid var(--line);border-radius:4px;
+    cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px;
+  }
+  .nav-toggle span{display:block;width:22px;height:2px;background:var(--ink)}
+  .nav-toggle:hover{border-color:var(--accent)}
+  @keyframes navSlide{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
 
   /* ============ LAYOUT ============ */
   .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
@@ -114,11 +123,49 @@
   .sec-lede{max-width:720px;color:var(--ink-soft);margin:0 0 34px 52px}
   @media (max-width:640px){.sec-lede{margin-left:0}}
 
-  /* reveal on scroll (kept subtle; safety timeout in JS guarantees visibility) */
-  .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  /* reveal on scroll — fade + 12px rise, 600ms ease-out, once per element;
+     safety timeout in JS guarantees visibility */
+  .rv{opacity:0;transform:translateY(12px);transition:opacity .6s ease-out,transform .6s ease-out}
   .rv.in{opacity:1;transform:none}
+  /* hero entrance — fade-and-rise on load, staggered; no zoom, no overlay */
+  @keyframes heroRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+  .hero .ha{animation:heroRise .45s ease-out both}
+  .hero-photo.ha{animation-delay:0ms}
+  .hero-text .avail.ha{animation-delay:80ms}
+  .hero-text h1.ha{animation-delay:160ms}
+  .hero-text .roles.ha{animation-delay:240ms}
+  .hero-text .affil.ha{animation-delay:320ms}
+  .hero-text .bio.ha{animation-delay:400ms}
+  .hero-text .hero-cta.ha{animation-delay:480ms}
+  .hero-text .hero-links.ha{animation-delay:560ms}
+  /* role typewriter caret — blinking indigo, fades out when typing completes */
+  @keyframes caretBlink{0%,100%{opacity:1}50%{opacity:0}}
+  .hero .roles{min-height:1.7em}
+  .hero .roles .caret{display:inline-block;width:2px;height:1.05em;background:var(--accent);vertical-align:-.15em;margin-left:2px;animation:caretBlink .9s step-end infinite}
+  .hero .roles .caret.done{animation:none;opacity:0;transition:opacity .4s ease}
+  /* chatbot typing dots — 3 indigo dots, shown ~600ms before each answer */
+  @keyframes typingDot{0%,100%{opacity:.35;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+  .msg.typing{display:inline-flex;gap:5px;align-items:center}
+  .msg.typing i{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:typingDot 1s ease-in-out infinite}
+  .msg.typing i:nth-child(2){animation-delay:.15s}
+  .msg.typing i:nth-child(3){animation-delay:.3s}
+  /* footer wave — thin indigo line, draws itself once on scroll into view */
+  .foot-wave{max-width:1180px;margin:0 auto;padding:0 22px}
+  .foot-wave svg{display:block;width:100%;height:64px}
+  .foot-wave .wave-line{fill:none;stroke:var(--accent);stroke-width:1.5;opacity:.35;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1.2s ease-out}
+  .foot-wave.in .wave-line{stroke-dashoffset:0}
+  .foot-wave .wave-line:nth-child(2){opacity:.22;transition-delay:.12s}
+  .foot-wave .wave-line:nth-child(3){opacity:.15;transition-delay:.24s}
   @media (prefers-reduced-motion: reduce){
     .rv{opacity:1;transform:none;transition:none}
+    .hero .ha{animation:none}
+    .hero .roles .caret{display:none}
+    .msg.typing i{animation:none;opacity:1;transform:none}
+    .foot-wave .wave-line{stroke-dashoffset:0;transition:none}
+    .card,.card .art img{transition:none}
+    .card:hover{transform:none}
+    .card:hover .art img{transform:none}
+    nav.links.open{animation:none}
   }
 
   /* ============ HERO — academic masthead ============ */
@@ -207,12 +254,15 @@
   .field-head h3{font-family:var(--serif);font-size:1.45rem;font-weight:700}
   .field-head .count{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-deep)}
   .grid{display:grid;grid-template-columns:1fr;gap:0}
+  /* filter changes crossfade the list (opacity, 300ms total) */
+  #projectFields{transition:opacity .15s ease}
   .card{
     background:var(--card);border-bottom:1px solid var(--line);
     display:flex;flex-direction:row;align-items:stretch;
+    transition:transform .3s ease,border-color .3s ease;
   }
   .card:first-child{border-top:1px solid var(--line)}
-  .card:hover{border-bottom-color:var(--accent)}
+  .card:hover{transform:translateY(-3px);border-bottom-color:var(--accent)}
   a.card:hover{text-decoration:none}
   .card:hover h4{color:var(--accent-deep)}
   .card-link{display:flex;flex-direction:row;flex:1;color:inherit;min-width:0}
@@ -220,7 +270,9 @@
   .card .art{width:168px;flex:0 0 168px;position:relative;overflow:hidden;background:var(--accent)}
   .card .art img{
     position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    transition:transform .3s ease;
   }
+  .card:hover .art img{transform:scale(1.03)}
   .art-health{background:#4f46e5}
   .art-data{background:#1e3a5f}
   .art-agri{background:#14532d}
@@ -483,10 +535,17 @@
   @media (max-width:700px){
     .wrap{padding:0 20px}
     section{padding:52px 0 8px}
-    /* nav: brand row + all 7 links wrap to two rows — nothing hidden off-screen */
+    /* nav: hamburger on phones — 3-line button opens a slide-down panel;
+       links stay visible inline on desktop */
     .nav-inner{gap:8px;padding:10px 16px}
-    nav.links{flex-wrap:wrap;overflow-x:visible;max-width:100%}
-    nav.links a{flex:0 1 auto;padding:9px 10px;font-size:.9rem}
+    .nav-toggle{display:inline-flex}
+    nav.links{
+      display:none;flex-basis:100%;flex-direction:column;align-items:stretch;
+      gap:0;margin-left:0;padding:6px 0 10px;
+    }
+    nav.links.open{display:flex;animation:navSlide .25s ease-out}
+    nav.links a{padding:11px 4px;min-height:44px;border-top:1px solid var(--line)}
+    nav.links a::after{display:none}
     /* counters stay 2x2 on phones */
     .counter{padding:6px 12px 6px 0}
     /* project list: stacked cards on phones */
@@ -542,7 +601,8 @@
 <style>
   /* ---- subpage additions (project + blog pages) ---- */
   .brand img{opacity:1;transform:none}
-  /* subpages run no reveal JS: nothing copied from the home page may stay hidden */
+  /* blog pages run no reveal JS: nothing copied from the home page may stay hidden.
+     Project pages re-enable .rv in V2_CSS and run PAGE_SCRIPT. */
   .rv{opacity:1;transform:none;transition:none}
   .page{padding:40px 0 8px}
   .crumb{margin:0 0 18px;font-weight:700;font-size:.95rem}
@@ -573,7 +633,19 @@
 .report h3{font-family:var(--serif);font-size:1.18rem;margin:20px 0 6px}
 .table-scroll{overflow-x:auto;margin:8px 0 6px}
 .data-table{width:100%;border-collapse:collapse;font-size:.92rem;margin:12px 0 4px}
-.data-table caption{text-align:left;font-weight:700;font-size:.92rem;color:var(--ink);padding:0 0 8px;line-height:1.5}
+/* table caption sits ABOVE the scroll wrapper: full width, wraps normally */
+.table-cap{text-align:left;font-weight:700;font-size:.92rem;color:var(--ink);margin:12px 0 0;line-height:1.5}
+/* swipe hint under scrollable tables — shown only on small screens, only
+   when the table actually overflows (JS adds .scrollable); fades out after
+   the user first scrolls the table */
+.scroll-hint{display:none}
+@media (max-width:640px){
+  .data-table{font-size:.82rem}
+  .data-table thead th,.data-table tbody td{padding:7px 8px 7px 0}
+  .data-table thead th{letter-spacing:.03em}
+  .table-scroll.scrollable + .scroll-hint{display:block;text-align:right;font-size:.82rem;color:var(--muted);margin:2px 0 10px;opacity:1;transition:opacity .4s ease}
+  .table-scroll.scrolled + .scroll-hint{opacity:0;pointer-events:none}
+}
 .data-table thead th{border:none;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);padding:9px 12px 9px 0;text-align:left;vertical-align:bottom;line-height:1.5;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;background:none;color:var(--ink)}
 .data-table tbody td{border:none;border-bottom:1px solid var(--line);padding:9px 12px 9px 0;text-align:left;vertical-align:top;line-height:1.5}
 .data-table tbody tr:last-child td{border-bottom:2px solid var(--ink)}
@@ -588,6 +660,17 @@
 .note{background:var(--accent-soft);border:1px solid rgba(79,70,229,.35);border-radius:4px;padding:14px 16px;margin:16px 0;font-size:.96rem;line-height:1.65}
 .note strong{color:var(--accent-deep)}
 .references{font-size:.9rem;color:var(--muted);line-height:1.6}
+/* ---- project-page motion (restrained, professorial; honours reduced motion) ---- */
+/* sections fade in on scroll — same .rv pattern as the home page */
+.rv{opacity:0;transform:translateY(12px);transition:opacity .6s ease-out,transform .6s ease-out}
+.rv.in{opacity:1;transform:none}
+/* chart bars grow from 0 to their real width when scrolled into view */
+.chart-svg .chart-bar{transition:width .7s ease-out}
+@media (prefers-reduced-motion: reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .chart-svg .chart-bar{transition:none}
+  .foot-wave .wave-line{stroke-dashoffset:0;transition:none}
+}
 </style>
 </head>
 <body>
@@ -597,7 +680,8 @@
       <img id="navLogo" src="../assets/img/profile.jpg" alt="Portrait of Muhammad Zain Mushtaq" />
       <span><span class="bname">Zain Mushtaq</span><br /><span class="brole">ML Engineer · Data Scientist</span></span>
     </a>
-    <nav class="links" aria-label="Main">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <nav class="links" id="mainNav" aria-label="Main">
       <a href="../#projects">Projects</a>
       <a href="../#research">Research</a>
       <a href="../blog/">Blog</a>
@@ -612,26 +696,34 @@
   <div class="wrap page">
     <p class="crumb"><a href="https://zainmushtaq9.github.io/#projects">&larr; Back to all projects</a></p>
     <article class="report">
-      <div class="detail-art page-hero"><img src="../assets/img/projects/p08.jpg" alt="Liver Disease Classification — Healthcare AI machine learning project" /></div>
+      <div class="detail-art page-hero"><img src="../assets/img/projects/p08.jpg" alt="Liver Disease Classification — Healthcare AI machine learning project" width="1200" height="800" decoding="async" fetchpriority="high" /></div>
       <span class="detail-field">Healthcare AI</span>
       <h1>Liver Disease Classification</h1>
       <p class="byline">Muhammad Zain Mushtaq — Bahauddin Zakariya University, Multan</p>
             <ul class="tags"><li>ML</li><li>Clinical</li></ul>
-      <div class="detail-sec abstract"><h2>1. Abstract</h2><p>Laboratory-value EDA, outlier treatment, and classifier training validated on a stratified test split for liver-disorder screening. Built on Indian Liver Patient Records (ILPD), file indian_liver_patient.csv (583 rows, 11 columns). The target was dataset: 1 = liver disease, 2 = no liver disease; mapped to liver_target 1 = liver disease, 0 = no liver disease. Models trained: Logistic Regression; Decision Tree; Random Forest; SVM (RBF, probability=True). Best verified result: Logistic Regression: best 3-fold CV accuracy (0.7278) and best test ROC-AUC (0.7875), tied best test accuracy (0.7414) with Random Forest. SVM has the best CV F1 (0.8318) but only because it predicts liver disease for everyone.</p></div>
-      <div class="detail-sec"><h2>2. Exploratory Data Analysis (EDA)</h2><p>Laboratory values were checked for outliers and distribution before training. Outlier treatment was applied where extreme lab values would otherwise distort the model. This exploratory step made sure the classifier learned from representative values rather than from data errors.</p><ul class="facts"><li>Every patient with Total_Bilirubin above 10 has liver disease (50/50, rate 1.000).</li><li>Direct_Bilirubin correlates most with the target (0.246), then Total_Bilirubin (0.220).</li><li>Bilirubin and enzyme values are extremely right-skewed: AST max 4,929 vs median 42.</li><li>Albumin is lower in liver patients (mean 3.06 vs 3.34) and is negatively correlated.</li><li>Total_Protiens is nearly uncorrelated with the target (-0.035) and its distributions overlap almost completely.</li><li>Only 4 missing values in the whole dataset, all in Albumin_and_Globulin_Ratio (0.69%).</li></ul><div class="table-scroll"><table class="data-table"><caption>Correlation of each feature with the liver-disease flag, cleaned data (579 rows). Source: Section 6.6, correlation table.</caption><thead><tr><th>Feature</th><th>Correlation with target</th></tr></thead><tbody><tr><td>Direct_Bilirubin</td><td>0.2463</td></tr><tr><td>Total_Bilirubin</td><td>0.2202</td></tr><tr><td>Alkaline_Phosphotase</td><td>0.1834</td></tr><tr><td>Alamine_Aminotransferase</td><td>0.1631</td></tr><tr><td>Aspartate_Aminotransferase</td><td>0.1518</td></tr><tr><td>Age</td><td>0.1332</td></tr><tr><td>Gender</td><td>0.0813</td></tr><tr><td>Total_Protiens</td><td>-0.0336</td></tr><tr><td>Albumin</td><td>-0.1598</td></tr><tr><td>Albumin_and_Globulin_Ratio</td><td>-0.1631</td></tr></tbody></table></div></div>
-      <div class="detail-sec"><h2>3. Methodology</h2><ol class="method"><li>Step 1: Load indian_liver_patient.csv (583 rows, 11 columns).</li><li>Step 2: Clean with dropna() (removes 4 rows with missing Albumin_and_Globulin_Ratio, leaving 579) and label-encode Gender (Female=0, Male=1).</li><li>Step 3: Split 80/20, stratified, seed 42 (train 463, test 116).</li><li>Step 4: Train 4 models inside StandardScaler + model pipelines: Logistic Regression (max_iter=2000), Decision Tree (max_depth=5), Random Forest (n_estimators=200), SVM (RBF, probability=True).</li><li>Step 5: Evaluate with 3-fold StratifiedKFold cross-validation (shuffle, seed 42) on the training set, scoring accuracy, precision, recall, F1 and ROC-AUC.</li><li>Step 6: Score the same fitted pipelines on the held-out test set (n=116) as added validation.</li><li>Step 7: Run follow-up experiments: remove low-correlation features, remove Gender, simulated-BMI experiment, and label-noise robustness (5%/10%/20% flipped labels).</li></ol></div>
-      <div class="detail-sec"><h2>4. Model Training</h2><p>Classification models were trained on the laboratory features. More than one classifier was considered so the best fit for liver-disorder screening could be chosen. The lab features were the direct inputs, keeping the model close to the clinical measurements.</p><p><strong>Models trained:</strong> Logistic Regression; Decision Tree; Random Forest; SVM (RBF, probability=True).</p><p><strong>Split:</strong> 80/20, stratified, seed 42 (train 463, test 116).</p><p>Baseline evaluation is 3-fold StratifiedKFold CV on the training set only (no test scoring in the source); the held-out test evaluation was added by the rebuild. No hyperparameter tuning was done.</p></div>
-      <div class="detail-sec"><h2>5. Validation &amp; Results</h2><p>The model was validated on a stratified test split for liver-disorder screening. Stratification kept the class balance in the test split similar to the full data, so the evaluation was not skewed. This gives a fairer reading of screening performance on new patients.</p><div class="table-scroll"><table class="data-table"><caption>Verified held-out test accuracy (n=116, 83 liver / 33 non-liver), added validation. Source: Section 5, held-out test set table. The source&#x27;s own baseline is 3-fold CV: Logistic Regression 0.7278, Random Forest 0.7127, SVM 0.7127, Decision Tree 0.6373.</caption><thead><tr><th>Model</th><th>Accuracy</th><th>Precision (liver)</th><th>Recall (liver)</th><th>F1 (liver)</th><th>ROC-AUC</th></tr></thead><tbody><tr><td>Logistic Regression</td><td>74.14%</td><td>0.7477</td><td>0.9639</td><td>0.8421</td><td>0.7875</td></tr><tr><td>Random Forest</td><td>74.14%</td><td>0.7573</td><td>0.9398</td><td>0.8387</td><td>0.7618</td></tr><tr><td>SVM</td><td>71.55%</td><td>0.7155</td><td>1.0000</td><td>0.8342</td><td>0.6681</td></tr><tr><td>Decision Tree</td><td>69.83%</td><td>0.7264</td><td>0.9277</td><td>0.8148</td><td>0.7534</td></tr></tbody></table></div><div class="chart"><svg class="chart-svg" viewBox="0 0 640 218" role="img" aria-label="Test accuracy (%) — held-out test set, n=116: Logistic Regression 74.14%, Random Forest 74.14%, SVM 71.55%, Decision Tree 69.83%" xmlns="http://www.w3.org/2000/svg"><text x="0" y="20" class="chart-title">Test accuracy (%) — held-out test set, n=116</text><text x="0" y="34" class="chart-label">Logistic Regression</text><rect x="0" y="40" width="422" height="14" rx="3" class="chart-bar"/><text x="430" y="52" class="chart-value">74.14%</text><text x="0" y="80" class="chart-label">Random Forest</text><rect x="0" y="86" width="422" height="14" rx="3" class="chart-bar"/><text x="430" y="98" class="chart-value">74.14%</text><text x="0" y="126" class="chart-label">SVM</text><rect x="0" y="132" width="407" height="14" rx="3" class="chart-bar"/><text x="415" y="144" class="chart-value">71.55%</text><text x="0" y="172" class="chart-label">Decision Tree</text><rect x="0" y="178" width="398" height="14" rx="3" class="chart-bar"/><text x="406" y="190" class="chart-value">69.83%</text></svg></div><p class="fig-cap"><strong>Figure 1.</strong> Test accuracy (%) — held-out test set, n=116.</p><div class="note"><strong>Read this honestly:</strong> The source notebook never scored a held-out test set — its baseline is 3-fold CV on the training set, and the test numbers above were added by the rebuild. The CV accuracies match the source markdown&#x27;s stated numbers to 4 decimal places. Accuracy near 0.71-0.74 is barely above the 0.715 you get by predicting liver disease for everyone; the models correctly identify only 0-8 of the 33 non-liver test patients (SVM: none).</div></div>
-      <div class="detail-sec"><h2>6. Limitations</h2><ul class="facts"><li>The models barely recognise the non-liver class: test recall for non-liver patients is 0.18 (Logistic Regression), 0.24 (Random Forest), 0.12 (Decision Tree) and 0.00 (SVM).</li><li>Small, old, single-source dataset: 583 patients from one Indian liver-patient collection (UCI/2017); test set is only 116 patients.</li><li>Extreme skew and outliers are ignored: AST reaches 4,929 (median 42) and bilirubin 75 (median 1.0), used raw with no transform or outlier treatment.</li></ul><p><strong>Caveats:</strong></p><ul class="facts"><li>Do not present the simulated-BMI result (accuracy 0.8793 with BMI) as evidence BMI helps — the simulated BMI was generated from the label itself, so it leaks the answer.</li><li>Do not present the Gender-removal accuracy drop as Gender&#x27;s value — that comparison also changes the split (unstratified) and drops the scaler.</li><li>Do not claim the model diagnoses liver disease; the report states it is a learning/portfolio notebook, not a medical device.</li></ul></div>
+      <div class="detail-sec abstract rv"><h2>1. Abstract</h2><p>Laboratory-value EDA, outlier treatment, and classifier training validated on a stratified test split for liver-disorder screening. Built on Indian Liver Patient Records (ILPD), file indian_liver_patient.csv (583 rows, 11 columns). The target was dataset: 1 = liver disease, 2 = no liver disease; mapped to liver_target 1 = liver disease, 0 = no liver disease. Models trained: Logistic Regression; Decision Tree; Random Forest; SVM (RBF, probability=True). Best verified result: Logistic Regression: best 3-fold CV accuracy (0.7278) and best test ROC-AUC (0.7875), tied best test accuracy (0.7414) with Random Forest. SVM has the best CV F1 (0.8318) but only because it predicts liver disease for everyone.</p></div>
+      <div class="detail-sec rv"><h2>2. Exploratory Data Analysis (EDA)</h2><p>Laboratory values were checked for outliers and distribution before training. Outlier treatment was applied where extreme lab values would otherwise distort the model. This exploratory step made sure the classifier learned from representative values rather than from data errors.</p><ul class="facts"><li>Every patient with Total_Bilirubin above 10 has liver disease (50/50, rate 1.000).</li><li>Direct_Bilirubin correlates most with the target (0.246), then Total_Bilirubin (0.220).</li><li>Bilirubin and enzyme values are extremely right-skewed: AST max 4,929 vs median 42.</li><li>Albumin is lower in liver patients (mean 3.06 vs 3.34) and is negatively correlated.</li><li>Total_Protiens is nearly uncorrelated with the target (-0.035) and its distributions overlap almost completely.</li><li>Only 4 missing values in the whole dataset, all in Albumin_and_Globulin_Ratio (0.69%).</li></ul><p class="table-cap">Correlation of each feature with the liver-disease flag, cleaned data (579 rows). Source: Section 6.6, correlation table.</p><div class="table-scroll"><table class="data-table" aria-label="Correlation of each feature with the liver-disease flag, cleaned data (579 rows). Source: Section 6.…"><thead><tr><th>Feature</th><th>Correlation with target</th></tr></thead><tbody><tr><td>Direct_Bilirubin</td><td>0.2463</td></tr><tr><td>Total_Bilirubin</td><td>0.2202</td></tr><tr><td>Alkaline_Phosphotase</td><td>0.1834</td></tr><tr><td>Alamine_Aminotransferase</td><td>0.1631</td></tr><tr><td>Aspartate_Aminotransferase</td><td>0.1518</td></tr><tr><td>Age</td><td>0.1332</td></tr><tr><td>Gender</td><td>0.0813</td></tr><tr><td>Total_Protiens</td><td>-0.0336</td></tr><tr><td>Albumin</td><td>-0.1598</td></tr><tr><td>Albumin_and_Globulin_Ratio</td><td>-0.1631</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p></div>
+      <div class="detail-sec rv"><h2>3. Methodology</h2><ol class="method"><li>Step 1: Load indian_liver_patient.csv (583 rows, 11 columns).</li><li>Step 2: Clean with dropna() (removes 4 rows with missing Albumin_and_Globulin_Ratio, leaving 579) and label-encode Gender (Female=0, Male=1).</li><li>Step 3: Split 80/20, stratified, seed 42 (train 463, test 116).</li><li>Step 4: Train 4 models inside StandardScaler + model pipelines: Logistic Regression (max_iter=2000), Decision Tree (max_depth=5), Random Forest (n_estimators=200), SVM (RBF, probability=True).</li><li>Step 5: Evaluate with 3-fold StratifiedKFold cross-validation (shuffle, seed 42) on the training set, scoring accuracy, precision, recall, F1 and ROC-AUC.</li><li>Step 6: Score the same fitted pipelines on the held-out test set (n=116) as added validation.</li><li>Step 7: Run follow-up experiments: remove low-correlation features, remove Gender, simulated-BMI experiment, and label-noise robustness (5%/10%/20% flipped labels).</li></ol></div>
+      <div class="detail-sec rv"><h2>4. Model Training</h2><p>Classification models were trained on the laboratory features. More than one classifier was considered so the best fit for liver-disorder screening could be chosen. The lab features were the direct inputs, keeping the model close to the clinical measurements.</p><p><strong>Models trained:</strong> Logistic Regression; Decision Tree; Random Forest; SVM (RBF, probability=True).</p><p><strong>Split:</strong> 80/20, stratified, seed 42 (train 463, test 116).</p><p>Baseline evaluation is 3-fold StratifiedKFold CV on the training set only (no test scoring in the source); the held-out test evaluation was added by the rebuild. No hyperparameter tuning was done.</p></div>
+      <div class="detail-sec rv"><h2>5. Validation &amp; Results</h2><p>The model was validated on a stratified test split for liver-disorder screening. Stratification kept the class balance in the test split similar to the full data, so the evaluation was not skewed. This gives a fairer reading of screening performance on new patients.</p><p class="table-cap">Verified held-out test accuracy (n=116, 83 liver / 33 non-liver), added validation. Source: Section 5, held-out test set table. The source&#x27;s own baseline is 3-fold CV: Logistic Regression 0.7278, Random Forest 0.7127, SVM 0.7127, Decision Tree 0.6373.</p><div class="table-scroll"><table class="data-table" aria-label="Verified held-out test accuracy (n=116, 83 liver / 33 non-liver), added validation. Source: Section …"><thead><tr><th>Model</th><th>Accuracy</th><th>Precision (liver)</th><th>Recall (liver)</th><th>F1 (liver)</th><th>ROC-AUC</th></tr></thead><tbody><tr><td>Logistic Regression</td><td>74.14%</td><td>0.7477</td><td>0.9639</td><td>0.8421</td><td>0.7875</td></tr><tr><td>Random Forest</td><td>74.14%</td><td>0.7573</td><td>0.9398</td><td>0.8387</td><td>0.7618</td></tr><tr><td>SVM</td><td>71.55%</td><td>0.7155</td><td>1.0000</td><td>0.8342</td><td>0.6681</td></tr><tr><td>Decision Tree</td><td>69.83%</td><td>0.7264</td><td>0.9277</td><td>0.8148</td><td>0.7534</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><div class="chart"><svg class="chart-svg" viewBox="0 0 640 218" role="img" aria-label="Test accuracy (%) — held-out test set, n=116: Logistic Regression 74.14%, Random Forest 74.14%, SVM 71.55%, Decision Tree 69.83%" xmlns="http://www.w3.org/2000/svg"><text x="0" y="20" class="chart-title">Test accuracy (%) — held-out test set, n=116</text><text x="0" y="34" class="chart-label">Logistic Regression</text><rect x="0" y="40" width="422" height="14" rx="3" class="chart-bar"/><text x="430" y="52" class="chart-value">74.14%</text><text x="0" y="80" class="chart-label">Random Forest</text><rect x="0" y="86" width="422" height="14" rx="3" class="chart-bar"/><text x="430" y="98" class="chart-value">74.14%</text><text x="0" y="126" class="chart-label">SVM</text><rect x="0" y="132" width="407" height="14" rx="3" class="chart-bar"/><text x="415" y="144" class="chart-value">71.55%</text><text x="0" y="172" class="chart-label">Decision Tree</text><rect x="0" y="178" width="398" height="14" rx="3" class="chart-bar"/><text x="406" y="190" class="chart-value">69.83%</text></svg></div><p class="fig-cap"><strong>Figure 1.</strong> Test accuracy (%) — held-out test set, n=116.</p><div class="note"><strong>Read this honestly:</strong> The source notebook never scored a held-out test set — its baseline is 3-fold CV on the training set, and the test numbers above were added by the rebuild. The CV accuracies match the source markdown&#x27;s stated numbers to 4 decimal places. Accuracy near 0.71-0.74 is barely above the 0.715 you get by predicting liver disease for everyone; the models correctly identify only 0-8 of the 33 non-liver test patients (SVM: none).</div></div>
+      <div class="detail-sec rv"><h2>6. Limitations</h2><ul class="facts"><li>The models barely recognise the non-liver class: test recall for non-liver patients is 0.18 (Logistic Regression), 0.24 (Random Forest), 0.12 (Decision Tree) and 0.00 (SVM).</li><li>Small, old, single-source dataset: 583 patients from one Indian liver-patient collection (UCI/2017); test set is only 116 patients.</li><li>Extreme skew and outliers are ignored: AST reaches 4,929 (median 42) and bilirubin 75 (median 1.0), used raw with no transform or outlier treatment.</li></ul><p><strong>Caveats:</strong></p><ul class="facts"><li>Do not present the simulated-BMI result (accuracy 0.8793 with BMI) as evidence BMI helps — the simulated BMI was generated from the label itself, so it leaks the answer.</li><li>Do not present the Gender-removal accuracy drop as Gender&#x27;s value — that comparison also changes the split (unstratified) and drops the scaler.</li><li>Do not claim the model diagnoses liver disease; the report states it is a learning/portfolio notebook, not a medical device.</li></ul></div>
       <p class="tech"><strong>Tech stack:</strong> ML · Clinical</p>
       <div class="page-actions">
         <a class="btn solid" href="https://github.com/ZainMushtaq9/liver-disease-detection" target="_blank" rel="noopener">View on GitHub &rarr;</a>
         <a class="btn ghost" href="https://zainmushtaq9.github.io/#projects">&larr; Back to all projects</a>
       </div>
-      <div class="detail-sec"><h2>7. References</h2><p class="references">Sources: results and numbers on this page come from the project report: github-200-notebooks/21-liver-disease-prediction/REPORT.md.</p></div>
+      <div class="detail-sec rv"><h2>7. References</h2><p class="references">Sources: results and numbers on this page come from the project report: github-200-notebooks/21-liver-disease-prediction/REPORT.md.</p></div>
     </article>
   </div>
 </main>
+
+<div class="foot-wave" aria-hidden="true">
+  <svg viewBox="0 0 1200 64" preserveAspectRatio="none" focusable="false">
+    <path class="wave-line" d="M0,32 C150,14 300,50 450,32 S750,14 900,32 S1100,50 1200,32" pathLength="100" />
+    <path class="wave-line" d="M0,44 C180,28 320,58 480,44 S780,28 940,44 S1120,58 1200,44" pathLength="100" />
+    <path class="wave-line" d="M0,20 C120,8 280,36 460,20 S760,8 920,20 S1100,36 1200,20" pathLength="100" />
+  </svg>
+</div>
 <footer class="contact" id="contact">
   <div class="contact-in">
     <div class="sec-head rv"><span class="sec-num">06</span><h2>Let's build something measurable.</h2></div>
@@ -651,5 +743,82 @@
     </div>
   </div>
 </footer>
+
+<script>
+/* mobile nav: hamburger toggle — panel opens on tap, closes on link tap / Escape */
+(function(){
+  var btn = document.querySelector(".nav-toggle");
+  var nav = document.getElementById("mainNav");
+  if (!btn || !nav) return;
+  function closeNav(){ nav.classList.remove("open"); btn.setAttribute("aria-expanded","false"); btn.setAttribute("aria-label","Open menu"); }
+  btn.addEventListener("click", function(){
+    var open = nav.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  });
+  nav.addEventListener("click", function(e){ if (e.target.closest("a")) closeNav(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeNav(); });
+})();
+</script>
+
+<script>
+/* project-page motion: section reveal, chart bars, footer wave, table swipe hint */
+(function(){
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* sections fade in on scroll (same .rv pattern as the home page) */
+  var els = document.querySelectorAll(".rv");
+  if (reduced || !("IntersectionObserver" in window)) {
+    els.forEach(function(e){ e.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: .05, rootMargin: "0px 0px 350px 0px" });
+    els.forEach(function(e){ io.observe(e); });
+    setTimeout(function(){ els.forEach(function(e){ e.classList.add("in"); }); }, 2600);
+  }
+  /* chart bars grow from 0 to their real width when scrolled into view */
+  var bars = document.querySelectorAll(".chart-svg .chart-bar");
+  if (!reduced && bars.length && ("IntersectionObserver" in window)) {
+    bars.forEach(function(b){ b.dataset.w = b.getAttribute("width"); b.setAttribute("width", "0"); });
+    var bo = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { var b = en.target; b.setAttribute("width", b.dataset.w); bo.unobserve(b); }
+      });
+    }, { threshold: .3 });
+    bars.forEach(function(b){ bo.observe(b); });
+  }
+  /* footer wave draws itself once on scroll into view */
+  var wave = document.querySelector(".foot-wave");
+  if (wave) {
+    if (reduced || !("IntersectionObserver" in window)) { wave.classList.add("in"); }
+    else {
+      var wo = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if (en.isIntersecting) { wave.classList.add("in"); wo.disconnect(); }
+        });
+      }, { threshold: .3 });
+      wo.observe(wave);
+    }
+  }
+  /* table swipe hint: show only when the table actually overflows; fade out
+     after the user first scrolls the table */
+  document.querySelectorAll(".table-scroll").forEach(function(w){
+    if (w.scrollWidth > w.clientWidth + 1) {
+      w.classList.add("scrollable");
+      var hint = w.nextElementSibling;
+      w.addEventListener("scroll", function(){
+        if (w.classList.contains("scrolled")) return;
+        w.classList.add("scrolled");
+        if (hint && hint.classList.contains("scroll-hint")) {
+          setTimeout(function(){ hint.style.display = "none"; }, 450);
+        }
+      }, { once: true });
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
