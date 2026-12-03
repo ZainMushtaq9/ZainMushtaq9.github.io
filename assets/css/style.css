@@ -67,6 +67,7 @@ a:hover{color:var(--accent-deep)}
   .card:hover{transform:none}
   .card:hover .card-art img{transform:none}
   .nav nav.open{animation:none}
+  .nav-orbit::before,.nav-orbit::after{animation:none !important}
 }
 
 /* ---------- sticky nav ---------- */
@@ -78,8 +79,20 @@ header.site{
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
 .brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:700}
 .brand img{
-  width:40px;height:40px;border-radius:4px;object-fit:cover;border:1px solid var(--line);
+  width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid var(--accent);
 }
+/* nav photo: smaller + circular, with a slow AI orbit ring (dashed) + node dot */
+.nav-orbit{position:relative;flex:0 0 auto;width:36px;height:36px}
+.nav-orbit::before{
+  content:"";position:absolute;inset:-6px;border:1.5px dashed var(--accent);
+  border-radius:50%;opacity:.6;animation:navOrbitSpin 16s linear infinite;
+}
+.nav-orbit::after{
+  content:"";position:absolute;top:-9px;left:50%;width:6px;height:6px;margin-left:-3px;
+  border-radius:50%;background:var(--accent);animation:nodePulse 2.4s ease-in-out infinite;
+}
+@keyframes navOrbitSpin{to{transform:rotate(360deg)}}
+@keyframes nodePulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.75)}}
 .brand span{font-family:var(--serif);font-size:20px}
 .nav nav{display:flex;gap:4px;flex-wrap:wrap}
 .nav nav a{
@@ -452,7 +465,7 @@ footer{padding:28px 0 40px;text-align:center;color:var(--muted);font-size:14px}
 }
 @media(max-width:700px){
   body{font-size:16px}
-  .wrap{padding:0 20px}
+  .wrap{padding:0 24px}
   .grid{grid-template-columns:1fr;gap:18px}
   .skill-groups{grid-template-columns:1fr}
   /* stats stay 2x2 on phones — four stacked rows feel endless */
