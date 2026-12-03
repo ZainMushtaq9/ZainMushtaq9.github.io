@@ -1,0 +1,884 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<title>Pneumonia Detection from Chest X-rays — Muhammad Zain Mushtaq</title>
+<meta name="description" content="An ML notebook, with a full 30-cell EDA, model training and validation. - Dataset: Chest X-Ray Images (Pneumonia) — 5,856 JPEGs, 2 classes (NORMAL 1,583 / PNEUMONIA…" />
+<link rel="canonical" href="https://zainmushtaq9.github.io/blog/pneumonia-detection-from-chest-x-rays.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="author" content="Muhammad Zain Mushtaq" />
+<meta property="og:title" content="Pneumonia Detection from Chest X-rays — Muhammad Zain Mushtaq" />
+<meta property="og:description" content="An ML notebook, with a full 30-cell EDA, model training and validation. - Dataset: Chest X-Ray Images (Pneumonia) — 5,856 JPEGs, 2 classes (NORMAL 1,583 / PNEUMONIA…" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://zainmushtaq9.github.io/blog/pneumonia-detection-from-chest-x-rays.html" />
+<meta property="og:image" content="https://zainmushtaq9.github.io/assets/img/projects/p09.jpg" />
+<meta property="og:locale" content="en_PK" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Pneumonia Detection from Chest X-rays — Muhammad Zain Mushtaq" />
+<meta name="twitter:description" content="An ML notebook, with a full 30-cell EDA, model training and validation. - Dataset: Chest X-Ray Images (Pneumonia) — 5,856 JPEGs, 2 classes (NORMAL 1,583 / PNEUMONIA…" />
+<meta name="twitter:image" content="https://zainmushtaq9.github.io/assets/img/projects/p09.jpg" />
+<link rel="icon" href="data:," />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Pneumonia Detection from Chest X-rays",
+  "description": "An ML notebook, with a full 30-cell EDA, model training and validation. - Dataset: Chest X-Ray Images (Pneumonia) — 5,856 JPEGs, 2 classes (NORMAL 1,583 / PNEUMONIA…",
+  "author": {
+    "@type": "Person",
+    "name": "Muhammad Zain Mushtaq",
+    "url": "https://zainmushtaq9.github.io/"
+  },
+  "datePublished": "2026-12-03",
+  "image": "https://zainmushtaq9.github.io/assets/img/projects/p09.jpg",
+  "url": "https://zainmushtaq9.github.io/blog/pneumonia-detection-from-chest-x-rays.html"
+}
+</script>
+<style>
+/* ============ TOKENS — professorial / academic ============ */
+  :root{
+    --paper:#faf7f2;
+    --paper-2:#f3eee4;
+    --ink:#141414;
+    --ink-soft:#3d3a35;
+    --muted:#6f6a61;
+    --line:#e3dacb;
+    --card:#ffffff;
+    --accent:#4f46e5;
+    --accent-deep:#3730a3;
+    --accent-soft:#eceafd;
+    --serif:Georgia,"Iowan Old Style","Times New Roman",Times,serif;
+    --sans:Georgia,"Iowan Old Style","Times New Roman",Times,serif;
+    --radius:8px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  html,body{overflow-x:clip}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--serif);
+    font-size:17px;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  ::selection{background:var(--accent);color:#fff}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+  /* ============ NAV ============ */
+  header.nav{
+    position:sticky;top:0;z-index:100;
+    background:var(--paper);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:1180px;margin:0 auto;padding:10px 22px;
+    display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+  }
+  .brand{display:flex;align-items:center;gap:12px;color:var(--ink);min-height:44px}
+  .brand:hover{text-decoration:none}
+  .brand img{
+    width:36px;height:36px;border-radius:50%;object-fit:cover;
+    border:2px solid var(--accent);
+  }
+  /* nav photo: smaller + circular, with a slow AI orbit ring (dashed) + node dot */
+  .nav-orbit{position:relative;flex:0 0 auto;width:36px;height:36px}
+  .nav-orbit::before{
+    content:"";position:absolute;inset:-6px;border:1.5px dashed var(--accent);
+    border-radius:50%;opacity:.6;animation:navOrbitSpin 16s linear infinite;
+  }
+  .nav-orbit::after{
+    content:"";position:absolute;top:-9px;left:50%;width:6px;height:6px;margin-left:-3px;
+    border-radius:50%;background:var(--accent);animation:nodePulse 2.4s ease-in-out infinite;
+  }
+  @keyframes navOrbitSpin{to{transform:rotate(360deg)}}
+  @keyframes nodePulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.75)}}
+  .brand .bname{font-family:var(--serif);font-size:1.12rem;font-weight:700;letter-spacing:.01em;line-height:1.15}
+  .brand .brole{font-size:.72rem;text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
+  /* nav role line runs the same typewriter as the hero; fixed width so the
+     hamburger never jumps while the role types/deletes */
+  .brand .brole{display:inline-block;min-width:17.5em}
+  .brand .brole .caret{display:inline-block;width:2px;height:1.05em;background:var(--accent);vertical-align:-.15em;margin-left:2px;animation:caretBlink .9s step-end infinite}
+  nav.links{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+  nav.links a{
+    color:var(--ink);font-size:.95rem;font-weight:600;
+    padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;
+    position:relative;
+  }
+  nav.links a::after{
+    content:"";position:absolute;left:12px;right:12px;bottom:6px;height:2px;
+    background:var(--accent);
+    transform:scaleX(0);transform-origin:left;
+    transition:transform .35s ease;
+  }
+  nav.links a:hover::after,nav.links a:focus-visible::after{transform:scaleX(1)}
+  nav.links a:hover{color:var(--accent);text-decoration:none}
+  /* hamburger — hidden on desktop, shown at ≤700px (see media query below) */
+  .nav-toggle{
+    display:none;margin-left:auto;min-width:44px;min-height:44px;
+    padding:10px 11px;background:none;border:1px solid var(--line);border-radius:4px;
+    cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px;
+  }
+  .nav-toggle span{display:block;width:22px;height:2px;background:var(--ink)}
+  .nav-toggle:hover{border-color:var(--accent)}
+  @keyframes navSlide{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+
+  /* ============ LAYOUT ============ */
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  section{padding:72px 0 8px}
+  .sec-head{display:flex;gap:16px;align-items:baseline;margin-bottom:14px}
+  .sec-num{
+    font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--accent-deep);
+    flex:0 0 auto;transform:translateY(0);
+  }
+  .sec-head h2{font-family:var(--serif);font-size:clamp(1.9rem,4.4vw,2.7rem);font-weight:700;line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
+  .sec-lede{max-width:720px;color:var(--ink-soft);margin:0 0 34px 52px}
+  @media (max-width:640px){.sec-lede{margin-left:0}}
+
+  /* reveal on scroll — fade + 12px rise, 600ms ease-out, once per element;
+     safety timeout in JS guarantees visibility */
+  .rv{opacity:0;transform:translateY(12px);transition:opacity .6s ease-out,transform .6s ease-out}
+  .rv.in{opacity:1;transform:none}
+  /* hero entrance — fade-and-rise on load, staggered; no zoom, no overlay */
+  @keyframes heroRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+  .hero .ha{animation:heroRise .45s ease-out both}
+  .hero-photo.ha{animation-delay:0ms}
+  .hero-text .avail.ha{animation-delay:80ms}
+  .hero-text h1.ha{animation-delay:160ms}
+  .hero-text .roles.ha{animation-delay:240ms}
+  .hero-text .affil.ha{animation-delay:320ms}
+  .hero-text .bio.ha{animation-delay:400ms}
+  .hero-text .hero-cta.ha{animation-delay:480ms}
+  .hero-text .hero-links.ha{animation-delay:560ms}
+  /* role typewriter caret — blinking indigo, fades out when typing completes */
+  @keyframes caretBlink{0%,100%{opacity:1}50%{opacity:0}}
+  .hero .roles{min-height:1.7em}
+  .hero .roles .caret{display:inline-block;width:2px;height:1.05em;background:var(--accent);vertical-align:-.15em;margin-left:2px;animation:caretBlink .9s step-end infinite}
+  .hero .roles .caret.done{animation:none;opacity:0;transition:opacity .4s ease}
+  /* chatbot typing dots — 3 indigo dots, shown ~600ms before each answer */
+  @keyframes typingDot{0%,100%{opacity:.35;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+  .msg.typing{display:inline-flex;gap:5px;align-items:center}
+  .msg.typing i{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:typingDot 1s ease-in-out infinite}
+  .msg.typing i:nth-child(2){animation-delay:.15s}
+  .msg.typing i:nth-child(3){animation-delay:.3s}
+  /* footer wave — thin indigo line, draws itself once on scroll into view */
+  .foot-wave{max-width:1180px;margin:0 auto;padding:0 22px}
+  .foot-wave svg{display:block;width:100%;height:64px}
+  .foot-wave .wave-line{fill:none;stroke:var(--accent);stroke-width:1.5;opacity:.35;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1.2s ease-out}
+  .foot-wave.in .wave-line{stroke-dashoffset:0}
+  .foot-wave .wave-line:nth-child(2){opacity:.22;transition-delay:.12s}
+  .foot-wave .wave-line:nth-child(3){opacity:.15;transition-delay:.24s}
+  @media (prefers-reduced-motion: reduce){
+    .rv{opacity:1;transform:none;transition:none}
+    .hero .ha{animation:none}
+    .hero .roles .caret{display:none}
+    .msg.typing i{animation:none;opacity:1;transform:none}
+    .foot-wave .wave-line{stroke-dashoffset:0;transition:none}
+    .card,.card .art img{transition:none}
+    .card:hover{transform:none}
+    .card:hover .art img{transform:none}
+    nav.links.open{animation:none}
+    .nav-orbit::before,.nav-orbit::after{animation:none !important}
+    .brand .brole .caret{display:none}
+  }
+
+  /* ============ HERO — academic masthead ============ */
+  .hero{padding:56px 0 8px;border-bottom:1px solid var(--line)}
+  .hero-grid{
+    display:grid;grid-template-columns:250px 1fr;gap:44px;align-items:start;
+    max-width:1180px;margin:0 auto;padding:0 22px;
+  }
+  .hero-photo{
+    width:250px;aspect-ratio:1/1.12;object-fit:cover;
+    border:1px solid var(--line);border-radius:6px;
+  }
+  .hero .avail{
+    display:inline-flex;align-items:center;gap:9px;
+    font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--accent-deep);
+    margin-bottom:18px;
+  }
+  .hero .avail .dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+  .hero h1{
+    font-family:var(--serif);font-weight:700;
+    font-size:clamp(2.4rem,5.6vw,3.9rem);line-height:1.06;letter-spacing:-.02em;text-wrap:balance;
+  }
+  .hero h1 em{font-style:italic;color:var(--accent-deep)}
+  .hero .roles{
+    margin-top:10px;font-family:var(--serif);font-style:italic;
+    font-size:clamp(1.15rem,2.4vw,1.4rem);color:var(--ink-soft);
+  }
+  .hero .affil{
+    margin-top:6px;font-size:.98rem;color:var(--muted);
+  }
+  .hero p.bio{max-width:700px;margin:16px 0 0;color:var(--ink-soft)}
+  .hero-cta{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap}
+  .hero-links{margin-top:18px;font-size:.95rem;color:var(--muted)}
+  .hero-links a{font-weight:700}
+  .hero-links span.sep{margin:0 8px;color:var(--line)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    min-height:48px;padding:12px 24px;border-radius:4px;
+    font-family:var(--serif);font-weight:700;font-size:.98rem;
+    border:1.5px solid var(--ink);
+    transition:background .25s,color .25s,border-color .25s;
+  }
+  .btn.solid{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.solid:hover{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff;text-decoration:none}
+  .btn.ghost{background:#fff;color:var(--ink)}
+  .btn.ghost:hover{border-color:var(--accent);color:var(--accent);background:#fff;text-decoration:none}
+
+  /* at a glance — plain academic row, no card */
+  .glance{
+    margin:40px auto 0;max-width:1180px;padding:0 22px;
+    font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  }
+  .counters{
+    margin:10px auto 26px;max-width:1180px;padding:14px 22px 20px;
+    display:grid;grid-template-columns:repeat(4,1fr);
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  }
+  .counter{padding:6px 18px 6px 0;text-align:left}
+  .counter + .counter{border-left:1px solid var(--line);padding-left:18px}
+  .counter .num{font-family:var(--serif);font-size:clamp(1.9rem,4vw,2.5rem);font-weight:700;color:var(--ink);line-height:1}
+  .counter .num .sfx{color:var(--accent)}
+  .counter .lbl{margin-top:8px;font-size:.76rem;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  @media (max-width:640px){
+    .counters{grid-template-columns:1fr 1fr}
+    .counter:nth-child(3){border-left:none;padding-left:0}
+    .counter:nth-child(n+3){border-top:1px solid var(--line);padding-top:14px}
+    .counter:nth-child(4){padding-left:18px}
+  }
+
+  /* ============ RESEARCH INTERESTS — static strip (replaces marquee) ============ */
+  .interests{
+    border-bottom:1px solid var(--line);
+    padding:18px 0;
+  }
+  .interests p{
+    font-family:var(--serif);font-style:italic;font-size:1.05rem;line-height:1.6;color:var(--ink-soft);
+    max-width:1180px;margin:0 auto;padding:0 22px;
+  }
+  .interests strong{font-style:normal;color:var(--accent-deep)}
+
+  /* ============ PROJECTS — academic list ============ */
+  .field-block{margin-bottom:48px}
+  .field-head{display:flex;align-items:baseline;gap:14px;margin:0 0 8px 52px;flex-wrap:wrap}
+  @media (max-width:640px){.field-head{margin-left:0}}
+  .field-head h3{font-family:var(--serif);font-size:1.45rem;font-weight:700}
+  .field-head .count{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-deep)}
+  .grid{display:grid;grid-template-columns:1fr;gap:0}
+  /* filter changes crossfade the list (opacity, 300ms total) */
+  #projectFields{transition:opacity .15s ease}
+  .card{
+    background:var(--card);border-bottom:1px solid var(--line);
+    display:flex;flex-direction:row;align-items:stretch;
+    transition:transform .3s ease,border-color .3s ease;
+  }
+  .card:first-child{border-top:1px solid var(--line)}
+  .card:hover{transform:translateY(-3px);border-bottom-color:var(--accent)}
+  a.card:hover{text-decoration:none}
+  .card:hover h4{color:var(--accent-deep)}
+  .card-link{display:flex;flex-direction:row;flex:1;color:inherit;min-width:0}
+  .card-link:hover{text-decoration:none}
+  .card .art{width:168px;flex:0 0 168px;position:relative;overflow:hidden;background:var(--accent)}
+  .card .art img{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    transition:transform .3s ease;
+  }
+  .card:hover .art img{transform:scale(1.03)}
+  .art-health{background:#4f46e5}
+  .art-data{background:#1e3a5f}
+  .art-agri{background:#14532d}
+  .art-cyber{background:#111827}
+  .art-genai{background:#7c2d12}
+  .card .art .mono{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);font-style:italic;font-size:2.6rem;color:rgba(255,255,255,.92);
+  }
+  .card .body{padding:20px 22px;display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}
+  .card h4{font-family:var(--serif);font-size:1.22rem;line-height:1.3;font-weight:700}
+  .card p{font-size:.95rem;color:var(--ink-soft);flex:1}
+  .tags{display:flex;gap:7px;flex-wrap:wrap}
+  .tags li{
+    list-style:none;font-size:.72rem;font-weight:700;letter-spacing:.05em;
+    color:var(--ink-soft);background:var(--paper-2);border:1px solid var(--line);
+    padding:4px 9px;border-radius:3px;
+  }
+  .card .gh{
+    font-weight:700;font-size:.9rem;color:var(--accent);
+    display:inline-flex;align-items:center;gap:7px;min-height:44px;
+    align-self:center;padding:6px 2px;flex:0 0 auto;margin-right:18px;white-space:nowrap;
+  }
+  .card .gh:hover{text-decoration:underline}
+  .all-repos{margin:22px 0 10px 52px}
+  /* ============ CATEGORY FILTERS — plain text buttons ============ */
+  .project-cats,.cat-nav{
+    display:flex;gap:4px;flex-wrap:wrap;padding:12px 2px 18px;
+  }
+  .cat-chip{
+    min-height:44px;padding:9px 14px;border-radius:4px;
+    border:1px solid transparent;background:none;color:var(--ink);
+    font-family:var(--serif);font-size:.95rem;font-weight:700;cursor:pointer;
+    transition:background .25s,color .25s,border-color .25s;
+  }
+  .cat-chip:hover{border-color:var(--accent);color:var(--accent)}
+  .cat-chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  .field-section{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);scroll-margin-top:140px}
+  .field-section:first-of-type{margin-top:28px}
+  .field-section.hidden{display:none}
+  .field-section .field-head{margin:0 0 8px 0}
+  .field-num{
+    font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--accent-deep);
+    flex:0 0 auto;
+  }
+  .field-title{flex:1;min-width:220px}
+  .field-title h3{font-family:var(--serif);font-size:clamp(1.4rem,3vw,1.9rem);font-weight:700;line-height:1.15}
+  .field-title p{color:var(--muted);margin-top:4px;font-size:.95rem}
+  .card{cursor:pointer}
+  .card:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .card .report-link{
+    font-weight:700;font-size:.9rem;color:var(--ink);
+    display:inline-flex;align-items:center;gap:7px;min-height:44px;
+    background:none;border:none;padding:6px 2px;cursor:pointer;
+    font-family:var(--serif);align-self:flex-start;text-decoration:underline;
+    text-decoration-color:var(--accent);text-underline-offset:4px;
+  }
+
+  /* ============ PROJECT DETAIL VIEW (legacy overlay; kept for completeness) ============ */
+  .detail{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:24px 16px 48px}
+  .detail[hidden]{display:none}
+  .detail-backdrop{position:fixed;inset:0;background:rgba(20,20,20,.62);border:0;padding:0;cursor:pointer}
+  .detail-panel{
+    position:relative;background:var(--card);border:1px solid var(--line);border-radius:8px;
+    max-width:860px;width:100%;overflow:hidden;
+    max-height:calc(100dvh - 32px);display:flex;flex-direction:column;
+  }
+  .detail-art{height:300px;flex:0 0 auto;position:relative;overflow:hidden;background:var(--accent)}
+  @media (max-width:640px){.detail-art{height:200px}}
+  .detail-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .detail-body{padding:28px 30px 30px;overflow-y:auto;flex:1 1 auto;min-height:0}
+  @media (max-width:640px){.detail-body{padding:22px 20px 24px}}
+  .detail-body h2{font-family:var(--serif);font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.2;margin:10px 0 6px}
+  .detail-field{font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+  .detail-body .lede{color:var(--ink-soft);font-size:1rem;margin:8px 0 4px}
+  .detail-sec{margin-top:22px}
+  .detail-sec h3{font-family:var(--serif);font-size:1.25rem;margin-bottom:6px}
+  .detail-sec p{color:var(--ink-soft);font-size:.97rem}
+  .detail-sec + .detail-sec{border-top:1px dashed var(--line);padding-top:18px}
+  .detail-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;padding-top:22px;border-top:1px solid var(--line);position:sticky;bottom:0;background:var(--card);z-index:2}
+  .detail-close{
+    position:absolute;top:14px;right:14px;z-index:5;width:44px;height:44px;border-radius:50%;
+    border:1px solid var(--line);background:rgba(255,255,255,.92);color:var(--ink);
+    font-size:1.25rem;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  }
+  .detail-back{
+    background:var(--card);border:1.5px solid var(--ink);color:var(--ink);
+    font-family:var(--serif);font-weight:800;font-size:.95rem;border-radius:4px;
+    padding:0 22px;min-height:48px;cursor:pointer;
+  }
+  .detail-back:hover{border-color:var(--accent);color:var(--accent)}
+
+  @media (max-width:640px){.all-repos{margin-left:0}}
+
+  /* ============ RESEARCH — light academic section (was a dark band) ============ */
+  .band{
+    background:var(--paper);
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    margin-top:72px;padding:64px 0 72px;
+  }
+  .band .sec-lede{color:var(--ink-soft)}
+  .band-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  @media (max-width:900px){.band-grid{grid-template-columns:1fr}}
+  .paper{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;
+  }
+  .paper:hover{border-color:var(--accent)}
+  .paper .status{
+    display:block;font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--accent-deep);
+    margin-bottom:12px;
+  }
+  .paper h3{font-family:var(--serif);font-size:1.32rem;line-height:1.3;margin-bottom:10px;color:var(--ink)}
+  .paper p{font-size:.94rem;color:var(--ink-soft)}
+  .paper .metric{margin-top:14px;font-family:var(--serif);font-style:italic;color:var(--accent-deep);font-size:1.02rem}
+  .band .interest{
+    margin-top:30px;border-top:1px solid var(--line);padding-top:26px;
+    font-family:var(--serif);font-style:italic;font-size:1.15rem;line-height:1.6;color:var(--ink-soft);max-width:820px;
+  }
+  .band .interest b{color:var(--accent-deep);font-style:normal}
+
+  /* ============ EXPERIENCE ============ */
+  .edu-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 28px;display:flex;gap:22px;flex-wrap:wrap;align-items:center;margin-bottom:38px;
+  }
+  .edu-card .deg{font-family:var(--serif);font-size:1.3rem;font-weight:700}
+  .edu-card .uni{color:var(--ink-soft)}
+  .edu-card .award{
+    margin-left:auto;font-weight:800;color:var(--accent-deep);
+    font-size:.85rem;white-space:nowrap;letter-spacing:.06em;text-transform:uppercase;
+  }
+  .timeline{position:relative;margin-left:12px;padding-left:34px;border-left:2px solid var(--line)}
+  .tl-item{position:relative;padding-bottom:38px}
+  .tl-item::before{
+    content:"";position:absolute;left:-42px;top:7px;width:14px;height:14px;border-radius:50%;
+    background:var(--paper);border:3.5px solid var(--accent);
+  }
+  .tl-item .when{
+    font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-deep);
+    display:inline-block;
+  }
+  .tl-item h3{font-family:var(--serif);font-size:1.4rem;margin:5px 0 3px}
+  .tl-item .org{font-weight:700;color:var(--ink-soft);margin-bottom:9px}
+  .tl-item p,.tl-item li{color:var(--ink-soft);font-size:.97rem}
+  .tl-item ul{margin:8px 0 0 18px}
+  .tl-item li{margin-bottom:5px}
+
+  /* ============ SKILLS ============ */
+  .skills-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;align-items:start}
+  @media (max-width:900px){.skills-grid{grid-template-columns:1fr}}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .panel h3{font-family:var(--serif);font-size:1.3rem;margin-bottom:18px}
+  .chip-row{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:20px}
+  .chip-row:last-child{margin-bottom:0}
+  .chip{
+    font-weight:700;font-size:.9rem;padding:9px 15px;border-radius:4px;
+    border:1.5px solid var(--ink);color:var(--ink);cursor:default;
+    transition:border-color .25s,color .25s;
+  }
+  .chip:hover{border-color:var(--accent);color:var(--accent-deep)}
+  .chip.core{background:var(--ink);color:var(--paper)}
+  .chip.core:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+  .cert{list-style:none}
+  .cert li{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px dashed var(--line);font-size:.96rem}
+  .cert li:last-child{border-bottom:none}
+  .cert .d{color:var(--muted);font-weight:700;white-space:nowrap;font-size:.85rem}
+  .lang-row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:.96rem}
+  .lang-row:last-child{border-bottom:none}
+  .lang-row .lv{font-weight:800;color:var(--accent-deep)}
+
+  /* ============ CONTACT FOOTER — light, ruled ============ */
+  footer.contact{
+    background:var(--paper);
+    border-top:2px solid var(--ink);
+    color:var(--ink);margin-top:96px;
+  }
+  .contact-in{max-width:1180px;margin:0 auto;padding:64px 22px 30px}
+  .contact-in .sec-num{color:var(--accent-deep)}
+  .contact-in h2{font-family:var(--serif);font-size:clamp(2rem,5vw,3.1rem);line-height:1.12;max-width:640px}
+  .contact-in .lede{margin:14px 0 36px 52px;color:var(--ink-soft);max-width:620px}
+  @media (max-width:640px){.contact-in .lede{margin-left:0}}
+  .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-left:52px}
+  @media (max-width:900px){.contact-grid{grid-template-columns:repeat(2,1fr);margin-left:0}}
+  @media (max-width:560px){.contact-grid{grid-template-columns:1fr}}
+  .c-item{
+    background:var(--card);border:1px solid var(--line);border-radius:8px;
+    padding:18px 20px;color:var(--ink);display:block;min-height:44px;
+  }
+  a.c-item:hover{border-color:var(--accent);text-decoration:none}
+  .c-item .k{font-size:.74rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--accent-deep)}
+  .c-item .v{font-weight:700;font-size:1.02rem;margin-top:5px;word-break:break-word}
+  .foot-note{
+    margin:52px 0 0 52px;padding-top:22px;border-top:1px solid var(--line);
+    font-size:.88rem;color:var(--muted);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  }
+  @media (max-width:640px){.foot-note{margin-left:0}}
+
+  /* ============ CHATBOT — flat, quiet ============ */
+  #chatFab{
+    position:fixed;right:20px;bottom:20px;z-index:150;max-width:calc(100vw - 40px);
+    background:var(--accent);color:#fff;border:none;cursor:pointer;
+    font-family:var(--serif);font-weight:700;font-size:.95rem;
+    padding:0 22px;height:54px;border-radius:4px;
+    display:flex;align-items:center;gap:9px;
+  }
+  #chatFab:hover{background:var(--accent-deep)}
+  #chatPanel{
+    position:fixed;right:20px;bottom:86px;z-index:150;
+    width:min(380px,calc(100vw - 32px));height:min(540px,calc(100dvh - 120px));
+    background:var(--card);border:1px solid var(--line);border-radius:8px;
+    display:none;flex-direction:column;overflow:hidden;
+  }
+  #chatPanel.open{display:flex}
+  .chat-head{background:var(--ink);color:#fff;padding:16px 18px;display:flex;align-items:center;gap:12px}
+  .chat-head img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+  .chat-head .t{font-family:var(--serif);font-size:1.08rem;line-height:1.2}
+  .chat-head .s{font-size:.76rem;color:#bdb8ad}
+  .chat-head button{
+    margin-left:auto;background:transparent;border:none;color:#fff;font-size:1.3rem;cursor:pointer;
+    width:44px;height:44px;border-radius:50%;
+  }
+  #chatLog{flex:1;overflow-y:auto;padding:20px 16px 16px;display:flex;flex-direction:column;gap:10px;background:var(--paper)}
+  .msg{max-width:86%;padding:11px 14px;border-radius:8px;font-size:.93rem;line-height:1.5;white-space:pre-line}
+  .msg.bot{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
+  .msg.user{background:var(--accent);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;padding:10px 14px 4px;background:var(--paper)}
+  .chips button{
+    border:1.5px solid var(--accent);color:var(--accent);background:#fff;cursor:pointer;
+    font-family:var(--serif);font-weight:700;font-size:.8rem;border-radius:4px;
+    padding:9px 13px;min-height:40px;
+  }
+  .chips button:hover{background:var(--accent);color:#fff}
+  .chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:#fff}
+  .chat-form input{
+    flex:1;border:1.5px solid var(--line);border-radius:4px;padding:11px 16px;
+    font-family:var(--serif);font-size:.95rem;min-height:46px;color:var(--ink);background:#fff;
+  }
+  .chat-form input:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .chat-form button{
+    background:var(--accent);color:#fff;border:none;border-radius:4px;cursor:pointer;
+    font-family:var(--serif);font-weight:700;padding:0 20px;min-height:46px;font-size:.92rem;
+  }
+  .chat-form button:hover{background:var(--accent-deep)}
+
+  /* ============ MOBILE ============ */
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:24px}
+    .hero-photo{width:min(240px,62vw);margin:0 auto}
+    .hero{padding:48px 0 8px}
+    section{padding:56px 0 8px}
+    .sec-lede{margin-bottom:28px}
+    .field-block{margin-bottom:40px}
+    .field-section{margin-top:48px;padding-top:24px}
+    .band{padding:56px 0 60px}
+    .band-grid{gap:18px}
+    .project-cats,.cat-nav{flex-wrap:wrap;overflow-x:visible}
+    .cat-chip{flex:0 1 auto}
+  }
+  @media (max-width:700px){
+    .wrap{padding:0 24px}
+    section{padding:52px 0 8px}
+    /* nav: hamburger on phones — 3-line button opens a slide-down panel;
+       links stay visible inline on desktop */
+    .nav-inner{gap:8px;padding:10px 16px}
+    .nav-toggle{display:inline-flex}
+    nav.links{
+      display:none;flex-basis:100%;flex-direction:column;align-items:stretch;
+      gap:0;margin-left:0;padding:6px 0 10px;
+    }
+    nav.links.open{display:flex;animation:navSlide .25s ease-out}
+    nav.links a{padding:11px 4px;min-height:44px;border-top:1px solid var(--line)}
+    nav.links a::after{display:none}
+    /* counters stay 2x2 on phones */
+    .counter{padding:6px 12px 6px 0}
+    /* project list: stacked cards on phones */
+    .grid{gap:0}
+    .card{flex-direction:column}
+    .card-link{flex-direction:column}
+    .card .art{width:100%;flex:0 0 auto;height:180px}
+    .card .body{padding:20px}
+    .card h4{font-size:1.22rem}
+    .card .gh{margin:0 20px 16px;align-self:flex-start}
+    .field-head{gap:12px;margin-bottom:8px}
+    .project-cats,.cat-nav{position:static;padding:8px 2px 14px}
+    .cat-chip{padding:9px 12px;font-size:.9rem}
+    .panel{padding:24px 20px}
+    .chip{padding:8px 13px;font-size:.85rem}
+    .edu-card{padding:22px 20px;gap:14px}
+    .edu-card .award{margin-left:0}
+    .timeline{margin-left:6px;padding-left:26px}
+    .tl-item{padding-bottom:30px}
+    .paper{padding:22px}
+    .contact-grid{gap:14px}
+    .c-item{padding:16px 18px}
+    .foot-note{margin-top:40px}
+  }
+  @media (max-width:640px){
+    .hero-photo{width:220px}
+    /* chat button: compact and tucked in the corner; footer clearance so it never covers content */
+    #chatFab{right:max(14px, env(safe-area-inset-right));bottom:max(14px, env(safe-area-inset-bottom));height:48px;padding:0 16px;font-size:.85rem;gap:7px;max-width:calc(100vw - 24px);border-radius:4px}
+    #chatPanel{right:12px;bottom:70px}
+    .contact-in{padding:60px 20px 110px}
+  }
+  @media (max-width:480px){
+    .hero{padding:40px 0 8px}
+    .hero-photo{width:200px}
+    .hero h1{font-size:clamp(2.3rem,11vw,2.9rem)}
+    .hero .roles{font-size:1.05rem}
+    .hero .avail{font-size:.74rem;letter-spacing:.1em}
+    .hero p.bio{font-size:.97rem}
+    /* CTAs stack full-width — no squeezed side-by-side buttons */
+    .hero-cta{flex-direction:column;align-items:stretch;gap:10px}
+    .hero-cta .btn{width:100%}
+    /* chat button even more compact on small phones */
+    #chatFab{height:44px;padding:0 13px;font-size:.8rem;right:max(12px, env(safe-area-inset-right));bottom:max(12px, env(safe-area-inset-bottom));max-width:calc(100vw - 24px)}
+    /* detail overlay actions stack full-width */
+    .detail-actions{flex-direction:column}
+    .detail-actions .btn,.detail-actions .detail-back{width:100%}
+    .detail-body{padding:20px 18px 22px}
+  }
+  /* project cards link to their own page (see SLUG map); the GitHub
+     link stays a separate sibling link — anchors cannot nest. */
+  .card>.gh{margin:2px 18px 2px 0}
+</style>
+<style>
+  /* ---- subpage additions (project + blog pages) ---- */
+  .brand img{opacity:1;transform:none}
+  /* blog pages run no reveal JS: nothing copied from the home page may stay hidden.
+     Project pages re-enable .rv in V2_CSS and run PAGE_SCRIPT. */
+  .rv{opacity:1;transform:none;transition:none}
+  .page{padding-top:40px;padding-bottom:8px}
+  .crumb{margin:0 0 18px;font-weight:700;font-size:.95rem}
+  .crumb a{color:var(--ink)}
+  .sec-head h1{font-family:var(--serif);font-size:clamp(1.9rem,4.4vw,2.9rem);font-weight:700;line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
+  .report{max-width:820px}
+  .report h1{font-family:var(--serif);font-size:clamp(2rem,4.6vw,3rem);line-height:1.12;letter-spacing:-.01em;margin:10px 0;text-wrap:balance}
+  .report .lede{margin:0 0 16px}
+  .report .tags{margin-bottom:6px}
+  .page-hero{border-radius:var(--radius);margin-bottom:26px}
+  .page-hero img{animation:none}
+  .detail-sec h2{font-family:var(--serif);font-size:1.25rem;margin-bottom:6px}
+  .tech{margin-top:22px;padding-top:18px;border-top:1px dashed var(--line);color:var(--ink-soft);font-size:.97rem}
+  .page-actions{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px}
+  .post-meta{color:var(--muted);font-size:.92rem;margin:0 0 18px}
+  .post-body p{margin-bottom:1em;color:var(--ink-soft)}
+  .post-date{font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+  @media (max-width:640px){.page{padding-top:28px;padding-bottom:8px}.page-hero{margin-bottom:20px}}
+</style>
+<style>
+  /* ---- blog-post additions: tables, figures, code, honesty note ---- */
+  /* table / figure / note rules copied from generate_pages_v2 V2_CSS;
+     the .rv motion block is deliberately NOT copied: blog pages run no
+     reveal JS and their CSS forces .rv visible. */
+  .detail-sec{margin-top:22px}
+  .detail-sec h2{font-family:var(--serif);font-size:1.25rem;margin-bottom:6px}
+  .detail-sec h3{font-family:var(--serif);font-size:1.18rem;margin:20px 0 6px}
+  .detail-sec h4{font-family:var(--serif);font-size:1.05rem;margin:16px 0 4px}
+  .detail-sec + .detail-sec{border-top:1px dashed var(--line);padding-top:18px}
+  .detail-sec ul,.detail-sec ol{margin:10px 0 6px 22px}
+  .detail-sec li{margin-bottom:8px;color:var(--ink-soft);line-height:1.6}
+  .detail-sec hr{border:none;border-top:1px solid var(--line);margin:18px 0}
+  .detail-sec blockquote{border-left:3px solid var(--accent);padding:4px 0 4px 16px;margin:12px 0;color:var(--ink-soft);font-style:italic}
+  .table-scroll{overflow-x:auto;margin:8px 0 6px}
+  .data-table{width:100%;border-collapse:collapse;font-size:.92rem;margin:12px 0 4px}
+  .table-cap{text-align:left;font-weight:700;font-size:.92rem;color:var(--ink);margin:12px 0 0;line-height:1.5}
+  .th-abbr{display:none}
+  .cell-abbr{display:none}
+  .scroll-hint{display:none}
+  .data-table thead th{border:none;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);padding:9px 12px 9px 0;text-align:left;vertical-align:bottom;line-height:1.5;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;background:none;color:var(--ink)}
+  .data-table tbody td{border:none;border-bottom:1px solid var(--line);padding:9px 12px 9px 0;text-align:left;vertical-align:top;line-height:1.5}
+  .data-table tbody tr:last-child td{border-bottom:2px solid var(--ink)}
+  @media (max-width:640px){
+    .data-table{font-size:.78rem}
+    .data-table thead th,.data-table tbody td{padding:6px 6px 6px 0}
+    .data-table thead th{font-size:.74rem;letter-spacing:.02em}
+    .th-full{display:none}
+    .th-abbr{display:inline}
+    .cell-full{display:none}
+    .cell-abbr{display:inline}
+    .table-scroll.scrollable + .scroll-hint{display:block;text-align:right;font-size:.82rem;color:var(--muted);margin:2px 0 10px;opacity:1;transition:opacity .4s ease}
+    .table-scroll.scrolled + .scroll-hint{opacity:0;pointer-events:none}
+  }
+  figure{margin:18px 0 6px}
+  figure img{border:1px solid var(--line);border-radius:4px}
+  .fig-cap{font-size:.88rem;color:var(--muted);margin:6px 0 16px;line-height:1.5}
+  .fig-cap strong{color:var(--ink)}
+  .note{background:var(--accent-soft);border:1px solid rgba(79,70,229,.35);border-radius:4px;padding:14px 16px;margin:16px 0;font-size:.96rem;line-height:1.65}
+  .note strong{color:var(--accent-deep)}
+  code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--paper-2);border:1px solid var(--line);border-radius:3px;padding:1px 5px}
+  pre{background:var(--paper-2);border:1px solid var(--line);border-radius:4px;padding:14px 16px;overflow-x:auto;font-size:.86rem;line-height:1.55;margin:12px 0}
+  pre code{background:none;border:none;padding:0;font-size:1em}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="../" aria-label="Muhammad Zain Mushtaq — home">
+      <span class="nav-orbit"><img id="navLogo" src="../assets/img/profile.jpg" alt="Portrait of Muhammad Zain Mushtaq" /></span>
+      <span><span class="bname">Zain Mushtaq</span><br /><span class="brole">ML Engineer · Data Scientist</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <nav class="links" id="mainNav" aria-label="Main">
+      <a href="../#projects">Projects</a>
+      <a href="../#research">Research</a>
+      <a href="./" aria-current="page">Blog</a>
+      <a href="../#experience">Experience</a>
+      <a href="../#cv">CV</a>
+      <a href="../#skills">Skills</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap page">
+    <p class="crumb"><a href="./">&larr; Back to blog</a></p>
+    <article class="report">
+      <div class="detail-art page-hero"><img src="../assets/img/projects/p09.jpg" alt="Pneumonia Detection from Chest X-rays — Healthcare AI machine learning project" /></div>
+      <h1>Pneumonia Detection from Chest X-rays</h1>
+      <p class="post-meta">3 December 2026 · Muhammad Zain Mushtaq — Bahauddin Zakariya University, Multan</p>
+      <ul class="tags"><li>CNN</li><li>X-Ray</li></ul>
+      <div class="post-body"><p>An ML notebook, with a full 30-cell EDA, model training and validation.</p><p>Chest X-ray images in 4 classes (COVID-19, Normal, Pneumonia, Tuberculosis). Rebuilt from the notebook — code cells only, no markdown in the notebook. </p></div>
+<div class="detail-sec"><h2>1. The dataset</h2><h3>Chest X-Ray Images</h3><div class="table-scroll"><table class="data-table" aria-label="Table"><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>Dataset used</td><td>Chest X-Ray Images (Pneumonia) (<code>paultimothymooney/chest-xray-pneumonia</code>)</td></tr><tr><td>Models</td><td>PyTorch <code>XRayCNN</code> (4 conv blocks), 10 epochs, AdamW lr 0.001, batch 16, GPU P100, runtime 1h 35m 32s</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p><strong>Important note on the claim:</strong> The downloaded source <code>.ipynb</code> contains <strong>40 cells (29 code, 11 markdown) and 0 stored outputs</strong> (all execution counts are empty). That means <strong>no accuracy or other result can be read from the file itself</strong> — the &quot;94.38%&quot; exists only in the notebook&#x27;s Section 5 therefore lists the claim as &quot;title only, not recorded in the file&quot; and compares it with the numbers produced by the verified run in this repo. Nothing in this report is copied from a claim that does not exist in the file. What the code does (by cell number in the downloaded file):</p><ul><li><strong>Cells 0–1:</strong> imports (torch, torchvision, sklearn-style tooling) and listing of <code>../input/chest-xray-pneumonia/chest_xray</code>.</li><li><strong>Cells 2–7:</strong> counting the original splits, plotting 9 pneumonia images.</li><li><strong>Cells 9–12:</strong> augmentation (RandomHorizontalFlip, RandomRotation 15, ColorJitter, Resize 1024×1024, Grayscale 1 channel) and the common transform for validation/test (Grayscale, Resize 1024×1024, Normalize mean 0.5 / std 0.5).</li><li><strong>Cell 13:</strong> combines all three original splits (<code>ConcatDataset</code>) and re-splits them 80% train / 10% validation / 10% test with <code>torch.Generator().manual_seed(42)</code>.</li><li><strong>Cells 15–17:</strong> <code>WeightedRandomSampler</code> (inverse class frequency) and DataLoaders, batch size 16.</li><li><strong>Cell 23:</strong> <code>XRayCNN</code> — Conv2d 1→16→32→64→128 (3×3, padding 1), with pooling and fully connected layers.</li><li><strong>Cells 27–28:</strong> CrossEntropyLoss, AdamW (lr 0.001, weight_decay 1e-5), ReduceLROnPlateau scheduler, GradScaler mixed precision, 10 epochs, gradient accumulation steps 4.</li><li><strong>Cell 29:</strong> training/validation loop, storing train/val loss and accuracy.</li><li><strong>Cells 30–31:</strong> training/validation accuracy and loss plots.</li><li><strong>Cells 32–37:</strong> confusion matrix, classification metrics, ROC/AUC and test-accuracy measurement (&quot;Measurment of Test Accuracy&quot;).</li><li><strong>Cell 39:</strong> saves the model state dict to <code>xray_cnn_model.pth</code>.</li></ul><hr /><h3>Chest X-Ray Dataset</h3><div class="table-scroll"><table class="data-table" aria-label="Table"><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>Dataset used</td><td>Chest X-Ray Dataset (4 categories)</td></tr><tr><td>Models</td><td>ConvNeXtTiny (ImageNet weights), last 20 layers unfrozen, GAP + Dense(256, L2) + BatchNorm + ReLU + Dropout(0.5) + Dense(4, softmax); Adam lr 1e-5; 10 epochs; EarlyStopping (patience 3)</td></tr><tr><td>Source runtime</td><td>GPU P100, 13 m 38 s (818.5 s run, successful)</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p><strong>Important note on the file:</strong> The downloaded source <code>.ipynb</code> contains <strong>41 cells (26 markdown, 15 code) and 0 stored outputs</strong>. That means <strong>no accuracy, loss curve or other result can be read from the file itself</strong> — there is no 98% number written in the file to copy. The 98% claim exists only in the notebook&#x27;s <strong>title</strong> (&quot;ACC:98% ConvNeXtTiny Chest X-Ray&quot;). Section 5 therefore lists the claim as &quot;title only, not in the file&quot; and compares it with the numbers produced by the small verified run. Nothing in this report is copied from a claim that does not exist in the file. What the code does (by cell number in the downloaded file):</p><ul><li><strong>Cell 4:</strong> imports (numpy, pandas, cv2, matplotlib, seaborn, TensorFlow/Keras, tqdm, sklearn).</li><li><strong>Cell 6:</strong> reads the dataset — <code>data X_Ray Dataset</code>, glob <code>*/*</code>, shuffles, builds a DataFrame of (image, label).</li><li><strong>Cell 8:</strong> label distribution: counts and percentages, sorted count plot.</li><li><strong>Cell 13:</strong> <code>image_dataset_from_directory</code>, image size 224×224, batch 8, <code>validation_split=0.25</code>, seed 100; then the 25% validation portion is split in half → <strong>75% train / 12.5% validation / 12.5% test</strong>.</li><li><strong>Cell 15:</strong> sample images, 2 per class.</li><li><strong>Cell 21:</strong> ConvNeXtTiny (<code>input_shape=(224,224,3)</code>, <code>include_top=False</code>, <code>weights=&#x27;imagenet&#x27;</code>), last 20 layers trainable; Sequential head: GlobalAveragePooling2D → Dense(256, L2 0.001) → BatchNormalization → ReLU → Dropout(0.5) → Dense(4, softmax).</li><li><strong>Cell 22:</strong> compile, Adam lr 1e-5, sparse categorical cross-entropy, accuracy.</li><li><strong>Cell 25:</strong> callbacks — EarlyStopping (monitor val_loss, patience 3, restore best weights) and ModelCheckpoint (<code>best_model.keras</code>).</li><li><strong>Cell 27:</strong> <code>fit</code> for 10 epochs on train, validating on validation.</li><li><strong>Cell 30:</strong> training/validation loss and accuracy curves.</li><li><strong>Cell 32:</strong> evaluate on the test set, print test loss and test accuracy.</li><li><strong>Cells 34–38:</strong> confusion matrix on the validation set; correct-prediction and incorrect-prediction image grids (10 each).</li></ul><hr /></div>
+<div class="detail-sec"><h2>2. How the model works</h2><h3>Chest X-Ray Images</h3><p><strong>What was NOT run:</strong> the PyTorch <code>XRayCNN</code> (1024×1024 grayscale inputs, 10 epochs, AdamW, batch 16, GPU P100, 1h 35m ). This machine has no GPU and no torch/tensorflow installed, so full GPU CNN training was not done locally. Nothing in this report claims the CNN result. <strong>What was run instead (verified run, CPU only):</strong> 64×64 grayscale pixels (4,096 features per image) → <code>StandardScaler</code> (fit on train only) → PCA with 150 components (fit on train only, 92.25% of variance) → 3 classifiers. Split: all 5,856 images combined, stratified 80% train / 10% validation / 10% test, seed 42 → train 4,684, val 586, test 586.</p><div class="table-scroll"><table class="data-table" aria-label="Table"><thead><tr><th>Model</th><th>Settings</th><th>Features</th></tr></thead><tbody><tr><td>Logistic Regression</td><td><code>max_iter=1000</code>, <code>class_weight=&quot;balanced&quot;</code>, seed 42</td><td>PCA 150</td></tr><tr><td>RBF SVM</td><td><code>C=10</code>, <code>gamma=&quot;scale&quot;</code>, <code>class_weight=&quot;balanced&quot;</code>, seed 42</td><td>PCA 150</td></tr><tr><td>Small MLP</td><td>1 hidden layer, 128 units, relu, adam, <code>alpha=0.0001</code>, <code>max_iter=60</code>, seed 42</td><td>PCA 150</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>PCA variance explained: 150 components <strong>0.9225</strong>; first 10 components 0.6668; first 50 components 0.8513. Full table: <code>outputs/tables/pca_variance.csv</code>. The MLP actually ran <strong>58 epochs</strong> (stopped by its own convergence check before the 60-epoch cap), final training loss <strong>0.0014</strong> (loss 0.6347 → 0.0014). Chart: <code>outputs/figures/mlp_loss_curve.png</code>.</p><hr /><h3>Chest X-Ray Dataset</h3><h4>4.1 What the notebook does (not run locally)</h4><p>ConvNeXtTiny with ImageNet weights, last 20 layers unfrozen, GAP + Dense(256, L2 0.001) + BatchNorm + ReLU + Dropout(0.5) + Dense(4, softmax), Adam lr 1e-5, 10 epochs, EarlyStopping (patience 3), 224×224 inputs, batch 8, 75% / 12.5% / 12.5% split, seed 100, GPU P100. <strong>Not run locally: this environment has no GPU and no TensorFlow installed.</strong> Nothing in this repo</p><h4>4.2 What was actually run here (the verified run)</h4><p>Grayscale 64×64 pixel features (4,096 dims) + StandardScaler + PCA (128 components, fit on the <strong>training set only</strong>) + two classifiers. Split first (70% train / 15% validation / 15% test, stratified, seed 42), then scaler and PCA fit on train only. Seed 42 everywhere.</p><div class="table-scroll"><table class="data-table" aria-label="Table"><thead><tr><th>Item</th><th>Setting</th></tr></thead><tbody><tr><td>Subsample</td><td>300 per class × 4 classes = <strong>1,200 images</strong> (the whole downloaded subset)</td></tr><tr><td>Features</td><td>Grayscale, resized to 64×64, flattened → 4,096 dims; NaN count 0, inf count 0; pixel range 0–255, mean 126.51</td></tr><tr><td>Preprocessing</td><td>StandardScaler (fit on train only) → PCA n_components=128 (fit on train only); explained variance kept <strong>0.9565</strong></td></tr><tr><td>Split</td><td>Train <strong>840</strong> (210/class) / validation <strong>180</strong> (45/class) / test <strong>180</strong> (45/class), stratified, seed 42</td></tr><tr><td>Logistic Regression</td><td>Multinomial (default for multiclass in scikit-learn 1.9), <code>max_iter=1000</code>, seed 42</td></tr><tr><td>RBF SVM</td><td><code>C=10.0</code>, <code>gamma=scale</code>, <code>class_weight=balanced</code>, seed 42</td></tr><tr><td>PCA sweep</td><td>Logistic Regression at 32 / 64 / 128 / 256 components (see §6.4)</td></tr><tr><td>Saved models</td><td><code>outputs/models/logreg_pca128.joblib</code>, <code>svm_rbf_pca128.joblib</code>, <code>scaler.joblib</code>, <code>pca128.joblib</code>, <code>verified_run.txt</code></td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><hr /></div>
+<div class="detail-sec"><h2>3. Results</h2><h3>Chest X-Ray Images</h3><h3>Results (verified run, test set n=586, seed 42)</h3><p>Train / validation / test are reported separately — the train column is not the headline.</p><p class="table-cap">(Test acc. = test accuracy, Train acc. = train accuracy.)</p><div class="table-scroll"><table class="data-table" aria-label="Table"><thead><tr><th>Model</th><th><span class="th-full">Train accuracy</span><span class="th-abbr">Train acc.</span></th><th>Val accuracy</th><th><span class="th-full">Test accuracy</span><span class="th-abbr">Test acc.</span></th><th>Test precision</th><th>Test recall</th><th>Test F1</th><th>Test ROC-AUC</th></tr></thead><tbody><tr><td>Logistic Regression (PCA 150)</td><td>0.9473</td><td>0.9215</td><td>0.9096</td><td>0.9653</td><td>0.9089</td><td>0.9362</td><td>0.9693</td></tr><tr><td>RBF SVM C=10 (PCA 150)</td><td>0.9994</td><td>0.9573</td><td><strong>0.9437</strong></td><td>0.9604</td><td>0.9626</td><td>0.9615</td><td><strong>0.9815</strong></td></tr><tr><td>Small MLP 128 units (PCA 150)</td><td>1.0000</td><td>0.9608</td><td>0.9317</td><td>0.9512</td><td>0.9556</td><td>0.9534</td><td>0.9798</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>5-fold CV (training set, n=4,684): Logistic Regression accuracy 0.9340 ± 0.0052, RBF SVM accuracy 0.9526 ± 0.0061. PCA 150 components explain 92.25% of the variance. The SVM misses only 16 of 428 pneumonia cases in the test set (sensitivity 0.9626); Logistic Regression misses 39.</p><p>is the title of the notebook only. therefore honestly marked &quot;title only&quot;, and the &quot;Verified&quot; column is what this project actually measured with a <em>different</em> model family (PCA + classical classifiers on 64×64 pixels, not the CNN). The best verified test accuracy here is <strong>0.9437 (RBF SVM)</strong> — numerically almost identical to run of the CNN result. The CNN was never run locally and its 94.38% is neither confirmed nor refuted by this run.</p><p>Full table: <code>outputs/tables/model_comparison.csv</code>. <strong>What this means:</strong> all three verified models clear 0.90 test accuracy on the same 586-image test set, and the ranking is SVM &gt; MLP &gt; Logistic Regression. But train accuracy is 0.9994 (SVM) and 1.0000 (MLP) against validation 0.9573 / 0.9608 and test 0.9437 / 0.9317 — both models memorise the training pixels and lose 4–7 points on unseen images. Logistic Regression is the least overfit (train 0.9473 → test 0.9096) but also the weakest. The honest headline is the test column, not the train column. <strong>Best verified test accuracy (0.9437):</strong> RBF SVM C=10 (PCA 150). <strong>Best ROC-AUC (0.9815):</strong> RBF SVM. <strong>Best F1 (0.9615):</strong> RBF SVM.</p><hr /><p><strong>Validation.</strong> StratifiedKFold, 5 splits, shuffle, seed 42. Full table: <code>outputs/tables/cv_table.csv</code>. (MLP excluded from CV: 60-epoch fits × 5 folds was too slow for this run — stated in the notebook.)</p><h3>Chest X-Ray Dataset</h3><h3>Results (verified run)</h3><p class="table-cap">(Prec. (macro) = precision (macro), Rec. (macro) = recall (macro), F1 (mac.) = F1 (macro).)</p><div class="table-scroll"><table class="data-table" aria-label="Table"><thead><tr><th>Model</th><th>Split</th><th>n</th><th>Verified</th><th><span class="th-full">Precision (macro)</span><span class="th-abbr">Prec. (macro)</span></th><th><span class="th-full">Recall (macro)</span><span class="th-abbr">Rec. (macro)</span></th><th><span class="th-full">F1 (macro)</span><span class="th-abbr">F1 (mac.)</span></th></tr></thead><tbody><tr><td>Logistic Regression (PCA-128)</td><td>train</td><td>840</td><td><strong>1.0000</strong></td><td>1.0000</td><td>1.0000</td><td>1.0000</td></tr><tr><td>Logistic Regression (PCA-128)</td><td>validation</td><td>180</td><td><strong>0.8333</strong></td><td>0.8332</td><td>0.8333</td><td>0.8325</td></tr><tr><td>Logistic Regression (PCA-128)</td><td>test</td><td>180</td><td><strong>0.7833</strong></td><td>0.7809</td><td>0.7833</td><td>0.7803</td></tr><tr><td>RBF-SVM (PCA-128)</td><td>train</td><td>840</td><td><strong>1.0000</strong></td><td>1.0000</td><td>1.0000</td><td>1.0000</td></tr><tr><td>RBF-SVM (PCA-128)</td><td>validation</td><td>180</td><td><strong>0.9167</strong></td><td>0.9176</td><td>0.9167</td><td>0.9166</td></tr><tr><td>RBF-SVM (PCA-128)</td><td>test</td><td>180</td><td><strong>0.8667</strong></td><td>0.8676</td><td>0.8667</td><td>0.8659</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>Verified run: grayscale 64×64 pixels + StandardScaler + PCA(128, fit on train only) + classifier; 70/15/15 stratified split, seed 42. 5-fold CV (training set): Logistic Regression 0.7929 ± 0.0350, RBF-SVM 0.9048 ± 0.0232. The SVM beats Logistic Regression on every class; COVID19 is the hardest class for Logistic Regression (recall 0.6444). Both models fit the training set perfectly (1.0000), so only validation/test are meaningful — and the PCA sweep shows validation peaks at 32 components (0.8667), so the 128-component run is not cherry-picked.</p><p>Full table: <code>outputs/tables/model_comparison.csv</code>. <strong>What this means:</strong> the RBF-SVM is the better of the two verified models (test 0.8667 vs 0.7833; validation 0.9167 vs 0.8333). Both fit the training set perfectly (1.0000) — with 128 PCA components and only 840 training images, both models memorise the training data, so the training numbers say nothing and the validation/test numbers are the honest ones. The gap between validation (0.9167) and test (0.8667) for the SVM is 5 points on n=180 each, i.e. within the noise of a small test set (see §6). Neither verified pixel baselines, not the ConvNeXtTiny the claim is about. <strong>Per-class test results (n=45 per class)</strong> Logistic Regression:</p><p class="table-cap">(Prec. = precision, Rec. = recall.)</p><div class="table-scroll"><table class="data-table" aria-label="Table"><thead><tr><th>Class</th><th><span class="th-full">Precision</span><span class="th-abbr">Prec.</span></th><th><span class="th-full">Recall</span><span class="th-abbr">Rec.</span></th><th>F1</th><th>Support</th></tr></thead><tbody><tr><td>COVID19</td><td>0.7436</td><td>0.6444</td><td>0.6905</td><td>45</td></tr><tr><td>NORMAL</td><td>0.8039</td><td>0.9111</td><td>0.8542</td><td>45</td></tr><tr><td>PNEUMONIA</td><td>0.8261</td><td>0.8444</td><td>0.8352</td><td>45</td></tr><tr><td>TURBERCULOSIS</td><td>0.7500</td><td>0.7333</td><td>0.7416</td><td>45</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>RBF-SVM:</p><p class="table-cap">(Prec. = precision, Rec. = recall.)</p><div class="table-scroll"><table class="data-table" aria-label="Table"><thead><tr><th>Class</th><th><span class="th-full">Precision</span><span class="th-abbr">Prec.</span></th><th><span class="th-full">Recall</span><span class="th-abbr">Rec.</span></th><th>F1</th><th>Support</th></tr></thead><tbody><tr><td>COVID19</td><td>0.8837</td><td>0.8444</td><td>0.8636</td><td>45</td></tr><tr><td>NORMAL</td><td>0.8431</td><td>0.9556</td><td>0.8958</td><td>45</td></tr><tr><td>PNEUMONIA</td><td>0.8571</td><td>0.8000</td><td>0.8276</td><td>45</td></tr><tr><td>TURBERCULOSIS</td><td>0.8864</td><td>0.8667</td><td>0.8764</td><td>45</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>The SVM beats Logistic Regression on every class. COVID19 is the hardest class for Logistic Regression (recall 0.6444); NORMAL is the easiest for both (recall 0.9111 / 0.9556). Full table: <code>outputs/tables/classification_report.csv</code>.</p><hr /><p><strong>Validation.</strong> StratifiedKFold, 5 splits, shuffle, seed 42, on the PCA-128 training features. Full table: <code>outputs/tables/cv_table.csv</code>.</p></div>
+<div class="detail-sec"><h2>4. What the graphs show</h2><h3>Chest X-Ray Images</h3><figure><img src="../assets/img/blog/pneumonia-detection-from-chest-x-rays/eda07_sample_grid.png" alt="Sample grid" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 1.</strong> Sample grid.</figcaption></figure><figure><img src="../assets/img/blog/pneumonia-detection-from-chest-x-rays/eda05_class_balance.png" alt="Class balance" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 2.</strong> Class balance.</figcaption></figure><figure><img src="../assets/img/blog/pneumonia-detection-from-chest-x-rays/eda15_mean_images.png" alt="Mean images" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 3.</strong> Mean images.</figcaption></figure><figure><img src="../assets/img/blog/pneumonia-detection-from-chest-x-rays/confusion_matrices.png" alt="Confusion matrices" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 4.</strong> Confusion matrices.</figcaption></figure><figure><img src="../assets/img/blog/pneumonia-detection-from-chest-x-rays/roc_curves.png" alt="ROC curves" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 5.</strong> ROC curves.</figcaption></figure><figure><img src="../assets/img/blog/pneumonia-detection-from-chest-x-rays/mlp_loss_curve.png" alt="MLP training loss over 58 epochs" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 6.</strong> MLP training loss over 58 epochs.</figcaption></figure><h3>Chest X-Ray Dataset</h3><figure><img src="../assets/img/blog/pneumonia-detection-from-chest-x-rays/eda18_mean_images.png" alt="Mean images" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 7.</strong> Mean images.</figcaption></figure><figure><img src="../assets/img/blog/pneumonia-detection-from-chest-x-rays/tuning_pca.png" alt="Logistic Regression accuracy vs PCA components" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 8.</strong> Logistic Regression accuracy vs PCA components.</figcaption></figure></div>
+<div class="detail-sec"><h2>5. Read it honestly</h2><div class="note"><strong>Read this honestly:</strong> Repo 18&#x27;s title 94.38% is title only and refers to the CNN, which was never run locally; the verified SVM&#x27;s 0.9437 matching it numerically is a coincidence, not a confirmation. Repo 19&#x27;s title 98% is title only and refers to ConvNeXtTiny, also never run locally; the verified SVM test accuracy on the 1,200-image subset is 0.8667. Both models memorise training pixels (SVM train 0.9994, MLP train 1.0000 in repo 18; both train 1.0000 in repo 19), so only validation/test numbers are meaningful.</div><h3>Chest X-Ray Images</h3><p>locally — no GPU, no torch. The verified numbers come from PCA + classical classifiers on 64×64 pixels. The SVM&#x27;s 0.9437 test accuracy matching 94.38% numerically is a coincidence, not a confirmation.</p><ol><li><strong>64×64 pixels throw away most of the image.</strong> The notebook used 1024×1024 inputs; this run downsamples to 64×64 (4,096 features) and then to 150 PCA components. Fine detail that a radiologist or a CNN would use is gone.</li><li><strong>Non-clinical class signals.</strong> NORMAL images are systematically larger, bigger files and different aspect ratios than PNEUMONIA images, and 12 pneumonia images are RGB while the rest are grayscale. The models may partly learn file provenance instead of disease. The 64×64 resize removes the size signal but not the intensity/compression differences.</li><li><strong>Duplicates and leakage risk.</strong> 32 byte-identical duplicate files were kept, and the combined 80/10/10 re-split is random, not patient-disjoint — near-duplicate images of the same child can land in both train and test, which inflates test accuracy. The dataset has no patient IDs to split on.</li><li><strong>Overfitting.</strong> SVM train accuracy 0.9994 and MLP train accuracy 1.0000 vs test 0.9437 / 0.9317. The test numbers, the validation numbers and the 5-fold CV are the honest estimates, not the train numbers.</li><li><strong>Single test split, imbalanced classes.</strong> The test set has 586 images (428 pneumonia, 158 normal). A different split moves the numbers — see the cross-validation in Section 6.1. Pneumonia recall (0.9089–0.9626) and NORMAL recall (0.8671–0.9114) both leave real errors.</li><li><strong>Paediatric, single-centre data.</strong> All images are children from one hospital in Guangzhou. Results do not generalise to adults, other hospitals, or other X-ray equipment.</li><li><strong>Not a medical device.</strong> This is a learning / portfolio notebook. It must not be used to diagnose pneumonia or to make treatment decisions.</li></ol><hr /><h3>Chest X-Ray Dataset</h3><ol><li><strong>Subset, not the full dataset.</strong> Everything here covers 1,200 of 7,132 images (300/class, seed 42). The full dataset is Pneumonia-dominated (59.9%); the subset is artificially balanced. Results need not hold on the full dataset, and the full-dataset class counts in §2.1 come from the zip central directory, not from downloaded files. was not run locally (no GPU, no TensorFlow). The verified numbers (SVM test 0.8667, LR test 0.7833) are for a much weaker baseline and say nothing for or against the 98% claim.</li><li><strong>Weak baseline.</strong> 64×64 grayscale pixels throw away colour, fine detail and the original resolution (up to 4,757 px tall). A real model would use the full-resolution images.</li><li><strong>Training accuracy 1.0 = memorisation.</strong> Both models fit the 840 training images perfectly; only validation/test (n=180 each) are meaningful, and those estimates are noisy (±~5 points).</li><li><strong>TURBERCULOSIS is recognisable by size alone.</strong> That class is uniformly 512×512 PNG while the others vary wildly — a dataset-assembly artefact that inflates accuracy and would not survive in a properly normalised dataset.</li><li><strong>No patient IDs.</strong> If patients contribute multiple images, same-patient images can sit on both sides of the split, inflating scores. Unknown either way.</li><li><strong>Duplicate images.</strong> 2 files are byte-identical duplicates; if a pair straddles the split, the score is inflated slightly. They were kept because the keeps them.</li><li><strong>Unknown provenance and no external test set.</strong> The dataset carries no stated licence or patient/source information in the listing retrieved here; all results are hold-outs from the same collection.</li><li><strong>Single test split, no ROC-AUC, no threshold tuning.</strong> The 0.5 decision rule (argmax) was not tuned.</li><li><strong>Not a medical device.</strong> This is a learning / portfolio notebook. It must not be used to diagnose COVID-19, pneumonia or tuberculosis or to make treatment decisions.</li></ol><hr /></div>
+<div class="detail-sec"><h2>6. How to run</h2><h3>Chest X-Ray Images</h3><pre><code class="language-bash"># 1. Go to this folder
+cd 18-pneumonia-cnn-94-38
+# 2. Download the dataset first if data/ is empty (~2.5 GB zip):
+# NOTE: the zip contains the dataset twice (chest_xray/chest_xray/ and
+# chest_xray/). Only the complete inner tree is needed: place it at
+# data/chest_xray/{train,test,val}/{NORMAL,PNEUMONIA}/. The __MACOSX/
+# entries can be ignored.
+# 3. Use the project Python environment (sklearn, pandas, matplotlib,
+# seaborn, Pillow, opencv, nbconvert)
+python -m nbconvert --to notebook --execute \
+pneumonia-cnn-94-38.ipynb \
+--output pneumonia-cnn-94-38.ipynb \
+--ExecutePreprocessor.timeout=3600</code></pre><p>The notebook reads <code>data/chest_xray/</code> (train/test/val folders). Running it regenerates all files under <code>outputs/figures/</code>, <code>outputs/tables/</code> and <code>outputs/models/</code>. Runtime on this machine was about 25 minutes for the clean run (EDA ~8 min, modelling ~15 min), longer under heavy parallel load.</p><h3>Chest X-Ray Dataset</h3><pre><code class="language-bash"># 1. Go to this folder
+cd 19-chest-xray-convnexttiny-98
+# 2. Use the project Python environment
+# (scikit-learn, pandas, numpy, matplotlib, seaborn, Pillow, joblib, nbconvert)
+python -m nbconvert --to notebook --execute \
+chest-xray-convnexttiny-98.ipynb \
+--output chest-xray-convnexttiny-98.ipynb \
+--ExecutePreprocessor.timeout=1800</code></pre><p>The notebook expects <code>data/Chest X_Ray Dataset/</code> with the four class folders (<code>COVID19</code>, <code>NORMAL</code>, <code>PNEUMONIA</code>, <code>TURBERCULOSIS</code>), 300 images each. Running it regenerates all files under <code>outputs/figures/</code>, <code>outputs/tables/</code> and <code>outputs/models/</code>. Runtime for the verified run was <strong>about 11 minutes</strong> (29 November 2026) — most of it is loading the 1,200 images for EDA and the verified run; the two classifiers and the 5-fold CV take under a minute combined. Environment used for the verified run: Python 3.12.3; numpy 2.5.5; scikit-learn 1.9.1; pandas 3.1.1; scipy 1.18.1; Pillow 13.0.0; matplotlib 3.11.2; seaborn 0.13.2; joblib (via scikit-learn). <strong>Re-downloading the subset</strong> (if <code>data/</code> is empty): the full 1.87 GB zip does not fit the current home disk quota. The subset was fetched entry by script is kept at a local file (300/class, seed 42, same selection). The notebook itself does not download data. <strong>Run history (for reproducibility):</strong> the build hit the environment hard before it succeeded — (1) the full-dataset download failed on the disk quota, which forced the Range-request subset; (2) the first full execution was OOM-killed while 17 sibling notebooks ran in parallel; (3) a second attempt failed on the disk quota while writing a figure; (4) a third failed because NORMAL has no RGB images (EDA 22 crashed on an empty selection); (5) a fourth failed on a truncated image file that had been written during a quota error (re-downloaded at full size); (6) a fifth failed because scikit-learn 1.9 removed the <code>multi_class</code> argument and because pandas 3 <code>str</code> columns are PyArrow-backed, which breaks <code>cross_val_score</code>&#x27;s internal indexing (fixed by converting labels with <code>.to_numpy(dtype=str)</code>); (7) the sixth run completed but with a real bug — validation/test features were PCA-transformed from raw unscaled pixels (see the note at the top of this report) — which the CV/sweep disagreement exposed; (8) the final run after fixing that cell executed cleanly end-to-end (47 cells, 0 errors, 0 cells without output) in ~11 minutes. Only the final run&#x27;s numbers are reported in §5–§6.</p></div>
+      <div class="page-actions">
+        <a class="btn ghost" href="./">&larr; Back to blog</a>
+      </div>
+    </article>
+  </div>
+</main>
+
+<div class="foot-wave" aria-hidden="true">
+  <svg viewBox="0 0 1200 64" preserveAspectRatio="none" focusable="false">
+    <path class="wave-line" d="M0,32 C150,14 300,50 450,32 S750,14 900,32 S1100,50 1200,32" pathLength="100" />
+    <path class="wave-line" d="M0,44 C180,28 320,58 480,44 S780,28 940,44 S1120,58 1200,44" pathLength="100" />
+    <path class="wave-line" d="M0,20 C120,8 280,36 460,20 S760,8 920,20 S1100,36 1200,20" pathLength="100" />
+  </svg>
+</div>
+<footer class="contact" id="contact">
+  <div class="contact-in">
+    <div class="sec-head rv"><span class="sec-num">06</span><h2>Let's build something measurable.</h2></div>
+    <p class="lede rv">For research collaboration, ML projects or Master's opportunities — the fastest routes are email and WhatsApp. I reply to every serious message.</p>
+    <div class="contact-grid">
+      <a class="c-item rv" href="mailto:zainmushtaq5439@gmail.com"><span class="k">Email</span><div class="v">zainmushtaq5439@gmail.com</div></a>
+      <a class="c-item rv" href="../assets/files/Muhammad_Zain_Mushtaq_CV.pdf" download><span class="k">CV</span><div class="v">Download CV — PDF</div></a>
+      <a class="c-item rv" href="https://github.com/ZainMushtaq9" target="_blank" rel="noopener"><span class="k">GitHub</span><div class="v">github.com/ZainMushtaq9</div></a>
+      <a class="c-item rv" href="https://www.linkedin.com/in/muhammad-zain-mushtaq-ab54871b2" target="_blank" rel="noopener"><span class="k">LinkedIn</span><div class="v">Muhammad Zain Mushtaq</div></a>
+      <a class="c-item rv" href="https://scholar.google.com/citations?user=PE3AYfQAAAAJ" target="_blank" rel="noopener"><span class="k">Google Scholar</span><div class="v">Research profile</div></a>
+      <a class="c-item rv" href="https://wa.me/923069750936" target="_blank" rel="noopener"><span class="k">WhatsApp</span><div class="v">+92 306 9750936</div></a>
+      <div class="c-item rv"><span class="k">WeChat</span><div class="v">Zainmushtaq5439</div></div>
+    </div>
+    <div class="foot-note">
+      <span>© 2026 Muhammad Zain Mushtaq · Multan, Pakistan</span>
+      <span>ML Engineer &amp; Data Scientist</span>
+    </div>
+  </div>
+</footer>
+<script>
+/* mobile nav: hamburger toggle — panel opens on tap, closes on link tap / Escape */
+(function(){
+  var btn = document.querySelector(".nav-toggle");
+  var nav = document.getElementById("mainNav");
+  if (!btn || !nav) return;
+  function closeNav(){ nav.classList.remove("open"); btn.setAttribute("aria-expanded","false"); btn.setAttribute("aria-label","Open menu"); }
+  btn.addEventListener("click", function(){
+    var open = nav.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  });
+  nav.addEventListener("click", function(e){ if (e.target.closest("a")) closeNav(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeNav(); });
+})();
+/* nav role typewriter — same cycle as the home hero role line */
+(function(){
+  var el = document.querySelector(".brand .brole");
+  if (!el) return;
+  var roles = ["AI Engineer", "ML Engineer", "Data Scientist", "NLP Chatbot Developer"];
+  var STATIC = "ML Engineer · Data Scientist";
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    el.textContent = STATIC; return;
+  }
+  el.textContent = "";
+  var typed = document.createElement("span");
+  el.appendChild(typed);
+  var caret = document.createElement("span");
+  caret.className = "caret";
+  caret.setAttribute("aria-hidden", "true");
+  el.appendChild(caret);
+  var ri = 0, ci = 0, deleting = false;
+  function tick(){
+    var role = roles[ri];
+    if (!deleting) {
+      ci++;
+      typed.textContent = role.slice(0, ci);
+      if (ci === role.length) { deleting = true; setTimeout(tick, 1600); return; }
+      setTimeout(tick, 45);
+    } else {
+      ci--;
+      typed.textContent = role.slice(0, ci);
+      if (ci === 0) { deleting = false; ri = (ri + 1) % roles.length; setTimeout(tick, 350); return; }
+      setTimeout(tick, 25);
+    }
+  }
+  setTimeout(tick, 350);
+})();
+</script>
+<script>
+/* project-page motion: section reveal, chart bars, footer wave, table swipe hint */
+(function(){
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* sections fade in on scroll (same .rv pattern as the home page) */
+  var els = document.querySelectorAll(".rv");
+  if (reduced || !("IntersectionObserver" in window)) {
+    els.forEach(function(e){ e.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: .05, rootMargin: "0px 0px 350px 0px" });
+    els.forEach(function(e){ io.observe(e); });
+    setTimeout(function(){ els.forEach(function(e){ e.classList.add("in"); }); }, 2600);
+  }
+  /* chart bars grow from 0 to their real width when scrolled into view */
+  var bars = document.querySelectorAll(".chart-svg .chart-bar");
+  if (!reduced && bars.length && ("IntersectionObserver" in window)) {
+    bars.forEach(function(b){ b.dataset.w = b.getAttribute("width"); b.setAttribute("width", "0"); });
+    var bo = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { var b = en.target; b.setAttribute("width", b.dataset.w); bo.unobserve(b); }
+      });
+    }, { threshold: .3 });
+    bars.forEach(function(b){ bo.observe(b); });
+  }
+  /* footer wave draws itself once on scroll into view */
+  var wave = document.querySelector(".foot-wave");
+  if (wave) {
+    if (reduced || !("IntersectionObserver" in window)) { wave.classList.add("in"); }
+    else {
+      var wo = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if (en.isIntersecting) { wave.classList.add("in"); wo.disconnect(); }
+        });
+      }, { threshold: .3 });
+      wo.observe(wave);
+    }
+  }
+  /* table swipe hint: show only when the table actually overflows; fade out
+     after the user first scrolls the table */
+  document.querySelectorAll(".table-scroll").forEach(function(w){
+    if (w.scrollWidth > w.clientWidth + 1) {
+      w.classList.add("scrollable");
+      var hint = w.nextElementSibling;
+      w.addEventListener("scroll", function(){
+        if (w.classList.contains("scrolled")) return;
+        w.classList.add("scrolled");
+        if (hint && hint.classList.contains("scroll-hint")) {
+          setTimeout(function(){ hint.style.display = "none"; }, 450);
+        }
+      }, { once: true });
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
