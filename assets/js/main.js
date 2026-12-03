@@ -7,7 +7,7 @@ const PROJECTS = [
 {n:"04",t:"Liver Disease Classification",f:"health",art:"health",slug:"liver-disease-classification",img:"p08.jpg",tags:["ML", "Clinical"],s:"Laboratory-value EDA, outlier treatment, and classifier training validated on a stratified test split for liver-disorder screening.",l:"https://github.com/ZainMushtaq9/liver-disease-detection"},
 {n:"05",t:"Pneumonia Detection from Chest X-rays",f:"health",art:"health",slug:"pneumonia-detection-from-chest-x-rays",img:"p09.jpg",tags:["CNN", "X-Ray"],s:"CNN trained on chest X-ray images with augmentation; validation tracked per-class performance to separate pneumonia from normal scans.",l:"https://github.com/ZainMushtaq9/pneumonia-chest-xray"},
 {n:"06",t:"Diabetes Prediction",f:"health",art:"health",slug:"diabetes-prediction",img:"p05.jpg",tags:["ModernNCA", "Tabular"],s:"Clinical-feature EDA, scaling and model tuning, validated on held-out patients for diabetes risk scoring.",l:"https://github.com/ZainMushtaq9/diabetes-prediction-modernnca"},
-{n:"07",t:"Gallstone Risk Prediction",f:"health",art:"health",slug:"gallstone-risk-prediction",img:"p04.jpg",tags:["NHANES", "XGBoost"],s:"Clinical and lab features modelled for gallstone risk; the manuscript draft reports held-out test accuracy 0.86 and AUROC 0.91 and is under supervisor review.",l:"https://github.com/ZainMushtaq9/gallstone-prediction"},
+{n:"07",t:"Gallstone Risk Prediction",f:"health",art:"health",slug:"gallstone-risk-prediction",img:"p04.jpg",tags:["NHANES", "XGBoost"],s:"Clinical and lab features modelled for gallstone risk; the manuscript draft reports held-out test accuracy 0.86 and AUROC 0.76 and is under supervisor review.",l:"https://github.com/ZainMushtaq9/gallstone-prediction"},
 {n:"08",t:"Brain-Age Estimation (ADNI)",f:"health",art:"health",slug:"brain-age-estimation-adni",img:"p10.jpg",tags:["ADNI", "Neuroimaging"],s:"In-progress deep-learning study estimating brain age from ADNI MRI data, exploring the brain-age gap as an early Alzheimer's signal.",l:"https://github.com/ZainMushtaq9/adni-brain-age"},
 {n:"09",t:"Brain Tumour Segmentation",f:"health",art:"health",slug:"brain-tumour-segmentation",img:"p03.jpg",tags:["PyTorch", "Segmentation"],s:"3D segmentation experiments on MRI volumes with patch-based training and Dice-score validation on held-out scans.",l:"https://github.com/ZainMushtaq9/brain-tumor-pytorch-99-7"},
 {n:"10",t:"COVID-19 Chest Imaging Classifier",f:"health",art:"health",slug:"covid-19-chest-imaging-classifier",img:"p17.jpg",tags:["CNN", "X-Ray"],s:"Transfer-learning classifier on chest imaging with careful train/validation separation and confusion-matrix reporting.",l:"https://github.com/ZainMushtaq9/covid-xray-detection"},
@@ -54,13 +54,13 @@ const FIELD_DESC={health:"Explainable AI for diagnostics, medical imaging and ne
 function imgSrc(p){
   return "assets/img/projects/"+p.img;
 }
-/* Fallback: hide a missing img so the indigo gradient behind shows. */
+/* Fallback: hide a missing img so the solid colour behind shows. */
 function imgFallback(img){
   img.style.display="none";
 }
 function cardHTML(p,idx){
   const n=String(idx+1).padStart(2,"0");
-  return `<article class="card reveal in" data-idx="${idx}"><a class="card-link" href="projects/${p.slug}.html" aria-label="View full report: ${p.t}"><div class="card-art ${p.art}"><img class="kb${idx%2?" kb-alt":""}" src="${imgSrc(p)}" alt="${p.t}, ${FIELD_LABELS[p.f]} project by Muhammad Zain Mushtaq" loading="lazy" onerror="imgFallback(this)"></div>
+  return `<article class="card reveal in" data-idx="${idx}"><a class="card-link" href="projects/${p.slug}.html" aria-label="View full report: ${p.t}"><div class="card-art ${p.art}"><img src="${imgSrc(p)}" alt="${p.t}, ${FIELD_LABELS[p.f]} project by Muhammad Zain Mushtaq" loading="lazy" onerror="imgFallback(this)"></div>
   <div class="card-body"><h4><span class="num">${p.n} / 41</span>${p.t}</h4>
   <div>${p.tags.map(t=>`<span class="pill">${t}</span>`).join("")}</div>
   <p>${p.s}</p><span class="report-link">View full report &rarr;</span></div></a><a class="gh" href="${p.l}" target="_blank" rel="noopener">View on GitHub &rarr;</a></article>`;
@@ -103,28 +103,17 @@ function initCategoryFilter(){
   });
 }
 
-/* typewriter roles */
-const ROLES=["ML Engineer","Data Scientist","Healthcare AI Researcher","Python & Flask Developer"];
-let ri=0;
-/* fade-rotate whole phrases: a complete role is always shown, never a half-cut word */
+/* role line is static now (professorial: no rotating roles) */
 function typeRole(){
   const el=document.getElementById("role-text"); if(!el) return;
-  el.style.transition="opacity .35s ease";
-  function hide(){
-    el.style.opacity="0";
-    setTimeout(()=>{ ri=(ri+1)%ROLES.length; el.textContent=ROLES[ri]; el.style.opacity="1"; setTimeout(hide,1800); },380);
-  }
-  setTimeout(hide,1800);
+  el.textContent="ML Engineer · Data Scientist";
 }
 
-/* counters */
+/* counters are static now (professorial: no count-up animation) */
 function animateCounters(){
   document.querySelectorAll("[data-count]").forEach(el=>{
     const target=parseFloat(el.dataset.count), dec=el.dataset.dec?1:0, suffix=el.dataset.suffix||"";
-    let start=null;
-    function step(ts){ if(!start) start=ts; const p=Math.min((ts-start)/1400,1);
-      el.textContent=(target*p).toFixed(dec)+suffix; if(p<1) requestAnimationFrame(step); }
-    requestAnimationFrame(step);
+    el.textContent=target.toFixed(dec)+suffix;
   });
 }
 
@@ -141,14 +130,8 @@ function initReveal(){
   bars.forEach(b=>bo.observe(b));
 }
 
-/* intro: big photo -> nav logo */
-function initIntro(){
-  const intro=document.getElementById("intro");
-  if(!intro) return;
-  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){ intro.remove(); return; }
-  setTimeout(()=>intro.classList.add("done"),1800);
-  setTimeout(()=>intro.remove(),2400);
-}
+/* intro overlay removed from the page (professorial: static load) */
+function initIntro(){ return; }
 
 document.addEventListener("DOMContentLoaded",()=>{
   renderProjects(); initCategoryFilter(); typeRole(); animateCounters(); initReveal(); initIntro();
