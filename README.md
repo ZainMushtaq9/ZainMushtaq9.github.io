@@ -13,6 +13,10 @@ Light warm off-white `#faf7f2`, ink `#141414`, one accent deep indigo `#4f46e5` 
 
 The old v2 design (centred hero, photo zoom-in intro, gradient buttons, indigo marquee ticker, 3-column gallery grid, Ken Burns card images) was replaced by this professorial restyle on 3 Dec 2026 at the owner's request ("Professorial look").
 
+## Animation — restrained, restored 3 Dec 2026 (07:52 PKT)
+
+The owner said the professorial redesign had made the animated site static, so motion returned in restrained indigo-on-paper forms (no gradients, no neon, no marquee, no carousels, no parallax, no looping motion). Hero fade-and-rise on load (450 ms, staggered); section reveals (fade + 12px rise, 600 ms, once); counters count up once (~1 s) to the real values 61 / 3.51 / 99 / +20; **role line typewriter-cycles** AI Engineer → ML Engineer → Data Scientist → NLP Chatbot Developer (blinking indigo caret); card hover lift + thumbnail scale 1.03; filter crossfade; chatbot typing dots (~600 ms); footer thin indigo SVG wave that draws once on scroll; project-page chart bars grow 0 → real width on scroll. All animations honour `prefers-reduced-motion` (final state immediately). **Hamburger menu on mobile** (≤700px): 3-line ☰ button opens a slide-down panel with all 7 links; desktop keeps links inline. **Liver caption fix:** table captions now sit above the table as normal wrapping paragraphs (0 `<caption>` left anywhere); **all 54 project JPGs resized to 1200×800, quality 75** (25.9 MB → 5.8 MB; liver page total ~191 KB, was ~525 KB); card thumbnails lazy-load.
+
 ## What is different from the previous dark-lime demo
 
 | | Previous demo | This v2 |
@@ -37,10 +41,10 @@ The old v2 design (centred hero, photo zoom-in intro, gradient buttons, indigo m
 - `robots.txt` — allow all, points to the sitemap
 - `llms.txt` — plain-text site summary for LLM/AI crawlers
 - `assets/css/style.css` — fresh v2 stylesheet (off-white / indigo, serif headings, gallery grid)
-- `assets/js/main.js` — 41-project data array, category filters, cards linking to per-project pages, static role text, final-value counters, reveal (intro is a no-op)
+- `assets/js/main.js` — 41-project data array, category filters, cards linking to per-project pages, 4-role typewriter cycle, count-up counters, reveal, hamburger nav
 - `assets/js/chatbot.js` — free client-side "Ask Zain AI"
 - `assets/img/profile.jpg` — professional headshot (suit + tie, white background)
-- `assets/img/projects/` — 54 photorealistic photograph JPGs (1920×1280) + `MANIFEST.md` (title → file map)
+- `assets/img/projects/` — 54 photorealistic photograph JPGs (1200×800, quality 75) + `MANIFEST.md` (title → file map)
 - `assets/img/projects-per-field.svg` — bar chart used in `REPORT.md`
 - `assets/files/Muhammad_Zain_Mushtaq_CV.pdf` — fresh 2-page CV (new photo, ABIT Mar–Aug 2025)
 
@@ -72,6 +76,6 @@ The old v2 design (centred hero, photo zoom-in intro, gradient buttons, indigo m
 2. Settings → Pages → Deploy from a branch, main, `/ (root)`, HTTPS enforced.
 3. Open https://zainmushtaq9.github.io/ — the site goes live in a few minutes. Verify the sitemap (`/sitemap.xml`), robots (`/robots.txt`) and the CV download (`/assets/files/Muhammad_Zain_Mushtaq_CV.pdf`) load.
 
-## Status (3 Dec 2026, 07:05 PKT — professorial redesign ready, not yet deployed)
+## Status (3 Dec 2026, 07:52 PKT — animation restoration + liver fix ready, not yet deployed)
 
-Professorial redesign complete locally: whole site restyled (serif body, no gradients/animations, academic masthead, numbered sections, paper-style project pages with tables/charts/references), Gallstone corrected to AUROC 0.76, mobile nav wrap + fab safe-area fixes from 06:43 PKT carried over. Local verification passed: HTML parse on all 46 files (0 errors), `node --check` on both JS files, headless renders at 390/820/1440 px (zero horizontal overflow, nav shows all 7 links in two rows at 390px, fab fully inside viewport, 0 console errors, 0 broken images). Deploy to GitHub Pages follows via the browser; the owner checks on his own phone afterwards. Daily SEO check runs via cron `portfolio-daily-seo-check` (~10:52 PKT). No first-page ranking is claimed — see `SEO-NOTES.md` for honest expectations. Google Search Console / Bing submission still needs the owner.
+Animation restoration complete locally: hamburger menu on mobile, 4-role typewriter cycle, count-up counters, scroll reveals, footer wave, chatbot typing dots, chart-bar animation; liver table captions moved out of tables (fully readable at 390px), all 54 project JPGs resized to 1200×800 (liver page ~191 KB total, was ~525 KB), card thumbnails lazy-load. Local verification passed: generator verify 0 failures, HTML parse 0 errors, `node --check` on both JS files, headless CDP 41/41 checks pass at 390/820/1440 px (zero horizontal overflow, hamburger opens/closes at 390px, role line cycles all 4 roles, counters reach real values, 0 console errors, 0 broken images). Deploy to GitHub Pages follows via the browser; the owner checks on his own phone afterwards. Daily SEO check runs via cron `portfolio-daily-seo-check` (~10:52 PKT). No first-page ranking is claimed — see `SEO-NOTES.md` for honest expectations. Google Search Console / Bing submission still needs the owner.
