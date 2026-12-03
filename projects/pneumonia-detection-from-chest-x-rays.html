@@ -32,7 +32,7 @@
     "url": "https://zainmushtaq9.github.io/"
   },
   "url": "https://zainmushtaq9.github.io/projects/pneumonia-detection-from-chest-x-rays.html",
-  "codeRepository": "https://github.com/ZainMushtaq9/pneumonia-chest-xray"
+  "codeRepository": "https://github.com/ZainMushtaq9/pneumonia-cnn-94-38"
 }
 </script>
 <style>
@@ -774,7 +774,7 @@
       <div class="detail-sec rv"><h2>6. Limitations</h2><ul class="facts"><li>The CNNs were not run locally (no GPU, no torch/TensorFlow); verified numbers come from PCA + classical classifiers on 64x64 pixels, throwing away most image detail.</li><li>Non-clinical class signals: NORMAL images are systematically larger, bigger files and different aspect ratios; models may partly learn file provenance instead of disease.</li><li>Duplicates and leakage risk: 32 byte-identical duplicate files in repo 18 (kept), and the random re-split is not patient-disjoint, so near-duplicates can straddle train and test.</li></ul><p><strong>Caveats:</strong></p><ul class="facts"><li>Do not claim 94.38% (repo 18) or 98% (repo 19) as verified results — both are title-only claims about CNNs that were never run in these repos.</li><li>Do not present train accuracy (0.9994-1.0000) as performance; the honest numbers are test accuracy 0.9437 (repo 18) and 0.8667 (repo 19).</li><li>Do not claim the models diagnose pneumonia; both reports state they are learning/portfolio notebooks, not medical devices. Repo 19 covers only a 1,200-image subset, not the full 7,132-image dataset.</li></ul></div>
       <p class="tech"><strong>Tech stack:</strong> CNN · X-Ray</p>
       <div class="page-actions">
-        <a class="btn solid" href="https://github.com/ZainMushtaq9/pneumonia-chest-xray" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+        <a class="btn solid" href="https://github.com/ZainMushtaq9/pneumonia-cnn-94-38" target="_blank" rel="noopener">View on GitHub &rarr;</a>
         <a class="btn ghost" href="https://zainmushtaq9.github.io/#projects">&larr; Back to all projects</a>
       </div>
       <div class="detail-sec rv"><h2>7. References</h2><p class="references">Sources: results and numbers on this page come from the project report: github-200-notebooks/18-pneumonia-cnn-94-38/REPORT.md; github-200-notebooks/19-chest-xray-convnexttiny-98/REPORT.md.</p></div>
