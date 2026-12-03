@@ -70,6 +70,8 @@ a:hover{color:var(--accent-deep)}
   .hero-orbit .chip{animation:none !important}
   .hero-orbit .chip{opacity:0}
   .hero-orbit .chip[data-static]{opacity:1}
+  /* reduced motion: no typewriter caret (JS shows the static role line) */
+  .tw-caret{display:none}
 }
 
 /* ---------- sticky nav ---------- */
@@ -96,6 +98,9 @@ header.site{
 @keyframes navOrbitSpin{to{transform:rotate(360deg)}}
 @keyframes nodePulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.75)}}
 .brand span{font-family:var(--serif);font-size:20px}
+/* nav role line — same typewriter as the hero; fixed width sized to the
+   longest role ("NLP Chatbot Developer") so it never clips or wraps */
+.brand .brole{display:inline-block;width:17em;white-space:nowrap;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .nav nav{display:flex;gap:4px;flex-wrap:wrap}
 .nav nav a{
   color:var(--ink);font-size:15px;font-weight:600;padding:10px 12px;
@@ -135,12 +140,15 @@ header.site{
   font-style:italic;
   color:var(--accent);
 }
-.hero .roles{font-size:20px;color:var(--muted);margin-top:10px;min-height:30px}
+.hero .roles{font-size:20px;color:var(--muted);margin-top:10px;min-height:30px;white-space:nowrap}
 .hero .roles strong{color:var(--ink)}
-/* role cycle — hide/show (opacity transition): each role appears whole, hides,
-   then the next appears whole. The blinking caret typewriter was retired — a
-   screenshot taken mid-word read as a truncated, broken line. */
-.hero .roles #role-text{transition:opacity .35s ease}
+/* role line — classic typewriter: types char by char with a blinking caret,
+   holds the full role, deletes, next role. Restored per user order 3 Dec 2026
+   ("hide show ho rah ha jo k typewriter hona chye") — the hide/show reading
+   of his 17:55 message was a misread of his complaint about mid-word
+   truncation. nowrap + the fixed-width nav box keep the longest role whole. */
+.tw-caret{display:inline-block;width:2px;height:1em;margin-left:3px;vertical-align:-.12em;background:var(--accent);animation:twBlink 1s steps(2,start) infinite}
+@keyframes twBlink{50%{opacity:0}}
 /* hero entrance — fade-and-rise on load, staggered; no zoom, no overlay */
 @keyframes heroRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 .hero .ha{animation:heroRise .45s ease-out both}
@@ -548,6 +556,9 @@ footer{padding:28px 0 40px;text-align:center;color:var(--muted);font-size:14px}
 @media(max-width:480px){
   .ai-agent-wrap{right:max(12px, env(safe-area-inset-right));bottom:max(12px, env(safe-area-inset-bottom));width:52px;height:52px}
   .chat-fab.ai-agent{width:52px;height:52px}
+  /* nav role: smaller type + tighter tracking so the longest role still fits
+     whole inside the fixed 17em box on small phones */
+  .brand .brole{font-size:11px;letter-spacing:.1em}
 }
 @media (prefers-reduced-motion: reduce){
   .ai-agent-wrap.waving .ai-agent-hand,.ai-agent-wrap.bubble-in .ai-agent-bubble{animation:none !important}
