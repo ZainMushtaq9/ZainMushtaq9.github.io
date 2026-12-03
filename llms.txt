@@ -19,9 +19,9 @@ and neurodegenerative disease prediction, including early Alzheimer's diagnosis.
 of the CV is available at https://zainmushtaq9.github.io/assets/files/Muhammad_Zain_Mushtaq_CV.pdf;
 the full CV summary is on the site's CV section.
 
-## Projects (41)
+## Projects (51)
 
-### Healthcare AI (17)
+### Healthcare AI (20)
 - Aiclinix — Multi-Disease Detection
 - Heart Disease Prediction
 - Stroke Risk Prediction
@@ -39,8 +39,11 @@ the full CV summary is on the site's CV section.
 - Hospital Readmission Risk
 - Mental-Health Text Screening
 - Drug Review Sentiment Analysis
+- Medical Image 3D Segmentation
+- Single-Cell RNA-Seq
+- Privacy-Preserving ML on Health Data
 
-### Data Science & Business ML (9)
+### Data Science & Business ML (13)
 - Customer Churn Prediction
 - Sales Forecasting
 - Credit Risk Scoring
@@ -50,18 +53,25 @@ the full CV summary is on the site's CV section.
 - Customer Segmentation
 - Air Quality Prediction
 - HR Attrition Analysis
+- Bearing Fault Diagnosis
+- Time-Series Anomaly Detection
+- Financial Sentiment and Market Behaviour
+- Agent-Based Energy Modelling
 
-### Agriculture AI (4)
+### Agriculture AI (5)
 - Plant Leaf Disease Classification
 - Crop Yield Prediction
 - Crop Recommendation System
 - Fruit Quality Grading
+- Knowledge-Graph Trust Scoring
 
-### Cybersecurity ML (4)
+### Cybersecurity ML (6)
 - Network Intrusion Detection
 - DDoS Attack Detection
 - SQL Injection Detection
 - Phishing URL Classification
+- Zero-Trust Network Scoring
+- Human-Factor Cyber Risk
 
 ### GenAI / Chatbots / Apps (7)
 - SQL Query Agent
@@ -84,7 +94,7 @@ the full CV summary is on the site's CV section.
 
 ## Blog
 
-Notes from the work: short posts on building healthcare AI, learning from 41 machine learning
+Notes from the work: short posts on building healthcare AI, learning from 51 machine learning
 projects, and taking models from notebooks to production. First posts, 3 Dec 2026.
 - Aiclinix: Building a Multi-Disease Detection System with Python and Flask — https://zainmushtaq9.github.io/blog/aiclinix-multi-disease-detection-system.html
 - Healthcare AI in Pakistan: What I Learned Building 17 Medical ML Projects — https://zainmushtaq9.github.io/blog/healthcare-ai-pakistan-lessons.html
