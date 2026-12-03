@@ -68,6 +68,9 @@ a:hover{color:var(--accent-deep)}
   .card:hover .card-art img{transform:none}
   .nav nav.open{animation:none}
   .nav-orbit::before,.nav-orbit::after{animation:none !important}
+  .hero-orbit .chip{animation:none !important}
+  .hero-orbit .chip{opacity:0}
+  .hero-orbit .chip[data-static]{opacity:1}
 }
 
 /* ---------- sticky nav ---------- */
@@ -117,7 +120,7 @@ header.site{
 @keyframes navSlide{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
 
 /* ---------- hero (centred) ---------- */
-.hero{position:relative;text-align:center;padding:52px 24px 36px;overflow:hidden}
+.hero{position:relative;text-align:center;padding:76px 24px 48px;overflow:hidden}
 .blob{display:none}
 .hero .kicker{
   display:inline-block;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
@@ -151,6 +154,86 @@ header.site{
 .hero-photo{
   width:min(300px,80vw);height:375px;object-fit:cover;object-position:top;
   border-radius:4px;margin:24px auto 0;border:1px solid var(--line);
+}
+/* ---------- hero orbit — solar system: two tilted rings, one icon per skill ----------
+   Synced copy of the inlined hero orbit (index.html). Chips stay upright (counter-rotation
+   + untilt), fade in/out at the photo's limbs and hide on the back half (~4–5 visible). */
+.hero-orbit-wrap{display:flex;flex-direction:column;align-items:center;gap:16px;margin:8px 0}
+.hero-orbit{
+  position:relative;width:240px;height:240px;flex:0 0 auto;margin:0 auto;perspective:1000px;
+  --r-in:155px;--tilt-in:74deg;--dur-in:46s;
+  --r-out:170px;--tilt-out:60deg;--dur-out:64s;
+}
+.hero-orbit::before{
+  content:"";position:absolute;inset:-14px;border:1px solid rgba(79,70,229,.35);border-radius:50%;
+  animation:globeSpin 26s linear infinite;
+}
+.hero-orbit .meridian{
+  position:absolute;inset:-14px;border:1px solid rgba(79,70,229,.28);border-radius:50%;
+  animation:globeSpin 26s linear infinite;animation-delay:-13s;
+}
+.hero-orbit .meridian i{
+  position:absolute;top:-3px;left:50%;width:6px;height:6px;margin-left:-3px;
+  border-radius:50%;background:var(--accent);
+}
+@keyframes globeSpin{from{transform:rotateY(0deg)}to{transform:rotateY(360deg)}}
+.hero-orbit .orbit-ring{
+  position:absolute;left:50%;top:50%;width:calc(var(--orbit-r)*2);height:calc(var(--orbit-r)*2);
+  margin:calc(var(--orbit-r)*-1) 0 0 calc(var(--orbit-r)*-1);
+  border:1px dashed rgba(79,70,229,.30);border-radius:50%;transform:rotateX(var(--tilt));
+}
+.hero-orbit .orbit-ring.r-in{--orbit-r:var(--r-in);--tilt:var(--tilt-in)}
+.hero-orbit .orbit-ring.r-out{--orbit-r:var(--r-out);--tilt:var(--tilt-out)}
+.hero-orbit .orbit-ring.back{clip-path:inset(0 0 50% 0);z-index:0}
+.hero-orbit .orbit-ring.front{clip-path:inset(50% 0 0 0);z-index:2}
+.hero-orbit .orbit{
+  position:absolute;inset:0;z-index:2;transform:rotateX(var(--tilt));transform-style:preserve-3d;
+  --orbit-r:var(--r-in);--tilt:var(--tilt-in);--dur:var(--dur-in);
+}
+.hero-orbit .orbit.r-out{--orbit-r:var(--r-out);--tilt:var(--tilt-out);--dur:var(--dur-out)}
+.hero-orbit .chip{
+  position:absolute;top:50%;left:50%;z-index:2;width:34px;height:34px;margin:-17px 0 0 -17px;
+  display:block;
+  border-radius:50%;background:#fff;border:1px solid var(--accent);color:var(--accent);
+  box-shadow:0 1px 4px rgba(20,20,20,.10);
+  transform:rotate(var(--a)) translate(var(--orbit-r)) rotate(calc(var(--a)*-1)) rotateX(calc(var(--tilt)*-1));
+  animation:chipOrbit var(--dur) linear infinite, chipDepth var(--dur) linear infinite;
+  animation-delay:0s, var(--dd);
+}
+.hero-orbit .orbit.r-out .chip{animation-direction:reverse, reverse}
+/* NOTE: the chip must NOT be display:flex — a flex item svg is laid out into a
+   content box that the 3D flattening squashes to ~2px wide (icons invisible).
+   With display:block + an absolutely centred svg the icon renders full-size. */
+.hero-orbit .chip svg{width:20px;height:20px;display:block;position:absolute;top:50%;left:50%;margin:-10px 0 0 -10px}
+@keyframes chipOrbit{
+  from{transform:rotate(var(--a)) translate(var(--orbit-r)) rotate(calc(var(--a)*-1)) rotateX(calc(var(--tilt)*-1))}
+  to{transform:rotate(calc(var(--a) + 360deg)) translate(var(--orbit-r)) rotate(calc(var(--a)*-1 - 360deg)) rotateX(calc(var(--tilt)*-1))}
+}
+@keyframes chipDepth{
+  0%{opacity:0;z-index:2}
+  8.33%{opacity:0;z-index:2}
+  14.6%{opacity:.55;z-index:2}
+  25%{opacity:1;z-index:2}
+  35.4%{opacity:.55;z-index:2}
+  41.7%{opacity:0;z-index:2}
+  50%{opacity:0;z-index:2}
+  50.01%{opacity:0;z-index:0}
+  100%{opacity:0;z-index:0}
+}
+.orbit-cap{
+  font-family:var(--serif);font-style:italic;font-size:.92rem;letter-spacing:.04em;
+  color:var(--accent-deep);text-align:center;margin:0;
+}
+@media (max-width:900px){
+  .hero-orbit{width:220px;height:220px;--r-in:134px;--r-out:161px}
+}
+@media (max-width:640px){
+  .hero-orbit{width:200px;height:200px;--r-in:122px;--r-out:148px}
+}
+@media (max-width:480px){
+  .hero-orbit{width:180px;height:180px;--r-in:108px;--r-out:135px}
+  .hero-orbit .chip{width:32px;height:32px;margin:-16px 0 0 -16px}
+  .hero-orbit .chip svg{width:18px;height:18px;margin:-9px 0 0 -9px}
 }
 .hero p.lede{max-width:640px;margin:20px auto 0;color:var(--muted);font-size:18px}
 .hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
@@ -453,7 +536,7 @@ footer{padding:28px 0 40px;text-align:center;color:var(--muted);font-size:14px}
 }
 @media(max-width:900px){
   .nav nav a{padding:10px 8px;font-size:14px}
-  .hero{padding:60px 20px 48px}
+  .hero{padding:72px 20px 56px}
   /* MOBILE HERO FIX: photo much smaller so name + role + pill fit on screen */
   .hero-photo{width:min(240px,62vw);height:272px;margin-top:26px;border-radius:4px}
   @media(max-width:640px){.hero-photo{width:220px;height:250px;margin-top:22px}}
@@ -506,7 +589,7 @@ footer{padding:28px 0 40px;text-align:center;color:var(--muted);font-size:14px}
 }
 @media(max-width:480px){
   /* MOBILE HERO FIX (phones): photo capped ~220px, compact spacing */
-  .hero{padding:48px 16px 40px}
+  .hero{padding:64px 16px 48px}
   .hero-photo{width:200px;height:228px;margin-top:20px;border-radius:4px}
   .hero h1{font-size:clamp(38px,11vw,48px)}
   .hero .roles{font-size:18px}
@@ -526,3 +609,10 @@ footer{padding:28px 0 40px;text-align:center;color:var(--muted);font-size:14px}
   .chat-fab{right:12px;bottom:12px;min-height:44px;padding:9px 13px;font-size:13.5px}
   .chat-panel{right:12px;bottom:70px}
 }
+
+/* SEO patch: full-bio paragraph + visible FAQ (mirrors index.html) */
+.bio-full{max-width:760px;margin:16px 0 0}
+.faq-list{max-width:760px}
+.faq-item{padding:18px 0}
+.faq-item h3{margin:0 0 6px}
+.faq-item p{margin:0}
