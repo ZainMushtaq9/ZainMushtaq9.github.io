@@ -142,7 +142,7 @@
   .hero-text .bio.ha{animation-delay:400ms}
   .hero-text .hero-cta.ha{animation-delay:480ms}
   .hero-text .hero-links.ha{animation-delay:560ms}
-  /* role cycle — whole roles crossfade (opacity transition, see JS) */
+  /* role cycle — hide/show (opacity transition, see JS) */
   .hero .roles{min-height:1.7em;transition:opacity .45s ease}
   /* chatbot typing dots — 3 indigo dots, shown ~600ms before each answer */
   @keyframes typingDot{0%,100%{opacity:.35;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
@@ -171,6 +171,8 @@
     .hero-orbit .chip{opacity:0}
     .hero-orbit .chip[data-static]{opacity:1}
     .nav-orbit::before,.nav-orbit::after{animation:none !important}
+    /* reduced motion: AI agent is static — no wave, no bubble pop-in (JS also skips both) */
+    .ai-agent-wrap.waving .ai-agent-hand,.ai-agent-wrap.bubble-in .ai-agent-bubble{animation:none !important}
   }
 
   /* ============ HERO — light professorial masthead, round photo + globe orbit ============ */
@@ -570,19 +572,63 @@
   }
   @media (max-width:640px){.foot-note{margin-left:0}}
 
-  /* ============ CHATBOT — flat, quiet ============ */
-  #chatFab{
-    position:fixed;right:20px;bottom:20px;z-index:150;max-width:calc(100vw - 40px);
-    background:var(--accent);color:#fff;border:none;cursor:pointer;
-    font-family:var(--serif);font-weight:700;font-size:.95rem;
-    padding:0 22px;height:54px;border-radius:4px;
-    display:flex;align-items:center;gap:9px;
+  /* ============ AI AGENT — floating, draggable, hideable ============
+     The v4 FAB was removed because a fixed button covered the name on phones and
+     filter buttons when scrolled. This replaces it: a small circular agent (Zain's
+     photo, indigo ring) the visitor can drag anywhere on the screen or hide;
+     chat stays reachable from the hero "Ask Zain AI" button too. The panel toggle
+     is the same #chatFab click the hero CTA (#chatCta) uses. */
+  .ai-agent-wrap{
+    position:fixed;right:20px;bottom:20px;z-index:150;
+    width:64px;height:64px;touch-action:none;
   }
-  #chatFab:hover{background:var(--accent-deep)}
-  /* No fixed chat button anywhere: a fixed FAB covers the name on phones and filter
-     buttons when scrolled — "Ask Zain AI" lives in the hero CTA row instead (button
-     #chatCta below), so it can never cover page content at any scroll position. */
-  #chatFab{display:none}
+  #chatFab.ai-agent{
+    position:absolute;inset:0;width:64px;height:64px;padding:0;
+    border-radius:50%;border:2px solid var(--accent);background:var(--paper);
+    cursor:grab;overflow:visible;display:flex;align-items:center;justify-content:center;
+    touch-action:none;
+  }
+  #chatFab.ai-agent:active{cursor:grabbing}
+  #chatFab.ai-agent img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;pointer-events:none}
+  #chatFab.ai-agent:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .ai-agent-dot{position:absolute;right:2px;bottom:4px;width:12px;height:12px;border-radius:50%;background:#2e9e5b;border:2px solid var(--paper);pointer-events:none}
+  .ai-agent-hand{
+    position:absolute;top:-14px;right:-10px;width:30px;height:30px;border-radius:50%;
+    background:#fff;border:1.5px solid var(--accent);display:flex;align-items:center;justify-content:center;
+    pointer-events:none;transform-origin:50% 80%;
+  }
+  .ai-agent-hand svg{width:19px;height:19px;display:block}
+  .ai-agent-wrap.waving .ai-agent-hand{animation:aiWave 1.6s ease-in-out}
+  @keyframes aiWave{0%,100%{transform:rotate(0deg)}20%{transform:rotate(-14deg)}40%{transform:rotate(10deg)}60%{transform:rotate(-12deg)}80%{transform:rotate(6deg)}}
+  .ai-agent-hide{
+    position:absolute;top:-7px;left:-7px;width:22px;height:22px;border-radius:50%;z-index:2;
+    background:#fff;border:1px solid var(--line);color:#6b665c;font-size:14px;line-height:1;
+    cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;
+  }
+  .ai-agent-hide:hover{color:var(--ink);border-color:var(--ink)}
+  .ai-agent-bubble{
+    position:absolute;right:calc(100% + 12px);bottom:6px;width:212px;
+    background:#fff;border:1px solid var(--line);border-radius:8px;
+    padding:10px 26px 10px 12px;font-size:.88rem;line-height:1.45;color:var(--ink);
+    box-shadow:0 4px 16px rgba(20,20,20,.12);
+  }
+  .ai-agent-bubble::after{content:"";position:absolute;right:-5px;bottom:16px;width:9px;height:9px;background:#fff;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(-45deg)}
+  .ai-agent-bubble.bubble-right{right:auto;left:calc(100% + 12px)}
+  .ai-agent-bubble.bubble-right::after{right:auto;left:-5px;border-right:none;border-bottom:none;border-left:1px solid var(--line);border-top:1px solid var(--line)}
+  .ai-agent-bubble-x{position:absolute;top:2px;right:6px;background:transparent;border:none;color:#6b665c;font-size:15px;cursor:pointer;padding:2px 4px;line-height:1}
+  .ai-agent-bubble-x:hover{color:var(--ink)}
+  .ai-agent-wrap.bubble-in .ai-agent-bubble{animation:aiBubbleIn .3s ease-out}
+  @keyframes aiBubbleIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .ai-agent-restore{
+    position:fixed;right:16px;bottom:20px;z-index:150;width:42px;height:42px;border-radius:50%;
+    background:var(--paper);border:1.5px solid var(--accent);color:var(--accent);
+    font-family:var(--serif);font-weight:700;font-size:.85rem;cursor:pointer;
+  }
+  .ai-agent-restore:hover{background:var(--accent);color:#fff}
+  /* while the chat panel is open its bottom edge sits just above the agent and
+     would cover the hide button and the waving hand — tuck those away until it closes */
+  .ai-agent-wrap.panel-open .ai-agent-hide,
+  .ai-agent-wrap.panel-open .ai-agent-hand{display:none}
   #chatPanel{
     position:fixed;right:20px;bottom:86px;z-index:150;
     width:min(380px,calc(100vw - 32px));height:min(540px,calc(100dvh - 120px));
@@ -685,8 +731,9 @@
     .hero-photo{width:200px;height:200px}
     .hero-orbit .chip{width:30px;height:30px;margin:-15px 0 0 -15px}
     .hero-orbit .chip svg{width:18px;height:18px;margin:-9px 0 0 -9px}
-    /* chat button: compact and tucked in the corner; footer clearance so it never covers content */
-    #chatFab{right:max(14px, env(safe-area-inset-right));bottom:max(14px, env(safe-area-inset-bottom));height:48px;padding:0 16px;font-size:.85rem;gap:7px;max-width:calc(100vw - 24px);border-radius:4px}
+    /* AI agent: compact circle, tucked in the corner */
+    .ai-agent-wrap{right:max(14px, env(safe-area-inset-right));bottom:max(14px, env(safe-area-inset-bottom));width:56px;height:56px}
+    #chatFab.ai-agent{width:56px;height:56px}
     #chatPanel{right:12px;bottom:70px}
     .contact-in{padding:60px 20px 110px}
   }
@@ -703,8 +750,9 @@
     /* CTAs stack full-width — no squeezed side-by-side buttons */
     .hero-cta{flex-direction:column;align-items:stretch;gap:10px}
     .hero-cta .btn{width:100%}
-    /* chat button even more compact on small phones */
-    #chatFab{height:44px;padding:0 13px;font-size:.8rem;right:max(12px, env(safe-area-inset-right));bottom:max(12px, env(safe-area-inset-bottom));max-width:calc(100vw - 24px)}
+    /* AI agent even more compact on small phones */
+    .ai-agent-wrap{right:max(12px, env(safe-area-inset-right));bottom:max(12px, env(safe-area-inset-bottom));width:52px;height:52px}
+    #chatFab.ai-agent{width:52px;height:52px}
     /* detail overlay actions stack full-width */
     .detail-actions{flex-direction:column}
     .detail-actions .btn,.detail-actions .detail-back{width:100%}
@@ -1882,7 +1930,18 @@
 </footer>
 
 <!-- ================= CHATBOT ================= -->
-<button id="chatFab" aria-haspopup="dialog" aria-controls="chatPanel">Ask Zain AI</button>
+<!-- AI agent: floating, draggable, hideable. The button keeps id="chatFab" so the
+     existing toggle wiring (same as the hero #chatCta) works unchanged. -->
+<div id="aiAgentWrap" class="ai-agent-wrap">
+  <button id="chatFab" class="ai-agent" aria-haspopup="dialog" aria-controls="chatPanel" aria-label="Ask Zain AI — open chat">
+    <img src="assets/img/profile.jpg" width="696" height="696" alt="" draggable="false">
+    <span class="ai-agent-hand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 11.5V6a1.5 1.5 0 0 1 3 0v4.5m0-6a1.5 1.5 0 0 1 3 0V10m0-4.5a1.5 1.5 0 0 1 3 0V11m0-2.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-1.2a6 6 0 0 1-4.9-2.5L4 14.6a1.6 1.6 0 0 1 2.5-2L8 14"/></svg></span>
+    <span class="ai-agent-dot" aria-hidden="true"></span>
+  </button>
+  <button id="aiAgentHide" class="ai-agent-hide" aria-label="Hide the AI agent" title="Hide">×</button>
+  <div id="aiAgentBubble" class="ai-agent-bubble" role="status" hidden>Hi! Ask me anything about Zain.<button id="aiAgentBubbleX" class="ai-agent-bubble-x" aria-label="Dismiss">×</button></div>
+</div>
+<button id="aiAgentRestore" class="ai-agent-restore" aria-label="Show the AI agent" title="Show the AI agent" hidden>AI</button>
 <div id="chatPanel" role="dialog" aria-label="Ask Zain AI chatbot">
   <div class="chat-head">
     <img src="assets/img/profile.jpg" width="696" height="696" alt="Muhammad Zain Mushtaq" />
@@ -2484,15 +2543,16 @@ function setFilter(f, scroll){
   els.forEach(function(el){ io.observe(el); });
 })();
 
-/* ================= ROLE CYCLE — whole roles crossfade, cycles 5 real roles, loops ================= */
+/* ================= ROLE CYCLE — hide/show, cycles 5 real roles, loops ================= */
 /* Drives the hero role line AND the nav role line under "Zain Mushtaq" — same
    words, same timing. Reduced motion: both show the static line. */
 (function(){
   var roles = ["AI Engineer", "ML Engineer", "Data Scientist", "NLP Chatbot Developer", "Knowledge Graph"];
   var STATIC = "ML Engineer · Data Scientist";
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  /* Whole-role crossfade: each role appears complete, holds, then fades to the next.
-     Character-by-character typing was retired because a screenshot (or a glance) taken
+  /* Hide/show: each role appears whole, holds, fades out completely, stays hidden
+     a beat, then the next role fades in whole. No character-by-character typing
+     anywhere — typing was retired because a screenshot (or a glance) taken
      mid-word reads as a truncated, broken line — "Data Scie" — on a real phone. */
   function drive(el){
     if (!el) return;
@@ -2507,10 +2567,14 @@ function setFilter(f, scroll){
       setTimeout(function(){
         el.style.opacity = "0";
         setTimeout(function(){
-          ri = (ri + 1) % roles.length;
-          el.textContent = roles[ri];
-          el.style.opacity = "1";
-          cycle();
+          /* hidden dwell: the line is fully gone before the next role appears,
+             so a role is always seen whole — never a mid-word fragment */
+          setTimeout(function(){
+            ri = (ri + 1) % roles.length;
+            el.textContent = roles[ri];
+            el.style.opacity = "1";
+            cycle();
+          }, 400);
         }, 480);
       }, 2400);
     }
@@ -2636,6 +2700,153 @@ function setFilter(f, scroll){
     b.type = "button"; b.textContent = label;
     b.addEventListener("click", function(){ ask(label); });
     chips.appendChild(b);
+  });
+})();
+</script>
+<script>
+/* ================= AI AGENT — drag, wave, hide, restore =================
+   The agent button keeps id="chatFab", so the chatbot toggle above (same as the
+   hero #chatCta) works unchanged. This IIFE only adds: pointer-drag with a
+   click guard (a drag never opens chat), position persistence, the waving hand
+   + greeting bubble (once per session), and hide/restore. */
+(function(){
+  var wrap = document.getElementById("aiAgentWrap");
+  var agent = document.getElementById("chatFab");
+  var hideBtn = document.getElementById("aiAgentHide");
+  var bubble = document.getElementById("aiAgentBubble");
+  var bubbleX = document.getElementById("aiAgentBubbleX");
+  var restore = document.getElementById("aiAgentRestore");
+  if (!wrap || !agent || !hideBtn || !bubble || !restore) return;
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var POS_KEY = "zain-ai-agent-pos";
+  var HIDE_KEY = "zain-ai-agent-hidden";
+  var BUBBLE_KEY = "zain-ai-agent-bubble";
+  var hidden = false;
+
+  function clampPos(x, y){
+    var w = wrap.offsetWidth || 64, h = wrap.offsetHeight || 64;
+    var maxX = Math.max(8, window.innerWidth - w - 8);
+    var maxY = Math.max(8, window.innerHeight - h - 8);
+    return { x: Math.min(Math.max(8, x), maxX), y: Math.min(Math.max(8, y), maxY) };
+  }
+  function sideBubble(){
+    if (bubble.hidden) return;
+    bubble.classList.toggle("bubble-right", wrap.getBoundingClientRect().left < 240);
+  }
+  function place(x, y){
+    var p = clampPos(x, y);
+    wrap.style.left = p.x + "px";
+    wrap.style.top = p.y + "px";
+    wrap.style.right = "auto";
+    wrap.style.bottom = "auto";
+    sideBubble();
+  }
+  function savePos(){
+    try {
+      var r = wrap.getBoundingClientRect();
+      localStorage.setItem(POS_KEY, JSON.stringify({ x: Math.round(r.left), y: Math.round(r.top) }));
+    } catch (e) {}
+  }
+  function setHidden(h){
+    hidden = h;
+    wrap.hidden = h;
+    restore.hidden = !h;
+    try { localStorage.setItem(HIDE_KEY, h ? "1" : "0"); } catch (e) {}
+    if (!h) sideBubble();
+  }
+
+  /* restore saved position (validated against this viewport) */
+  try {
+    var saved = JSON.parse(localStorage.getItem(POS_KEY) || "null");
+    if (saved && typeof saved.x === "number" && typeof saved.y === "number") place(saved.x, saved.y);
+  } catch (e) {}
+  /* restore hidden state */
+  try { hidden = localStorage.getItem(HIDE_KEY) === "1"; } catch (e) {}
+  setHidden(hidden);
+
+  /* ---- wave + greeting bubble (once per session; skipped under reduced motion) ---- */
+  var bubbleTimer = null;
+  function showBubble(){
+    if (hidden || reduced) return;
+    try { if (sessionStorage.getItem(BUBBLE_KEY) === "1") return; } catch (e) {}
+    bubble.hidden = false;
+    wrap.classList.add("bubble-in");
+    sideBubble();
+    bubbleTimer = setTimeout(hideBubble, 6000);
+  }
+  function hideBubble(){
+    if (bubbleTimer) { clearTimeout(bubbleTimer); bubbleTimer = null; }
+    bubble.hidden = true;
+    wrap.classList.remove("bubble-in");
+    try { sessionStorage.setItem(BUBBLE_KEY, "1"); } catch (e) {}
+  }
+  function wave(){
+    if (hidden || reduced) return;
+    wrap.classList.remove("waving");
+    void wrap.offsetWidth;
+    wrap.classList.add("waving");
+  }
+  bubbleX.addEventListener("click", function(e){ e.stopPropagation(); hideBubble(); });
+  bubble.addEventListener("click", function(){ hideBubble(); });
+  setTimeout(function(){ wave(); showBubble(); }, 1200);
+  setInterval(wave, 14000);
+
+  /* ---- drag (pointer events; a drag never opens chat) ---- */
+  var dragging = false, moved = false, startX = 0, startY = 0, origX = 0, origY = 0;
+  var suppressClick = false;
+  agent.addEventListener("pointerdown", function(e){
+    if (e.button !== undefined && e.button !== 0) return;
+    var r = wrap.getBoundingClientRect();
+    startX = e.clientX; startY = e.clientY; origX = r.left; origY = r.top;
+    moved = false; dragging = true;
+    try { agent.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  agent.addEventListener("pointermove", function(e){
+    if (!dragging) return;
+    var dx = e.clientX - startX, dy = e.clientY - startY;
+    if (!moved && Math.abs(dx) + Math.abs(dy) < 6) return;
+    moved = true;
+    place(origX + dx, origY + dy);
+  });
+  function endDrag(){
+    if (!dragging) return;
+    dragging = false;
+    if (moved) {
+      suppressClick = true;
+      savePos();
+      setTimeout(function(){ suppressClick = false; }, 100);
+    }
+  }
+  agent.addEventListener("pointerup", endDrag);
+  agent.addEventListener("pointercancel", endDrag);
+  /* capture-phase guard at window: runs before the chat toggle on the button,
+     so a click fired right after a drag never opens the panel */
+  window.addEventListener("click", function(e){
+    if (suppressClick && agent.contains(e.target)) { e.stopPropagation(); e.preventDefault(); }
+  }, true);
+
+  /* ---- hide / restore ---- */
+  hideBtn.addEventListener("click", function(e){ e.stopPropagation(); hideBubble(); setHidden(true); });
+  restore.addEventListener("click", function(){ setHidden(false); });
+
+  /* while the chat panel is open, its bottom edge sits just above the agent and
+     would cover the hide button and the waving hand — tuck those away until the
+     panel closes, and dismiss the greeting bubble */
+  var panel = document.getElementById("chatPanel");
+  if (panel && "MutationObserver" in window) {
+    var mo = new MutationObserver(function(){
+      var open = panel.classList.contains("open");
+      wrap.classList.toggle("panel-open", open);
+      if (open) hideBubble();
+    });
+    mo.observe(panel, { attributes: true, attributeFilter: ["class"] });
+  }
+
+  /* keep a dragged agent inside the viewport after resize */
+  window.addEventListener("resize", function(){
+    if (hidden) return;
+    var r = wrap.getBoundingClientRect();
+    place(r.left, r.top);
   });
 })();
 </script>
