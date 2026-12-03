@@ -423,7 +423,7 @@ footer{padding:28px 0 40px;text-align:center;color:var(--muted);font-size:14px}
 
 /* ---------- chatbot ---------- */
 .chat-fab{
-  position:fixed;right:18px;bottom:18px;z-index:150;min-height:48px;
+  position:fixed;right:max(18px, env(safe-area-inset-right));bottom:max(18px, env(safe-area-inset-bottom));z-index:150;min-height:48px;max-width:calc(100vw - 36px);
   background:linear-gradient(135deg,#4f46e5,#5b54ec 55%,#4338ca);color:#fff;border:0;border-radius:999px;
   padding:12px 20px;font-weight:700;font-size:15px;cursor:pointer;
   box-shadow:0 16px 34px -12px rgba(79,70,229,.6),0 0 0 0 rgba(79,70,229,.35);
@@ -488,11 +488,10 @@ footer{padding:28px 0 40px;text-align:center;color:var(--muted);font-size:14px}
   .stats{grid-template-columns:repeat(2,1fr);gap:12px}
   .stat{padding:14px 10px}
   .stat b{font-size:30px}
-  /* nav: brand row + one clean horizontally scrollable link row */
+  /* nav: brand row + all links wrap to two rows — nothing hidden off-screen */
   .nav{flex-wrap:wrap;padding:10px 0;gap:6px}
-  .nav nav{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .nav nav::-webkit-scrollbar{display:none}
-  .nav nav a{flex:0 0 auto}
+  .nav nav{flex-wrap:wrap;overflow-x:visible;max-width:100%}
+  .nav nav a{flex:0 1 auto}
   .band,.contact-band{padding:32px 20px;border-radius:20px}
   section{padding:60px 0}
   .sec-head{gap:12px}
