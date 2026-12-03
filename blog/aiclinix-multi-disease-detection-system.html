@@ -83,11 +83,27 @@
   .brand{display:flex;align-items:center;gap:12px;color:var(--ink);min-height:44px}
   .brand:hover{text-decoration:none}
   .brand img{
-    width:44px;height:44px;border-radius:50%;object-fit:cover;
+    width:36px;height:36px;border-radius:50%;object-fit:cover;
     border:2px solid var(--accent);
   }
+  /* nav photo: smaller + circular, with a slow AI orbit ring (dashed) + node dot */
+  .nav-orbit{position:relative;flex:0 0 auto;width:36px;height:36px}
+  .nav-orbit::before{
+    content:"";position:absolute;inset:-6px;border:1.5px dashed var(--accent);
+    border-radius:50%;opacity:.6;animation:navOrbitSpin 16s linear infinite;
+  }
+  .nav-orbit::after{
+    content:"";position:absolute;top:-9px;left:50%;width:6px;height:6px;margin-left:-3px;
+    border-radius:50%;background:var(--accent);animation:nodePulse 2.4s ease-in-out infinite;
+  }
+  @keyframes navOrbitSpin{to{transform:rotate(360deg)}}
+  @keyframes nodePulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.75)}}
   .brand .bname{font-family:var(--serif);font-size:1.12rem;font-weight:700;letter-spacing:.01em;line-height:1.15}
   .brand .brole{font-size:.72rem;text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
+  /* nav role line runs the same typewriter as the hero; fixed width so the
+     hamburger never jumps while the role types/deletes */
+  .brand .brole{display:inline-block;min-width:17.5em}
+  .brand .brole .caret{display:inline-block;width:2px;height:1.05em;background:var(--accent);vertical-align:-.15em;margin-left:2px;animation:caretBlink .9s step-end infinite}
   nav.links{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
   nav.links a{
     color:var(--ink);font-size:.95rem;font-weight:600;
@@ -113,7 +129,7 @@
   @keyframes navSlide{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
 
   /* ============ LAYOUT ============ */
-  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
   section{padding:72px 0 8px}
   .sec-head{display:flex;gap:16px;align-items:baseline;margin-bottom:14px}
   .sec-num{
@@ -167,6 +183,8 @@
     .card:hover{transform:none}
     .card:hover .art img{transform:none}
     nav.links.open{animation:none}
+    .nav-orbit::before,.nav-orbit::after{animation:none !important}
+    .brand .brole .caret{display:none}
   }
 
   /* ============ HERO — academic masthead ============ */
@@ -534,7 +552,7 @@
     .cat-chip{flex:0 1 auto}
   }
   @media (max-width:700px){
-    .wrap{padding:0 20px}
+    .wrap{padding:0 24px}
     section{padding:52px 0 8px}
     /* nav: hamburger on phones — 3-line button opens a slide-down panel;
        links stay visible inline on desktop */
@@ -605,7 +623,7 @@
   /* blog pages run no reveal JS: nothing copied from the home page may stay hidden.
      Project pages re-enable .rv in V2_CSS and run PAGE_SCRIPT. */
   .rv{opacity:1;transform:none;transition:none}
-  .page{padding:40px 0 8px}
+  .page{padding-top:40px;padding-bottom:8px}
   .crumb{margin:0 0 18px;font-weight:700;font-size:.95rem}
   .crumb a{color:var(--ink)}
   .sec-head h1{font-family:var(--serif);font-size:clamp(1.9rem,4.4vw,2.9rem);font-weight:700;line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
@@ -621,14 +639,14 @@
   .post-meta{color:var(--muted);font-size:.92rem;margin:0 0 18px}
   .post-body p{margin-bottom:1em;color:var(--ink-soft)}
   .post-date{font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
-  @media (max-width:640px){.page{padding:28px 0 8px}.page-hero{margin-bottom:20px}}
+  @media (max-width:640px){.page{padding-top:28px;padding-bottom:8px}.page-hero{margin-bottom:20px}}
 </style>
 </head>
 <body>
 <header class="nav">
   <div class="nav-inner">
     <a class="brand" href="../" aria-label="Muhammad Zain Mushtaq — home">
-      <img id="navLogo" src="../assets/img/profile.jpg" alt="Portrait of Muhammad Zain Mushtaq" />
+      <span class="nav-orbit"><img id="navLogo" src="../assets/img/profile.jpg" alt="Portrait of Muhammad Zain Mushtaq" /></span>
       <span><span class="bname">Zain Mushtaq</span><br /><span class="brole">ML Engineer · Data Scientist</span></span>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu"><span></span><span></span><span></span></button>
@@ -700,6 +718,39 @@
   });
   nav.addEventListener("click", function(e){ if (e.target.closest("a")) closeNav(); });
   document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeNav(); });
+})();
+/* nav role typewriter — same cycle as the home hero role line */
+(function(){
+  var el = document.querySelector(".brand .brole");
+  if (!el) return;
+  var roles = ["AI Engineer", "ML Engineer", "Data Scientist", "NLP Chatbot Developer"];
+  var STATIC = "ML Engineer · Data Scientist";
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    el.textContent = STATIC; return;
+  }
+  el.textContent = "";
+  var typed = document.createElement("span");
+  el.appendChild(typed);
+  var caret = document.createElement("span");
+  caret.className = "caret";
+  caret.setAttribute("aria-hidden", "true");
+  el.appendChild(caret);
+  var ri = 0, ci = 0, deleting = false;
+  function tick(){
+    var role = roles[ri];
+    if (!deleting) {
+      ci++;
+      typed.textContent = role.slice(0, ci);
+      if (ci === role.length) { deleting = true; setTimeout(tick, 1600); return; }
+      setTimeout(tick, 45);
+    } else {
+      ci--;
+      typed.textContent = role.slice(0, ci);
+      if (ci === 0) { deleting = false; ri = (ri + 1) % roles.length; setTimeout(tick, 350); return; }
+      setTimeout(tick, 25);
+    }
+  }
+  setTimeout(tick, 350);
 })();
 </script>
 
