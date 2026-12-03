@@ -160,10 +160,10 @@ header.site{
    + untilt), fade in/out at the photo's bottom/top limbs and hide on the back (right) half (~4–5 visible). */
 .hero-orbit-wrap{display:flex;flex-direction:column;align-items:center;gap:16px;margin:8px 0}
 .hero-orbit{
-  position:relative;width:240px;height:360px;flex:0 0 auto;margin:0 auto;perspective:1000px;
+  position:relative;width:360px;height:360px;flex:0 0 auto;margin:0 auto;perspective:1000px;
   display:flex;align-items:center;justify-content:center;
-  --r-in:155px;--tilt-in:74deg;--dur-in:46s;
-  --r-out:170px;--tilt-out:55deg;--dur-out:64s;
+  --r-in:152px;--tilt-in:15deg;--dur-in:46s;
+  --r-out:166px;--tilt-out:12deg;--dur-out:64s;
 }
 .hero-orbit::before{
   content:"";position:absolute;inset:-10px;border:1px solid rgba(79,70,229,.35);border-radius:50%;
@@ -226,15 +226,15 @@ header.site{
   color:var(--accent-deep);text-align:center;margin:0;
 }
 @media (max-width:900px){
-  .hero-orbit{width:220px;height:330px;--r-in:134px;--r-out:161px}
+  .hero-orbit{width:320px;height:320px;--r-in:134px;--r-out:146px}
 }
 @media (max-width:640px){
-  .hero-orbit{width:200px;height:300px;--r-in:122px;--r-out:148px}
+  .hero-orbit{width:min(300px,88vw);height:min(300px,88vw);--r-in:126px;--r-out:138px}
+  .hero-orbit .chip{width:30px;height:30px;margin:-15px 0 0 -15px}
+  .hero-orbit .chip svg{width:18px;height:18px;margin:-9px 0 0 -9px}
 }
 @media (max-width:480px){
-  .hero-orbit{width:180px;height:270px;--r-in:108px;--r-out:135px}
-  .hero-orbit .chip{width:32px;height:32px;margin:-16px 0 0 -16px}
-  .hero-orbit .chip svg{width:18px;height:18px;margin:-9px 0 0 -9px}
+  .hero-orbit{width:min(280px,86vw);height:min(280px,86vw);--r-in:116px;--r-out:128px}
 }
 .hero p.lede{max-width:640px;margin:20px auto 0;color:var(--muted);font-size:18px}
 .hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
@@ -493,6 +493,8 @@ footer{padding:28px 0 40px;text-align:center;color:var(--muted);font-size:14px}
   transition:background .2s ease;
 }
 .chat-fab:hover{background:var(--accent-deep)}
+/* No fixed chat button anywhere: "Ask Zain AI" lives in the hero CTA row instead (see index.html) */
+.chat-fab{display:none}
 .chat-panel{
   position:fixed;right:18px;bottom:78px;z-index:150;width:min(360px,calc(100vw - 36px));
   background:#fff;border:1px solid var(--line);border-radius:4px;
@@ -592,7 +594,7 @@ footer{padding:28px 0 40px;text-align:center;color:var(--muted);font-size:14px}
   /* MOBILE HERO FIX (phones): photo capped ~220px, compact spacing */
   .hero{padding:64px 16px 48px}
   .hero-photo{width:200px;height:228px;margin-top:20px;border-radius:4px}
-  .hero h1{font-size:clamp(38px,11vw,48px)}
+  .hero h1{font-size:clamp(32px,9.5vw,42px)}
   .hero .roles{font-size:18px}
   .hero .kicker{font-size:12px;letter-spacing:.12em;padding:7px 13px}
   .hero p.lede{font-size:16px}
