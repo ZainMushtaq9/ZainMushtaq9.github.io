@@ -89,9 +89,11 @@
   @keyframes nodePulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.75)}}
   .brand .bname{font-family:var(--serif);font-size:1.12rem;font-weight:700;letter-spacing:.01em;line-height:1.15}
   .brand .brole{font-size:.72rem;text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
-  /* nav role line runs the same role cycle as the hero; fixed width so the
-     hamburger never jumps while the role changes */
-  .brand .brole{display:inline-block;min-width:16em;transition:opacity .45s ease}
+  /* nav role line runs the same typewriter as the hero; fixed width sized to
+     the longest role ("NLP Chatbot Developer", 21 chars, uppercase + tracking)
+     so the line never clips or wraps mid-word at 360–430px, and the fixed
+     width keeps the hamburger from jumping while the role types */
+  .brand .brole{display:inline-block;width:17em;white-space:nowrap;overflow:visible}
   nav.links{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
   nav.links a{
     color:var(--ink);font-size:.95rem;font-weight:600;
@@ -142,8 +144,14 @@
   .hero-text .bio.ha{animation-delay:400ms}
   .hero-text .hero-cta.ha{animation-delay:480ms}
   .hero-text .hero-links.ha{animation-delay:560ms}
-  /* role cycle — hide/show (opacity transition, see JS) */
-  .hero .roles{min-height:1.7em;transition:opacity .45s ease}
+  /* role line — classic typewriter (see JS): types char by char with a
+     blinking caret, holds the full role, deletes, next role. nowrap so the
+     line never wraps mid-word; the JS sizes nothing — the longest role fits
+     whole at every width (see the ≤480px font-size guard below) */
+  .hero .roles{min-height:1.7em;white-space:nowrap}
+  /* typewriter caret — blinking indigo bar at the end of the typed role */
+  .tw-caret{display:inline-block;width:2px;height:1em;margin-left:3px;vertical-align:-.12em;background:var(--accent);animation:twBlink 1s steps(2,start) infinite}
+  @keyframes twBlink{50%{opacity:0}}
   /* chatbot typing dots — 3 indigo dots, shown ~600ms before each answer */
   @keyframes typingDot{0%,100%{opacity:.35;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
   .msg.typing{display:inline-flex;gap:5px;align-items:center}
@@ -173,6 +181,8 @@
     .nav-orbit::before,.nav-orbit::after{animation:none !important}
     /* reduced motion: AI agent is static — no wave, no bubble pop-in (JS also skips both) */
     .ai-agent-wrap.waving .ai-agent-hand,.ai-agent-wrap.bubble-in .ai-agent-bubble{animation:none !important}
+    /* reduced motion: no typewriter caret (JS shows the static role line) */
+    .tw-caret{display:none}
   }
 
   /* ============ HERO — light professorial masthead, round photo + globe orbit ============ */
@@ -655,6 +665,17 @@
     padding:9px 13px;min-height:40px;
   }
   .chips button:hover{background:var(--accent);color:#fff}
+  /* after the first user message the suggestion chips collapse so the
+     conversation — not the default content — owns the visible panel; the
+     slim "Suggestions" toggle brings them back (see JS: .chatted / .open) */
+  #chatPanel.chatted .chips{display:none}
+  #chatPanel.chatted .chips.open{display:flex}
+  .chips-toggle{
+    display:none;border:none;border-top:1px solid var(--line);background:var(--paper);
+    color:var(--accent);font-family:var(--serif);font-weight:700;font-size:.82rem;
+    padding:10px 16px;cursor:pointer;text-align:left;
+  }
+  #chatPanel.chatted .chips-toggle{display:block}
   .chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:#fff}
   .chat-form input{
     flex:1;border:1.5px solid var(--line);border-radius:4px;padding:11px 16px;
@@ -735,6 +756,12 @@
     .ai-agent-wrap{right:max(14px, env(safe-area-inset-right));bottom:max(14px, env(safe-area-inset-bottom));width:56px;height:56px}
     #chatFab.ai-agent{width:56px;height:56px}
     #chatPanel{right:12px;bottom:70px}
+    /* chat: suggestion chips become one horizontal scroll row — stacked into
+       5 rows they squeezed the log to ~110px and hid the user's own question;
+       taller panel so the latest message stays in view */
+    .chips{flex-wrap:nowrap;overflow-x:auto;padding:10px 12px 6px}
+    .chips button{flex:0 0 auto}
+    #chatPanel{height:min(560px,calc(100dvh - 110px))}
     .contact-in{padding:60px 20px 110px}
   }
   @media (max-width:480px){
@@ -743,6 +770,9 @@
     .hero-photo{width:180px;height:180px}
     .hero h1{font-size:clamp(2rem,9.5vw,2.6rem)}
     .hero .roles{font-size:1.05rem}
+    /* nav role: smaller type + tighter tracking on phones so the longest role
+       ("NLP Chatbot Developer") still fits whole inside the fixed 17em box */
+    .brand .brole{font-size:.62rem;letter-spacing:.1em}
     /* counter labels: tighter tracking on phones so every label stays on one line */
     .counter .lbl{font-size:.72rem;letter-spacing:.08em}
     .hero .avail{font-size:.74rem;letter-spacing:.1em}
@@ -1950,6 +1980,7 @@
   </div>
   <div id="chatLog" aria-live="polite"></div>
   <div class="chips" id="chatChips"></div>
+  <button type="button" class="chips-toggle" id="chatChipsToggle" aria-expanded="false">Suggestions</button>
   <form class="chat-form" id="chatForm">
     <input id="chatInput" type="text" placeholder="Ask about my work…" autocomplete="off" aria-label="Your question" />
     <button type="submit">Send</button>
@@ -2543,42 +2574,47 @@ function setFilter(f, scroll){
   els.forEach(function(el){ io.observe(el); });
 })();
 
-/* ================= ROLE CYCLE — hide/show, cycles 5 real roles, loops ================= */
+/* ================= ROLE TYPEWRITER — classic, cycles 5 real roles, loops ================= */
 /* Drives the hero role line AND the nav role line under "Zain Mushtaq" — same
-   words, same timing. Reduced motion: both show the static line. */
+   words, same timing. RESTORED 3 Dec 2026 per the user's own words ("hide show
+   ho rah ha jo k typewriter hona chye"): his 17:55 message was a complaint
+   that v4 had replaced his typewriter, not a request for hide/show.
+   Why it can never read as truncated now: the containers are sized to the
+   longest role — nav .brole is a fixed 17em box (smaller type ≤480px), hero
+   .roles is nowrap — so a role always fits whole; only the caret moves. */
 (function(){
   var roles = ["AI Engineer", "ML Engineer", "Data Scientist", "NLP Chatbot Developer", "Knowledge Graph"];
   var STATIC = "ML Engineer · Data Scientist";
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  /* Hide/show: each role appears whole, holds, fades out completely, stays hidden
-     a beat, then the next role fades in whole. No character-by-character typing
-     anywhere — typing was retired because a screenshot (or a glance) taken
-     mid-word reads as a truncated, broken line — "Data Scie" — on a real phone. */
+  /* Type: char by char with a blinking caret, hold the full role, delete char
+     by char, short pause, next role. */
   function drive(el){
     if (!el) return;
     if (reduced) { el.textContent = STATIC; return; }
-    var ri = 0;
-    el.textContent = roles[0];
-    el.style.opacity = "1";
-    /* the hero line's entrance animation (heroRise, fill both) overrides inline
-       opacity until it finishes — drop it once done so the fade can take over */
-    el.addEventListener("animationend", function h(){ el.style.animation = "none"; el.removeEventListener("animationend", h); });
-    function cycle(){
-      setTimeout(function(){
-        el.style.opacity = "0";
-        setTimeout(function(){
-          /* hidden dwell: the line is fully gone before the next role appears,
-             so a role is always seen whole — never a mid-word fragment */
-          setTimeout(function(){
-            ri = (ri + 1) % roles.length;
-            el.textContent = roles[ri];
-            el.style.opacity = "1";
-            cycle();
-          }, 400);
-        }, 480);
-      }, 2400);
+    var txt = document.createElement("span");
+    txt.className = "tw-text";
+    var caret = document.createElement("span");
+    caret.className = "tw-caret";
+    caret.setAttribute("aria-hidden", "true");
+    el.textContent = "";
+    el.appendChild(txt);
+    el.appendChild(caret);
+    var ri = 0, ci = 0, deleting = false;
+    function tick(){
+      var role = roles[ri];
+      if (!deleting) {
+        ci++;
+        txt.textContent = role.slice(0, ci);
+        if (ci === role.length) { deleting = true; setTimeout(tick, 1700); return; }
+        setTimeout(tick, 65);
+      } else {
+        ci--;
+        txt.textContent = role.slice(0, ci);
+        if (ci === 0) { deleting = false; ri = (ri + 1) % roles.length; setTimeout(tick, 350); return; }
+        setTimeout(tick, 30);
+      }
     }
-    cycle();
+    setTimeout(tick, 400);
   }
   drive(document.querySelector(".hero .roles"));
   drive(document.querySelector(".brand .brole"));
@@ -2622,6 +2658,7 @@ function setFilter(f, scroll){
   var form = document.getElementById("chatForm");
   var input = document.getElementById("chatInput");
   var chips = document.getElementById("chatChips");
+  var chipsToggle = document.getElementById("chatChipsToggle");
   var greeted = false;
 
   var CONTACT = "You can reach Zain here:\n• Email: zainmushtaq5439@gmail.com\n• WhatsApp: +92 306 9750936\n• WeChat: Zainmushtaq5439\n• GitHub: github.com/ZainMushtaq9\n• LinkedIn: linkedin.com/in/muhammad-zain-mushtaq-ab54871b2\n• Google Scholar: profile ID PE3AYfQAAAAJ";
@@ -2670,6 +2707,10 @@ function setFilter(f, scroll){
   }
   function ask(q){
     if (!q.trim()) return;
+    /* first user message: collapse the suggestion chips so the conversation
+       owns the visible panel (the stacked chips used to squeeze the log and
+       hide the user's own question) */
+    panel.classList.add("chatted");
     addMsg(q, "user");
     var reply = answer(q);
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -2687,7 +2728,9 @@ function setFilter(f, scroll){
     panel.classList.toggle("open");
     if (panel.classList.contains("open")) {
       if (!greeted) { greeted = true; addMsg("Hi, I'm Ask Zain AI. I answer only from Zain's portfolio — projects, research, experience, skills, education and contact details. What would you like to know?", "bot"); }
-      log.scrollTop = 0;
+      /* reopen on the LATEST message, not the top — the old scrollTop = 0 hid
+         the conversation every time the panel was reopened */
+      requestAnimationFrame(function(){ log.scrollTop = log.scrollHeight; });
       input.focus();
     }
   }
@@ -2700,6 +2743,13 @@ function setFilter(f, scroll){
     b.type = "button"; b.textContent = label;
     b.addEventListener("click", function(){ ask(label); });
     chips.appendChild(b);
+  });
+  /* "Suggestions" toggle — shown only after the first message (see CSS:
+     #chatPanel.chatted .chips-toggle); reopens the collapsed chips */
+  chipsToggle.addEventListener("click", function(){
+    var open = chips.classList.toggle("open");
+    chipsToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    chipsToggle.textContent = open ? "Hide suggestions" : "Suggestions";
   });
 })();
 </script>
