@@ -523,7 +523,7 @@
 
   /* ============ CHATBOT ============ */
   #chatFab{
-    position:fixed;right:20px;bottom:20px;z-index:150;
+    position:fixed;right:20px;bottom:20px;z-index:150;max-width:calc(100vw - 40px);
     background:linear-gradient(135deg,#4f46e5,#5b54ec 55%,#4338ca);color:#fff;border:none;cursor:pointer;
     font-family:var(--sans);font-weight:800;font-size:.95rem;
     padding:0 22px;height:54px;border-radius:999px;
@@ -591,7 +591,7 @@
     /* hero photo smaller still, so name + roles + pill fit above the fold */
     .hero-photo{width:220px;margin-bottom:22px}
     /* chat button: compact and tucked in the corner; footer clearance so it never covers content */
-    #chatFab{right:14px;bottom:14px;height:48px;padding:0 16px;font-size:.85rem;gap:7px}
+    #chatFab{right:max(14px, env(safe-area-inset-right));bottom:max(14px, env(safe-area-inset-bottom));height:48px;padding:0 16px;font-size:.85rem;gap:7px;max-width:calc(100vw - 24px)}
     #chatPanel{right:12px;bottom:70px}
     .contact-in{padding:60px 20px 110px}
   }
@@ -619,11 +619,10 @@
   @media (max-width:700px){
     .wrap{padding:0 20px}
     section{padding:60px 0 8px}
-    /* nav: brand row + one clean horizontally scrollable link row */
+    /* nav: brand row + all 7 links wrap to two rows — nothing hidden off-screen */
     .nav-inner{gap:8px;padding:10px 16px}
-    nav.links{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-    nav.links::-webkit-scrollbar{display:none}
-    nav.links a{flex:0 0 auto}
+    nav.links{flex-wrap:wrap;overflow-x:visible;max-width:100%}
+    nav.links a{flex:0 1 auto;padding:9px 10px;font-size:.9rem}
     /* counters stay 2x2 on phones */
     .counter{padding:18px 8px}
     /* project cards: balanced single column, roomier art + body */
@@ -652,7 +651,7 @@
     .hero-cta{flex-direction:column;align-items:stretch;gap:10px}
     .hero-cta .btn{width:100%}
     /* chat button even more compact on small phones */
-    #chatFab{height:44px;padding:0 13px;font-size:.8rem;right:12px;bottom:12px}
+    #chatFab{height:44px;padding:0 13px;font-size:.8rem;right:max(12px, env(safe-area-inset-right));bottom:max(12px, env(safe-area-inset-bottom));max-width:calc(100vw - 24px)}
     /* detail overlay actions stack full-width */
     .detail-actions{flex-direction:column}
     .detail-actions .btn,.detail-actions .detail-back{width:100%}
