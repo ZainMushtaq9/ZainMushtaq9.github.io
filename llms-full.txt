@@ -6,7 +6,7 @@ and Data Scientist from Multan, Pakistan.
 ## Biography
 
 Muhammad Zain Mushtaq (Zain Mushtaq) holds a BS in Information Technology from Bahauddin
-Zakariya University (BZU), Multan, Pakistan (2020-2025, CGPA 3.51/4.00, University Merit
+Zakariya University (BZU), Multan, Pakistan (2020-2025, University Merit
 Award). His BS thesis was Aiclinix — Multi-Disease Detection using Python Flask: AI/ML models
 for heart disease, stroke, liver disease, pneumonia and diabetes, with up to 99% accuracy,
 integrated into a Flask API for real-time diagnostics. He worked as an AI and Chatbot
