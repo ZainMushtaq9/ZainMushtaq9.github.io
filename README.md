@@ -3,7 +3,7 @@
 **Live:** https://zainmushtaq9.github.io/ · **Repo:** `ZainMushtaq9/ZainMushtaq9.github.io` (main, GitHub Pages, `/` root, HTTPS)
 **Full report:** [`REPORT.md`](REPORT.md) — file inventory, all 41 projects, chart, SEO, deploy history, verification.
 
-Personal branding portfolio for Muhammad Zain Mushtaq — AI/ML Engineer & Data Scientist (BS IT, BZU Multan, 2020–2025, CGPA 3.51/4.00). 41 curated ML projects in 5 fields, honestly labelled research in progress, experience, skills, full certification names, a CV section with downloadable CV PDF, and a free client-side "Ask Zain AI" chatbot.
+Personal branding portfolio for Muhammad Zain Mushtaq — AI/ML Engineer & Data Scientist (BS IT, BZU Multan, 2020–2025). 41 curated ML projects in 5 fields, honestly labelled research in progress, experience, skills, full certification names, a CV section with downloadable CV PDF, and a free client-side "Ask Zain AI" chatbot.
 
 Original code, written 100% fresh for this build. Inspired by the MiladiCode Animated-Portfolio template *style* (modern, minimalist, responsive, sleek navbar + header, project gallery, smooth animations, flexbox/grid) — **NOT a copy**. No third-party repo code was cloned, downloaded, copied or inspected. No file was reused from the previous demos.
 
@@ -15,7 +15,7 @@ The old v2 design (centred hero, photo zoom-in intro, gradient buttons, indigo m
 
 ## Animation — restrained, restored 3 Dec 2026 (07:52 PKT)
 
-The owner said the professorial redesign had made the animated site static, so motion returned in restrained indigo-on-paper forms (no gradients, no neon, no marquee, no carousels, no parallax, no looping motion). Hero fade-and-rise on load (450 ms, staggered); section reveals (fade + 12px rise, 600 ms, once); counters count up once (~1 s) to the real values 61 / 3.51 / 99 / +20; **role line typewriter-cycles** AI Engineer → ML Engineer → Data Scientist → NLP Chatbot Developer (blinking indigo caret); card hover lift + thumbnail scale 1.03; filter crossfade; chatbot typing dots (~600 ms); footer thin indigo SVG wave that draws once on scroll; project-page chart bars grow 0 → real width on scroll. All animations honour `prefers-reduced-motion` (final state immediately). **Hamburger menu on mobile** (≤700px): 3-line ☰ button opens a slide-down panel with all 7 links; desktop keeps links inline. **Liver caption fix:** table captions now sit above the table as normal wrapping paragraphs (0 `<caption>` left anywhere); **all 54 project JPGs resized to 1200×800, quality 75** (25.9 MB → 5.8 MB; liver page total ~191 KB, was ~525 KB); card thumbnails lazy-load.
+The owner said the professorial redesign had made the animated site static, so motion returned in restrained indigo-on-paper forms (no gradients, no neon, no marquee, no carousels, no parallax, no looping motion). Hero fade-and-rise on load (450 ms, staggered); section reveals (fade + 12px rise, 600 ms, once); counters count up once (~1 s) to the real values 77 / 33 / 99 / +20; **role line typewriter-cycles** AI Engineer → ML Engineer → Data Scientist → NLP Chatbot Developer (blinking indigo caret); card hover lift + thumbnail scale 1.03; filter crossfade; chatbot typing dots (~600 ms); footer thin indigo SVG wave that draws once on scroll; project-page chart bars grow 0 → real width on scroll. All animations honour `prefers-reduced-motion` (final state immediately). **Hamburger menu on mobile** (≤700px): 3-line ☰ button opens a slide-down panel with all 7 links; desktop keeps links inline. **Liver caption fix:** table captions now sit above the table as normal wrapping paragraphs (0 `<caption>` left anywhere); **all 54 project JPGs resized to 1200×800, quality 75** (25.9 MB → 5.8 MB; liver page total ~191 KB, was ~525 KB); card thumbnails lazy-load.
 
 ## What is different from the previous dark-lime demo
 
@@ -55,7 +55,7 @@ The owner said the professorial redesign had made the animated site static, so m
 - **41 dedicated full-paper project pages** (`projects/<slug>.html`) — Abstract, EDA, Methodology, Model Training, Validation & Results (tables + SVG charts on 20 pages), Limitations, References; 21 pages prose-only where no notebook report exists (no fabricated numbers); "Read this honestly" caveats from each report; cards link to them, no modal
 - **Blog** — listing page + 3 posts (Aiclinix, Healthcare AI in Pakistan, Notebooks to Production), each with its own cover photo, SEO head and JSON-LD BlogPosting; linked from the main nav
 - **Ask Zain AI** chatbot (client-side, answers only from the site's professional content)
-- **CV section + downloadable CV PDF**, full certification names, "At a glance" row (61 repos · 3.51 CGPA · 99% Aiclinix · +20% ERP/MRP)
+- **CV section + downloadable CV PDF**, full certification names, "At a glance" row (77 repos · 33 journal reports · 99% Aiclinix · +20% ERP/MRP)
 - **SEO:** meta + canonical + Open Graph + Twitter + geo tags, JSON-LD Person + WebSite + ItemList (41 items), sitemap, robots, llms.txt
 
 ## Sync note
