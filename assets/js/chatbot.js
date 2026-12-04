@@ -7,7 +7,7 @@ const ANSWERS = [
   {k:["zero-trust","zero trust"], a:"The zero-trust manuscript (adaptive explainable trust scoring for enterprise networks) was completed in November 2026. It is a manuscript in progress, not yet published."},
   {k:["diabetes","modernnca"], a:"The diabetes ModernNCA project is at the design stage, with experiments pending. It is work in progress."},
   {k:["experience","work","job","abit"], a:"Zain was a Freelance ML Engineer (Sep 2023–Mar 2025) and an AI & Chatbot Developer Intern at ABIT Consulting, Multan (Mar–Aug 2025), where he built a SQL Query Agent and a University Helpdesk Bot and automated ERP/MRP, improving efficiency by 20%."},
-  {k:["education","degree","cgpa","bzu"], a:"BS Information Technology, Bahauddin Zakariya University (BZU), Multan, 2020–2025, CGPA 3.51/4.00, University Merit Award."},
+  {k:["education","degree","cgpa","bzu"], a:"BS Information Technology, Bahauddin Zakariya University (BZU), Multan, 2020–2025, University Merit Award."},
   {k:["skill"], a:"Skills: Python, Machine Learning, Deep Learning, AI, NLP, Computer Vision, Data Science, Flask, Scikit-learn, Keras, TensorFlow, Git/GitHub, Jupyter/Colab and web app development."},
   {k:["contact","email","reach","whatsapp","wechat","linkedin","github"], a:CONTACT_ANSWER},
   {k:["project","repo","github"], a:"Zain has 61 public GitHub repositories and this site showcases 51 of them across Healthcare AI, Data Science & Business ML, Agriculture AI, Cybersecurity ML and GenAI/Chatbots/Apps. See github.com/ZainMushtaq9?tab=repositories for all of them."},
