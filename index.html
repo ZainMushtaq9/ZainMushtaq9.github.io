@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light" />
+<meta name="color-scheme" content="light dark" />
+<script>/* theme before first paint: stored choice, else OS preference, else dark */
+try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTheme!=="light"){__zmTheme=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.setAttribute("data-theme",__zmTheme)}catch(__zmErr){document.documentElement.setAttribute("data-theme","dark")}</script>
 <meta name="description" content="Muhammad Zain Mushtaq — AI engineer in Pakistan. Healthcare AI &amp; ML portfolio from Multan: Aiclinix multi-disease detection (up to 99%), 51 projects." />
 <link rel="canonical" href="https://zainmushtaq9.github.io/" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -30,21 +32,28 @@
 <link rel="icon" href="data:," />
 <title>Muhammad Zain Mushtaq — AI/ML Engineer &amp; Data Scientist, Pakistan</title>
 <style>
-/* ============ TOKENS — professorial / academic ============ */
+/* ============ TOKENS — premium dark luxury (ZENIN lead) ============
+     Near-black green-charcoal ground, teal/aqua glow accent, system sans only
+     (no webfonts — slow connection). Indigo #4f46e5 is retired: on a near-black
+     ground it is too dark to read as an accent or link colour (contrast
+     ~2.4:1); teal #2dd4bf reads at ~7:1 and is the ZENIN aqua. --accent-deep
+     is now the LIGHT aqua used for text on dark; solid teal surfaces take
+     dark #052e28 text. Glow is restrained: one static radial wash behind the
+     hero photo + soft shadows, no gradients on buttons/cards. */
   :root{
-    --paper:#faf7f2;
-    --paper-2:#f3eee4;
-    --ink:#141414;
-    --ink-soft:#3d3a35;
-    --muted:#6f6a61;
-    --line:#e3dacb;
-    --card:#ffffff;
-    --accent:#4f46e5;
-    --accent-deep:#3730a3;
-    --accent-soft:#eceafd;
-    --serif:Georgia,"Iowan Old Style","Times New Roman",Times,serif;
-    --sans:Georgia,"Iowan Old Style","Times New Roman",Times,serif;
-    --radius:8px;
+    --paper:#0a0f0e;
+    --paper-2:#0f1513;
+    --ink:#edf3f0;
+    --ink-soft:#bccbc3;
+    --muted:#8ba096;
+    --line:#223129;
+    --card:#111816;
+    --accent:#2dd4bf;
+    --accent-deep:#5eead4;
+    --accent-soft:rgba(45,212,191,.12);
+    --serif:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --radius:14px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth;scroll-padding-top:84px}
@@ -60,7 +69,7 @@
   img{max-width:100%;display:block}
   a{color:var(--accent);text-decoration:none}
   a:hover{text-decoration:underline}
-  ::selection{background:var(--accent);color:#fff}
+  ::selection{background:var(--accent);color:#052e28}
   :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
 
   /* ============ NAV ============ */
@@ -68,6 +77,7 @@
     position:sticky;top:0;z-index:100;
     background:var(--paper);
     border-bottom:1px solid var(--line);
+    box-shadow:0 8px 24px rgba(0,0,0,.35);
   }
   .nav-inner{
     max-width:1180px;margin:0 auto;padding:10px 22px;
@@ -127,10 +137,10 @@
   section{padding:72px 0 8px}
   .sec-head{display:flex;gap:16px;align-items:baseline;margin-bottom:14px}
   .sec-num{
-    font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--accent-deep);
+    font-family:var(--serif);font-size:1rem;font-weight:800;color:var(--accent);
     flex:0 0 auto;transform:translateY(0);
   }
-  .sec-head h2{font-family:var(--serif);font-size:clamp(1.9rem,4.4vw,2.7rem);font-weight:700;line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
+  .sec-head h2{font-family:var(--serif);font-size:clamp(1.9rem,4.4vw,2.7rem);font-weight:800;line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
   .sec-lede{max-width:720px;color:var(--ink-soft);margin:0 0 34px 52px}
 
   /* reveal on scroll — fade + 12px rise, 600ms ease-out, once per element;
@@ -189,8 +199,9 @@
     .tw-caret{display:none}
   }
 
-  /* ============ HERO — light professorial masthead, round photo + orbit rings ============ */
-  .hero{padding:76px 0 24px;border-bottom:1px solid var(--line)}
+  /* ============ HERO — dark luxury, round photo + orbit rings + static glow ============ */
+  .hero{padding:76px 0 24px;border-bottom:1px solid var(--line);
+    background:radial-gradient(720px 420px at 18% 28%,rgba(45,212,191,.13),transparent 65%),radial-gradient(560px 380px at 88% 8%,rgba(45,212,191,.06),transparent 60%)}
   .hero-grid{
     display:grid;grid-template-columns:380px 1fr;gap:44px;align-items:center;
     max-width:1180px;margin:0 auto;padding:0 24px;
@@ -204,6 +215,8 @@
   .hero-orbit{
     position:relative;width:360px;height:360px;flex:0 0 auto;margin:0 auto;perspective:1000px;
     display:flex;align-items:center;justify-content:center;
+    /* static teal halo behind the photo — glow, no motion */
+    background:radial-gradient(circle,rgba(45,212,191,.16),transparent 68%);
     --r-in:152px;--tilt-in:15deg;--dur-in:46s;
     --r-out:166px;--tilt-out:12deg;--dur-out:64s;
   }
@@ -212,7 +225,7 @@
   .hero-orbit .orbit-ring{
     position:absolute;left:50%;top:50%;width:calc(var(--orbit-r)*2);height:calc(var(--orbit-r)*2);
     margin:calc(var(--orbit-r)*-1) 0 0 calc(var(--orbit-r)*-1);
-    border:1px dashed rgba(79,70,229,.30);border-radius:50%;transform:rotateY(var(--tilt));
+    border:1px dashed rgba(45,212,191,.38);border-radius:50%;transform:rotateY(var(--tilt));
   }
   .hero-orbit .orbit-ring.r-in{--orbit-r:var(--r-in);--tilt:var(--tilt-in)}
   .hero-orbit .orbit-ring.r-out{--orbit-r:var(--r-out);--tilt:var(--tilt-out)}
@@ -232,8 +245,8 @@
   .hero-orbit .chip{
     position:absolute;top:50%;left:50%;z-index:2;width:34px;height:34px;margin:-17px 0 0 -17px;
     display:block;
-    border-radius:50%;background:#fff;border:1px solid var(--accent);color:var(--accent);
-    box-shadow:0 1px 4px rgba(20,20,20,.10);
+    border-radius:50%;background:#131d1a;border:1px solid var(--accent);color:var(--accent);
+    box-shadow:0 4px 14px rgba(0,0,0,.45),0 0 12px rgba(45,212,191,.16);
     transform:rotate(var(--a)) translate(var(--orbit-r)) rotate(calc(var(--a)*-1)) rotateY(calc(var(--tilt)*-1));
     animation:chipOrbit var(--dur) linear infinite, chipDepth var(--dur) linear infinite;
     animation-delay:0s, var(--dd);
@@ -278,6 +291,7 @@
     position:relative;z-index:1;display:block;
     width:240px;height:240px;object-fit:cover;border-radius:50%;
     border:2px solid var(--accent);
+    box-shadow:0 0 0 6px rgba(45,212,191,.08),0 0 48px rgba(45,212,191,.22);
   }
   .hero-text{max-width:780px}
   .hero .avail{
@@ -286,15 +300,15 @@
     color:var(--accent-deep);
     margin-bottom:18px;
   }
-  .hero .avail .dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+  .hero .avail .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
   .hero h1{
-    font-family:var(--serif);font-weight:700;color:var(--ink);
-    font-size:clamp(2.4rem,5.6vw,3.9rem);line-height:1.06;letter-spacing:-.02em;text-wrap:balance;
+    font-family:var(--serif);font-weight:800;color:var(--ink);
+    font-size:clamp(2.6rem,6.4vw,4.4rem);line-height:1.02;letter-spacing:-.03em;text-wrap:balance;
   }
   .hero h1 em{font-style:italic;color:var(--accent-deep)}
   .hero .roles{
-    margin-top:10px;font-family:var(--serif);font-style:italic;
-    font-size:clamp(1.15rem,2.4vw,1.4rem);color:var(--ink-soft);
+    margin-top:12px;font-family:var(--serif);font-style:italic;
+    font-size:clamp(1.15rem,2.4vw,1.4rem);color:var(--accent-deep);
   }
   .hero .affil{
     margin-top:6px;font-size:.98rem;color:var(--muted);
@@ -311,15 +325,15 @@
   .hero-links span.sep{margin:0 8px;color:var(--line)}
   .btn{
     display:inline-flex;align-items:center;justify-content:center;gap:9px;
-    min-height:48px;padding:12px 24px;border-radius:4px;
+    min-height:48px;padding:12px 24px;border-radius:999px;
     font-family:var(--serif);font-weight:700;font-size:.98rem;
     border:1.5px solid var(--ink);
     transition:background .25s,color .25s,border-color .25s;
   }
-  .btn.solid{background:var(--accent);border-color:var(--accent);color:#fff}
-  .btn.solid:hover{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff;text-decoration:none}
-  .btn.ghost{background:#fff;color:var(--ink)}
-  .btn.ghost:hover{border-color:var(--accent);color:var(--accent);background:#fff;text-decoration:none}
+  .btn.solid{background:var(--accent);border-color:var(--accent);color:#052e28}
+  .btn.solid:hover{background:var(--accent-deep);border-color:var(--accent-deep);color:#052e28;text-decoration:none}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:#3a4a43}
+  .btn.ghost:hover{border-color:var(--accent);color:var(--accent-deep);background:var(--accent-soft);text-decoration:none}
 
   /* at a glance — plain academic row, no card */
   .glance{
@@ -333,7 +347,7 @@
   }
   .counter{padding:6px 18px 6px 0;text-align:left}
   .counter + .counter{border-left:1px solid var(--line);padding-left:18px}
-  .counter .num{font-family:var(--serif);font-size:clamp(1.9rem,4vw,2.5rem);font-weight:700;color:var(--ink);line-height:1}
+  .counter .num{font-family:var(--serif);font-size:clamp(1.9rem,4vw,2.5rem);font-weight:800;color:var(--ink);line-height:1;letter-spacing:-.02em}
   .counter .num .sfx{color:var(--accent)}
   .counter .lbl{margin-top:8px;font-size:.76rem;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);font-weight:700}
   @media (max-width:640px){.sec-lede{margin-left:0}}
@@ -355,34 +369,33 @@
   @media (max-width:640px){.field-head{margin-left:0}}
   .field-head h3{font-family:var(--serif);font-size:1.45rem;font-weight:700}
   .field-head .count{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-deep)}
-  .grid{display:grid;grid-template-columns:1fr;gap:0}
+  .grid{display:grid;grid-template-columns:1fr;gap:14px}
   /* filter changes crossfade the list (opacity, 300ms total) */
   #projectFields{transition:opacity .15s ease}
   .card{
-    background:var(--card);border-bottom:1px solid var(--line);
-    display:flex;flex-direction:row;align-items:stretch;
-    transition:transform .3s ease,border-color .3s ease;
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    display:flex;flex-direction:row;align-items:stretch;overflow:hidden;
+    transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease;
   }
-  .card:first-child{border-top:1px solid var(--line)}
-  .card:hover{transform:translateY(-3px);border-bottom-color:var(--accent)}
+  .card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 12px 32px rgba(0,0,0,.45),0 0 0 1px rgba(45,212,191,.12)}
   a.card:hover{text-decoration:none}
   .card:hover h4{color:var(--accent-deep)}
   .card-link{display:flex;flex-direction:row;flex:1;color:inherit;min-width:0}
   .card-link:hover{text-decoration:none}
-  .card .art{width:168px;flex:0 0 168px;position:relative;overflow:hidden;background:var(--accent)}
+  .card .art{width:168px;flex:0 0 168px;position:relative;overflow:hidden;background:#0d3b34}
   .card .art img{
     position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
     transition:transform .3s ease;
   }
   .card:hover .art img{transform:scale(1.03)}
-  .art-health{background:#4f46e5}
-  .art-data{background:#1e3a5f}
-  .art-agri{background:#14532d}
-  .art-cyber{background:#111827}
-  .art-genai{background:#7c2d12}
+  .art-health{background:#0f766e}
+  .art-data{background:#155e75}
+  .art-agri{background:#166534}
+  .art-cyber{background:#334155}
+  .art-genai{background:#134e4a}
   .card .art .mono{
     position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-    font-family:var(--serif);font-style:italic;font-size:2.6rem;color:rgba(255,255,255,.92);
+    font-family:var(--serif);font-style:italic;font-size:2.6rem;color:#5eead4;
   }
   .card .body{padding:20px 22px;display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}
   .card h4{font-family:var(--serif);font-size:1.22rem;line-height:1.3;font-weight:700}
@@ -394,7 +407,7 @@
     padding:4px 9px;border-radius:3px;
   }
   .card .gh{
-    font-weight:700;font-size:.9rem;color:var(--accent);
+    font-weight:700;font-size:.9rem;color:var(--accent-deep);
     display:inline-flex;align-items:center;gap:7px;min-height:44px;
     align-self:center;padding:6px 2px;flex:0 0 auto;margin-right:18px;white-space:nowrap;
   }
@@ -405,13 +418,13 @@
     display:flex;gap:4px;flex-wrap:wrap;padding:12px 2px 18px;
   }
   .cat-chip{
-    min-height:44px;padding:9px 14px;border-radius:4px;
+    min-height:44px;padding:9px 14px;border-radius:999px;
     border:1px solid transparent;background:none;color:var(--ink);
     font-family:var(--serif);font-size:.95rem;font-weight:700;cursor:pointer;
     transition:background .25s,color .25s,border-color .25s;
   }
   .cat-chip:hover{border-color:var(--accent);color:var(--accent)}
-  .cat-chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  .cat-chip.active{background:var(--accent);border-color:var(--accent);color:#052e28}
   .field-section{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);scroll-margin-top:140px}
   .field-section:first-of-type{margin-top:28px}
   .field-section.hidden{display:none}
@@ -436,13 +449,13 @@
   /* ============ PROJECT DETAIL VIEW (legacy overlay; kept for completeness) ============ */
   .detail{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:24px 16px 48px}
   .detail[hidden]{display:none}
-  .detail-backdrop{position:fixed;inset:0;background:rgba(20,20,20,.62);border:0;padding:0;cursor:pointer}
+  .detail-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.72);border:0;padding:0;cursor:pointer}
   .detail-panel{
     position:relative;background:var(--card);border:1px solid var(--line);border-radius:8px;
     max-width:860px;width:100%;overflow:hidden;
     max-height:calc(100dvh - 32px);display:flex;flex-direction:column;
   }
-  .detail-art{height:300px;flex:0 0 auto;position:relative;overflow:hidden;background:var(--accent)}
+  .detail-art{height:300px;flex:0 0 auto;position:relative;overflow:hidden;background:#0d3b34}
   @media (max-width:640px){.detail-art{height:200px}}
   .detail-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .detail-body{padding:28px 30px 30px;overflow-y:auto;flex:1 1 auto;min-height:0}
@@ -457,7 +470,7 @@
   .detail-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;padding-top:22px;border-top:1px solid var(--line);position:sticky;bottom:0;background:var(--card);z-index:2}
   .detail-close{
     position:absolute;top:14px;right:14px;z-index:5;width:44px;height:44px;border-radius:50%;
-    border:1px solid var(--line);background:rgba(255,255,255,.92);color:var(--ink);
+    border:1px solid var(--line);background:rgba(17,24,22,.94);color:var(--ink);
     font-size:1.25rem;cursor:pointer;display:flex;align-items:center;justify-content:center;
   }
   .detail-back{
@@ -469,9 +482,9 @@
 
   @media (max-width:640px){.all-repos{margin-left:0}}
 
-  /* ============ RESEARCH — light academic section (was a dark band) ============ */
+  /* ============ RESEARCH ============ */
   .band{
-    background:var(--paper);
+    background:var(--paper-2);
     border-top:1px solid var(--line);border-bottom:1px solid var(--line);
     margin-top:72px;padding:64px 0 72px;
   }
@@ -481,7 +494,7 @@
   .paper{
     background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;
   }
-  .paper:hover{border-color:var(--accent)}
+  .paper:hover{border-color:var(--accent);box-shadow:0 12px 32px rgba(0,0,0,.4)}
   .paper .status{
     display:block;font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
     color:var(--accent-deep);
@@ -531,13 +544,13 @@
   .chip-row{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:20px}
   .chip-row:last-child{margin-bottom:0}
   .chip{
-    font-weight:700;font-size:.9rem;padding:9px 15px;border-radius:4px;
-    border:1.5px solid var(--ink);color:var(--ink);cursor:default;
+    font-weight:700;font-size:.9rem;padding:9px 15px;border-radius:999px;
+    border:1.5px solid #3a4a43;color:var(--ink);cursor:default;
     transition:border-color .25s,color .25s;
   }
   .chip:hover{border-color:var(--accent);color:var(--accent-deep)}
-  .chip.core{background:var(--ink);color:var(--paper)}
-  .chip.core:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+  .chip.core{background:var(--accent);border-color:var(--accent);color:#052e28}
+  .chip.core:hover{background:var(--accent-deep);border-color:var(--accent-deep);color:#052e28}
   .cert{list-style:none}
   .cert li{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px dashed var(--line);font-size:.96rem}
   .cert li:last-child{border-bottom:none}
@@ -546,10 +559,10 @@
   .lang-row:last-child{border-bottom:none}
   .lang-row .lv{font-weight:800;color:var(--accent-deep)}
 
-  /* ============ CONTACT FOOTER — light, ruled ============ */
+  /* ============ CONTACT FOOTER ============ */
   footer.contact{
-    background:var(--paper);
-    border-top:2px solid var(--ink);
+    background:var(--paper-2);
+    border-top:2px solid var(--accent);
     color:var(--ink);margin-top:96px;
   }
   .contact-in{max-width:1180px;margin:0 auto;padding:64px 22px 30px}
@@ -561,10 +574,10 @@
   @media (max-width:900px){.contact-grid{grid-template-columns:repeat(2,1fr);margin-left:0}}
   @media (max-width:560px){.contact-grid{grid-template-columns:1fr}}
   .c-item{
-    background:var(--card);border:1px solid var(--line);border-radius:8px;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
     padding:18px 20px;color:var(--ink);display:block;min-height:44px;
   }
-  a.c-item:hover{border-color:var(--accent);text-decoration:none}
+  a.c-item:hover{border-color:var(--accent);text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.4)}
   .c-item .k{font-size:.74rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--accent-deep)}
   .c-item .v{font-weight:700;font-size:1.02rem;margin-top:5px;word-break:break-word}
   .foot-note{
@@ -584,7 +597,7 @@
     width:64px;height:64px;touch-action:none;
   }
   #chatFab.ai-agent{
-    position:absolute;inset:0;width:64px;height:64px;padding:0;
+    position:absolute;inset:0;width:64px;height:64px;padding:0;box-shadow:0 0 18px rgba(45,212,191,.28);
     border-radius:50%;border:2px solid var(--accent);background:var(--paper);
     cursor:grab;overflow:visible;display:flex;align-items:center;justify-content:center;
     touch-action:none;
@@ -592,10 +605,10 @@
   #chatFab.ai-agent:active{cursor:grabbing}
   #chatFab.ai-agent img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;pointer-events:none}
   #chatFab.ai-agent:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  .ai-agent-dot{position:absolute;right:2px;bottom:4px;width:12px;height:12px;border-radius:50%;background:#2e9e5b;border:2px solid var(--paper);pointer-events:none}
+  .ai-agent-dot{position:absolute;right:2px;bottom:4px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--paper);pointer-events:none}
   .ai-agent-hand{
     position:absolute;top:-14px;right:-10px;width:30px;height:30px;border-radius:50%;
-    background:#fff;border:1.5px solid var(--accent);display:flex;align-items:center;justify-content:center;
+    background:#131d1a;border:1.5px solid var(--accent);display:flex;align-items:center;justify-content:center;
     pointer-events:none;transform-origin:50% 80%;
   }
   .ai-agent-hand svg{width:19px;height:19px;display:block}
@@ -603,20 +616,20 @@
   @keyframes aiWave{0%,100%{transform:rotate(0deg)}20%{transform:rotate(-14deg)}40%{transform:rotate(10deg)}60%{transform:rotate(-12deg)}80%{transform:rotate(6deg)}}
   .ai-agent-hide{
     position:absolute;top:-7px;left:-7px;width:22px;height:22px;border-radius:50%;z-index:2;
-    background:#fff;border:1px solid var(--line);color:#6b665c;font-size:14px;line-height:1;
+    background:#131d1a;border:1px solid var(--line);color:var(--muted);font-size:14px;line-height:1;
     cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;
   }
   .ai-agent-hide:hover{color:var(--ink);border-color:var(--ink)}
   .ai-agent-bubble{
     position:absolute;right:calc(100% + 12px);bottom:6px;width:212px;
-    background:#fff;border:1px solid var(--line);border-radius:8px;
+    background:#16211d;border:1px solid var(--line);border-radius:12px;
     padding:10px 26px 10px 12px;font-size:.88rem;line-height:1.45;color:var(--ink);
-    box-shadow:0 4px 16px rgba(20,20,20,.12);
+    box-shadow:0 8px 24px rgba(0,0,0,.5);
   }
-  .ai-agent-bubble::after{content:"";position:absolute;right:-5px;bottom:16px;width:9px;height:9px;background:#fff;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(-45deg)}
+  .ai-agent-bubble::after{content:"";position:absolute;right:-5px;bottom:16px;width:9px;height:9px;background:#16211d;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(-45deg)}
   .ai-agent-bubble.bubble-right{right:auto;left:calc(100% + 12px)}
   .ai-agent-bubble.bubble-right::after{right:auto;left:-5px;border-right:none;border-bottom:none;border-left:1px solid var(--line);border-top:1px solid var(--line)}
-  .ai-agent-bubble-x{position:absolute;top:2px;right:6px;background:transparent;border:none;color:#6b665c;font-size:15px;cursor:pointer;padding:2px 4px;line-height:1}
+  .ai-agent-bubble-x{position:absolute;top:2px;right:6px;background:transparent;border:none;color:var(--muted);font-size:15px;cursor:pointer;padding:2px 4px;line-height:1}
   .ai-agent-bubble-x:hover{color:var(--ink)}
   .ai-agent-wrap.bubble-in .ai-agent-bubble{animation:aiBubbleIn .3s ease-out}
   @keyframes aiBubbleIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -625,7 +638,7 @@
     background:var(--paper);border:1.5px solid var(--accent);color:var(--accent);
     font-family:var(--serif);font-weight:700;font-size:.85rem;cursor:pointer;
   }
-  .ai-agent-restore:hover{background:var(--accent);color:#fff}
+  .ai-agent-restore:hover{background:var(--accent);color:#052e28}
   /* while the chat panel is open its bottom edge sits just above the agent and
      would cover the hide button and the waving hand — tuck those away until it closes */
   .ai-agent-wrap.panel-open .ai-agent-hide,
@@ -633,29 +646,29 @@
   #chatPanel{
     position:fixed;right:20px;bottom:86px;z-index:150;
     width:min(380px,calc(100vw - 32px));height:min(540px,calc(100dvh - 120px));
-    background:var(--card);border:1px solid var(--line);border-radius:8px;
-    display:none;flex-direction:column;overflow:hidden;
+    background:#101715;border:1px solid var(--line);border-radius:16px;
+    display:none;flex-direction:column;overflow:hidden;box-shadow:0 16px 48px rgba(0,0,0,.55);
   }
   #chatPanel.open{display:flex}
-  .chat-head{background:var(--ink);color:#fff;padding:16px 18px;display:flex;align-items:center;gap:12px}
+  .chat-head{background:#0d1512;color:var(--ink);padding:16px 18px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
   .chat-head img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
   .chat-head .t{font-family:var(--serif);font-size:1.08rem;line-height:1.2}
-  .chat-head .s{font-size:.76rem;color:#bdb8ad}
+  .chat-head .s{font-size:.76rem;color:var(--muted)}
   .chat-head button{
-    margin-left:auto;background:transparent;border:none;color:#fff;font-size:1.3rem;cursor:pointer;
+    margin-left:auto;background:transparent;border:none;color:var(--ink);font-size:1.3rem;cursor:pointer;
     width:44px;height:44px;border-radius:50%;
   }
   #chatLog{flex:1;overflow-y:auto;padding:20px 16px 16px;display:flex;flex-direction:column;gap:10px;background:var(--paper)}
   .msg{max-width:86%;padding:11px 14px;border-radius:8px;font-size:.93rem;line-height:1.5;white-space:pre-line}
-  .msg.bot{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
-  .msg.user{background:var(--accent);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+  .msg.bot{background:#16211d;border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
+  .msg.user{background:var(--accent);color:#052e28;border-bottom-right-radius:4px;align-self:flex-end}
   .chips{display:flex;gap:8px;flex-wrap:wrap;padding:10px 14px 4px;background:var(--paper)}
   .chips button{
-    border:1.5px solid var(--accent);color:var(--accent);background:#fff;cursor:pointer;
+    border:1.5px solid var(--accent);color:var(--accent-deep);background:var(--card);cursor:pointer;
     font-family:var(--serif);font-weight:700;font-size:.8rem;border-radius:4px;
     padding:9px 13px;min-height:40px;
   }
-  .chips button:hover{background:var(--accent);color:#fff}
+  .chips button:hover{background:var(--accent);color:#052e28}
   /* after the first user message the suggestion chips collapse so the
      conversation — not the default content — owns the visible panel; the
      slim "Suggestions" toggle brings them back (see JS: .chatted / .open) */
@@ -667,14 +680,15 @@
     padding:10px 16px;cursor:pointer;text-align:left;
   }
   #chatPanel.chatted .chips-toggle{display:block}
-  .chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:#fff}
+  .chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:#101715}
   .chat-form input{
     flex:1;border:1.5px solid var(--line);border-radius:4px;padding:11px 16px;
-    font-family:var(--serif);font-size:.95rem;min-height:46px;color:var(--ink);background:#fff;
+    font-family:var(--serif);font-size:.95rem;min-height:46px;color:var(--ink);background:#0d1512;
   }
   .chat-form input:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .chat-form input::placeholder{color:var(--muted)}
   .chat-form button{
-    background:var(--accent);color:#fff;border:none;border-radius:4px;cursor:pointer;
+    background:var(--accent);color:#052e28;border:none;border-radius:999px;cursor:pointer;
     font-family:var(--serif);font-weight:700;padding:0 20px;min-height:46px;font-size:.92rem;
   }
   .chat-form button:hover{background:var(--accent-deep)}
@@ -720,6 +734,7 @@
     .grid{gap:0}
     .card{flex-direction:column}
     .card-link{flex-direction:column}
+    .card .art{border-radius:0}
     .card .art{width:100%;flex:0 0 auto;height:180px}
     .card .body{padding:20px}
     .card h4{font-size:1.22rem}
@@ -786,6 +801,78 @@
   /* project cards link to their own page (see SLUG map); the GitHub
      link stays a separate sibling link — anchors cannot nest. */
   .card>.gh{margin:2px 18px 2px 0}
+
+  /* ============ LIGHT THEME — original professorial tokens ============
+     Dark (ZENIN) is the :root default above. html[data-theme="light"]
+     restores the pre-redesign palette: paper #faf7f2, ink #141414,
+     indigo #4f46e5, Georgia serif. Only token + hardcoded-colour
+     overrides live here; layout and content are identical. */
+  html[data-theme="light"]{color-scheme:light}
+  html[data-theme="dark"]{color-scheme:dark}
+  html[data-theme="light"]{
+    --paper:#faf7f2;
+    --paper-2:#f3eee6;
+    --ink:#141414;
+    --ink-soft:#3d3a35;
+    --muted:#5b564e;
+    --line:#e3dacb;
+    --card:#ffffff;
+    --accent:#4f46e5;
+    --accent-deep:#3730a3;
+    --accent-soft:#e0e7ff;
+    --serif:Georgia,"Iowan Old Style","Times New Roman",Times,serif;
+    --sans:Georgia,"Iowan Old Style","Times New Roman",Times,serif;
+    --radius:4px;
+  }
+  html[data-theme="light"] ::selection{background:var(--accent);color:#fff}
+  html[data-theme="light"] header.nav{box-shadow:none}
+  html[data-theme="light"] .hero{background:radial-gradient(720px 420px at 18% 28%,rgba(79,70,229,.07),transparent 65%),radial-gradient(560px 380px at 88% 8%,rgba(79,70,229,.04),transparent 60%)}
+  html[data-theme="light"] .hero-orbit{background:radial-gradient(circle,rgba(79,70,229,.10),transparent 68%)}
+  html[data-theme="light"] .hero-orbit .orbit-ring{border:1px dashed rgba(79,70,229,.30)}
+  html[data-theme="light"] .hero-orbit .chip{background:#fff;box-shadow:0 1px 4px rgba(20,20,20,.10)}
+  html[data-theme="light"] .hero-photo{box-shadow:0 0 0 6px rgba(79,70,229,.05),0 0 32px rgba(79,70,229,.10)}
+  html[data-theme="light"] .btn.solid{color:#fff}
+  html[data-theme="light"] .btn.solid:hover{color:#fff}
+  html[data-theme="light"] .btn.ghost{border-color:var(--ink)}
+  html[data-theme="light"] .card:hover{box-shadow:0 12px 32px rgba(20,20,20,.12)}
+  html[data-theme="light"] .card .art{background:#4f46e5}
+  html[data-theme="light"] .art-health{background:#4f46e5}
+  html[data-theme="light"] .art-data{background:#334155}
+  html[data-theme="light"] .art-agri{background:#166534}
+  html[data-theme="light"] .art-cyber{background:#141414}
+  html[data-theme="light"] .art-genai{background:#92400e}
+  html[data-theme="light"] .card .art .mono{color:rgba(255,255,255,.92)}
+  html[data-theme="light"] .cat-chip.active{color:#fff}
+  html[data-theme="light"] .detail-art{background:#4f46e5}
+  html[data-theme="light"] .detail-close{background:rgba(255,255,255,.94)}
+  html[data-theme="light"] .paper:hover{box-shadow:0 12px 32px rgba(20,20,20,.12)}
+  html[data-theme="light"] .chip{border-color:var(--ink)}
+  html[data-theme="light"] .chip.core{color:#fff}
+  html[data-theme="light"] .chip.core:hover{color:#fff}
+  html[data-theme="light"] a.c-item:hover{box-shadow:0 8px 24px rgba(20,20,20,.12)}
+  html[data-theme="light"] #chatFab.ai-agent{box-shadow:0 1px 4px rgba(20,20,20,.10)}
+  html[data-theme="light"] .ai-agent-hand{background:#fff}
+  html[data-theme="light"] .ai-agent-hide{background:#fff}
+  html[data-theme="light"] .ai-agent-bubble{background:#fff;box-shadow:0 8px 24px rgba(20,20,20,.12)}
+  html[data-theme="light"] .ai-agent-bubble::after{background:#fff}
+  html[data-theme="light"] .ai-agent-restore:hover{color:#fff}
+  html[data-theme="light"] #chatPanel{background:#fff;box-shadow:0 16px 48px rgba(20,20,20,.14)}
+  html[data-theme="light"] .chat-head{background:var(--accent);color:#fff}
+  html[data-theme="light"] .msg.bot{background:#fff}
+  html[data-theme="light"] .msg.user{color:#fff}
+  html[data-theme="light"] .chips button:hover{color:#fff}
+  html[data-theme="light"] .chat-form{background:#fff}
+  html[data-theme="light"] .chat-form input{background:#fff}
+  html[data-theme="light"] .chat-form button{color:#fff}
+  /* ============ THEME TOGGLE — sun/moon button in the nav ============
+     Moon shows in light mode (click -> dark), sun shows in dark mode
+     (click -> light). 44px target, same border language as .nav-toggle. */
+  .theme-toggle{flex:0 0 auto;width:44px;height:44px;min-height:44px;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+  .theme-toggle:hover{border-color:var(--accent);color:var(--accent)}
+  .theme-toggle svg{width:20px;height:20px;display:block}
+  .theme-toggle .icon-sun{display:none}
+  html[data-theme="dark"] .theme-toggle .icon-sun{display:block}
+  html[data-theme="dark"] .theme-toggle .icon-moon{display:none}
 </style>
 <script type="application/ld+json">
 {
@@ -1677,7 +1764,7 @@
 </head>
 <body>
 
-<!-- INTRO: photo large & centred, then shrinks into the nav logo -->
+<!-- NAV -->
 <header class="nav">
   <div class="nav-inner">
     <a class="brand" href="#top" aria-label="Muhammad Zain Mushtaq — home">
@@ -1694,12 +1781,13 @@
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
     </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Switch theme"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></button>
   </div>
 </header>
 
 <main id="top">
 
-  <!-- ================= HERO — academic masthead (About; sections below are numbered 01–06 in page order) ================= -->
+  <!-- ================= HERO — dark luxury (About; sections below are numbered 01–06 in page order) ================= -->
   <div class="hero">
     <div class="hero-grid">
       <div class="hero-orbit-wrap">
@@ -1801,7 +1889,7 @@
 
   <!-- Project reports now live on dedicated pages under projects/ (see projects/PAGES.md). -->
 
-  <!-- ================= RESEARCH (dark band) ================= -->
+  <!-- ================= RESEARCH ================= -->
   <div class="band" id="research">
     <div class="wrap">
       <div class="sec-head rv"><span class="sec-num">02</span><h2>Research in progress</h2></div>
@@ -2012,7 +2100,7 @@
 <div id="aiAgentWrap" class="ai-agent-wrap">
   <button id="chatFab" class="ai-agent" aria-haspopup="dialog" aria-controls="chatPanel" aria-label="Ask Zain AI — open chat">
     <img src="assets/img/profile.jpg" width="696" height="696" alt="" draggable="false">
-    <span class="ai-agent-hand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 11.5V6a1.5 1.5 0 0 1 3 0v4.5m0-6a1.5 1.5 0 0 1 3 0V10m0-4.5a1.5 1.5 0 0 1 3 0V11m0-2.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-1.2a6 6 0 0 1-4.9-2.5L4 14.6a1.6 1.6 0 0 1 2.5-2L8 14"/></svg></span>
+    <span class="ai-agent-hand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 11.5V6a1.5 1.5 0 0 1 3 0v4.5m0-6a1.5 1.5 0 0 1 3 0V10m0-4.5a1.5 1.5 0 0 1 3 0V11m0-2.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-1.2a6 6 0 0 1-4.9-2.5L4 14.6a1.6 1.6 0 0 1 2.5-2L8 14"/></svg></span>
     <span class="ai-agent-dot" aria-hidden="true"></span>
   </button>
   <button id="aiAgentHide" class="ai-agent-hide" aria-label="Hide the AI agent" title="Hide">×</button>
@@ -2945,6 +3033,28 @@ function setFilter(f, scroll){
     var r = wrap.getBoundingClientRect();
     place(r.left, r.top);
   });
+})();
+</script>
+<script>
+/* theme toggle — dark / light, choice persisted site-wide (localStorage "zm-theme") */
+(function(){
+  var KEY="zm-theme";
+  var btn=document.querySelector(".theme-toggle");
+  if(!btn) return;
+  function sync(){
+    var t=document.documentElement.getAttribute("data-theme")==="light"?"light":"dark";
+    btn.setAttribute("aria-label",t==="dark"?"Switch to light mode":"Switch to dark mode");
+    btn.setAttribute("aria-pressed",t==="dark"?"true":"false");
+    btn.setAttribute("title",t==="dark"?"Switch to light mode":"Switch to dark mode");
+  }
+  btn.addEventListener("click",function(){
+    var cur=document.documentElement.getAttribute("data-theme")==="light"?"light":"dark";
+    var next=cur==="dark"?"light":"dark";
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next)}catch(e){}
+    sync();
+  });
+  sync();
 })();
 </script>
 </body>
