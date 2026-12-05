@@ -10,7 +10,7 @@ const ANSWERS = [
   {k:["education","degree","cgpa","bzu"], a:"BS Information Technology, Bahauddin Zakariya University (BZU), Multan, 2020–2025, University Merit Award."},
   {k:["skill"], a:"Skills: Python, Machine Learning, Deep Learning, AI, NLP, Computer Vision, Data Science, Flask, Scikit-learn, Keras, TensorFlow, Git/GitHub, Jupyter/Colab and web app development."},
   {k:["contact","email","reach","whatsapp","wechat","linkedin","github"], a:CONTACT_ANSWER},
-  {k:["project","repo","github"], a:"Zain has 61 public GitHub repositories and this site showcases 51 of them across Healthcare AI, Data Science & Business ML, Agriculture AI, Cybersecurity ML and GenAI/Chatbots/Apps. See github.com/ZainMushtaq9?tab=repositories for all of them."},
+  {k:["project","repo","github"], a:"Zain has 83 public GitHub repositories and this site showcases 51 of them across Healthcare AI, Data Science & Business ML, Agriculture AI, Cybersecurity ML and GenAI/Chatbots/Apps. See github.com/ZainMushtaq9?tab=repositories for all of them."},
   {k:["certif"], a:"Certifications: NAVTTC Advanced Python (Sep 2024), Cisco PCAP Python (Jul 2024), Google Gemini Certified Educator (Oct 2025), OEC & ICMPD Soft Skills (Oct 2025)."},
   {k:["hello","salam"], a:"Hello! I am Ask Zain AI. Ask me about Zain's projects, research, experience, skills or how to contact him."}
 ];
