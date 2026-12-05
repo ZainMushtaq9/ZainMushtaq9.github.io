@@ -101,6 +101,15 @@ Spoken Interaction B1.
 - Urdu Text Classification: Urdu-language text preprocessing and classification experiments with tokenisation tuned for Urdu script. Urdu text was explored with preprocessing for Urdu script. Classification experiments used tokenisation tuned for Urdu script. The models were validated on labelled Urdu text. (https://zainmushtaq9.github.io/projects/urdu-text-classification.html)
 - Zero-Trust Network Scoring: Network flows classified as normal or attack, with per-service and per-flow trust scores and a quarantine rule. Built on UNSW-NB15 network traffic (training file), stratified subsample (20,000 rows, 45 columns). The target was binary label: 1 = attack (11,012 flows, 55.06%), 0 = normal (8,988 flows, 44.94%). (https://zainmushtaq9.github.io/projects/zero-trust-network-scoring.html)
 
+## Field pages (5)
+
+Browse the work by field — each field page lists that field's notebooks and journal posts separately:
+- Healthcare AI — 20 notebooks, 15 journal posts — https://zainmushtaq9.github.io/fields/healthcare-ai.html
+- Data Science & Business ML — 13 notebooks, 9 journal posts — https://zainmushtaq9.github.io/fields/data-science-business-ml.html
+- Agriculture AI — 5 notebooks, 4 journal posts — https://zainmushtaq9.github.io/fields/agriculture-ai.html
+- Cybersecurity ML — 6 notebooks, 5 journal posts — https://zainmushtaq9.github.io/fields/cybersecurity-ml.html
+- GenAI, Chatbots & Apps — 7 notebooks — https://zainmushtaq9.github.io/fields/genai-chatbots-apps.html
+
 ## Contact
 
 - Website: https://zainmushtaq9.github.io/

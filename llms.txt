@@ -82,6 +82,15 @@ the full CV summary is on the site's CV section.
 - Urdu Text Classification
 - AI Study Assistant Chatbot
 
+## Field pages (5)
+
+Browse the work by field — each field page lists that field's notebooks and journal posts separately:
+- Healthcare AI — 20 notebooks, 15 journal posts — https://zainmushtaq9.github.io/fields/healthcare-ai.html
+- Data Science & Business ML — 13 notebooks, 9 journal posts — https://zainmushtaq9.github.io/fields/data-science-business-ml.html
+- Agriculture AI — 5 notebooks, 4 journal posts — https://zainmushtaq9.github.io/fields/agriculture-ai.html
+- Cybersecurity ML — 6 notebooks, 5 journal posts — https://zainmushtaq9.github.io/fields/cybersecurity-ml.html
+- GenAI, Chatbots & Apps — 7 notebooks — https://zainmushtaq9.github.io/fields/genai-chatbots-apps.html
+
 ## Contact
 
 - Website: https://zainmushtaq9.github.io/

@@ -122,6 +122,33 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
   }
   nav.links a:hover::after,nav.links a:focus-visible::after{transform:scaleX(1)}
   nav.links a:hover{color:var(--accent);text-decoration:none}
+  /* ============ NAV FIELDS DROPDOWN ============ */
+  .nav-drop{position:relative;display:inline-flex}
+  .nav-drop-btn{
+    color:var(--ink);font-size:.95rem;font-weight:600;font-family:var(--serif);
+    padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;gap:6px;
+    background:none;border:none;cursor:pointer;
+  }
+  .nav-drop-btn:hover{color:var(--accent)}
+  .nav-drop-btn .drop-caret{font-size:.7rem;transition:transform .25s ease}
+  .nav-drop.open .nav-drop-btn .drop-caret{transform:rotate(180deg)}
+  .drop-menu{
+    position:absolute;top:calc(100% + 6px);left:0;min-width:250px;z-index:200;
+    background:var(--card);border:1px solid var(--line);border-radius:8px;
+    box-shadow:0 12px 32px rgba(20,20,20,.16);padding:6px;display:none;
+  }
+  .nav-drop.open .drop-menu,.nav-drop:hover .drop-menu,.nav-drop:focus-within .drop-menu{display:block}
+  .drop-menu a{display:block;padding:10px 12px;min-height:44px;color:var(--ink);font-size:.95rem;font-weight:600;border-radius:4px}
+  .drop-menu a::after{display:none}
+  .drop-menu a:hover{background:var(--accent-soft);color:var(--accent-deep);text-decoration:none}
+  .drop-menu a[aria-current="page"]{color:var(--accent-deep);background:var(--accent-soft)}
+  @media (max-width:700px){
+    .nav-drop{display:block;width:100%}
+    .nav-drop-btn{width:100%;justify-content:space-between;padding:11px 4px;border-top:1px solid var(--line)}
+    .drop-menu{position:static;box-shadow:none;border:none;border-top:1px solid var(--line);border-radius:0;padding:4px 0 4px 12px}
+    .nav-drop:hover .drop-menu,.nav-drop:focus-within .drop-menu{display:none}
+    .nav-drop.open .drop-menu{display:block}
+  }
   /* hamburger — hidden on desktop, shown at ≤700px (see media query below) */
   .nav-toggle{
     display:none;margin-left:auto;min-width:44px;min-height:44px;
@@ -1774,6 +1801,16 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu"><span></span><span></span><span></span></button>
     <nav class="links" id="mainNav" aria-label="Main">
       <a href="#projects">Projects</a>
+    <div class="nav-drop">
+      <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">Fields <span class="drop-caret" aria-hidden="true">&#9662;</span></button>
+      <div class="drop-menu" role="menu">
+      <a href="fields/healthcare-ai.html" role="menuitem">Healthcare AI</a>
+      <a href="fields/data-science-business-ml.html" role="menuitem">Data Science &amp; Business ML</a>
+      <a href="fields/agriculture-ai.html" role="menuitem">Agriculture AI</a>
+      <a href="fields/cybersecurity-ml.html" role="menuitem">Cybersecurity ML</a>
+      <a href="fields/genai-chatbots-apps.html" role="menuitem">GenAI, Chatbots &amp; Apps</a>
+      </div>
+    </div>
       <a href="#research">Research</a>
       <a href="blog/">Blog</a>
       <a href="#experience">Experience</a>
@@ -3055,6 +3092,22 @@ function setFilter(f, scroll){
     sync();
   });
   sync();
+})();
+</script>
+<script>
+/* nav Fields dropdown — click toggles (touch/keyboard); closes on outside click / Escape / link tap */
+(function(){
+  var drop = document.querySelector(".nav-drop");
+  if (!drop) return;
+  var btn = drop.querySelector(".nav-drop-btn");
+  function close(){ drop.classList.remove("open"); btn.setAttribute("aria-expanded","false"); }
+  btn.addEventListener("click", function(e){
+    e.stopPropagation();
+    var open = drop.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  document.addEventListener("click", function(e){ if (!drop.contains(e.target)) close(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") close(); });
 })();
 </script>
 </body>
