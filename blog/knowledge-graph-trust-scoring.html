@@ -744,7 +744,114 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
   code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--paper-2);border:1px solid var(--line);border-radius:3px;padding:1px 5px}
   pre{background:var(--paper-2);border:1px solid var(--line);border-radius:4px;padding:14px 16px;overflow-x:auto;font-size:.86rem;line-height:1.55;margin:12px 0}
   pre code{background:none;border:none;padding:0;font-size:1em}
+/* Blog banners + workflow charts (staged 6 Dec 2026; animations.css) */
+/* --- Banner figures: shared base ----------------------------------------- */
+.post-banner,
+.blog-hero-banner,
+.field-banner,
+.workflow-chart {
+  margin: 0 0 28px;
+  border-radius: 14px;
+  overflow: hidden;
+  line-height: 0; /* no gap under the image */
+}
+.post-banner img,
+.blog-hero-banner img,
+.field-banner img,
+.workflow-chart img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform .6s ease;
+}
+/* Captions sit under the image, in normal text flow */
+.post-banner figcaption,
+.blog-hero-banner figcaption,
+.field-banner figcaption,
+.workflow-chart figcaption {
+  line-height: 1.55;
+  padding: 10px 4px 0;
+  font-size: .92rem;
+  color: var(--ink-soft, #6b7280);
+}
+
+/* --- Hero banners: fixed-height crop with slow Ken Burns zoom ------------ */
+.blog-hero-banner,
+.field-banner {
+  aspect-ratio: 21 / 9;
+}
+.blog-hero-banner img,
+.field-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.blog-hero-banner img.kenburns,
+.field-banner img.kenburns {
+  animation: zb-kenburns 30s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes zb-kenburns {
+  from { transform: scale(1); }
+  to   { transform: scale(1.08); }
+}
+
+/* --- Post banner: gentle hover zoom --------------------------------------- */
+.post-banner:hover img,
+.workflow-chart:hover img {
+  transform: scale(1.03);
+}
+
+/* --- Scroll-reveal fade-up (applied via .reveal + tiny JS below) --------- */
+/* Add class="reveal" to banner figures and blog cards. The .visible class
+   is added by the IntersectionObserver snippet in the merge notes; without
+   JS the elements stay fully visible (see the .no-js fallback). */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Stagger delays for card grids: set style="--d:.1s" etc. on each card */
+.blog .grid .card.reveal,
+.blog-grid .card.reveal {
+  transition-delay: var(--d, 0s);
+}
+/* No-JS fallback: if the observer never runs, show everything */
+.no-js .reveal,
+.reveal.no-observer {
+  opacity: 1;
+  transform: none;
+}
+
+/* --- Reduced motion: everything static and fully visible ------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .blog-hero-banner img.kenburns,
+  .field-banner img.kenburns {
+    animation: none;
+  }
+  .post-banner img,
+  .blog-hero-banner img,
+  .field-banner img,
+  .workflow-chart img {
+    transition: none;
+  }
+  .post-banner:hover img,
+  .workflow-chart:hover img {
+    transform: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
 </style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 <header class="nav">
@@ -775,11 +882,13 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
       <p class="version-note" style="margin:10px 0 0;padding:10px 14px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;color:var(--muted);font-size:.92rem">Updated December 2026 with the rebuilt notebook results. <a href="knowledge-graph-trust-scoring-archive.html">Previous version &rarr;</a></p>
       <p class="post-meta">3 December 2026 · Muhammad Zain Mushtaq — Bahauddin Zakariya University, Multan</p>
       <ul class="tags"><li>Knowledge Graph</li><li>Crops</li></ul>
-      <div class="post-body"><p>On 37 test triples the embedding scores MRR 0.4485 and Hits@10 1.0, against a random-ranking baseline of MRR 0.1442 and Hits@10 0.3704. The trust score does not predict ranking quality: Spearman correlation between trust and rank is −0.0158, effectively zero.</p></div>
+            <figure class="post-banner reveal"><img src="../assets/img/blog-banners/knowledge-graph-trust-scoring-banner.jpg" alt="Glowing network graph of nodes and connections on a dark background" loading="lazy" decoding="async"></figure>
+<div class="post-body"><p>On 37 test triples the embedding scores MRR 0.4485 and Hits@10 1.0, against a random-ranking baseline of MRR 0.1442 and Hits@10 0.3704. The trust score does not predict ranking quality: Spearman correlation between trust and rank is −0.0158, effectively zero.</p></div>
 <div class="detail-sec"><h2>1. Objective</h2><p>To build a small knowledge graph from crop growing-condition data, score every triple with a trust value, and learn TransE-style embeddings to predict missing links, testing whether the trust score predicts link-prediction quality.</p></div>
 <div class="detail-sec"><h2>2. Dataset</h2><div class="table-scroll"><table class="data-table" aria-label="Table 1. Dataset and knowledge graph"><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>Dataset used</td><td>Crop recommendation data — 2,200 rows, 22 crops, 100 rows per crop: N, P, K, temperature, humidity, pH, rainfall, crop label</td></tr><tr><td>Knowledge graph</td><td><strong>Built by the notebook from the dataset</strong> — it is not a downloaded graph. For each crop, the mean of each of the 7 growing-condition features is binned into quintiles across the 22 crop means, giving triples (crop, <code>needs_&lt;feature&gt;</code>, level) with levels very-low / low / medium / high / very-high. Each crop&#x27;s 2 nearest neighbours by cosine similarity of the standardised per-crop mean vector give (crop, <code>similar_to</code>, crop) triples. Total: <strong>198 triples, 27 entities, 8 relations</strong></td></tr><tr><td>Trust score</td><td>For a <code>needs_*</code> triple: the share of that crop&#x27;s 100 rows whose feature value falls in the binned level (data support). For a <code>similar_to</code> triple: the cosine similarity of the two crops. Mean trust over all triples: 0.5613</td></tr><tr><td>Model</td><td>TransE-style embedding in numpy: entity vectors dim 32, margin ranking loss (margin 1.0), SGD lr 0.05, 300 epochs, 1 negative sample per positive (corrupted head or tail, filtered against true triples)</td></tr><tr><td>Task</td><td>Tail link prediction: given (head, relation), rank all 27 entities and find the true tail (filtered ranking)</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>The source data are 2,200 rows of crop recommendation data (22 crops, 100 rows per crop: N, P, K, temperature, humidity, pH, rainfall, crop label). The knowledge graph is <strong>built by the notebook from the dataset</strong> &mdash; it is not a downloaded graph. For each crop, the mean of each of the 7 growing-condition features is binned into quintiles across the 22 crop means, giving triples (crop, <code>needs_&lt;feature&gt;</code>, level) with levels very-low / low / medium / high / very-high. Each crop&rsquo;s 2 nearest neighbours by cosine similarity of the standardised per-crop mean vector give (crop, <code>similar_to</code>, crop) triples. Total: <strong>198 triples, 27 entities, 8 relations</strong>. For a <code>needs_*</code> triple the trust score is the share of that crop&rsquo;s 100 rows whose feature value falls in the binned level (data support); for a <code>similar_to</code> triple it is the cosine similarity of the two crops. Mean trust over all triples: 0.5613.</p></div>
 <div class="detail-sec"><h2>3. Methodology</h2><div class="table-scroll"><table class="data-table" aria-label="Table 2. Methodology"><thead><tr><th>Step</th><th>Settings (exactly as the baseline)</th></tr></thead><tbody><tr><td>Graph construction</td><td>Quintile bins of per-crop means (5 levels); 2 nearest neighbours per crop for <code>similar_to</code>; trust = row-level support (needs_*) or cosine similarity (similar_to)</td></tr><tr><td>Split</td><td>Stratified by relation, 80/20, seed 42 → train 161, test 37 triples</td></tr><tr><td>Model</td><td>TransE-style numpy embedding, dim 32, margin 1.0, SGD lr 0.05, 300 epochs, 1 negative per positive, entity vectors renormalised each epoch</td></tr><tr><td>Evaluation</td><td>Filtered tail ranking over all 27 entities; MRR, Hits@1/3/10; random-ranking baseline from 10,000 simulations</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>Graph construction uses quintile bins of per-crop means (5 levels) and 2 nearest neighbours per crop for <code>similar_to</code>; trust is row-level support (<code>needs_*</code>) or cosine similarity (<code>similar_to</code>). The split is stratified by relation, 80/20, seed 42 (train 161, test 37 triples). The model is a TransE-style numpy embedding (dim 32, margin 1.0, SGD lr 0.05, 300 epochs, 1 negative per positive, entity vectors renormalised each epoch). Evaluation is filtered tail ranking over all 27 entities, reporting MRR and Hits@1/3/10 against a random-ranking baseline from 10,000 simulations.</p></div>
 <div class="detail-sec"><h2>4. Results</h2><h3>Results (verified, test triples n=37, seed 42)</h3><div class="table-scroll"><table class="data-table" aria-label="Table 3. Link-prediction results (test triples n=37)"><thead><tr><th>Model</th><th>MRR</th><th>Hits@1</th><th>Hits@3</th><th>Hits@5</th><th>Hits@10</th></tr></thead><tbody><tr><td>TransE-style embedding (numpy, dim 32)</td><td><strong>0.4485</strong></td><td>0.1351</td><td>0.7297</td><td>0.973</td><td>1.0</td></tr><tr><td>Random-ranking baseline</td><td>0.1442</td><td>—</td><td>—</td><td>—</td><td>0.3704</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p><strong>Validation.</strong> 3-fold cross-validation (150 epochs per fold): mean MRR <strong>0.3913</strong>; fold scores 0.3881, 0.4207, 0.3650. Full tables: <code>outputs/tables/model_comparison.csv</code>, <code>outputs/tables/link_prediction_test.csv</code>, <code>outputs/tables/cv_table.csv</code>.</p><div class="table-scroll"><table class="data-table" aria-label="Table 4. Results against the random-ranking baseline"><thead><tr><th>Metric</th><th>TransE-style (verified)</th><th>Random-ranking baseline</th></tr></thead><tbody><tr><td>MRR</td><td><strong>0.4485</strong></td><td>0.1442</td></tr><tr><td>Hits@1</td><td>0.1351 (5/37)</td><td>—</td></tr><tr><td>Hits@3</td><td>0.7297 (27/37)</td><td>—</td></tr><tr><td>Hits@5</td><td>0.973 (36/37)</td><td>—</td></tr><tr><td>Hits@10</td><td>1.0 (37/37)</td><td>0.3704</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>The model beats random ranking clearly on every metric. MRR is the informative number here, not Hits@10: with only 27 entities a random ranker already lands in the top 10 more than a third of the time, and one triple changing rank moves Hits@1 by 2.7 points.</p><p><strong>Trust finding, stated plainly &mdash; the headline claim does NOT hold:</strong> a higher trust score does not mean a better predicted rank. Spearman correlation between trust and rank is <strong>&minus;0.0158</strong> and Pearson correlation between trust and reciprocal rank is <strong>&minus;0.0128</strong> — both effectively zero. Mean trust of top-10 ranked triples is 0.5918, and no test triple falls outside the top 10, so there is no comparison group. Nothing in this run supports using the trust score as a predictor of link-prediction quality. Trust here measures how much row-level data supports a triple, not how confidently the embedding can predict it.</p></div>
+      <figure class="workflow-chart reveal"><img src="../assets/img/blog-banners/knowledge-graph-trust-scoring-workflow.jpg" alt="Workflow diagram: data, cleaning, features, TransE, evaluation, results — MRR 0.4485." loading="lazy" decoding="async"><figcaption class="fig-cap">Workflow — from raw data to measured results.</figcaption></figure>
 <div class="detail-sec"><h2>5. Figures and observations</h2><p><strong>Figure 1.</strong> Crop counts: 22 crops, 100 rows per crop. <strong>Figure 2.</strong> Crop-mean profile of the 7 growing-condition features. <strong>Figure 3.</strong> TransE loss over 300 epochs. <strong>Figure 4.</strong> MRR by relation.</p><figure><img src="../assets/img/blog/knowledge-graph-trust-scoring/eda05_crop_counts.png" alt="Crop counts" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 1.</strong> Crop counts.</figcaption></figure><figure><img src="../assets/img/blog/knowledge-graph-trust-scoring/eda25_crop_mean_profile.png" alt="Crop-mean profile" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 2.</strong> Crop-mean profile.</figcaption></figure><figure><img src="../assets/img/blog/knowledge-graph-trust-scoring/transe_loss.png" alt="TransE loss" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 3.</strong> TransE loss.</figcaption></figure><figure><img src="../assets/img/blog/knowledge-graph-trust-scoring/mrr_by_relation.png" alt="MRR by relation" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 4.</strong> MRR by relation.</figcaption></figure><p><strong>Figure 5.</strong> Trust vs rank: no useful relationship &mdash; Spearman &minus;0.0158, effectively zero. <strong>Figure 6.</strong> Embedding map: PCA of the learned entity embeddings. <strong>Figure 7.</strong> 3-fold CV MRR bars: fold scores 0.3881, 0.4207, 0.3650 (mean 0.3913).</p><figure><img src="../assets/img/blog/knowledge-graph-trust-scoring/trust_vs_rank.png" alt="Trust vs rank" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 5.</strong> Trust vs rank.</figcaption></figure><figure><img src="../assets/img/blog/knowledge-graph-trust-scoring/embedding_pca.png" alt="Embedding map" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 6.</strong> Embedding map.</figcaption></figure><figure><img src="../assets/img/blog/knowledge-graph-trust-scoring/cv_fold_mrr.png" alt="3-fold CV MRR bars" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 7.</strong> 3-fold CV MRR bars.</figcaption></figure></div>
 <div class="detail-sec"><h2>6. Limitations</h2><div class="note"><strong>Read this honestly:</strong> MRR 0.4485 is the number to quote, not Hits@10 1.0: with only 27 entities, a random ranker already lands in the top 10 more than a third of the time (0.3704), and one triple changing rank moves Hits@1 by 2.7 points. The headline trust claim does not hold — a higher trust score does not mean a better predicted rank (Spearman −0.0158, effectively zero). The graph is derived from quintile bins of crop means, not observed facts, so its levels must not be used to choose what to plant.</div><ol><li><strong>Tiny graph, noisy numbers.</strong> 198 triples, 27 entities, 37 test triples. One triple moving rank changes Hits@1 by 2.7 points and MRR by up to 0.03. Nothing here is a precise measurement.</li><li><strong>Hits@10 is nearly meaningless at this size.</strong> With 27 entities a random ranker already scores Hits@10 0.3704; the model&rsquo;s 1.0 is good, but MRR (0.4485 vs 0.1442 random) is the number to quote.</li><li><strong>Trust does not predict rank.</strong> The trust score (data support) has no useful relationship with link-prediction rank in this run (Spearman &minus;0.0158; Pearson &minus;0.0128 — both effectively zero). Do not use it as a confidence score for predictions.</li><li><strong>The graph is derived, not observed.</strong> The triples are quintile bins of crop means, not facts from an agricultural knowledge base. A crop&rsquo;s level can flip if the bin edges move, and pH levels are weakly supported (mean support 0.249).</li><li><strong><code>similar_to</code> is symmetric but modelled as directed.</strong> TransE treats (a, <code>similar_to</code>, b) as a directed fact; the reverse triple is a separate fact the model must also learn.</li><li><strong>Only tail prediction is evaluated.</strong> Head prediction (given relation + tail, find the head) is not measured.</li><li><strong>Not an agronomy tool.</strong> This is a learning / portfolio notebook. Its crop-condition levels must not be used to choose what to plant.</li></ol></div>
 <div class="detail-sec"><h2>7. Reproducibility</h2><pre><code class="language-bash"># 1. Go to this folder
@@ -951,6 +1060,21 @@ python -m nbconvert --to notebook --execute \
     sync();
   });
   sync();
+})();
+</script>
+<script>
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(function (el) { el.classList.add('visible'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(function (el) { io.observe(el); });
 })();
 </script>
 </body>

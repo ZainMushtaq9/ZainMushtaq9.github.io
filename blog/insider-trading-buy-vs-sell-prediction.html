@@ -744,7 +744,114 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
   code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--paper-2);border:1px solid var(--line);border-radius:3px;padding:1px 5px}
   pre{background:var(--paper-2);border:1px solid var(--line);border-radius:4px;padding:14px 16px;overflow-x:auto;font-size:.86rem;line-height:1.55;margin:12px 0}
   pre code{background:none;border:none;padding:0;font-size:1em}
+/* Blog banners + workflow charts (staged 6 Dec 2026; animations.css) */
+/* --- Banner figures: shared base ----------------------------------------- */
+.post-banner,
+.blog-hero-banner,
+.field-banner,
+.workflow-chart {
+  margin: 0 0 28px;
+  border-radius: 14px;
+  overflow: hidden;
+  line-height: 0; /* no gap under the image */
+}
+.post-banner img,
+.blog-hero-banner img,
+.field-banner img,
+.workflow-chart img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform .6s ease;
+}
+/* Captions sit under the image, in normal text flow */
+.post-banner figcaption,
+.blog-hero-banner figcaption,
+.field-banner figcaption,
+.workflow-chart figcaption {
+  line-height: 1.55;
+  padding: 10px 4px 0;
+  font-size: .92rem;
+  color: var(--ink-soft, #6b7280);
+}
+
+/* --- Hero banners: fixed-height crop with slow Ken Burns zoom ------------ */
+.blog-hero-banner,
+.field-banner {
+  aspect-ratio: 21 / 9;
+}
+.blog-hero-banner img,
+.field-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.blog-hero-banner img.kenburns,
+.field-banner img.kenburns {
+  animation: zb-kenburns 30s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes zb-kenburns {
+  from { transform: scale(1); }
+  to   { transform: scale(1.08); }
+}
+
+/* --- Post banner: gentle hover zoom --------------------------------------- */
+.post-banner:hover img,
+.workflow-chart:hover img {
+  transform: scale(1.03);
+}
+
+/* --- Scroll-reveal fade-up (applied via .reveal + tiny JS below) --------- */
+/* Add class="reveal" to banner figures and blog cards. The .visible class
+   is added by the IntersectionObserver snippet in the merge notes; without
+   JS the elements stay fully visible (see the .no-js fallback). */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Stagger delays for card grids: set style="--d:.1s" etc. on each card */
+.blog .grid .card.reveal,
+.blog-grid .card.reveal {
+  transition-delay: var(--d, 0s);
+}
+/* No-JS fallback: if the observer never runs, show everything */
+.no-js .reveal,
+.reveal.no-observer {
+  opacity: 1;
+  transform: none;
+}
+
+/* --- Reduced motion: everything static and fully visible ------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .blog-hero-banner img.kenburns,
+  .field-banner img.kenburns {
+    animation: none;
+  }
+  .post-banner img,
+  .blog-hero-banner img,
+  .field-banner img,
+  .workflow-chart img {
+    transition: none;
+  }
+  .post-banner:hover img,
+  .workflow-chart:hover img {
+    transform: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
 </style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 <header class="nav">
@@ -775,11 +882,13 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
       <h1>Insider Trading Buy vs Sell Prediction</h1>
       <p class="post-meta">6 December 2026 · Muhammad Zain Mushtaq — Bahauddin Zakariya University, Multan</p>
       <ul class="tags"><li>Insider Trading</li><li>XGBoost</li><li>ROC-AUC</li></ul>
-      <div class="post-body"><p><strong>Abstract.</strong> XGBoost for predicting whether an insider filing is a buy or a sell, compared against LightGBM on a time-based split. Verified on a held-out test set (n = 31,930): XGBoost scores test accuracy 0.8419, BUY-class precision 0.8219, recall 0.8733, F1 0.8468, macro-F1 0.84 and ROC-AUC 0.9371, with 3-fold TimeSeriesSplit cross-validation accuracy 0.8689 and ROC-AUC 0.9511, against a majority-class baseline of 0.4996 and a per-country majority of 0.7060. 90% was not honestly reachable on this target — and reaching it would need the leaked fields this project excluded.</p></div>
+            <figure class="post-banner reveal"><img src="../assets/img/blog-banners/insider-trading-buy-vs-sell-prediction-banner.jpg" alt="Stock exchange trading floor screens with financial data" loading="lazy" decoding="async"></figure>
+<div class="post-body"><p><strong>Abstract.</strong> XGBoost for predicting whether an insider filing is a buy or a sell, compared against LightGBM on a time-based split. Verified on a held-out test set (n = 31,930): XGBoost scores test accuracy 0.8419, BUY-class precision 0.8219, recall 0.8733, F1 0.8468, macro-F1 0.84 and ROC-AUC 0.9371, with 3-fold TimeSeriesSplit cross-validation accuracy 0.8689 and ROC-AUC 0.9511, against a majority-class baseline of 0.4996 and a per-country majority of 0.7060. 90% was not honestly reachable on this target — and reaching it would need the leaked fields this project excluded.</p></div>
 <div class="detail-sec"><h2>1. Objective</h2><p>To predict the direction of an insider trade filing (BUY vs SELL) from filing features, and to record the measured test metrics for two gradient-boosted models on the same time-based split. XGBoost is the reported model: it is the best on test accuracy (0.8419) and ROC-AUC (0.9371).</p></div>
 <div class="detail-sec"><h2>2. Dataset</h2><p class="table-cap">Table 1. Dataset.</p><div class="table-scroll"><table class="data-table" aria-label="Table 1. Dataset"><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>Dataset used</td><td>Global Insider Trading Filings — 137,513 filings, 29 columns, 25 countries, 26 regulators, 13 Aug – 10 Nov 2026 (90 days)</td></tr><tr><td>Clean set</td><td>72,916 filings (BUY 47.05%, SELL 52.95%) after dropping OTHER trade types and missing/unparseable dates</td></tr><tr><td>Target</td><td><code>BUY vs SELL</code>: BUY 47.05%, SELL 52.95% in the clean set</td></tr><tr><td>Features</td><td>22 features (17 numeric, 5 categorical); reporting lag + past-only 7/30-day cluster features</td></tr><tr><td>Models</td><td>XGBoost; LightGBM — all with seed 42</td></tr><tr><td>Split</td><td>Time-based, no shuffling: train filed before 2026-10-01 (40,986 rows, BUY share 0.4472); test from 2026-10-01 onwards (31,930 rows, BUY share 0.5004). No validation split.</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p></div>
 <div class="detail-sec"><h2>3. Methodology</h2><p class="table-cap">Table 2. Methodology.</p><div class="table-scroll"><table class="data-table" aria-label="Table 2. Methodology"><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>Cleaning</td><td>Drop OTHER trade types; drop filings with missing/unparseable dates</td></tr><tr><td>Leakage</td><td>Two leak fields proven and excluded before modelling: <code>acquired_disposed</code> (A &rarr; 99.8% BUY, D &rarr; 100% SELL) and <code>transaction_code</code> (US code P BUY-only, S SELL-only)</td></tr><tr><td>Features</td><td>22 features (17 numeric, 5 categorical), including reporting lag and past-only 7/30-day cluster features</td></tr><tr><td>Class imbalance</td><td>None applied — the target is near-balanced (BUY 47.05%, SELL 52.95%)</td></tr><tr><td>Models</td><td>XGBoost (300 trees, max depth 5, lr 0.05, subsample 0.8, colsample_bytree 0.8, seed 42); LightGBM</td></tr><tr><td>Validation</td><td>3-fold TimeSeriesSplit cross-validation on the training set</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p></div>
 <div class="detail-sec"><h2>4. Results</h2><h3>Verified results (test n = 31,930)</h3><p class="table-cap">Table 3. Results.</p><div class="table-scroll"><table class="data-table" aria-label="Table 3. Results"><thead><tr><th>Model</th><th><span class="th-full">Test accuracy</span><span class="th-abbr">Test acc.</span></th><th><span class="th-full">Precision</span><span class="th-abbr">Prec.</span></th><th><span class="th-full">Recall</span><span class="th-abbr">Rec.</span></th><th>F1</th><th>ROC-AUC</th><th>CV accuracy</th></tr></thead><tbody><tr><td>XGBoost</td><td>0.8419</td><td>0.8219</td><td>0.8733</td><td>0.8468</td><td>0.9371</td><td>0.8689</td></tr><tr><td>LightGBM</td><td>0.8396</td><td>—</td><td>—</td><td>0.8496</td><td>0.9352</td><td>—</td></tr><tr><td>Majority-class baseline</td><td>0.4996</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>Per-country majority</td><td>0.7060</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>XGBoost is the reported model: it scores test accuracy 0.8419, BUY-class precision 0.8219, recall 0.8733, F1 0.8468, macro-F1 0.84 and ROC-AUC 0.9371, beating the majority-class dummy (0.4996) by 34.23 points and the per-country majority (0.7060) by 13.59 points. LightGBM has the higher BUY F1 (0.8496 vs 0.8468).</p><p class="table-cap">Table 4. Confusion matrix (test n = 31,930).</p><div class="table-scroll"><table class="data-table" aria-label="Table 4. Confusion matrix (test n = 31,930)"><thead><tr><th></th><th>Predicted SELL</th><th>Predicted BUY</th></tr></thead><tbody><tr><td>Actual SELL</td><td>12,930</td><td>3,023</td></tr><tr><td>Actual BUY</td><td>2,024</td><td>13,953</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>Top feature: prior7_buys, importance 0.1419.</p><p>Validation. 3-fold TimeSeriesSplit cross-validation of the best model on the training set: accuracy 0.8689, ROC-AUC 0.9511; fold accuracies 0.8836, 0.8551, 0.8679; fold ROC-AUC 0.9562, 0.9437, 0.9535.</p></div>
+      <figure class="workflow-chart reveal"><img src="../assets/img/blog-banners/insider-trading-buy-vs-sell-prediction-workflow.jpg" alt="Workflow diagram: data, cleaning, features, XGBoost, evaluation, results — 84.19% accuracy." loading="lazy" decoding="async"><figcaption class="fig-cap">Workflow — from raw data to measured results.</figcaption></figure>
 <div class="detail-sec"><h2>5. Figures and observations</h2><figure><img src="../assets/img/blog/insider-trading-buy-vs-sell-prediction/fig06_confusion_matrix.png" alt="Confusion matrix" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 1.</strong> Confusion matrix (test n = 31,930; true SELL 12,930 correct / 3,023 predicted BUY; true BUY 13,953 correct / 2,024 predicted SELL).</figcaption></figure><figure><img src="../assets/img/blog/insider-trading-buy-vs-sell-prediction/fig07_feature_importance.png" alt="Feature importance" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 2.</strong> Feature importance (top feature: prior7_buys, 0.1419).</figcaption></figure><figure><img src="../assets/img/blog/insider-trading-buy-vs-sell-prediction/fig01_buy_share_by_country.png" alt="Buy share by country" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 3.</strong> Buy share by country.</figcaption></figure><figure><img src="../assets/img/blog/insider-trading-buy-vs-sell-prediction/fig04_reporting_lag.png" alt="Reporting lag" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 4.</strong> Reporting lag.</figcaption></figure><figure><img src="../assets/img/blog/insider-trading-buy-vs-sell-prediction/fig05_weekly_trend.png" alt="Weekly trend" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 5.</strong> Weekly trend.</figcaption></figure><p>Figure 1 is the confusion matrix for the reported model (true SELL 12,930 correct and 3,023 predicted BUY; true BUY 13,953 correct and 2,024 predicted SELL). Figure 2 shows feature importance, led by prior7_buys (0.1419). Figure 3 shows buy share by country; Figure 4 shows reporting lag; Figure 5 shows the weekly trend across the 90-day window (13 Aug – 10 Nov 2026).</p></div>
 <div class="detail-sec"><h2>6. Limitations</h2><div class="note"><strong>Read this honestly:</strong> 90% was not honestly reachable on this target — no model comes close to 0.90, and reaching it would need the leaked fields. Two leak fields were proven and excluded before modelling: acquired_disposed (A &rarr; 99.8% BUY, D &rarr; 100% SELL) and transaction_code (US code P BUY-only, S SELL-only). The majority-class baseline is 0.4996; the per-country majority (0.7060) is the honest comparator.</div><ol><li><strong>90% was not honestly reachable:</strong> no model comes close to 0.90 on this target.</li><li><strong>Mild overfit:</strong> train 0.9011 vs test 0.8419 (gap 0.0592), though the CV&ndash;test gap is small (0.0270).</li><li><strong>LightGBM has the higher BUY F1</strong> (0.8496 vs 0.8468) — XGBoost wins on accuracy and ROC-AUC only.</li><li><strong>The demo is 2 of 3:</strong> the first filing is wrong (predicted BUY at P=0.7012, true SELL), reported exactly as it ran.</li><li><strong>90 days of filings from 25 countries;</strong> the model may not transfer to other periods or markets.</li></ol><hr /></div>
 <div class="detail-sec"><h2>7. Reproducibility</h2><pre><code class="language-bash">python 64-insider-trading-original-github.ipynb  # run with Jupyter/nbconvert; seed 42, 33 code cells, fully executed</code></pre><p>Requirements: Python 3, pandas, numpy, matplotlib, seaborn, scikit-learn, xgboost. The notebook is <code>64-insider-trading-original-github.ipynb</code> in the repository, run with seed 42.</p></div>
@@ -947,6 +1056,21 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
     sync();
   });
   sync();
+})();
+</script>
+<script>
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(function (el) { el.classList.add('visible'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(function (el) { io.observe(el); });
 })();
 </script>
 </body>

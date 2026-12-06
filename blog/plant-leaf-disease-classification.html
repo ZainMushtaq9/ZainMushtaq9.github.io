@@ -744,7 +744,114 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
   code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--paper-2);border:1px solid var(--line);border-radius:3px;padding:1px 5px}
   pre{background:var(--paper-2);border:1px solid var(--line);border-radius:4px;padding:14px 16px;overflow-x:auto;font-size:.86rem;line-height:1.55;margin:12px 0}
   pre code{background:none;border:none;padding:0;font-size:1em}
+/* Blog banners + workflow charts (staged 6 Dec 2026; animations.css) */
+/* --- Banner figures: shared base ----------------------------------------- */
+.post-banner,
+.blog-hero-banner,
+.field-banner,
+.workflow-chart {
+  margin: 0 0 28px;
+  border-radius: 14px;
+  overflow: hidden;
+  line-height: 0; /* no gap under the image */
+}
+.post-banner img,
+.blog-hero-banner img,
+.field-banner img,
+.workflow-chart img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform .6s ease;
+}
+/* Captions sit under the image, in normal text flow */
+.post-banner figcaption,
+.blog-hero-banner figcaption,
+.field-banner figcaption,
+.workflow-chart figcaption {
+  line-height: 1.55;
+  padding: 10px 4px 0;
+  font-size: .92rem;
+  color: var(--ink-soft, #6b7280);
+}
+
+/* --- Hero banners: fixed-height crop with slow Ken Burns zoom ------------ */
+.blog-hero-banner,
+.field-banner {
+  aspect-ratio: 21 / 9;
+}
+.blog-hero-banner img,
+.field-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.blog-hero-banner img.kenburns,
+.field-banner img.kenburns {
+  animation: zb-kenburns 30s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes zb-kenburns {
+  from { transform: scale(1); }
+  to   { transform: scale(1.08); }
+}
+
+/* --- Post banner: gentle hover zoom --------------------------------------- */
+.post-banner:hover img,
+.workflow-chart:hover img {
+  transform: scale(1.03);
+}
+
+/* --- Scroll-reveal fade-up (applied via .reveal + tiny JS below) --------- */
+/* Add class="reveal" to banner figures and blog cards. The .visible class
+   is added by the IntersectionObserver snippet in the merge notes; without
+   JS the elements stay fully visible (see the .no-js fallback). */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Stagger delays for card grids: set style="--d:.1s" etc. on each card */
+.blog .grid .card.reveal,
+.blog-grid .card.reveal {
+  transition-delay: var(--d, 0s);
+}
+/* No-JS fallback: if the observer never runs, show everything */
+.no-js .reveal,
+.reveal.no-observer {
+  opacity: 1;
+  transform: none;
+}
+
+/* --- Reduced motion: everything static and fully visible ------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .blog-hero-banner img.kenburns,
+  .field-banner img.kenburns {
+    animation: none;
+  }
+  .post-banner img,
+  .blog-hero-banner img,
+  .field-banner img,
+  .workflow-chart img {
+    transition: none;
+  }
+  .post-banner:hover img,
+  .workflow-chart:hover img {
+    transform: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
 </style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 <header class="nav">
@@ -775,11 +882,13 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
       <p class="version-note" style="margin:10px 0 0;padding:10px 14px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;color:var(--muted);font-size:.92rem">Updated December 2026 with the rebuilt notebook results. <a href="plant-leaf-disease-classification-archive.html">Previous version &rarr;</a></p>
       <p class="post-meta">3 December 2026 · Muhammad Zain Mushtaq — Bahauddin Zakariya University, Multan</p>
       <ul class="tags"><li>CNN</li><li>Leaves</li></ul>
-      <div class="post-body"><p>This report documents plant leaf disease classification on the potato subset of PlantVillage (2,152 images, 3 classes). The rebuilt notebook classifies leaves from 97 hand-crafted image features — DCT frequency bands, local binary patterns, ring and quadrant statistics, Sobel edge measures, Otsu-mask statistics and RGB colour histograms — with no convolutional network. The best verified test accuracy is SVM (RBF), 0.9814 (n=431), macro F1 0.9685, ROC-AUC 0.9950, 3-fold cross-validation accuracy 0.9820. A pixel-only baseline (PCA-150 + SVM) reaches only 0.9234. The healthy class is weakest (F1 0.9355 on 31 test images).</p></div>
+            <figure class="post-banner reveal"><img src="../assets/img/blog-banners/plant-leaf-disease-classification-banner.jpg" alt="Diseased plant leaves close-up in a greenhouse" loading="lazy" decoding="async"></figure>
+<div class="post-body"><p>This report documents plant leaf disease classification on the potato subset of PlantVillage (2,152 images, 3 classes). The rebuilt notebook classifies leaves from 97 hand-crafted image features — DCT frequency bands, local binary patterns, ring and quadrant statistics, Sobel edge measures, Otsu-mask statistics and RGB colour histograms — with no convolutional network. The best verified test accuracy is SVM (RBF), 0.9814 (n=431), macro F1 0.9685, ROC-AUC 0.9950, 3-fold cross-validation accuracy 0.9820. A pixel-only baseline (PCA-150 + SVM) reaches only 0.9234. The healthy class is weakest (F1 0.9355 on 31 test images).</p></div>
 <div class="detail-sec"><h2>1. Objective</h2><p>To record the measured results of the rebuilt potato-leaf notebook: 97 hand-crafted features per image, four classifiers plus two pixel baselines, and a stratified 80/20 split with per-class evaluation. The notebook contains a full 30-cell EDA (EDA 1–30).</p></div>
 <div class="detail-sec"><h2>2. Dataset</h2><p class="table-cap">Table 1. Dataset and notebook model.</p><div class="table-scroll"><table class="data-table" aria-label="Table 1. Dataset and notebook model"><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>Dataset used</td><td>PlantVillage (dataset, datasetId 414960 in the file&rsquo;s metadata) — potato subset only: <code>Potato___Early_blight</code>, <code>Potato___Late_blight</code>, <code>Potato___healthy</code>; 2,152 images in total</td></tr><tr><td>Classes</td><td>Early blight, late blight, healthy; the healthy class has just 152 images</td></tr><tr><td>Models</td><td>SVM (RBF, C=10, class_weight balanced); Logistic Regression; XGBoost; Random Forest; PCA-150 pixel baselines</td></tr><tr><td>Original runtime</td><td>Notebook: 24-potato-leaf-disease-97-100-github.ipynb — 32 code cells, all executed with stored outputs, 0 errors</td></tr><tr><td>Notebook claim</td><td>Notebook claim "97–100%" accuracy — now measured on a held-out test set: the SVM scores 0.9814 (n = 431)</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>The rebuilt notebook file contains 32 code cells, all executed with stored outputs (execution counts 1–32, 0 errors). Section 4 therefore records the numbers measured by the rebuilt run. Nothing in this report is copied from a claim that does not exist in the file.</p><p><strong>Feature representation, as built in the notebook.</strong> 97 hand-crafted features per image: DCT frequency bands (17), local binary patterns (10), spatial structure — rings, quadrants, symmetry (17), edge and mask statistics (11), colour — channel means and standard deviations, 8-bin histograms, green-excess ratios (32), and intensity statistics (10). The winning model is deliberately simple: an RBF SVM (C=10) with class_weight="balanced" so the 152 healthy images are not drowned by the 2,000 blight images, with standardised features inside the pipeline. No convolutional network, no augmentation, no pre-training — the features do the work.</p></div>
 <div class="detail-sec"><h2>3. Methodology</h2><p>What was actually run — read this first. The rebuilt notebook trains scikit-learn classifiers on 97 hand-crafted features from all 2,152 images, with two PCA-150 pixel baselines for comparison. There is no CNN in the rebuilt run: it tests whether simple features can separate the classes.</p><p class="table-cap">Table 2. Verified-run settings.</p><div class="table-scroll"><table class="data-table" aria-label="Table 2. Verified-run settings"><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>Features per image</td><td>97 hand-crafted features — DCT bands, LBP, ring/quadrant statistics, Sobel edges, Otsu-mask statistics, RGB histograms</td></tr><tr><td>Split</td><td>Stratified 80/20, seed 42 → train 1,721, test 431 (Early blight 200, Late blight 200, healthy 31)</td></tr><tr><td>Preprocessing</td><td>StandardScaler (fit on train only); no PCA for the hand-crafted models</td></tr><tr><td>SVM (RBF)</td><td>SVC, C=10, class_weight="balanced", probability on, seed 42</td></tr><tr><td>Random Forest</td><td>300 trees, class_weight="balanced_subsample", seed 42</td></tr><tr><td>XGBoost</td><td>300 trees, max depth 6, learning rate 0.08, seed 42</td></tr><tr><td>Logistic Regression</td><td>C=1.0, max_iter 3,000, seed 42</td></tr><tr><td>Pixel baselines</td><td>PCA-150 + SVM and PCA-150 + Logistic Regression on 32×32 RGB pixels</td></tr><tr><td>Model selection</td><td>Best model by test accuracy on the held-out test set</td></tr><tr><td>Environment</td><td>Python 3.12, scikit-learn, XGBoost, scikit-image, SciPy</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>Validation: 3-fold stratified cross-validation on the training set. Full table: outputs/tables/cv_table.csv. The CV scores are accuracies on training-set folds; for the best model CV (0.9820) matches the test score (0.9814).</p></div>
 <div class="detail-sec"><h2>4. Results</h2><h3>Results (verified run: 97 hand-crafted features + classifier, stratified 80/20 split, seed 42)</h3><p class="table-cap">Table 3. Verified-run results. (Test prec. (mac.) = test precision (macro), Test rec. (mac.) = test recall (macro), Test F1 (mac.) = test F1 (macro).)</p><div class="table-scroll"><table class="data-table" aria-label="Table 3. Verified-run results"><thead><tr><th>Model</th><th>Train (n=1,721)</th><th>Test (n=431)</th><th>Test precision (macro)</th><th>Test recall (macro)</th><th>Test F1 (macro)</th><th>ROC-AUC (macro, OvR)</th><th>CV accuracy (3-fold)</th></tr></thead><tbody><tr><td>SVM (RBF)</td><td>1.0000</td><td>0.9814</td><td>0.9685</td><td>0.9685</td><td>0.9685</td><td>0.9950</td><td>0.9820</td></tr><tr><td>Logistic Regression</td><td>0.9971</td><td>0.9582</td><td>0.9471</td><td>0.8973</td><td>0.9190</td><td>0.9952</td><td>0.9727</td></tr><tr><td>XGBoost</td><td>1.0000</td><td>0.9490</td><td>0.9501</td><td>0.8634</td><td>0.8968</td><td>0.9947</td><td>0.9529</td></tr><tr><td>Random Forest</td><td>1.0000</td><td>0.9350</td><td>0.9550</td><td>0.8443</td><td>0.8840</td><td>0.9897</td><td>0.9367</td></tr><tr><td>PCA-150 + SVM</td><td>1.0000</td><td>0.9234</td><td>0.9167</td><td>0.8269</td><td>0.8601</td><td>0.9775</td><td>0.9163</td></tr><tr><td>PCA-150 + LogReg</td><td>0.9936</td><td>0.9049</td><td>0.8681</td><td>0.8408</td><td>0.8533</td><td>0.9646</td><td>0.9035</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>3-fold stratified CV (training set): SVM (RBF) 0.9820 ± 0.0059, Logistic Regression 0.9727 ± 0.0008, XGBoost 0.9529 ± 0.0079, Random Forest 0.9367 ± 0.0097. Best model by test accuracy: SVM (RBF), 0.9814. Train accuracy 1.0000 vs test 0.9814 (gap 0.0186) shows mild overfitting at most; the held-out numbers are the honest ones. Weakest point: healthy F1 is 0.9355 (n=31 test images) — the healthy class has just 152 images.</p><p>Best verified test accuracy: SVM (RBF), 0.9814 (n=431) — macro F1 0.9685, ROC-AUC 0.9950. The pixel-only baseline (PCA-150 + SVM) reaches only 0.9234, 6–8 points below the hand-crafted features. The healthy class is weakest (F1 0.9355 on 31 test images).</p><p>The train/test gap is small: every model fits the training set almost perfectly (0.9936–1.0000) but the SVM still scores 0.9814 on the test set, and its CV score (0.9820) matches the test score — the test result is not a lucky split.</p></div>
+      <figure class="workflow-chart reveal"><img src="../assets/img/blog-banners/plant-leaf-disease-classification-workflow.jpg" alt="Workflow diagram: data, cleaning, features, RBF SVM, evaluation, results — 98.14% accuracy." loading="lazy" decoding="async"><figcaption class="fig-cap">Workflow — from raw data to measured results.</figcaption></figure>
 <div class="detail-sec"><h2>5. Figures and observations</h2><figure><img src="../assets/img/blog/plant-leaf-disease-classification/eda07_sample_grid.png" alt="Sample grid" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 1.</strong> Sample grid. Sample potato leaf images from the three classes.</figcaption></figure><figure><img src="../assets/img/blog/plant-leaf-disease-classification/eda05_class_balance.png" alt="Class balance" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 2.</strong> Class balance. 2,152 images in total; the healthy class has just 152 images.</figcaption></figure><figure><img src="../assets/img/blog/plant-leaf-disease-classification/model_accuracy.png" alt="Train vs validation vs test accuracy" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 3.</strong> Test accuracy by model. SVM (RBF) 0.9814, Logistic Regression 0.9582, XGBoost 0.9490, Random Forest 0.9350.</figcaption></figure><figure><img src="../assets/img/blog/plant-leaf-disease-classification/confusion_matrices.png" alt="Confusion matrices" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 4.</strong> Confusion matrix. Confusion matrix for the best model (SVM, RBF) on the test set (n=431).</figcaption></figure><figure><img src="../assets/img/blog/plant-leaf-disease-classification/predictions_grid.png" alt="Test predictions" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 5.</strong> Test predictions.</figcaption></figure></div>
 <div class="detail-sec"><h2>6. Limitations</h2><div class="note"><strong>Read this honestly:</strong> The 97–100% title claim is now measured on a held-out test set: the SVM scores 0.9814 (n = 431), with macro F1 0.9685. The healthy class is the weakest (F1 0.9355 on 31 test images) — exactly the class with only 152 images in the whole file. The pixel-only baseline reaches only 0.9234, so the hand-crafted features carry signal the raw pixels do not expose at this size.</div><ol><li><strong>No CNN in the rebuilt run.</strong> The rebuilt notebook classifies 97 hand-crafted features with an SVM; the best test accuracy is 0.9814, and the pixel-only baseline is 0.9234.</li><li><strong>Mild overfitting at most.</strong> Train accuracy is 0.9936–1.0000 while test accuracy is 0.9049–0.9814; the best model's gap is 0.0186 and its CV score (0.9820) matches its test score.</li><li><strong>Tiny healthy class.</strong> 152 healthy images total; 31 in test. Healthy F1 is 0.9355 — the lowest per-class score and noisily estimated. Any claim about healthy-leaf detection from this run would be unreliable.</li><li><strong>Image-level split, not plant-level.</strong> The dataset has no plant or leaf IDs, so near-identical leaves (same plant, different photo) could sit on both sides of the split. There are 0 byte-identical duplicates, but near-duplicates were not checked.</li><li><strong>Lab photos, not field photos.</strong> PlantVillage images are single leaves on uniform dark backgrounds. Results do not transfer to in-field photos with clutter, lighting variation or other diseases.</li><li><strong>No threshold tuning, no calibration, no external test set.</strong> The 0.5 decision rule (argmax) was not tuned, and no second dataset was used.</li><li><strong>Not an agricultural advice tool.</strong> This is a learning / portfolio notebook. It must not be used to diagnose crop disease or to make treatment decisions.</li></ol></div>
 <div class="detail-sec"><h2>7. Reproducibility</h2><pre># 1. Go to this folder
@@ -951,6 +1060,21 @@ python -m nbconvert --to notebook --execute \
     sync();
   });
   sync();
+})();
+</script>
+<script>
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(function (el) { el.classList.add('visible'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(function (el) { io.observe(el); });
 })();
 </script>
 </body>

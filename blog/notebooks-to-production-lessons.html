@@ -700,7 +700,114 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
   .post-body p{margin-bottom:1em;color:var(--ink-soft)}
   .post-date{font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
   @media (max-width:640px){.page{padding-top:28px;padding-bottom:8px}.page-hero{margin-bottom:20px}}
+/* Blog banners + workflow charts (staged 6 Dec 2026; animations.css) */
+/* --- Banner figures: shared base ----------------------------------------- */
+.post-banner,
+.blog-hero-banner,
+.field-banner,
+.workflow-chart {
+  margin: 0 0 28px;
+  border-radius: 14px;
+  overflow: hidden;
+  line-height: 0; /* no gap under the image */
+}
+.post-banner img,
+.blog-hero-banner img,
+.field-banner img,
+.workflow-chart img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform .6s ease;
+}
+/* Captions sit under the image, in normal text flow */
+.post-banner figcaption,
+.blog-hero-banner figcaption,
+.field-banner figcaption,
+.workflow-chart figcaption {
+  line-height: 1.55;
+  padding: 10px 4px 0;
+  font-size: .92rem;
+  color: var(--ink-soft, #6b7280);
+}
+
+/* --- Hero banners: fixed-height crop with slow Ken Burns zoom ------------ */
+.blog-hero-banner,
+.field-banner {
+  aspect-ratio: 21 / 9;
+}
+.blog-hero-banner img,
+.field-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.blog-hero-banner img.kenburns,
+.field-banner img.kenburns {
+  animation: zb-kenburns 30s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes zb-kenburns {
+  from { transform: scale(1); }
+  to   { transform: scale(1.08); }
+}
+
+/* --- Post banner: gentle hover zoom --------------------------------------- */
+.post-banner:hover img,
+.workflow-chart:hover img {
+  transform: scale(1.03);
+}
+
+/* --- Scroll-reveal fade-up (applied via .reveal + tiny JS below) --------- */
+/* Add class="reveal" to banner figures and blog cards. The .visible class
+   is added by the IntersectionObserver snippet in the merge notes; without
+   JS the elements stay fully visible (see the .no-js fallback). */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Stagger delays for card grids: set style="--d:.1s" etc. on each card */
+.blog .grid .card.reveal,
+.blog-grid .card.reveal {
+  transition-delay: var(--d, 0s);
+}
+/* No-JS fallback: if the observer never runs, show everything */
+.no-js .reveal,
+.reveal.no-observer {
+  opacity: 1;
+  transform: none;
+}
+
+/* --- Reduced motion: everything static and fully visible ------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .blog-hero-banner img.kenburns,
+  .field-banner img.kenburns {
+    animation: none;
+  }
+  .post-banner img,
+  .blog-hero-banner img,
+  .field-banner img,
+  .workflow-chart img {
+    transition: none;
+  }
+  .post-banner:hover img,
+  .workflow-chart:hover img {
+    transform: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
 </style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 <header class="nav">
@@ -730,7 +837,8 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
       <h1>From Notebooks to Production: Lessons from 41 Machine Learning Projects</h1>
       <p class="post-meta">3 December 2026 · Muhammad Zain Mushtaq</p>
       <ul class="tags"><li>Machine Learning</li><li>Flask</li><li>Python</li></ul>
-      <div class="post-body"><p>Forty-one projects sit in this portfolio, and nearly all of them started the same way: a Jupyter notebook, a dataset, and an afternoon of exploration. A notebook is a good place to learn. It is a bad place to stop. The difference between a notebook and a system is everything I had to learn after the model worked — and it is what this post is about.</p><p>Lesson one: explore the data first, every time. Before any model, I check value ranges, missing values and class balance. That habit came from healthcare work, where a skipped EDA step means a model that learns an artefact instead of a disease, but it holds everywhere: churn, credit risk, crop yield, phishing URLs. The EDA section on each project page exists because the exploration is part of the work, not a warm-up for it.</p><p>Lesson two: a notebook is not a product. Aiclinix only became useful when its models were served through a Flask API with a web app around it — forms, predictions in real time, a result a person can read. The same pattern shows up in my internship work at ABIT Consulting: the SQL Query Agent turned natural language into database queries behind an interface, and the university helpdesk bot answered real student questions. If nobody can use it without opening your notebook, you have not shipped it.</p><p>Lesson three: validation is a design decision, not a final step. I use held-out splits for most projects, time-based hold-outs for churn and sales forecasting, and walk-forward validation for stock trends so the model never peeks at the future. Leakage checks belong in the credit-risk work for the same reason. The metric you report is only as honest as the split you measured it on, and the split is a choice you make on purpose.</p><p>Lesson four: ship small pieces that work. The ERP/MRP automation assistant I built at ABIT contributed to a 20% efficiency improvement — not because it was a large system, but because it automated one real workflow well. Small, working pieces compound. Forty-one small systems taught me more about production than one large unfinished one would have.</p><p>Lesson five: keep the record public. The code for these projects is on GitHub, and the project pages here say plainly what each one does, how it was validated, and what it does not claim. Some of that work is still in progress — the ADNI brain-age study, for example — and it is labelled as such. A portfolio that only shows finished, perfect work is not a record; it is an advertisement. Mine is a record, and the notebooks were only the first draft.</p></div>
+            <figure class="post-banner reveal"><img src="../assets/img/blog-banners/notebooks-to-production-lessons-banner.jpg" alt="Software engineer deploying code, laptop with code and a production dashboard" loading="lazy" decoding="async"></figure>
+<div class="post-body"><p>Forty-one projects sit in this portfolio, and nearly all of them started the same way: a Jupyter notebook, a dataset, and an afternoon of exploration. A notebook is a good place to learn. It is a bad place to stop. The difference between a notebook and a system is everything I had to learn after the model worked — and it is what this post is about.</p><p>Lesson one: explore the data first, every time. Before any model, I check value ranges, missing values and class balance. That habit came from healthcare work, where a skipped EDA step means a model that learns an artefact instead of a disease, but it holds everywhere: churn, credit risk, crop yield, phishing URLs. The EDA section on each project page exists because the exploration is part of the work, not a warm-up for it.</p><p>Lesson two: a notebook is not a product. Aiclinix only became useful when its models were served through a Flask API with a web app around it — forms, predictions in real time, a result a person can read. The same pattern shows up in my internship work at ABIT Consulting: the SQL Query Agent turned natural language into database queries behind an interface, and the university helpdesk bot answered real student questions. If nobody can use it without opening your notebook, you have not shipped it.</p><p>Lesson three: validation is a design decision, not a final step. I use held-out splits for most projects, time-based hold-outs for churn and sales forecasting, and walk-forward validation for stock trends so the model never peeks at the future. Leakage checks belong in the credit-risk work for the same reason. The metric you report is only as honest as the split you measured it on, and the split is a choice you make on purpose.</p><p>Lesson four: ship small pieces that work. The ERP/MRP automation assistant I built at ABIT contributed to a 20% efficiency improvement — not because it was a large system, but because it automated one real workflow well. Small, working pieces compound. Forty-one small systems taught me more about production than one large unfinished one would have.</p><p>Lesson five: keep the record public. The code for these projects is on GitHub, and the project pages here say plainly what each one does, how it was validated, and what it does not claim. Some of that work is still in progress — the ADNI brain-age study, for example — and it is labelled as such. A portfolio that only shows finished, perfect work is not a record; it is an advertisement. Mine is a record, and the notebooks were only the first draft.</p></div>
       <div class="page-actions">
         <a class="btn ghost" href="./">&larr; Back to blog</a>
       </div>
@@ -894,6 +1002,21 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
     sync();
   });
   sync();
+})();
+</script>
+<script>
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(function (el) { el.classList.add('visible'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(function (el) { io.observe(el); });
 })();
 </script>
 </body>

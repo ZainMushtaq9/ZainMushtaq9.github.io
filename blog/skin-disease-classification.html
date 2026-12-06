@@ -744,7 +744,114 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
   code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--paper-2);border:1px solid var(--line);border-radius:3px;padding:1px 5px}
   pre{background:var(--paper-2);border:1px solid var(--line);border-radius:4px;padding:14px 16px;overflow-x:auto;font-size:.86rem;line-height:1.55;margin:12px 0}
   pre code{background:none;border:none;padding:0;font-size:1em}
+/* Blog banners + workflow charts (staged 6 Dec 2026; animations.css) */
+/* --- Banner figures: shared base ----------------------------------------- */
+.post-banner,
+.blog-hero-banner,
+.field-banner,
+.workflow-chart {
+  margin: 0 0 28px;
+  border-radius: 14px;
+  overflow: hidden;
+  line-height: 0; /* no gap under the image */
+}
+.post-banner img,
+.blog-hero-banner img,
+.field-banner img,
+.workflow-chart img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform .6s ease;
+}
+/* Captions sit under the image, in normal text flow */
+.post-banner figcaption,
+.blog-hero-banner figcaption,
+.field-banner figcaption,
+.workflow-chart figcaption {
+  line-height: 1.55;
+  padding: 10px 4px 0;
+  font-size: .92rem;
+  color: var(--ink-soft, #6b7280);
+}
+
+/* --- Hero banners: fixed-height crop with slow Ken Burns zoom ------------ */
+.blog-hero-banner,
+.field-banner {
+  aspect-ratio: 21 / 9;
+}
+.blog-hero-banner img,
+.field-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.blog-hero-banner img.kenburns,
+.field-banner img.kenburns {
+  animation: zb-kenburns 30s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes zb-kenburns {
+  from { transform: scale(1); }
+  to   { transform: scale(1.08); }
+}
+
+/* --- Post banner: gentle hover zoom --------------------------------------- */
+.post-banner:hover img,
+.workflow-chart:hover img {
+  transform: scale(1.03);
+}
+
+/* --- Scroll-reveal fade-up (applied via .reveal + tiny JS below) --------- */
+/* Add class="reveal" to banner figures and blog cards. The .visible class
+   is added by the IntersectionObserver snippet in the merge notes; without
+   JS the elements stay fully visible (see the .no-js fallback). */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Stagger delays for card grids: set style="--d:.1s" etc. on each card */
+.blog .grid .card.reveal,
+.blog-grid .card.reveal {
+  transition-delay: var(--d, 0s);
+}
+/* No-JS fallback: if the observer never runs, show everything */
+.no-js .reveal,
+.reveal.no-observer {
+  opacity: 1;
+  transform: none;
+}
+
+/* --- Reduced motion: everything static and fully visible ------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .blog-hero-banner img.kenburns,
+  .field-banner img.kenburns {
+    animation: none;
+  }
+  .post-banner img,
+  .blog-hero-banner img,
+  .field-banner img,
+  .workflow-chart img {
+    transition: none;
+  }
+  .post-banner:hover img,
+  .workflow-chart:hover img {
+    transform: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
 </style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 <header class="nav">
@@ -775,8 +882,10 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
       <h1>Skin Disease Classification</h1>
       <p class="post-meta">6 December 2026 · Muhammad Zain Mushtaq — Bahauddin Zakariya University, Multan</p>
       <ul class="tags"><li>ExtraTrees</li><li>Dermatology</li><li>Clinical Photos</li></ul>
-      <div class="post-body"><p><strong>Abstract.</strong> Skin disease classification on the Dermnet collection as re-uploaded: 19,559 JPG images in 23 classes, listed train 15,557 / test 4,002. The listed split is not clean: an MD5 audit finds 978 rows whose image carries two different class labels and 755 duplicate extra copies, including 545 test images that are exact copies of train images. After removing 1,733 images, the clean set is 17,826 (train 14,445, test 3,381; no validation split). The model is ExtraTrees on 59 hand-crafted features (images resized to 96×96). The best verified test accuracy (published run) is 0.3736 (n = 3,381), macro-F1 0.3351, weighted-F1 0.3644, 5-fold cross-validation 0.3767 ± 0.0083. The majority baseline (always Seborrheic Keratoses) is 0.0997. No model reaches 90% on the held-out test, and the shortfall is reported plainly instead of forced. The demo scores 0 of 3 correct on the published run. Research and education only, not for clinical diagnosis.</p></div>
-<div class="detail-sec"><h2>1. Objective</h2><p>To record the measured results of the skin disease notebook: 59 hand-crafted features per image, eight classical models compared with only ExtraTrees kept, a cleaned train/test split with the listed split's duplicates and cross-label rows removed, and a held-out test evaluation with per-class scores.</p></div><div class="detail-sec"><h2>2. Dataset</h2><p class="table-cap">Table 1. Dataset and notebook model.</p><div class="table-scroll"><table class="data-table" aria-label="Table 1. Dataset and notebook model."><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>Dataset used</td><td>Dermnet collection as re-uploaded: 19,559 JPG images in 23 classes, 1.85 GB, listed train 15,557 / test 4,002</td></tr><tr><td>Clean set</td><td>17,826 images (train 14,445, test 3,381) after removing 1,733 images — 978 rows whose image carries two different class labels and 755 duplicate extra copies, including 545 test images that are exact copies of train images</td></tr><tr><td>Features</td><td>59 handcrafted features per image (resized to 96×96)</td></tr><tr><td>Models</td><td>ExtraTrees (200 trees, balanced); XGBoost; RandomForest (default and regularised); SVM RBF; kNN; MLP; LogisticRegression — eight classical models compared</td></tr><tr><td>Original runtime</td><td>Notebook: 60-skin-disease-original.ipynb — 33 code cells, fully executed, seed 42; published run 30m 26s</td></tr><tr><td>Notebook claim</td><td>No model reaches 90% on the held-out test — the report states this plainly instead of forcing it</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>The listed split is not clean: 978 rows carry two different labels for the same image, and 545 test images are exact copies of train images. The clean set removes all 1,733 problem images before any split is made. 476 image contents carry two different labels — the ceiling is features plus labels.</p></div><div class="detail-sec"><h2>3. Methodology</h2><p>What was actually run — read this first. The notebook trains classical models on 59 hand-crafted features from the cleaned 17,826 images, with a train/test split and cross-validation on the training set only. There is no validation split and no neural network in this run.</p><p class="table-cap">Table 2. Verified-run settings.</p><div class="table-scroll"><table class="data-table" aria-label="Table 2. Verified-run settings."><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>Features per image</td><td>59 hand-crafted features — colour, texture and shape statistics (images resized to 96×96)</td></tr><tr><td>Split</td><td>Clean set → train 14,445, test 3,381. No validation split.</td></tr><tr><td>Preprocessing</td><td>StandardScaler (fit on train only)</td></tr><tr><td>ExtraTrees</td><td>200 trees, class_weight=balanced, seed 42</td></tr><tr><td>Model selection</td><td>Best model by test accuracy on the held-out test set</td></tr><tr><td>Environment</td><td>Python 3.12, scikit-learn, XGBoost, scikit-image, SciPy</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>Validation: 5-fold StratifiedKFold cross-validation on the training set (folds 0.3752, 0.3811, 0.3904, 0.3676, 0.3693). CV (0.3767) and test (0.3736) agree.</p></div><div class="detail-sec"><h2>4. Results</h2><h3>Results (published run: ExtraTrees on 59 hand-crafted features, seed 42)</h3><p class="table-cap">Table 3. Published-run results.</p><div class="table-scroll"><table class="data-table" aria-label="Table 3. Published-run results."><thead><tr><th>Model</th><th>Train (n=14,445)</th><th>Test (n=3,381)</th><th>Macro-F1</th><th>Weighted-F1</th><th>CV (5-fold)</th></tr></thead><tbody><tr><td>ExtraTrees</td><td>1.0000</td><td>0.3736</td><td>0.3351</td><td>0.3644</td><td>0.3767 ± 0.0083</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>The next-best reported scores in REPORT.md §7.1 are RandomForest (default) 0.3685 and XGBoost 0.3676 on test. Train accuracy 1.0000 against test 0.3736 (gap 0.6264) is a memorisation artefact; the headline rests on CV and test.</p><p><strong>Per-class table (local verification run — REPORT.md §7.2).</strong> The published run's output file carries only aggregate scores, so the per-class table below is the local verification run's values, labelled as such.</p><p class="table-cap">Table 4. Classification report (ExtraTrees, test set, n = 3,381, local verification run).</p><div class="table-scroll"><table class="data-table" aria-label="Table 4. Classification report (ExtraTrees, test set, n = 3,381, local verification run)."><thead><tr><th>Class</th><th>Precision</th><th>Recall</th><th>F1</th><th>Support</th></tr></thead><tbody><tr><td>Acne and Rosacea Photos</td><td>0.08</td><td>0.41</td><td>0.14</td><td>41</td></tr><tr><td>Actinic Keratosis Basal Cell Carcinoma and other Malignant Lesions</td><td>0.36</td><td>0.44</td><td>0.40</td><td>271</td></tr><tr><td>Atopic Dermatitis Photos</td><td>0.38</td><td>0.22</td><td>0.28</td><td>118</td></tr><tr><td>Bullous Disease Photos</td><td>0.39</td><td>0.19</td><td>0.25</td><td>106</td></tr><tr><td>Cellulitis Impetigo and other Bacterial Infections</td><td>0.42</td><td>0.07</td><td>0.12</td><td>69</td></tr><tr><td>Eczema Photos</td><td>0.31</td><td>0.51</td><td>0.38</td><td>259</td></tr><tr><td>Exanthems and Drug Eruptions</td><td>0.42</td><td>0.33</td><td>0.37</td><td>91</td></tr><tr><td>Hair Loss Photos Alopecia and other Hair Diseases</td><td>0.63</td><td>0.58</td><td>0.60</td><td>38</td></tr><tr><td>Herpes HPV and other STDs Photos</td><td>0.50</td><td>0.25</td><td>0.33</td><td>77</td></tr><tr><td>Light Diseases and Disorders of Pigmentation</td><td>0.37</td><td>0.23</td><td>0.28</td><td>136</td></tr><tr><td>Lupus and other Connective Tissue diseases</td><td>0.45</td><td>0.25</td><td>0.32</td><td>102</td></tr><tr><td>Melanoma Skin Cancer Nevi and Moles</td><td>0.60</td><td>0.25</td><td>0.35</td><td>108</td></tr><tr><td>Nail Fungus and other Nail Disease</td><td>0.64</td><td>0.74</td><td>0.69</td><td>200</td></tr><tr><td>Poison Ivy Photos and other Contact Dermatitis</td><td>0.50</td><td>0.18</td><td>0.26</td><td>62</td></tr><tr><td>Psoriasis pictures Lichen Planus and related diseases</td><td>0.35</td><td>0.40</td><td>0.37</td><td>306</td></tr><tr><td>Scabies Lyme Disease and other Infestations and Bites</td><td>0.49</td><td>0.20</td><td>0.28</td><td>102</td></tr><tr><td>Seborrheic Keratoses and other Benign Tumors</td><td>0.35</td><td>0.59</td><td>0.44</td><td>337</td></tr><tr><td>Systemic Disease</td><td>0.44</td><td>0.26</td><td>0.33</td><td>149</td></tr><tr><td>Tinea Ringworm Candidiasis and other Fungal Infections</td><td>0.33</td><td>0.40</td><td>0.36</td><td>301</td></tr><tr><td>Urticaria Hives</td><td>0.45</td><td>0.17</td><td>0.25</td><td>53</td></tr><tr><td>Vascular Tumors</td><td>0.39</td><td>0.14</td><td>0.21</td><td>120</td></tr><tr><td>Vasculitis Photos</td><td>0.53</td><td>0.26</td><td>0.35</td><td>103</td></tr><tr><td>Warts Molluscum and other Viral Infections</td><td>0.44</td><td>0.34</td><td>0.38</td><td>232</td></tr><tr><td>Macro avg</td><td>0.43</td><td>0.32</td><td>0.34</td><td>3,381</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>Best verified test accuracy (published run): ExtraTrees, 0.3736 (n = 3,381) — macro-F1 0.3351, weighted-F1 0.3644. Best class (local run): Nail Fungus and other Nail Disease, F1 0.688. Worst class (local run): Cellulitis Impetigo and other Bacterial Infections, F1 0.123. 21 of 23 classes score F1 below 0.50; 0 of 23 score above 0.80. The headline sits far below the published deep-learning bar of 83–97%; the only other classical-scale result is a custom CNN at 35.23% for 23 classes.</p></div><div class="detail-sec"><h2>5. Figures and observations</h2><figure><img src="../assets/img/blog/skin-disease-classification/fig03_sample_images.png" alt="Sample skin disease images" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 1.</strong> Sample skin disease images (local-run plot).</figcaption></figure><figure><img src="../assets/img/blog/skin-disease-classification/fig08_learning_curve.png" alt="Learning curve" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 2.</strong> Learning curve (ExtraTrees, local run). Published-run cross-validation is 0.3767 ± 0.0083; published test accuracy 0.3736 (n = 3,381).</figcaption></figure><figure><img src="../assets/img/blog/skin-disease-classification/fig09_confusion_matrix.png" alt="Confusion matrix" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 3.</strong> Confusion matrix (ExtraTrees, local run, n = 3,381). Published-run aggregates: test accuracy 0.3736, macro-F1 0.3351.</figcaption></figure><figure><img src="../assets/img/blog/skin-disease-classification/fig10_feature_importance.png" alt="Feature importance" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 4.</strong> Feature importance (ExtraTrees, local run).</figcaption></figure><figure><img src="../assets/img/blog/skin-disease-classification/fig11_f1_vs_support.png" alt="F1 against support" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 5.</strong> Per-class F1 against support (local run). 21 of 23 classes score F1 below 0.50; none scores above 0.80.</figcaption></figure></div><div class="detail-sec"><h2>6. Limitations</h2><div class="note"><strong>Read this honestly:</strong> the published test accuracy is 0.3736 (n = 3,381), far below the published deep-learning bar of 83–97%. No model reaches 90% on the held-out test. The notebook's cells 23 and 32 contain hard-coded local-run literals — the numbers in this report are the published run's aggregates (test 0.3736, CV 0.3767 ± 0.0083, macro-F1 0.3351). The per-class table and the figures are the local run's values and are labelled as such.</div><ol><li><strong>Hard-coded local-run literals.</strong> Notebook cells 23 and 32 contain hard-coded local-run literals. The published numbers are test 0.3736, CV 0.3767 ± 0.0083 and macro-F1 0.3351.</li><li><strong>Memorisation.</strong> Train accuracy is 1.0000 against test 0.3736 (gap 0.6264); the headline rests on CV and test, not train.</li><li><strong>Labels are the ceiling.</strong> 476 image contents carry two different labels.</li><li><strong>Weak classes.</strong> 21 of 23 classes score F1 below 0.50 (local run); none scores above 0.80.</li><li><strong>Classical-scale ceiling.</strong> The only other classical-scale result is a custom CNN at 35.23% for 23 classes.</li><li><strong>Demo 0/3 (published run).</strong> The local verification run scores 2 of 3 on the same first three test rows, all Acne and Rosacea Photos.</li><li><strong>Not a clinical tool.</strong> Research and education only. This is a learning / portfolio notebook. It must not be used to diagnose skin disease.</li></ol></div><div class="detail-sec"><h2>7. Reproducibility</h2><pre># 1. Go to this folder
+            <figure class="post-banner reveal"><img src="../assets/img/blog-banners/skin-disease-classification-banner.jpg" alt="Dermatology clinic, skin lesion examination with a dermoscope" loading="lazy" decoding="async"></figure>
+<div class="post-body"><p><strong>Abstract.</strong> Skin disease classification on the Dermnet collection as re-uploaded: 19,559 JPG images in 23 classes, listed train 15,557 / test 4,002. The listed split is not clean: an MD5 audit finds 978 rows whose image carries two different class labels and 755 duplicate extra copies, including 545 test images that are exact copies of train images. After removing 1,733 images, the clean set is 17,826 (train 14,445, test 3,381; no validation split). The model is ExtraTrees on 59 hand-crafted features (images resized to 96×96). The best verified test accuracy (published run) is 0.3736 (n = 3,381), macro-F1 0.3351, weighted-F1 0.3644, 5-fold cross-validation 0.3767 ± 0.0083. The majority baseline (always Seborrheic Keratoses) is 0.0997. No model reaches 90% on the held-out test, and the shortfall is reported plainly instead of forced. The demo scores 0 of 3 correct on the published run. Research and education only, not for clinical diagnosis.</p></div>
+<div class="detail-sec"><h2>1. Objective</h2><p>To record the measured results of the skin disease notebook: 59 hand-crafted features per image, eight classical models compared with only ExtraTrees kept, a cleaned train/test split with the listed split's duplicates and cross-label rows removed, and a held-out test evaluation with per-class scores.</p></div><div class="detail-sec"><h2>2. Dataset</h2><p class="table-cap">Table 1. Dataset and notebook model.</p><div class="table-scroll"><table class="data-table" aria-label="Table 1. Dataset and notebook model."><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>Dataset used</td><td>Dermnet collection as re-uploaded: 19,559 JPG images in 23 classes, 1.85 GB, listed train 15,557 / test 4,002</td></tr><tr><td>Clean set</td><td>17,826 images (train 14,445, test 3,381) after removing 1,733 images — 978 rows whose image carries two different class labels and 755 duplicate extra copies, including 545 test images that are exact copies of train images</td></tr><tr><td>Features</td><td>59 handcrafted features per image (resized to 96×96)</td></tr><tr><td>Models</td><td>ExtraTrees (200 trees, balanced); XGBoost; RandomForest (default and regularised); SVM RBF; kNN; MLP; LogisticRegression — eight classical models compared</td></tr><tr><td>Original runtime</td><td>Notebook: 60-skin-disease-original.ipynb — 33 code cells, fully executed, seed 42; published run 30m 26s</td></tr><tr><td>Notebook claim</td><td>No model reaches 90% on the held-out test — the report states this plainly instead of forcing it</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>The listed split is not clean: 978 rows carry two different labels for the same image, and 545 test images are exact copies of train images. The clean set removes all 1,733 problem images before any split is made. 476 image contents carry two different labels — the ceiling is features plus labels.</p></div><div class="detail-sec"><h2>3. Methodology</h2><p>What was actually run — read this first. The notebook trains classical models on 59 hand-crafted features from the cleaned 17,826 images, with a train/test split and cross-validation on the training set only. There is no validation split and no neural network in this run.</p><p class="table-cap">Table 2. Verified-run settings.</p><div class="table-scroll"><table class="data-table" aria-label="Table 2. Verified-run settings."><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>Features per image</td><td>59 hand-crafted features — colour, texture and shape statistics (images resized to 96×96)</td></tr><tr><td>Split</td><td>Clean set → train 14,445, test 3,381. No validation split.</td></tr><tr><td>Preprocessing</td><td>StandardScaler (fit on train only)</td></tr><tr><td>ExtraTrees</td><td>200 trees, class_weight=balanced, seed 42</td></tr><tr><td>Model selection</td><td>Best model by test accuracy on the held-out test set</td></tr><tr><td>Environment</td><td>Python 3.12, scikit-learn, XGBoost, scikit-image, SciPy</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>Validation: 5-fold StratifiedKFold cross-validation on the training set (folds 0.3752, 0.3811, 0.3904, 0.3676, 0.3693). CV (0.3767) and test (0.3736) agree.</p></div><div class="detail-sec"><h2>4. Results</h2><h3>Results (published run: ExtraTrees on 59 hand-crafted features, seed 42)</h3><p class="table-cap">Table 3. Published-run results.</p><div class="table-scroll"><table class="data-table" aria-label="Table 3. Published-run results."><thead><tr><th>Model</th><th>Train (n=14,445)</th><th>Test (n=3,381)</th><th>Macro-F1</th><th>Weighted-F1</th><th>CV (5-fold)</th></tr></thead><tbody><tr><td>ExtraTrees</td><td>1.0000</td><td>0.3736</td><td>0.3351</td><td>0.3644</td><td>0.3767 ± 0.0083</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>The next-best reported scores in REPORT.md §7.1 are RandomForest (default) 0.3685 and XGBoost 0.3676 on test. Train accuracy 1.0000 against test 0.3736 (gap 0.6264) is a memorisation artefact; the headline rests on CV and test.</p><p><strong>Per-class table (local verification run — REPORT.md §7.2).</strong> The published run's output file carries only aggregate scores, so the per-class table below is the local verification run's values, labelled as such.</p><p class="table-cap">Table 4. Classification report (ExtraTrees, test set, n = 3,381, local verification run).</p><div class="table-scroll"><table class="data-table" aria-label="Table 4. Classification report (ExtraTrees, test set, n = 3,381, local verification run)."><thead><tr><th>Class</th><th>Precision</th><th>Recall</th><th>F1</th><th>Support</th></tr></thead><tbody><tr><td>Acne and Rosacea Photos</td><td>0.08</td><td>0.41</td><td>0.14</td><td>41</td></tr><tr><td>Actinic Keratosis Basal Cell Carcinoma and other Malignant Lesions</td><td>0.36</td><td>0.44</td><td>0.40</td><td>271</td></tr><tr><td>Atopic Dermatitis Photos</td><td>0.38</td><td>0.22</td><td>0.28</td><td>118</td></tr><tr><td>Bullous Disease Photos</td><td>0.39</td><td>0.19</td><td>0.25</td><td>106</td></tr><tr><td>Cellulitis Impetigo and other Bacterial Infections</td><td>0.42</td><td>0.07</td><td>0.12</td><td>69</td></tr><tr><td>Eczema Photos</td><td>0.31</td><td>0.51</td><td>0.38</td><td>259</td></tr><tr><td>Exanthems and Drug Eruptions</td><td>0.42</td><td>0.33</td><td>0.37</td><td>91</td></tr><tr><td>Hair Loss Photos Alopecia and other Hair Diseases</td><td>0.63</td><td>0.58</td><td>0.60</td><td>38</td></tr><tr><td>Herpes HPV and other STDs Photos</td><td>0.50</td><td>0.25</td><td>0.33</td><td>77</td></tr><tr><td>Light Diseases and Disorders of Pigmentation</td><td>0.37</td><td>0.23</td><td>0.28</td><td>136</td></tr><tr><td>Lupus and other Connective Tissue diseases</td><td>0.45</td><td>0.25</td><td>0.32</td><td>102</td></tr><tr><td>Melanoma Skin Cancer Nevi and Moles</td><td>0.60</td><td>0.25</td><td>0.35</td><td>108</td></tr><tr><td>Nail Fungus and other Nail Disease</td><td>0.64</td><td>0.74</td><td>0.69</td><td>200</td></tr><tr><td>Poison Ivy Photos and other Contact Dermatitis</td><td>0.50</td><td>0.18</td><td>0.26</td><td>62</td></tr><tr><td>Psoriasis pictures Lichen Planus and related diseases</td><td>0.35</td><td>0.40</td><td>0.37</td><td>306</td></tr><tr><td>Scabies Lyme Disease and other Infestations and Bites</td><td>0.49</td><td>0.20</td><td>0.28</td><td>102</td></tr><tr><td>Seborrheic Keratoses and other Benign Tumors</td><td>0.35</td><td>0.59</td><td>0.44</td><td>337</td></tr><tr><td>Systemic Disease</td><td>0.44</td><td>0.26</td><td>0.33</td><td>149</td></tr><tr><td>Tinea Ringworm Candidiasis and other Fungal Infections</td><td>0.33</td><td>0.40</td><td>0.36</td><td>301</td></tr><tr><td>Urticaria Hives</td><td>0.45</td><td>0.17</td><td>0.25</td><td>53</td></tr><tr><td>Vascular Tumors</td><td>0.39</td><td>0.14</td><td>0.21</td><td>120</td></tr><tr><td>Vasculitis Photos</td><td>0.53</td><td>0.26</td><td>0.35</td><td>103</td></tr><tr><td>Warts Molluscum and other Viral Infections</td><td>0.44</td><td>0.34</td><td>0.38</td><td>232</td></tr><tr><td>Macro avg</td><td>0.43</td><td>0.32</td><td>0.34</td><td>3,381</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>Best verified test accuracy (published run): ExtraTrees, 0.3736 (n = 3,381) — macro-F1 0.3351, weighted-F1 0.3644. Best class (local run): Nail Fungus and other Nail Disease, F1 0.688. Worst class (local run): Cellulitis Impetigo and other Bacterial Infections, F1 0.123. 21 of 23 classes score F1 below 0.50; 0 of 23 score above 0.80. The headline sits far below the published deep-learning bar of 83–97%; the only other classical-scale result is a custom CNN at 35.23% for 23 classes.</p></div>      <figure class="workflow-chart reveal"><img src="../assets/img/blog-banners/skin-disease-classification-workflow.jpg" alt="Workflow diagram: data, cleaning, features, ExtraTrees, evaluation, results — 37.36% accuracy." loading="lazy" decoding="async"><figcaption class="fig-cap">Workflow — from raw data to measured results.</figcaption></figure>
+<div class="detail-sec"><h2>5. Figures and observations</h2><figure><img src="../assets/img/blog/skin-disease-classification/fig03_sample_images.png" alt="Sample skin disease images" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 1.</strong> Sample skin disease images (local-run plot).</figcaption></figure><figure><img src="../assets/img/blog/skin-disease-classification/fig08_learning_curve.png" alt="Learning curve" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 2.</strong> Learning curve (ExtraTrees, local run). Published-run cross-validation is 0.3767 ± 0.0083; published test accuracy 0.3736 (n = 3,381).</figcaption></figure><figure><img src="../assets/img/blog/skin-disease-classification/fig09_confusion_matrix.png" alt="Confusion matrix" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 3.</strong> Confusion matrix (ExtraTrees, local run, n = 3,381). Published-run aggregates: test accuracy 0.3736, macro-F1 0.3351.</figcaption></figure><figure><img src="../assets/img/blog/skin-disease-classification/fig10_feature_importance.png" alt="Feature importance" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 4.</strong> Feature importance (ExtraTrees, local run).</figcaption></figure><figure><img src="../assets/img/blog/skin-disease-classification/fig11_f1_vs_support.png" alt="F1 against support" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 5.</strong> Per-class F1 against support (local run). 21 of 23 classes score F1 below 0.50; none scores above 0.80.</figcaption></figure></div><div class="detail-sec"><h2>6. Limitations</h2><div class="note"><strong>Read this honestly:</strong> the published test accuracy is 0.3736 (n = 3,381), far below the published deep-learning bar of 83–97%. No model reaches 90% on the held-out test. The notebook's cells 23 and 32 contain hard-coded local-run literals — the numbers in this report are the published run's aggregates (test 0.3736, CV 0.3767 ± 0.0083, macro-F1 0.3351). The per-class table and the figures are the local run's values and are labelled as such.</div><ol><li><strong>Hard-coded local-run literals.</strong> Notebook cells 23 and 32 contain hard-coded local-run literals. The published numbers are test 0.3736, CV 0.3767 ± 0.0083 and macro-F1 0.3351.</li><li><strong>Memorisation.</strong> Train accuracy is 1.0000 against test 0.3736 (gap 0.6264); the headline rests on CV and test, not train.</li><li><strong>Labels are the ceiling.</strong> 476 image contents carry two different labels.</li><li><strong>Weak classes.</strong> 21 of 23 classes score F1 below 0.50 (local run); none scores above 0.80.</li><li><strong>Classical-scale ceiling.</strong> The only other classical-scale result is a custom CNN at 35.23% for 23 classes.</li><li><strong>Demo 0/3 (published run).</strong> The local verification run scores 2 of 3 on the same first three test rows, all Acne and Rosacea Photos.</li><li><strong>Not a clinical tool.</strong> Research and education only. This is a learning / portfolio notebook. It must not be used to diagnose skin disease.</li></ol></div><div class="detail-sec"><h2>7. Reproducibility</h2><pre># 1. Go to this folder
 cd skin-disease-classification
 # 2. Use the project Python environment (sklearn, pandas, matplotlib, opencv, nbconvert)
 python -m nbconvert --to notebook --execute \
@@ -946,6 +1055,21 @@ python -m nbconvert --to notebook --execute \
     sync();
   });
   sync();
+})();
+</script>
+<script>
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(function (el) { el.classList.add('visible'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(function (el) { io.observe(el); });
 })();
 </script>
 </body>

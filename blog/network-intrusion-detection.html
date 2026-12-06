@@ -744,7 +744,114 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
   code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--paper-2);border:1px solid var(--line);border-radius:3px;padding:1px 5px}
   pre{background:var(--paper-2);border:1px solid var(--line);border-radius:4px;padding:14px 16px;overflow-x:auto;font-size:.86rem;line-height:1.55;margin:12px 0}
   pre code{background:none;border:none;padding:0;font-size:1em}
+/* Blog banners + workflow charts (staged 6 Dec 2026; animations.css) */
+/* --- Banner figures: shared base ----------------------------------------- */
+.post-banner,
+.blog-hero-banner,
+.field-banner,
+.workflow-chart {
+  margin: 0 0 28px;
+  border-radius: 14px;
+  overflow: hidden;
+  line-height: 0; /* no gap under the image */
+}
+.post-banner img,
+.blog-hero-banner img,
+.field-banner img,
+.workflow-chart img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform .6s ease;
+}
+/* Captions sit under the image, in normal text flow */
+.post-banner figcaption,
+.blog-hero-banner figcaption,
+.field-banner figcaption,
+.workflow-chart figcaption {
+  line-height: 1.55;
+  padding: 10px 4px 0;
+  font-size: .92rem;
+  color: var(--ink-soft, #6b7280);
+}
+
+/* --- Hero banners: fixed-height crop with slow Ken Burns zoom ------------ */
+.blog-hero-banner,
+.field-banner {
+  aspect-ratio: 21 / 9;
+}
+.blog-hero-banner img,
+.field-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.blog-hero-banner img.kenburns,
+.field-banner img.kenburns {
+  animation: zb-kenburns 30s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes zb-kenburns {
+  from { transform: scale(1); }
+  to   { transform: scale(1.08); }
+}
+
+/* --- Post banner: gentle hover zoom --------------------------------------- */
+.post-banner:hover img,
+.workflow-chart:hover img {
+  transform: scale(1.03);
+}
+
+/* --- Scroll-reveal fade-up (applied via .reveal + tiny JS below) --------- */
+/* Add class="reveal" to banner figures and blog cards. The .visible class
+   is added by the IntersectionObserver snippet in the merge notes; without
+   JS the elements stay fully visible (see the .no-js fallback). */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Stagger delays for card grids: set style="--d:.1s" etc. on each card */
+.blog .grid .card.reveal,
+.blog-grid .card.reveal {
+  transition-delay: var(--d, 0s);
+}
+/* No-JS fallback: if the observer never runs, show everything */
+.no-js .reveal,
+.reveal.no-observer {
+  opacity: 1;
+  transform: none;
+}
+
+/* --- Reduced motion: everything static and fully visible ------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .blog-hero-banner img.kenburns,
+  .field-banner img.kenburns {
+    animation: none;
+  }
+  .post-banner img,
+  .blog-hero-banner img,
+  .field-banner img,
+  .workflow-chart img {
+    transition: none;
+  }
+  .post-banner:hover img,
+  .workflow-chart:hover img {
+    transform: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
 </style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 <header class="nav">
@@ -775,11 +882,13 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
       <p class="version-note" style="margin:10px 0 0;padding:10px 14px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;color:var(--muted);font-size:.92rem">Updated December 2026 with the rebuilt notebook results. <a href="network-intrusion-detection-archive.html">Previous version &rarr;</a></p>
       <p class="post-meta">3 December 2026 · Muhammad Zain Mushtaq — Bahauddin Zakariya University, Multan</p>
       <ul class="tags"><li>Security</li><li>IDS</li></ul>
-      <div class="post-body"><p><strong>Abstract.</strong> This report documents two studies of network intrusion detection. The first (KDD99, 10% subset) tests the “99% accuracy” title claim with a dedupe-first protocol: Random Forest scores 0.9994, XGBoost 0.9992 and HistGradientBoosting 0.9106 on a 29,111-row stratified test set, with macro F1 0.9112 for Random Forest — the 99% now holds, but only after removing the 70.53% duplicate rows before the split. The second (NSL-KDD) shows why the 99% figure is an illusion: Random Forest scores 0.9985 in 2-fold cross-validation on the training file and 0.7784 on the official KDDTest+, which contains 17 attack types the model has never seen. XGBoost recall on the unseen-attack rows alone is 0.3765. The honest headline is 0.8003 (HistGradientBoosting on KDDTest+), not 99%.</p></div>
+            <figure class="post-banner reveal"><img src="../assets/img/blog-banners/network-intrusion-detection-banner.jpg" alt="Network operations centre with firewall dashboards and a server room" loading="lazy" decoding="async"></figure>
+<div class="post-body"><p><strong>Abstract.</strong> This report documents two studies of network intrusion detection. The first (KDD99, 10% subset) tests the “99% accuracy” title claim with a dedupe-first protocol: Random Forest scores 0.9994, XGBoost 0.9992 and HistGradientBoosting 0.9106 on a 29,111-row stratified test set, with macro F1 0.9112 for Random Forest — the 99% now holds, but only after removing the 70.53% duplicate rows before the split. The second (NSL-KDD) shows why the 99% figure is an illusion: Random Forest scores 0.9985 in 2-fold cross-validation on the training file and 0.7784 on the official KDDTest+, which contains 17 attack types the model has never seen. XGBoost recall on the unseen-attack rows alone is 0.3765. The honest headline is 0.8003 (HistGradientBoosting on KDDTest+), not 99%.</p></div>
 <div class="detail-sec"><h2>1. Objective</h2><p>To test intrusion detection on the KDD Cup 1999 data with three models under a dedupe-first protocol and to check the “99% accuracy” title claim against what the code actually produces, and to test the same kind of models on NSL-KDD’s official train/test split, where the test set contains attack types never seen in training.</p></div>
 <div class="detail-sec"><h2>2. Dataset</h2><h3>2.1 KDD99 dataset</h3><div class="table-scroll"><table class="data-table" aria-label="Table 1. KDD99 dataset"><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>page</td><td>4,507 views; runtime 9m 12s (552.1 s, successful); tags: Random Forest, Decision Tree, Python</td></tr><tr><td>Dataset used</td><td>KDD99 dataset (KDD Cup 1999, 10% subset), file <code>kddcup99_csv.csv</code></td></tr><tr><td>Models</td><td>Random Forest (<code>n_estimators=30</code>), XGBoost (<code>n_estimators=50, max_depth=6</code>), HistGradientBoosting (<code>max_iter=50</code>); all 41 features, dedupe before the split</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>Companion write-up by the same author (Medium, 27 Nov 2021, “Intrusion detection in KDD99 dataset using machine learning”): it reports accuracy rising from 96.6% to 97.6% when training on the top 7 features by importance, with Random Forest and Decision Tree at 97.65% and k-NN at 97.64%. That is a different feature set from the rebuilt notebook, which trains on all 41 features under a dedupe-first protocol — so the 97.65% number is not the number this notebook’s pipeline produces either. The rebuilt notebook’s numbers are in Section 4.</p><h3>2.2 NSL-KDD (the illusion study)</h3><div class="table-scroll"><table class="data-table" aria-label="Table 2. NSL-KDD dataset"><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>Dataset used</td><td>NSL-KDD (<code>KDDTrain+</code> / <code>KDDTest+</code>)</td></tr><tr><td>Models</td><td>Logistic Regression, Random Forest, XGBoost, HistGradientBoosting</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p><strong>File record.</strong> The downloaded <code>.ipynb</code> contains <strong>34 code cells, 35 markdown cells and 0 stored outputs</strong> (all execution counts are empty). No accuracy or other result can be read from the file; the claims live in its markdown text instead: Decision Tree wins at <strong>80.90%</strong>, Naive Bayes fails at <strong>~51.2%</strong>, a model at <strong>~81% on KDDTest+</strong> is &ldquo;performing exceptionally well&rdquo;, and the test set contains <strong>17 attack types</strong> not found in training. Section 4 compares those text claims with the numbers produced by running the code.</p></div>
 <div class="detail-sec"><h2>3. Methodology</h2><h3>3.1 KDD99 dataset</h3><p>All models use the preprocessing below: dedupe before the split, rare labels dropped, stratified 80/20 split, one-hot encoding inside a ColumnTransformer.</p><div class="table-scroll"><table class="data-table" aria-label="Table 3. Dedupe-first protocol"><thead><tr><th>Step</th><th>What it does</th><th>Consequence</th></tr></thead><tbody><tr><td>Dedupe before the split</td><td>348,435 exact duplicate rows removed (494,020 → 145,585)</td><td>No test row can be a copy of a training row</td></tr><tr><td>Rare labels dropped</td><td>6 labels with fewer than 10 rows (loadmodule, ftp_write, multihop, phf, perl, spy — 33 rows)</td><td>145,552 rows, 17 classes</td></tr><tr><td>Split</td><td>Stratified 80/20, <code>random_state=42</code> (train 116,441; test 29,111)</td><td>Every class keeps the same share on both sides</td></tr><tr><td>Encode</td><td><code>LabelEncoder</code> for labels; 3 categorical features one-hot encoded, 38 numeric passed through</td><td>All 41 features used</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><div class="table-scroll"><table class="data-table" aria-label="Table 4. Random Forest feature importance, top 4"><thead><tr><th>Feature</th><th>Random Forest importance</th></tr></thead><tbody><tr><td>same_srv_rate</td><td>0.1334</td></tr><tr><td>diff_srv_rate</td><td>0.1053</td></tr><tr><td>flag_SF</td><td>0.0928</td></tr><tr><td>src_bytes</td><td>0.0839</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>All three models train on all 41 features. Connection-rate features dominate: same_srv_rate and diff_srv_rate together carry 0.2387 of the importance, and the SYN-error rates fill much of the rest — DoS traffic is recognised by connection patterns, not payload.</p><div class="table-scroll"><table class="data-table" aria-label="Table 5. Model settings"><thead><tr><th>Model</th><th>Settings (base)</th><th>Features</th></tr></thead><tbody><tr><td>Random Forest</td><td><code>n_estimators=30</code>, <code>random_state=42</code></td><td>41</td></tr><tr><td>XGBoost</td><td><code>n_estimators=50, max_depth=6, learning_rate=0.08</code>, <code>random_state=42</code></td><td>41</td></tr><tr><td>HistGradientBoosting</td><td><code>max_iter=50, learning_rate=0.08</code>, <code>random_state=42</code></td><td>41</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>No tuning was done in the notebook, and none was added. Validation is 2-fold stratified cross-validation on the training set only.</p><h3>3.2 NSL-KDD (the illusion study)</h3><p>All models train on <code>KDDTrain+</code> (n=125,973) and are tested on <code>KDDTest+</code> (n=22,544) &mdash; the honest split. No model ever sees the test set during training. All use one-hot encoding, train-only scaling, seed 42.</p><div class="table-scroll"><table class="data-table" aria-label="Table 6. Settings"><thead><tr><th>Model</th><th>Settings</th></tr></thead><tbody><tr><td>Logistic Regression</td><td><code>max_iter=1000</code>, seed 42</td></tr><tr><td>Random Forest</td><td><code>n_estimators=50</code>, seed 42</td></tr><tr><td>XGBoost</td><td><code>n_estimators=150, max_depth=6, learning_rate=0.08, eval_metric="logloss"</code>, seed 42</td></tr><tr><td>HistGradientBoosting</td><td><code>max_iter=200, learning_rate=0.08</code>, seed 42</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>The easy-mode proof is 2-fold stratified cross-validation on KDDTrain+ only (Section 4.2): Random Forest scores 0.9985 there against 0.7784 on KDDTest+.</p></div>
 <div class="detail-sec"><h2>4. Results</h2><h3>4.1 KDD99 dataset &mdash; results (verified, test set n=29,111, seed 42)</h3><p>The “99%” now holds on the test set — but only under the dedupe-first protocol: Random Forest 0.9994, XGBoost 0.9992, HistGradientBoosting 0.9106. The honest headline is the macro view: Random Forest macro F1 0.9112, macro recall 0.8818.</p><p class="table-cap">(Acc. = accuracy, Prec. (macro) = precision (macro), Rec. (macro) = recall (macro), F1 (mac.) = F1 (macro), F1 (wtd) = F1 (weighted).)</p><div class="table-scroll"><table class="data-table" aria-label="Table 7. KDD99 results"><thead><tr><th>Model</th><th>Accuracy</th><th>Precision (macro)</th><th>Recall (macro)</th><th>F1 (macro)</th><th>CV accuracy</th></tr></thead><tbody><tr><td>Random Forest</td><td>0.9994</td><td>0.9725</td><td>0.8818</td><td>0.9112</td><td>0.9991</td></tr><tr><td>XGBoost</td><td>0.9992</td><td>0.8798</td><td>0.8364</td><td>0.8549</td><td>0.9988</td></tr><tr><td>HistGradientBoosting</td><td>0.9106</td><td>0.1184</td><td>0.1162</td><td>0.1155</td><td>0.7305</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>2-fold stratified CV (training set only): Random Forest 0.9991 &plusmn; 0.0001, XGBoost 0.9988 &plusmn; 0.0001, HistGradientBoosting 0.7305 &plusmn; 0.2245. The headline accuracy hides the real story: normal (60.34% of the test set) and neptune (35.60%) together are 95.94% of test rows; the weak spots are U2R (accuracy 0.5000 on 8 test rows) and the three 0.667-F1 classes (buffer_overflow, imap, rootkit).</p><p>The most-frequent-class baseline (always predict normal) scores 0.6034 on the test set, so the models are doing real work — but the gap between 0.9994 accuracy and 0.9112 macro F1 is the honest story: the two majority classes are near-perfect and the rare classes are not. Accuracy is also a misleading headline here: 95.94% of test rows are just normal (17,566) and neptune (10,364), the two classes the models get almost perfectly right, while the macro-averaged recall is 0.8818. Full table: outputs/tables/model_comparison.csv.</p><p>Per-group accuracy (Random Forest): DoS 0.9999 (10,915 rows), normal 0.9999 (17,566), Probe 0.9906 (426), R2L 0.9643 (196), U2R 0.5000 (8). Binary view (normal vs any attack): accuracy 0.9995, attack recall 0.9989, attack precision 0.9999.</p><p>Validation. 2-fold stratified cross-validation on the training set only (2 folds because the rarest kept classes are too small for more). Full table: outputs/tables/cv_table.csv.</p><h3>4.2 NSL-KDD &mdash; the illusion vs the honest evaluation</h3><p class="table-cap">(Acc. = accuracy.)</p><div class="table-scroll"><table class="data-table" aria-label="Table 8. Naive vs honest evaluation"><thead><tr><th>Evaluation</th><th>Accuracy</th><th>n</th></tr></thead><tbody><tr><td>Naive: Random Forest, 2-fold CV on KDDTrain+</td><td>0.9985</td><td>125,973</td></tr><tr><td>Honest: Random Forest, KDDTest+</td><td>0.7784</td><td>22,544</td></tr><tr><td>Honest: XGBoost recall, unseen-attack rows only</td><td>0.3765</td><td>3,750</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>CV-mode Random Forest: ROC-AUC 1.0000, attack recall 0.9975 — the model is near-perfect on data it has already seen. Full table: outputs/tables/naive_vs_honest.csv.</p><p class="table-cap">(Prec. = precision, Rec. = recall, Acc. = accuracy.)</p><div class="table-scroll"><table class="data-table" aria-label="Table 9. Honest evaluation"><thead><tr><th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>ROC-AUC</th></tr></thead><tbody><tr><td>HistGradientBoosting</td><td>0.8003</td><td>0.9688</td><td>0.6708</td><td>0.7928</td><td>0.9630</td></tr><tr><td>XGBoost</td><td>0.7932</td><td>0.9684</td><td>0.6582</td><td>0.7837</td><td>0.9637</td></tr><tr><td>Random Forest</td><td>0.7784</td><td>0.9698</td><td>0.6304</td><td>0.7641</td><td>0.9558</td></tr><tr><td>Logistic Regression</td><td>0.7539</td><td>0.9175</td><td>0.6238</td><td>0.7426</td><td>0.7914</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>Best honest accuracy (0.8003): HistGradientBoosting. Best ROC-AUC (0.9637): XGBoost — but its accuracy (0.7932) is still below HistGradientBoosting’s, because ROC-AUC rewards ranking while accuracy rewards the 0.5-threshold decision. Worst (0.7539): Logistic Regression, with attack recall 0.6238: it misses 38% of attacks. The independence assumption fails on network traffic. Full table: outputs/tables/model_comparison.csv. “~81% on KDDTest+ is exceptionally well” is confirmed: the best model reaches 0.8003, and every model beats the 0.5692 majority-attack baseline but none comes close to 99%. Precision / recall / F1 are for the attack class (1).</p><p>The illusion, measured: the same Random Forest scores 0.9985 in 2-fold cross-validation on the training file and 0.7784 when tested on KDDTest+ — an illusion gap of 22.01 percentage points. On the unseen-attack rows alone XGBoost recall is 0.3765: it catches fewer than two in five zero-day attacks. The 99% number is real, but only on the easy exam.</p><h3>4.3 Honest breakdown: attack recall by test group (XGBoost, KDDTest+, n=22,544)</h3><div class="table-scroll"><table class="data-table" aria-label="Table 10. Attack recall by test group, XGBoost"><thead><tr><th>Group</th><th>Recall</th><th>Attacks missed</th></tr></thead><tbody><tr><td>DoS</td><td>0.9990</td><td>6</td></tr><tr><td>probe</td><td>0.9991</td><td>1</td></tr><tr><td>other (novel attacks)</td><td>0.3765</td><td>2,338</td></tr><tr><td>R2L</td><td>0.0859</td><td>2,010</td></tr><tr><td>U2R</td><td>0.1622</td><td>31</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>XGBoost catches essentially every DoS (0.9990) and probe (0.9991) attack — the frequent, well-represented kinds — and misses 91.41% of remote-to-local attacks (recall 0.0859) and 83.78% of user-to-root attacks (recall 0.1622). The novel “other” group is caught at 0.3765. Note that for the unseen-attack rows, accuracy equals recall (every unseen row is an attack, so “accuracy on unseen rows” is just the fraction caught). Full table: outputs/tables/honest_breakdown.csv.</p><h3>4.4 The 17 unseen (zero-day) attack types</h3><p class="table-cap">(Rec. = recall.)</p><div class="table-scroll"><p>The 17 attack types in KDDTest+ that never appear in training: apache2, httptunnel, mailbomb, mscan, named, processtable, ps, saint, sendmail, snmpgetattack, snmpguess, sqlattack, udpstorm, worm, xlock, xsnoop, xterm (3,750 rows in total). XGBoost recall on this novel group is 0.3765 — 2,338 of 3,750 missed.</p></div><p class="scroll-hint">Swipe &rarr;</p><p>The model catches the frequent, well-represented kinds and misses the rare, novel ones: R2L recall 0.0859 (2,010 of 2,199 missed) and U2R recall 0.1622 (31 of 37 missed). Overall unseen recall is 0.3765.</p><p>Validation. Full table: outputs/tables/confusion_matrices.csv. XGBoost is good at recognising normal traffic (9,435 of 9,711 correctly identified) and bad at catching attacks: 4,386 of 12,833 real attacks missed. The honest test punishes exactly the thing the easy split hides.</p></div>
+      <figure class="workflow-chart reveal"><img src="../assets/img/blog-banners/network-intrusion-detection-workflow.jpg" alt="Workflow diagram: data, cleaning, features, HistGradientBoosting, evaluation, results — 80.03% accuracy." loading="lazy" decoding="async"><figcaption class="fig-cap">Workflow — from raw data to measured results.</figcaption></figure>
 <div class="detail-sec"><h2>5. Figures and observations</h2><h3>5.1 KDD99 dataset</h3><p><strong>Figure 1.</strong> Test accuracy by model: Random Forest 0.9994, XGBoost 0.9992, HistGradientBoosting 0.9106. <strong>Figure 2.</strong> Label balance. <strong>Figure 3.</strong> Binary confusion matrices. <strong>Figure 4.</strong> HistGradientBoosting learning curve.</p><figure><img src="../assets/img/blog/network-intrusion-detection/model_accuracy.png" alt="Test accuracy by model" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 1.</strong> Test accuracy by model.</figcaption></figure><figure><img src="../assets/img/blog/network-intrusion-detection/eda06_label_balance.png" alt="Label balance" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 2.</strong> Label balance.</figcaption></figure><figure><img src="../assets/img/blog/network-intrusion-detection/confusion_matrices.png" alt="Binary confusion matrices" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 3.</strong> Binary confusion matrices.</figcaption></figure><figure><img src="../assets/img/blog/network-intrusion-detection/cv_decision_tree.png" alt="Decision Tree 5-fold CV accuracy" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 4.</strong> Decision Tree 5-fold CV accuracy.</figcaption></figure><h3>5.2 NSL-KDD (the illusion study)</h3><p><strong>Figure 5.</strong> Naive vs honest evaluation: the same Random Forest scores 0.9985 in cross-validation on the training file and 0.7784 on KDDTest+. <strong>Figure 6.</strong> Honest evaluation by test group: XGBoost catches DoS and probe at 0.9990–0.9991 but R2L at 0.0859. <strong>Figure 7.</strong> The 17 unseen attack types. <strong>Figure 8.</strong> ROC curves, all 4 models: best ROC-AUC 0.9637 (XGBoost).</p><figure><img src="../assets/img/blog/network-intrusion-detection/naive_vs_honest.png" alt="Naive vs honest evaluation" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 5.</strong> Naive vs honest evaluation.</figcaption></figure><figure><img src="../assets/img/blog/network-intrusion-detection/honest_breakdown.png" alt="Honest evaluation by test group" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 6.</strong> Honest evaluation by test group.</figcaption></figure><figure><img src="../assets/img/blog/network-intrusion-detection/unseen_recall_by_type.png" alt="Decision Tree recall per unseen attack type" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 7.</strong> Decision Tree recall per unseen attack type.</figcaption></figure><figure><img src="../assets/img/blog/network-intrusion-detection/roc_curves.png" alt="ROC curves, all 7 models" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 8.</strong> ROC curves, all 7 models.</figcaption></figure></div>
 <div class="detail-sec"><h2>6. Limitations</h2><div class="note"><strong>Read this honestly:</strong> The “99%” in the title now holds on the test set — Random Forest scores 0.9994 with macro F1 0.9112 — but only after dedup-first cleaning (70.53% of the raw file was exact duplicates) and a stratified split. Accuracy is still misleading on its own: 95.94% of test rows are just normal and neptune, while the per-group accuracy is 0.9999 for DoS and normal, 0.9906 for Probe, 0.9643 for R2L and 0.5000 for U2R (4 of 8). The NSL-KDD study shows the other side: Random Forest scores 0.9985 in 2-fold cross-validation on the training file but 0.7784 on KDDTest+, and XGBoost recall on unseen-attack rows alone is 0.3765 — a 22.01-point illusion gap.</div><h3>6.1 KDD99 dataset</h3><ol><li><strong>No numbers in the file to verify against.</strong> The downloaded file has 0 stored outputs, so the only “99%” in the file is the headline figure. The rebuilt run scores 0.9994 (Random Forest) with macro F1 0.9112 on the deduped, stratified test set. Quote macro F1 0.9112 and macro recall 0.8818 next to the accuracy — never accuracy alone.</li><li><strong>The NSL-KDD illusion.</strong> This notebook tests on a stratified split of the same file — the easy exam. The model has seen every attack type in training, so it only has to recognise attacks it already knows. The NSL-KDD study shows the other side of the same coin: on NSL-KDD, cross-validation on the training file gives ~99%, but the official KDDTest+ set — which contains 17 attack types never seen in training — drops the same kind of model to ~80%. A 0.9994 on a same-file split says nothing about zero-day detection. Any claim about “detecting new attacks” would need the held-out-attack-type test that this notebook does not do.</li><li><strong>Duplicates dominate the data.</strong> 70.53% of rows are exact duplicates. Dedup flips the class mix: smurf goes from 56.84% of raw rows to 0.44% of deduped rows. The headline accuracy is therefore computed on a distribution that looks nothing like the raw file &mdash; and, since the split happens after dedup, identical connections cannot leak across the split here, which is the one thing dedup does right.</li><li><strong>Rare attacks are the weak spot.</strong> U2R accuracy is 0.5000 (4 of 8 test rows); the worst per-class F1 is 0.667 (buffer_overflow, imap, rootkit — 2–6 test rows each, recall 0.500). Macro F1 is 0.9112 while accuracy is 0.9994 — accuracy is carried by neptune + normal, which are 95.94% of test rows.</li><li><strong>All 41 features used.</strong> No feature selection is applied; connection-rate features dominate the importance (same_srv_rate 0.1334, diff_srv_rate 0.1053), and DoS traffic is recognised by connection patterns, not payload.</li><li><strong>Dedupe-first, stratified split.</strong> Duplicates are removed before the split, the 6 rare labels are dropped, and the 80/20 split is stratified — so no test row is a copy of a training row and every class appears in both parts.</li><li><strong>HistGradientBoosting is unstable.</strong> Its CV accuracy is 0.7305 with a standard deviation of 0.2245 — three orders of magnitude larger than the other models’ (0.0001) — and its CV score disagrees with its test score by 0.1801. Its 50-iteration configuration underfits this 17-class problem.</li><li><strong>Old, narrow data.</strong> KDD Cup 1999 traffic is from 1998&ndash;99: no modern protocols, no encrypted traffic, no modern attack types, and two columns are constant zero. Results do not generalise to a modern network, and this must not be deployed as an intrusion detection system.</li><li><strong>No calibration, no threshold tuning, no external test set.</strong> No per-class decision threshold was tuned, no separate network was used to check the model, and cross-validation is 2-fold only, because the rarest kept classes cannot support more folds.</li><li><strong>Not a security tool.</strong> This is a learning / portfolio notebook. It must not be used to protect a real network.</li></ol><h3>6.2 NSL-KDD (the illusion study)</h3><ol><li><strong>No numbers in the file to verify against.</strong> The downloaded file has 0 stored outputs; the claims are markdown text (Decision Tree 80.90%, Naive Bayes ~51.2%), not from a recorded run. Both reproduce exactly, which is the strongest check available.</li><li><strong>NSL-KDD is old and synthetic.</strong> The traffic is from 1998&ndash;1999, simulated, and the attack taxonomy (neptune, smurf, satan&hellip;) does not match modern threats. Results measure generalisation within this benchmark, not readiness for a real network.</li><li><strong>Binary framing hides the hard part.</strong> The models only decide normal vs attack. They are not asked to name the attack type, and the honest breakdown shows they fail most on exactly the rows where naming the type would matter.</li><li><strong>One feature dominates.</strong> <code>src_bytes</code> is the top Random Forest feature (importance 0.1640). A detector this dependent on one feature is easy to evade.</li><li><strong>Attack recall is low everywhere.</strong> Even the best model misses 33% of all attacks (attack recall 0.6708) and far more of the unseen ones. No model here is deployable as a detector; the honest numbers say so, and that is the point of the notebook.</li><li><strong>2-fold cross-validation, no threshold tuning, no calibration.</strong> The notebook runs 2-fold cross-validation on KDDTrain+ only (Random Forest 0.9985) and evaluates on the single official test split with the default 0.5 threshold. The honest-evaluation breakdown (Section 4.3) is the validation that matters here, not a CV average.</li><li><strong>Not a security product.</strong> This is a learning / portfolio notebook about honest evaluation. It must not be used to protect a real network.</li></ol></div>
 <div class="detail-sec"><h2>7. Reproducibility</h2><h3>7.1 KDD99 dataset</h3><pre><code class="language-bash"># 1. Go to this folder
@@ -957,6 +1066,21 @@ python -m nbconvert --to notebook --execute \
     sync();
   });
   sync();
+})();
+</script>
+<script>
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(function (el) { el.classList.add('visible'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(function (el) { io.observe(el); });
 })();
 </script>
 </body>

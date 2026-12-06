@@ -744,7 +744,114 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
   code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--paper-2);border:1px solid var(--line);border-radius:3px;padding:1px 5px}
   pre{background:var(--paper-2);border:1px solid var(--line);border-radius:4px;padding:14px 16px;overflow-x:auto;font-size:.86rem;line-height:1.55;margin:12px 0}
   pre code{background:none;border:none;padding:0;font-size:1em}
+/* Blog banners + workflow charts (staged 6 Dec 2026; animations.css) */
+/* --- Banner figures: shared base ----------------------------------------- */
+.post-banner,
+.blog-hero-banner,
+.field-banner,
+.workflow-chart {
+  margin: 0 0 28px;
+  border-radius: 14px;
+  overflow: hidden;
+  line-height: 0; /* no gap under the image */
+}
+.post-banner img,
+.blog-hero-banner img,
+.field-banner img,
+.workflow-chart img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform .6s ease;
+}
+/* Captions sit under the image, in normal text flow */
+.post-banner figcaption,
+.blog-hero-banner figcaption,
+.field-banner figcaption,
+.workflow-chart figcaption {
+  line-height: 1.55;
+  padding: 10px 4px 0;
+  font-size: .92rem;
+  color: var(--ink-soft, #6b7280);
+}
+
+/* --- Hero banners: fixed-height crop with slow Ken Burns zoom ------------ */
+.blog-hero-banner,
+.field-banner {
+  aspect-ratio: 21 / 9;
+}
+.blog-hero-banner img,
+.field-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.blog-hero-banner img.kenburns,
+.field-banner img.kenburns {
+  animation: zb-kenburns 30s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes zb-kenburns {
+  from { transform: scale(1); }
+  to   { transform: scale(1.08); }
+}
+
+/* --- Post banner: gentle hover zoom --------------------------------------- */
+.post-banner:hover img,
+.workflow-chart:hover img {
+  transform: scale(1.03);
+}
+
+/* --- Scroll-reveal fade-up (applied via .reveal + tiny JS below) --------- */
+/* Add class="reveal" to banner figures and blog cards. The .visible class
+   is added by the IntersectionObserver snippet in the merge notes; without
+   JS the elements stay fully visible (see the .no-js fallback). */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Stagger delays for card grids: set style="--d:.1s" etc. on each card */
+.blog .grid .card.reveal,
+.blog-grid .card.reveal {
+  transition-delay: var(--d, 0s);
+}
+/* No-JS fallback: if the observer never runs, show everything */
+.no-js .reveal,
+.reveal.no-observer {
+  opacity: 1;
+  transform: none;
+}
+
+/* --- Reduced motion: everything static and fully visible ------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .blog-hero-banner img.kenburns,
+  .field-banner img.kenburns {
+    animation: none;
+  }
+  .post-banner img,
+  .blog-hero-banner img,
+  .field-banner img,
+  .workflow-chart img {
+    transition: none;
+  }
+  .post-banner:hover img,
+  .workflow-chart:hover img {
+    transform: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
 </style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 <header class="nav">
@@ -775,8 +882,10 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
       <h1>Papaya Ripeness Classification</h1>
       <p class="post-meta">6 December 2026 · Muhammad Zain Mushtaq — Bahauddin Zakariya University, Multan</p>
       <ul class="tags"><li>LightGBM</li><li>Ripeness</li><li>Fruit</li></ul>
-      <div class="post-body"><p><strong>Abstract.</strong> Papaya ripeness classification on the Papaya Ripeness Dataset (RGB images only): 4,116 JPG images in two classes, ripe and unripe. After removing 218 exact-duplicate copies and 116 label-conflict files (7 files in both groups), 3,789 images remain. The model is LightGBM on 59 hand-crafted colour and texture features, evaluated on a grouped split (train 2,281, validation 763, test 745, seed 42) with zero group overlap. The best verified test accuracy is 0.9597 (n = 745), test F1 0.9588, ROC-AUC 0.9909, grouped cross-validation 0.9575 ± 0.0026. The majority baseline (always unripe) is 0.5060. The demo scores 3 of 3 correct.</p></div>
-<div class="detail-sec"><h2>1. Objective</h2><p>To record the measured results of the papaya ripeness notebook: 59 hand-crafted features per image, nine classical models compared, a grouped split that keeps near-copies of the same fruit out of both sides, and a held-out test evaluation with per-class and resolution-robustness checks.</p></div><div class="detail-sec"><h2>2. Dataset</h2><p class="table-cap">Table 1. Dataset and notebook model.</p><div class="table-scroll"><table class="data-table" aria-label="Table 1. Dataset and notebook model."><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>Dataset used</td><td>Papaya Ripeness Dataset – RGB Images (xuetong111/papaya-ripeness-rgb): 4,116 JPG images, 2 classes (ripe 2,057, unripe 2,059)</td></tr><tr><td>Clean set</td><td>3,789 images (ripe 1,827, unripe 1,962) after removing 218 exact-duplicate copies and 116 label-conflict files (7 files in both groups)</td></tr><tr><td>Features</td><td>59 handcrafted features per image — colour moments (RGB, HSV, LAB), colour ratios, 24-bin colour histograms, uniform LBP texture, edge density, gradients</td></tr><tr><td>Models</td><td>LightGBM (300 trees, lr 0.05, 31 leaves); XGBoost; SVM RBF; Random Forest; MLP; Logistic Regression — nine classical models compared</td></tr><tr><td>Original runtime</td><td>Notebook: 59-papaya-ripeness-github.ipynb — 36 code cells, fully executed, seed 42</td></tr><tr><td>Notebook claim</td><td>No held-out test score had been reported for a model trained on the papaya RGB images with a grouped split — this notebook reports 0.9597 (n = 745)</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>The collection contains burst photos and near-copies of the same fruit: 3,219 dHash groups cover the 4,116 images, 1,228 images sit in multi-image groups, and the largest group has 82 images. A random split puts copies of the same photo in training and test; this project measures the grouped-split score, not the inflated one. The 400 small web images (under 400 px) are all ripe, so image size would leak the label if used as a feature — size is kept out of the features.</p></div><div class="detail-sec"><h2>3. Methodology</h2><p>What was actually run — read this first. The notebook trains classical models on 59 hand-crafted features from the cleaned 3,789 images, with a grouped split and grouped cross-validation. There is no neural network and no depth map in this run.</p><p class="table-cap">Table 2. Verified-run settings.</p><div class="table-scroll"><table class="data-table" aria-label="Table 2. Verified-run settings."><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>Features per image</td><td>59 hand-crafted features — colour moments, colour ratios, 24-bin histograms, uniform LBP, edge density, gradients</td></tr><tr><td>Split</td><td>Grouped StratifiedGroupKFold by dHash group, seed 42 → train 2,281, validation 763, test 745; zero group overlap</td></tr><tr><td>Preprocessing</td><td>StandardScaler (fit on train only); image size is not a feature</td></tr><tr><td>LightGBM</td><td>300 trees, learning rate 0.05, 31 leaves, seed 42</td></tr><tr><td>Model selection</td><td>Best model by test accuracy on the held-out test set</td></tr><tr><td>Environment</td><td>Python 3.12, scikit-learn, LightGBM, scikit-image, SciPy</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>Validation: 3-fold StratifiedGroupKFold cross-validation on the training set (folds 0.9576, 0.9606, 0.9543). The CV score (0.9575) matches the test score (0.9597).</p></div><div class="detail-sec"><h2>4. Results</h2><h3>Results (published run: LightGBM on 59 hand-crafted features, grouped split, seed 42)</h3><p class="table-cap">Table 3. Published-run results. (Test F1 = test F1-score.)</p><div class="table-scroll"><table class="data-table" aria-label="Table 3. Published-run results. (Test F1 = test F1-score.)"><thead><tr><th>Model</th><th>Train (n=2,281)</th><th>Validation (n=763)</th><th>Test (n=745)</th><th>Test F1</th><th>ROC-AUC</th><th>CV (3-fold)</th></tr></thead><tbody><tr><td>LightGBM</td><td>1.0000</td><td>0.9567</td><td>0.9597</td><td>0.9588</td><td>0.9909</td><td>0.9575 ± 0.0026</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>The other eight models' scores in REPORT.md §7.1 are from the local verification run and are not presented here as published-run scores. Ripe precision is 0.9694 and ripe recall is 0.9484 (349/368 correct, 19 missed as unripe); unripe recall is 0.9708.</p><p class="table-cap">Table 4. Classification report (LightGBM, published test set, n = 745).</p><div class="table-scroll"><table class="data-table" aria-label="Table 4. Classification report (LightGBM, published test set, n = 745)."><thead><tr><th>Class</th><th>Precision</th><th>Recall</th><th>F1-score</th><th>Support</th></tr></thead><tbody><tr><td>Unripe</td><td>0.95</td><td>0.97</td><td>0.96</td><td>377</td></tr><tr><td>Ripe</td><td>0.97</td><td>0.95</td><td>0.96</td><td>368</td></tr><tr><td>Macro avg</td><td>0.96</td><td>0.96</td><td>0.96</td><td>745</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>Best verified test accuracy: LightGBM, 0.9597 (n = 745) — test F1 0.9588, ROC-AUC 0.9909. Resolution check: small web images 0.9429 (n = 70) vs large images 0.9615 (n = 675); a train-on-large-only run drops small-image accuracy to 0.9143. The random-split pilot's best model (MLP) scored 0.9675 — not a same-model comparison; the grouped 0.9597 is the honest headline.</p></div><div class="detail-sec"><h2>5. Figures and observations</h2><figure><img src="../assets/img/blog/papaya-ripeness-classification/fig01_ripe_samples.png" alt="Sample ripe papaya images" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 1.</strong> Sample ripe papaya images from the dataset (4,116 images; 2,057 ripe, 2,059 unripe before cleaning).</figcaption></figure><figure><img src="../assets/img/blog/papaya-ripeness-classification/fig02_unripe_samples.png" alt="Sample unripe papaya images" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 2.</strong> Sample unripe papaya images.</figcaption></figure><figure><img src="../assets/img/blog/papaya-ripeness-classification/fig06_learning_curve.png" alt="Learning curve" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 3.</strong> Learning curve (LightGBM, published run). Cross-validation 0.9575 ± 0.0026; test accuracy 0.9597 (n = 745).</figcaption></figure><figure><img src="../assets/img/blog/papaya-ripeness-classification/fig07_confusion_matrix.png" alt="Confusion matrix" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 4.</strong> Confusion matrix (LightGBM, published test set, n = 745). Ripe recall 0.9484 (349/368 correct, 19 missed as unripe); unripe recall 0.9708 (11 unripe called ripe). The figure title in the notebook prints the local-run test size; the plotted data are the published 745-image test set.</figcaption></figure><figure><img src="../assets/img/blog/papaya-ripeness-classification/fig08_roc_curve.png" alt="ROC curve" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 5.</strong> ROC curve (LightGBM, published test set, n = 745). ROC-AUC 0.9909. The figure title in the notebook prints the local-run test size; the plotted data are the published 745-image test set.</figcaption></figure></div><div class="detail-sec"><h2>6. Limitations</h2><div class="note"><strong>Read this honestly:</strong> the published test accuracy is 0.9597 on 745 grouped-split test images, with ROC-AUC 0.9909. The notebook contains five print statements that hard-code the local verification run's numbers; those printed strings are not the published numbers — the numbers in this report come from the quality-gate cell, results_summary.csv and REPORT.md.</div><ol><li><strong>Local-run print statements.</strong> Five print statements in the notebook hard-code the local verification run's numbers. The published numbers are test 0.9597 on 745 images and CV 0.9575 ± 0.0026.</li><li><strong>Mild memorisation.</strong> Train accuracy is 1.0 against test 0.9597 (gap 0.0403); the headline rests on CV and test, not train.</li><li><strong>Contradictory labels.</strong> 105 cross-class near-duplicate pairs mean 116 files carried contradictory labels and were removed; the remaining labels are still unverified.</li><li><strong>Resolution gap.</strong> Small web images score 0.9429 (n = 70) against 0.9615 for large images (n = 675).</li><li><strong>Weakest class.</strong> Ripe recall is 0.9484 — 19 of 368 ripe test images are missed as unripe.</li><li><strong>Classical benchmark only.</strong> No neural network was trained; this is a leakage-free classical benchmark, not a new accuracy record.</li><li><strong>Not an agricultural advice tool.</strong> This is a learning / portfolio notebook. It must not be used to grade fruit or to make harvest decisions.</li></ol></div><div class="detail-sec"><h2>7. Reproducibility</h2><pre># 1. Go to this folder
+            <figure class="post-banner reveal"><img src="../assets/img/blog-banners/papaya-ripeness-classification-banner.jpg" alt="Papaya fruits at ripening stages on a market stall" loading="lazy" decoding="async"></figure>
+<div class="post-body"><p><strong>Abstract.</strong> Papaya ripeness classification on the Papaya Ripeness Dataset (RGB images only): 4,116 JPG images in two classes, ripe and unripe. After removing 218 exact-duplicate copies and 116 label-conflict files (7 files in both groups), 3,789 images remain. The model is LightGBM on 59 hand-crafted colour and texture features, evaluated on a grouped split (train 2,281, validation 763, test 745, seed 42) with zero group overlap. The best verified test accuracy is 0.9597 (n = 745), test F1 0.9588, ROC-AUC 0.9909, grouped cross-validation 0.9575 ± 0.0026. The majority baseline (always unripe) is 0.5060. The demo scores 3 of 3 correct.</p></div>
+<div class="detail-sec"><h2>1. Objective</h2><p>To record the measured results of the papaya ripeness notebook: 59 hand-crafted features per image, nine classical models compared, a grouped split that keeps near-copies of the same fruit out of both sides, and a held-out test evaluation with per-class and resolution-robustness checks.</p></div><div class="detail-sec"><h2>2. Dataset</h2><p class="table-cap">Table 1. Dataset and notebook model.</p><div class="table-scroll"><table class="data-table" aria-label="Table 1. Dataset and notebook model."><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>Dataset used</td><td>Papaya Ripeness Dataset – RGB Images (xuetong111/papaya-ripeness-rgb): 4,116 JPG images, 2 classes (ripe 2,057, unripe 2,059)</td></tr><tr><td>Clean set</td><td>3,789 images (ripe 1,827, unripe 1,962) after removing 218 exact-duplicate copies and 116 label-conflict files (7 files in both groups)</td></tr><tr><td>Features</td><td>59 handcrafted features per image — colour moments (RGB, HSV, LAB), colour ratios, 24-bin colour histograms, uniform LBP texture, edge density, gradients</td></tr><tr><td>Models</td><td>LightGBM (300 trees, lr 0.05, 31 leaves); XGBoost; SVM RBF; Random Forest; MLP; Logistic Regression — nine classical models compared</td></tr><tr><td>Original runtime</td><td>Notebook: 59-papaya-ripeness-github.ipynb — 36 code cells, fully executed, seed 42</td></tr><tr><td>Notebook claim</td><td>No held-out test score had been reported for a model trained on the papaya RGB images with a grouped split — this notebook reports 0.9597 (n = 745)</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>The collection contains burst photos and near-copies of the same fruit: 3,219 dHash groups cover the 4,116 images, 1,228 images sit in multi-image groups, and the largest group has 82 images. A random split puts copies of the same photo in training and test; this project measures the grouped-split score, not the inflated one. The 400 small web images (under 400 px) are all ripe, so image size would leak the label if used as a feature — size is kept out of the features.</p></div><div class="detail-sec"><h2>3. Methodology</h2><p>What was actually run — read this first. The notebook trains classical models on 59 hand-crafted features from the cleaned 3,789 images, with a grouped split and grouped cross-validation. There is no neural network and no depth map in this run.</p><p class="table-cap">Table 2. Verified-run settings.</p><div class="table-scroll"><table class="data-table" aria-label="Table 2. Verified-run settings."><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>Features per image</td><td>59 hand-crafted features — colour moments, colour ratios, 24-bin histograms, uniform LBP, edge density, gradients</td></tr><tr><td>Split</td><td>Grouped StratifiedGroupKFold by dHash group, seed 42 → train 2,281, validation 763, test 745; zero group overlap</td></tr><tr><td>Preprocessing</td><td>StandardScaler (fit on train only); image size is not a feature</td></tr><tr><td>LightGBM</td><td>300 trees, learning rate 0.05, 31 leaves, seed 42</td></tr><tr><td>Model selection</td><td>Best model by test accuracy on the held-out test set</td></tr><tr><td>Environment</td><td>Python 3.12, scikit-learn, LightGBM, scikit-image, SciPy</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>Validation: 3-fold StratifiedGroupKFold cross-validation on the training set (folds 0.9576, 0.9606, 0.9543). The CV score (0.9575) matches the test score (0.9597).</p></div><div class="detail-sec"><h2>4. Results</h2><h3>Results (published run: LightGBM on 59 hand-crafted features, grouped split, seed 42)</h3><p class="table-cap">Table 3. Published-run results. (Test F1 = test F1-score.)</p><div class="table-scroll"><table class="data-table" aria-label="Table 3. Published-run results. (Test F1 = test F1-score.)"><thead><tr><th>Model</th><th>Train (n=2,281)</th><th>Validation (n=763)</th><th>Test (n=745)</th><th>Test F1</th><th>ROC-AUC</th><th>CV (3-fold)</th></tr></thead><tbody><tr><td>LightGBM</td><td>1.0000</td><td>0.9567</td><td>0.9597</td><td>0.9588</td><td>0.9909</td><td>0.9575 ± 0.0026</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>The other eight models' scores in REPORT.md §7.1 are from the local verification run and are not presented here as published-run scores. Ripe precision is 0.9694 and ripe recall is 0.9484 (349/368 correct, 19 missed as unripe); unripe recall is 0.9708.</p><p class="table-cap">Table 4. Classification report (LightGBM, published test set, n = 745).</p><div class="table-scroll"><table class="data-table" aria-label="Table 4. Classification report (LightGBM, published test set, n = 745)."><thead><tr><th>Class</th><th>Precision</th><th>Recall</th><th>F1-score</th><th>Support</th></tr></thead><tbody><tr><td>Unripe</td><td>0.95</td><td>0.97</td><td>0.96</td><td>377</td></tr><tr><td>Ripe</td><td>0.97</td><td>0.95</td><td>0.96</td><td>368</td></tr><tr><td>Macro avg</td><td>0.96</td><td>0.96</td><td>0.96</td><td>745</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>Best verified test accuracy: LightGBM, 0.9597 (n = 745) — test F1 0.9588, ROC-AUC 0.9909. Resolution check: small web images 0.9429 (n = 70) vs large images 0.9615 (n = 675); a train-on-large-only run drops small-image accuracy to 0.9143. The random-split pilot's best model (MLP) scored 0.9675 — not a same-model comparison; the grouped 0.9597 is the honest headline.</p></div>      <figure class="workflow-chart reveal"><img src="../assets/img/blog-banners/papaya-ripeness-classification-workflow.jpg" alt="Workflow diagram: data, cleaning, features, LightGBM, evaluation, results — 95.97% accuracy." loading="lazy" decoding="async"><figcaption class="fig-cap">Workflow — from raw data to measured results.</figcaption></figure>
+<div class="detail-sec"><h2>5. Figures and observations</h2><figure><img src="../assets/img/blog/papaya-ripeness-classification/fig01_ripe_samples.png" alt="Sample ripe papaya images" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 1.</strong> Sample ripe papaya images from the dataset (4,116 images; 2,057 ripe, 2,059 unripe before cleaning).</figcaption></figure><figure><img src="../assets/img/blog/papaya-ripeness-classification/fig02_unripe_samples.png" alt="Sample unripe papaya images" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 2.</strong> Sample unripe papaya images.</figcaption></figure><figure><img src="../assets/img/blog/papaya-ripeness-classification/fig06_learning_curve.png" alt="Learning curve" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 3.</strong> Learning curve (LightGBM, published run). Cross-validation 0.9575 ± 0.0026; test accuracy 0.9597 (n = 745).</figcaption></figure><figure><img src="../assets/img/blog/papaya-ripeness-classification/fig07_confusion_matrix.png" alt="Confusion matrix" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 4.</strong> Confusion matrix (LightGBM, published test set, n = 745). Ripe recall 0.9484 (349/368 correct, 19 missed as unripe); unripe recall 0.9708 (11 unripe called ripe). The figure title in the notebook prints the local-run test size; the plotted data are the published 745-image test set.</figcaption></figure><figure><img src="../assets/img/blog/papaya-ripeness-classification/fig08_roc_curve.png" alt="ROC curve" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 5.</strong> ROC curve (LightGBM, published test set, n = 745). ROC-AUC 0.9909. The figure title in the notebook prints the local-run test size; the plotted data are the published 745-image test set.</figcaption></figure></div><div class="detail-sec"><h2>6. Limitations</h2><div class="note"><strong>Read this honestly:</strong> the published test accuracy is 0.9597 on 745 grouped-split test images, with ROC-AUC 0.9909. The notebook contains five print statements that hard-code the local verification run's numbers; those printed strings are not the published numbers — the numbers in this report come from the quality-gate cell, results_summary.csv and REPORT.md.</div><ol><li><strong>Local-run print statements.</strong> Five print statements in the notebook hard-code the local verification run's numbers. The published numbers are test 0.9597 on 745 images and CV 0.9575 ± 0.0026.</li><li><strong>Mild memorisation.</strong> Train accuracy is 1.0 against test 0.9597 (gap 0.0403); the headline rests on CV and test, not train.</li><li><strong>Contradictory labels.</strong> 105 cross-class near-duplicate pairs mean 116 files carried contradictory labels and were removed; the remaining labels are still unverified.</li><li><strong>Resolution gap.</strong> Small web images score 0.9429 (n = 70) against 0.9615 for large images (n = 675).</li><li><strong>Weakest class.</strong> Ripe recall is 0.9484 — 19 of 368 ripe test images are missed as unripe.</li><li><strong>Classical benchmark only.</strong> No neural network was trained; this is a leakage-free classical benchmark, not a new accuracy record.</li><li><strong>Not an agricultural advice tool.</strong> This is a learning / portfolio notebook. It must not be used to grade fruit or to make harvest decisions.</li></ol></div><div class="detail-sec"><h2>7. Reproducibility</h2><pre># 1. Go to this folder
 cd papaya-ripeness-classification
 # 2. Use the project Python environment (sklearn, pandas, matplotlib, opencv, nbconvert)
 python -m nbconvert --to notebook --execute \
@@ -946,6 +1055,21 @@ python -m nbconvert --to notebook --execute \
     sync();
   });
   sync();
+})();
+</script>
+<script>
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(function (el) { el.classList.add('visible'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(function (el) { io.observe(el); });
 })();
 </script>
 </body>

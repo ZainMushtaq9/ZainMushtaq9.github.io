@@ -744,7 +744,114 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
   code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--paper-2);border:1px solid var(--line);border-radius:3px;padding:1px 5px}
   pre{background:var(--paper-2);border:1px solid var(--line);border-radius:4px;padding:14px 16px;overflow-x:auto;font-size:.86rem;line-height:1.55;margin:12px 0}
   pre code{background:none;border:none;padding:0;font-size:1em}
+/* Blog banners + workflow charts (staged 6 Dec 2026; animations.css) */
+/* --- Banner figures: shared base ----------------------------------------- */
+.post-banner,
+.blog-hero-banner,
+.field-banner,
+.workflow-chart {
+  margin: 0 0 28px;
+  border-radius: 14px;
+  overflow: hidden;
+  line-height: 0; /* no gap under the image */
+}
+.post-banner img,
+.blog-hero-banner img,
+.field-banner img,
+.workflow-chart img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform .6s ease;
+}
+/* Captions sit under the image, in normal text flow */
+.post-banner figcaption,
+.blog-hero-banner figcaption,
+.field-banner figcaption,
+.workflow-chart figcaption {
+  line-height: 1.55;
+  padding: 10px 4px 0;
+  font-size: .92rem;
+  color: var(--ink-soft, #6b7280);
+}
+
+/* --- Hero banners: fixed-height crop with slow Ken Burns zoom ------------ */
+.blog-hero-banner,
+.field-banner {
+  aspect-ratio: 21 / 9;
+}
+.blog-hero-banner img,
+.field-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.blog-hero-banner img.kenburns,
+.field-banner img.kenburns {
+  animation: zb-kenburns 30s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes zb-kenburns {
+  from { transform: scale(1); }
+  to   { transform: scale(1.08); }
+}
+
+/* --- Post banner: gentle hover zoom --------------------------------------- */
+.post-banner:hover img,
+.workflow-chart:hover img {
+  transform: scale(1.03);
+}
+
+/* --- Scroll-reveal fade-up (applied via .reveal + tiny JS below) --------- */
+/* Add class="reveal" to banner figures and blog cards. The .visible class
+   is added by the IntersectionObserver snippet in the merge notes; without
+   JS the elements stay fully visible (see the .no-js fallback). */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Stagger delays for card grids: set style="--d:.1s" etc. on each card */
+.blog .grid .card.reveal,
+.blog-grid .card.reveal {
+  transition-delay: var(--d, 0s);
+}
+/* No-JS fallback: if the observer never runs, show everything */
+.no-js .reveal,
+.reveal.no-observer {
+  opacity: 1;
+  transform: none;
+}
+
+/* --- Reduced motion: everything static and fully visible ------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .blog-hero-banner img.kenburns,
+  .field-banner img.kenburns {
+    animation: none;
+  }
+  .post-banner img,
+  .blog-hero-banner img,
+  .field-banner img,
+  .workflow-chart img {
+    transition: none;
+  }
+  .post-banner:hover img,
+  .workflow-chart:hover img {
+    transform: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
 </style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 <header class="nav">
@@ -775,11 +882,13 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
       <p class="version-note" style="margin:10px 0 0;padding:10px 14px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;color:var(--muted);font-size:.92rem">Updated December 2026 with the rebuilt notebook results. <a href="liver-disease-classification-archive.html">Previous version &rarr;</a></p>
       <p class="post-meta">3 December 2026 · Muhammad Zain Mushtaq — Bahauddin Zakariya University, Multan</p>
       <ul class="tags"><li>ML</li><li>Clinical</li></ul>
-      <div class="post-body"><p><strong>Abstract.</strong> This report documents liver-disease classification on the Indian Liver Patient Records (583 patients) with four models &mdash; Logistic Regression, Random Forest, Gradient Boosting and XGBoost. Each model is tuned with grid search on ROC-AUC under 5-fold stratified cross-validation and scored on a held-out test set (n=117). The best test accuracy is 0.7607 (Random Forest), with the best test ROC-AUC (0.8310) and the best no-liver recall (0.4118). The numbers in this report come from the published Kaggle run (Version 1, 65.3 s). Accuracy near 0.69&ndash;0.76 is barely above the 0.7094 obtained by predicting liver disease for everyone, and the models correctly identify only 0&ndash;14 of the 34 non-liver test patients. Logistic Regression is degenerate: it predicts liver disease for every test row, so its test accuracy (0.7094) is exactly the dummy baseline&rsquo;s.</p></div>
+            <figure class="post-banner reveal"><img src="../assets/img/blog-banners/liver-disease-classification-banner.jpg" alt="Medical laboratory with liver ultrasound and blood test samples" loading="lazy" decoding="async"></figure>
+<div class="post-body"><p><strong>Abstract.</strong> This report documents liver-disease classification on the Indian Liver Patient Records (583 patients) with four models &mdash; Logistic Regression, Random Forest, Gradient Boosting and XGBoost. Each model is tuned with grid search on ROC-AUC under 5-fold stratified cross-validation and scored on a held-out test set (n=117). The best test accuracy is 0.7607 (Random Forest), with the best test ROC-AUC (0.8310) and the best no-liver recall (0.4118). The numbers in this report come from the published Kaggle run (Version 1, 65.3 s). Accuracy near 0.69&ndash;0.76 is barely above the 0.7094 obtained by predicting liver disease for everyone, and the models correctly identify only 0&ndash;14 of the 34 non-liver test patients. Logistic Regression is degenerate: it predicts liver disease for every test row, so its test accuracy (0.7094) is exactly the dummy baseline&rsquo;s.</p></div>
 <div class="detail-sec"><h2>1. Objective</h2><p>To classify liver disease from the Indian Liver Patient Records with four standard models &mdash; Logistic Regression, Random Forest, Gradient Boosting and XGBoost &mdash; to verify the accuracies by re-running the code with grid-search tuning on ROC-AUC under 5-fold stratified cross-validation.</p></div>
 <div class="detail-sec"><h2>2. Dataset</h2><div class="table-scroll"><table class="data-table" aria-label="Table 1. Dataset and models"><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>Dataset used</td><td>Indian Liver Patient Records</td></tr><tr><td>Models</td><td>Logistic Regression, Random Forest, Gradient Boosting, XGBoost</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p><strong>File record.</strong> The notebook is <code>21-liver-disease-prediction-github.ipynb</code> (36 code cells, with stored outputs). The numbers in this report come from the published Kaggle run (Version 1, 65.3 s).</p><p>The dataset is 583 patients from one Indian liver-patient collection (UCI/2017). Cleaning is median imputation for the 4 missing Albumin_and_Globulin_Ratio values (no rows dropped) with Gender one-hot encoded; 5 engineered features were added (direct-to-total bilirubin ratio, AST/ALT ratio, bilirubin per albumin, log transforms of total bilirubin and aspartate aminotransferase). <code>X</code> is all columns except <code>Dataset</code> and <code>y</code> is 1 if <code>Dataset == 1</code> else 0. 13 duplicated rows are kept. The split is 80/20, stratified, seed 42 (train 466 and test 117).</p></div>
 <div class="detail-sec"><h2>3. Methodology</h2><div class="table-scroll"><table class="data-table" aria-label="Table 2. Model settings"><thead><tr><th>Model</th><th>Settings (tuning grid)</th><th>Features</th></tr></thead><tbody><tr><td>Logistic Regression</td><td>C in {0.01, 0.1, 1.0, 10.0}, class_weight None or balanced &mdash; best C=0.01, class_weight=None</td><td>Scaled</td></tr><tr><td>Random Forest</td><td>n_estimators=200, max_depth {None, 5}, min_samples_leaf {1, 2}, class_weight None or balanced &mdash; best max_depth=None, min_samples_leaf=2, class_weight=balanced</td><td>Scaled</td></tr><tr><td>Gradient Boosting</td><td>n_estimators=100, learning_rate {0.05, 0.1}, max_depth {2, 3} &mdash; best learning_rate=0.05, max_depth=2</td><td>Scaled</td></tr><tr><td>XGBoost</td><td>n_estimators=100, learning_rate {0.05, 0.1}, max_depth {3, 5}, subsample 0.9 &mdash; best learning_rate=0.05, max_depth=5</td><td>Scaled</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>The models run inside a median-imputation + <code>StandardScaler</code> + model Pipeline, fitted on the training set only, with 5 engineered features (direct-to-total bilirubin ratio, AST/ALT ratio, bilirubin per albumin, log transforms of total bilirubin and aspartate aminotransferase).</p><h4>Baseline evaluation</h4><p><strong>Baseline evaluation.</strong> Each model is tuned with GridSearchCV (5-fold stratified cross-validation, scoring ROC-AUC) on the training set (n=466); the tuned models are then scored on the held-out test set (n=117). A dummy classifier (always predicts liver disease) is scored first as the baseline: test accuracy 0.7094, ROC-AUC 0.5000.</p><h4>Follow-up experiments</h4><div class="table-scroll"><p>No follow-up experiments are reported in the live report.</p></div><p class="scroll-hint">Swipe &rarr;</p></div>
 <div class="detail-sec"><h2>4. Results</h2><h3>4.1 Tuning &mdash; grid search on ROC-AUC under 5-fold cross-validation</h3><p class="table-cap">(Best CV ROC-AUC from GridSearchCV, 5-fold stratified cross-validation, scoring ROC-AUC.)</p><div class="table-scroll"><table class="data-table" aria-label="Table 4. Tuning results (best CV ROC-AUC)"><thead><tr><th>Model</th><th>Best CV ROC-AUC</th><th>Best parameters</th></tr></thead><tbody><tr><td>Random Forest</td><td>0.7269</td><td>class_weight balanced, max_depth None, min_samples_leaf 2, n_estimators 200</td></tr><tr><td>Logistic Regression</td><td>0.7259</td><td>C 0.01, class_weight None</td></tr><tr><td>Gradient Boosting</td><td>0.7093</td><td>learning_rate 0.05, max_depth 2, n_estimators 100</td></tr><tr><td>XGBoost</td><td>0.7040</td><td>learning_rate 0.05, max_depth 5, n_estimators 100, subsample 0.9</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>Random Forest has the best CV ROC-AUC (0.7269), ahead of Logistic Regression (0.7259), Gradient Boosting (0.7093) and XGBoost (0.7040). Each model was tuned with GridSearchCV (5-fold stratified cross-validation, scoring ROC-AUC) on the training set (n=466). Full table: <code>outputs/tables/cv_results.csv</code>.</p><h3>4.2 Held-out test set (n=117)</h3><p class="table-cap">(Acc. = accuracy, Prec. = precision, Rec. = recall. Precision, recall and F1 are for the liver-disease class.)</p><div class="table-scroll"><table class="data-table" aria-label="Table 5. Held-out test-set results (n=117)"><thead><tr><th>Model</th><th>Train accuracy</th><th>CV accuracy</th><th>Test accuracy</th><th>Precision (liver)</th><th>Recall (liver)</th><th>Recall (no liver)</th><th>F1 (liver)</th><th>Test ROC-AUC</th></tr></thead><tbody><tr><td>Logistic Regression</td><td>0.7146</td><td>0.7146</td><td>0.7094</td><td>0.7094</td><td>1.0000</td><td>0.0000</td><td>0.8300</td><td>0.8235</td></tr><tr><td>Random Forest</td><td>1.0000</td><td>0.7125</td><td><strong>0.7607</strong></td><td>0.7895</td><td>0.9036</td><td>0.4118</td><td>0.8427</td><td><strong>0.8310</strong></td></tr><tr><td>Gradient Boosting</td><td>0.7983</td><td>0.7125</td><td>0.6923</td><td>0.7196</td><td>0.9277</td><td>0.1176</td><td>0.8105</td><td>0.7746</td></tr><tr><td>XGBoost</td><td>0.9742</td><td>0.7060</td><td>0.7094</td><td>0.7475</td><td>0.8916</td><td>0.2647</td><td>0.8132</td><td>0.7732</td></tr><tr><td>Dummy (always liver)</td><td>—</td><td>—</td><td>0.7094</td><td>—</td><td>1.0000</td><td>0.0000</td><td>—</td><td>0.5000</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>Precision, recall and F1 are for the liver-disease class (1). Random Forest is best on test accuracy (0.7607) and test ROC-AUC (0.8310), and has the best no-liver recall (0.4118) — it identifies 14 of the 34 non-liver patients. Logistic Regression is degenerate: it predicts liver disease for every test row, so its test accuracy (0.7094) is exactly the dummy baseline&rsquo;s. Note the test set is small (117 patients, only 34 without liver disease), so a few patients move these numbers by ~1 percentage point each. Full table: <code>outputs/tables/model_comparison.csv</code>.</p><p>The catch: the models barely recognise the non-liver class &mdash; Logistic Regression predicts liver disease for all 117 test patients (non-liver recall 0.0000), and the best model identifies only 14 of 34 non-liver patients. Test recall for non-liver patients is 0.0000 (Logistic Regression), 0.4118 (Random Forest), 0.1176 (Gradient Boosting) and 0.2647 (XGBoost). Strongest features: Direct_Bilirubin, then Total_Bilirubin; every patient with Total_Bilirubin above 10 has liver disease.</p><h3>4.3 Follow-up experiments</h3><p>No follow-up experiments are reported in the live report: no Gender-removal, label-noise or simulated-BMI experiment is in it, so none of those results can be quoted.</p><p><strong>Validation.</strong> StratifiedKFold, 5 splits, shuffle, seed 42, on the training set (n=466). CV accuracy: Logistic Regression 0.7146, Random Forest 0.7125, Gradient Boosting 0.7125, XGBoost 0.7060. Full table: <code>outputs/tables/cv_fold_table.csv</code>.</p></div>
+      <figure class="workflow-chart reveal"><img src="../assets/img/blog-banners/liver-disease-classification-workflow.jpg" alt="Workflow diagram: data, cleaning, features, Random Forest, evaluation, results — 76.07% accuracy." loading="lazy" decoding="async"><figcaption class="fig-cap">Workflow — from raw data to measured results.</figcaption></figure>
 <div class="detail-sec"><h2>5. Figures and observations</h2><p><strong>Figure 1.</strong> Target balance. <strong>Figure 2.</strong> Correlation heatmap. <strong>Figure 3.</strong> Ranked correlation with liver flag: Direct_Bilirubin is strongest, then Total_Bilirubin; every patient with Total_Bilirubin above 10 has liver disease. <strong>Figure 4.</strong> Confusion matrices: Logistic Regression predicts liver disease for all 117 test patients.</p><figure><img src="../assets/img/blog/liver-disease-classification/eda05_target_balance.png" alt="Target balance" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 1.</strong> Target balance.</figcaption></figure><figure><img src="../assets/img/blog/liver-disease-classification/eda11_correlation_heatmap.png" alt="Correlation heatmap" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 2.</strong> Correlation heatmap.</figcaption></figure><figure><img src="../assets/img/blog/liver-disease-classification/eda25_feature_target_corr.png" alt="Ranked correlation with liver flag" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 3.</strong> Ranked correlation with liver flag.</figcaption></figure><figure><img src="../assets/img/blog/liver-disease-classification/confusion_matrices.png" alt="Confusion matrices" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 4.</strong> Confusion matrices.</figcaption></figure><p><strong>Figure 5.</strong> ROC curves. Best test ROC-AUC 0.8310 (Random Forest); Logistic Regression&rsquo;s is 0.8235, but it predicts liver disease for every test row. <strong>Figure 6.</strong> Random Forest feature importance. <strong>Figure 7.</strong> Logistic Regression coefficients. <strong>Figure 8.</strong> Correlation heatmap (cleaned data + target).</p><figure><img src="../assets/img/blog/liver-disease-classification/roc_curves.png" alt="ROC curves" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 5.</strong> ROC curves.</figcaption></figure><figure><img src="../assets/img/blog/liver-disease-classification/feature_importance.png" alt="Random Forest feature importance" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 6.</strong> Random Forest feature importance.</figcaption></figure><figure><img src="../assets/img/blog/liver-disease-classification/lr_coefficients.png" alt="Logistic Regression coefficients" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 7.</strong> Logistic Regression coefficients.</figcaption></figure><figure><img src="../assets/img/blog/liver-disease-classification/correlation_target_heatmap.png" alt="Correlation heatmap (cleaned data + target)" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 8.</strong> Correlation heatmap (cleaned data + target).</figcaption></figure></div>
 <div class="detail-sec"><h2>6. Limitations</h2><div class="note"><strong>Read this honestly:</strong> The models were tuned with grid search on ROC-AUC under 5-fold cross-validation and scored on a held-out test set of 117 patients. Accuracy near 0.69&ndash;0.76 is barely above the 0.7094 you get by predicting liver disease for everyone; the models correctly identify only 0&ndash;14 of the 34 non-liver test patients (Logistic Regression: none, Random Forest: 14).</div><ol><li><strong>The models barely recognise the non-liver class.</strong> Test recall for non-liver patients is 0.0000 (Logistic Regression), 0.4118 (Random Forest), 0.1176 (Gradient Boosting) and 0.2647 (XGBoost). A model that calls almost everyone &ldquo;liver disease&rdquo; looks good on liver recall and F1 but is useless for ruling disease out. Accuracy near 0.69&ndash;0.76 is barely above the 0.7094 you get by predicting liver disease for everyone.</li><li><strong>Small, old, single-source dataset.</strong> 583 patients from one Indian liver-patient collection (UCI/2017). Results do not generalise to other populations, hospitals or time periods.</li><li><strong>Extreme skew and outliers are ignored.</strong> Enzyme values reach 4929 (median 42) and bilirubin 75 (median 1.0); log1p versions of total bilirubin and aspartate aminotransferase were added as features and the outlier values were kept, not deleted.</li><p><strong>Logistic Regression is degenerate.</strong> It predicts liver disease for every test row, so its ROC-AUC (0.8235) must never be quoted on its own — its accuracy (0.7094) is exactly the dummy baseline&rsquo;s.</p><p><strong>Do not present this as a solved problem.</strong> The best model (Random Forest) still misses 20 of the 34 non-liver patients, and with 583 patients from a single source the ceiling is low.</p><li><strong>Single test split, 5-fold CV.</strong> The test set has only 117 patients (34 non-liver). A different split moves the numbers &mdash; One patient is 0.9% of the test set accuracy and about 2.9% of the non-liver recall, so the ranking between models is fragile.</li><li><strong>Duplicates kept, 4 rows dropped.</strong> 13 duplicated rows are kept because this notebook keeps them. The 4 rows with missing Albumin_and_Globulin_Ratio values were median-imputed, not dropped.</li><li><strong>No calibration, no threshold tuning, no external test set.</strong> The 0.5 decision threshold was not tuned, and no separate hospital or population was used to check the model.</li><li><strong>Not a medical device.</strong> This is a learning / portfolio notebook. It must not be used to diagnose liver disease or to make treatment decisions.</li></ol></div>
 <div class="detail-sec"><h2>7. Reproducibility</h2><pre><code class="language-bash"># 1. Go to this folder
@@ -951,6 +1060,21 @@ python -m nbconvert --to notebook --execute \
     sync();
   });
   sync();
+})();
+</script>
+<script>
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(function (el) { el.classList.add('visible'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(function (el) { io.observe(el); });
 })();
 </script>
 </body>

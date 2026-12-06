@@ -744,7 +744,114 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
   code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--paper-2);border:1px solid var(--line);border-radius:3px;padding:1px 5px}
   pre{background:var(--paper-2);border:1px solid var(--line);border-radius:4px;padding:14px 16px;overflow-x:auto;font-size:.86rem;line-height:1.55;margin:12px 0}
   pre code{background:none;border:none;padding:0;font-size:1em}
+/* Blog banners + workflow charts (staged 6 Dec 2026; animations.css) */
+/* --- Banner figures: shared base ----------------------------------------- */
+.post-banner,
+.blog-hero-banner,
+.field-banner,
+.workflow-chart {
+  margin: 0 0 28px;
+  border-radius: 14px;
+  overflow: hidden;
+  line-height: 0; /* no gap under the image */
+}
+.post-banner img,
+.blog-hero-banner img,
+.field-banner img,
+.workflow-chart img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform .6s ease;
+}
+/* Captions sit under the image, in normal text flow */
+.post-banner figcaption,
+.blog-hero-banner figcaption,
+.field-banner figcaption,
+.workflow-chart figcaption {
+  line-height: 1.55;
+  padding: 10px 4px 0;
+  font-size: .92rem;
+  color: var(--ink-soft, #6b7280);
+}
+
+/* --- Hero banners: fixed-height crop with slow Ken Burns zoom ------------ */
+.blog-hero-banner,
+.field-banner {
+  aspect-ratio: 21 / 9;
+}
+.blog-hero-banner img,
+.field-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.blog-hero-banner img.kenburns,
+.field-banner img.kenburns {
+  animation: zb-kenburns 30s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes zb-kenburns {
+  from { transform: scale(1); }
+  to   { transform: scale(1.08); }
+}
+
+/* --- Post banner: gentle hover zoom --------------------------------------- */
+.post-banner:hover img,
+.workflow-chart:hover img {
+  transform: scale(1.03);
+}
+
+/* --- Scroll-reveal fade-up (applied via .reveal + tiny JS below) --------- */
+/* Add class="reveal" to banner figures and blog cards. The .visible class
+   is added by the IntersectionObserver snippet in the merge notes; without
+   JS the elements stay fully visible (see the .no-js fallback). */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Stagger delays for card grids: set style="--d:.1s" etc. on each card */
+.blog .grid .card.reveal,
+.blog-grid .card.reveal {
+  transition-delay: var(--d, 0s);
+}
+/* No-JS fallback: if the observer never runs, show everything */
+.no-js .reveal,
+.reveal.no-observer {
+  opacity: 1;
+  transform: none;
+}
+
+/* --- Reduced motion: everything static and fully visible ------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .blog-hero-banner img.kenburns,
+  .field-banner img.kenburns {
+    animation: none;
+  }
+  .post-banner img,
+  .blog-hero-banner img,
+  .field-banner img,
+  .workflow-chart img {
+    transition: none;
+  }
+  .post-banner:hover img,
+  .workflow-chart:hover img {
+    transform: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
 </style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 <header class="nav">
@@ -775,7 +882,8 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
       <p class="version-note" style="margin:10px 0 0;padding:10px 14px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;color:var(--muted);font-size:.92rem">Updated December 2026 with the rebuilt notebook results. <a href="phishing-url-classification-archive.html">Previous version &rarr;</a></p>
       <p class="post-meta">3 December 2026 · Muhammad Zain Mushtaq — Bahauddin Zakariya University, Multan</p>
       <ul class="tags"><li>Security</li><li>Classification</li></ul>
-      <div class="post-body"><p><strong>Abstract.</strong> This report classifies phishing URLs from 30 pre-computed features, comparing 8 models on a single 75/25 split (seed 0). The best verified test accuracy is 0.9729 (XGBoost, 2,689/2,764), with ROC-AUC 0.9968, against a majority-class dummy baseline of 0.5568; 5-fold cross-validation gives a mean accuracy of 0.9683 (std 0.0040).</p></div>
+            <figure class="post-banner reveal"><img src="../assets/img/blog-banners/phishing-url-classification-banner.jpg" alt="Laptop showing a suspicious email link with a security warning and padlock" loading="lazy" decoding="async"></figure>
+<div class="post-body"><p><strong>Abstract.</strong> This report classifies phishing URLs from 30 pre-computed features, comparing 8 models on a single 75/25 split (seed 0). The best verified test accuracy is 0.9729 (XGBoost, 2,689/2,764), with ROC-AUC 0.9968, against a majority-class dummy baseline of 0.5568; 5-fold cross-validation gives a mean accuracy of 0.9683 (std 0.0040).</p></div>
 <div class="detail-sec"><h2>1. Objective</h2><p>To classify URLs as phishing or legitimate from 30 pre-computed features, comparing 8 models on a single 75/25 split (seed 0), and to record the verified test metrics. Training and results are identical to the checked baseline (same 75/25 split with seed 0, same StandardScaler, same 8 models with the same settings). Only the variable names were renamed consistently throughout the notebook, and 30 EDA cells (EDA 1–30) were added. One fix was made: the baseline encodes the target to 0/1 only for the XGBoost fit while scoring it against the original −1/1 labels; here the 0/1 encoding is used for both training and scoring of XGBoost, so its number is the real one.</p></div>
 <div class="detail-sec"><h2>2. Dataset</h2><div class="table-scroll"><table class="data-table" aria-label="Table"><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>Dataset used</td><td>Phishing website dataset — 11,055 websites, 30 features, target <code>Result</code></td></tr><tr><td>Models</td><td>8 models: Logistic Regression, KNN (k=5), SVC linear, SVC rbf, GaussianNB, Decision Tree (entropy), Random Forest (10 trees, entropy), XGBoost (defaults)</td></tr><tr><td>Split</td><td>75/25, seed 0 → train 8,291, test 2,764</td></tr><tr><td>Preprocessing</td><td>StandardScaler fitted on the training set; no imputation (no missing values), no dedup (5,206 duplicated rows kept as-is, as in the baseline)</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><hr /></div>
 
@@ -783,6 +891,7 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
 
 <div class="detail-sec"><h2>4. Results</h2><h3>Results (verified, test set n=2764, seed 0)</h3><p class="table-cap">(Acc. = accuracy, Prec. (macro) = precision (macro), Rec. (macro) = recall (macro), F1 (mac.) = F1 (macro).)</p><div class="table-scroll"><table class="data-table" aria-label="Table 3. Results"><thead><tr><th>Model</th><th><span class="th-full">Accuracy</span><span class="th-abbr">Acc.</span></th><th><span class="th-full">Precision (macro)</span><span class="th-abbr">Prec. (macro)</span></th><th><span class="th-full">Recall (macro)</span><span class="th-abbr">Rec. (macro)</span></th><th><span class="th-full">F1 (macro)</span><span class="th-abbr">F1 (mac.)</span></th><th>ROC-AUC</th></tr></thead><tbody><tr><td>XGBoost</td><td>0.9729</td><td>0.9727</td><td>0.9723</td><td>0.9725</td><td>0.9968</td></tr><tr><td>Random Forest</td><td>0.9664</td><td>0.9659</td><td>0.9659</td><td>0.9659</td><td>0.9889</td></tr><tr><td>Decision Tree</td><td>0.9606</td><td>0.9603</td><td>0.9598</td><td>0.9600</td><td>0.9712</td></tr><tr><td>SVC rbf</td><td>0.9580</td><td>0.9586</td><td>0.9564</td><td>0.9574</td><td>0.9897</td></tr><tr><td>KNN (k=5)</td><td>0.9472</td><td>0.9468</td><td>0.9461</td><td>0.9464</td><td>0.9860</td></tr><tr><td>SVC linear</td><td>0.9345</td><td>0.9350</td><td>0.9322</td><td>0.9335</td><td>0.9795</td></tr><tr><td>Logistic Regression</td><td>0.9323</td><td>0.9324</td><td>0.9303</td><td>0.9313</td><td>0.9794</td></tr><tr><td>GaussianNB</td><td>0.5955</td><td>0.7591</td><td>0.6366</td><td>0.5585</td><td>0.9733</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>Per class (XGBoost): phishing (0): precision 0.9713, recall 0.9673, F1 0.9693; legitimate (1): 0.9741 / 0.9773 / 0.9757. Confusion matrix (test, n=2764): [[1185, 40], [35, 1504]]. 5-fold CV on the training set (XGBoost): mean 0.9683, std 0.0040; fold scores 0.9614, 0.9662, 0.9704, 0.9717, 0.9717. Majority-class dummy baseline: 0.5568. Strongest features (Random Forest): SSLfinal_State 0.2618, URL_of_Anchor 0.2617, web_traffic 0.0705.</p><p>The best verified test accuracy is 0.9729 (XGBoost, 2,689/2,764).</p><p>Full table: <code>outputs/tables/model_comparison.csv</code>. Per-class results, XGBoost (test set, n=2,764):</p><p class="table-cap">(Prec. = precision, Rec. = recall.)</p><div class="table-scroll"><table class="data-table" aria-label="Table 4. Per-class results, XGBoost"><thead><tr><th>Class</th><th><span class="th-full">Precision</span><span class="th-abbr">Prec.</span></th><th><span class="th-full">Recall</span><span class="th-abbr">Rec.</span></th><th>F1</th><th>Support</th></tr></thead><tbody><tr><td>0 = phishing</td><td>0.9713</td><td>0.9673</td><td>0.9693</td><td>1,225</td></tr><tr><td>1 = legitimate</td><td>0.9741</td><td>0.9773</td><td>0.9757</td><td>1,539</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>The two tree ensembles are nearly tied (0.9729 vs 0.9664); the linear models sit near 0.932–0.935 and GaussianNB is far behind at 0.5955 (its independence assumption fails on these correlated ternary features, though its ROC-AUC of 0.9733 shows its ranking is still decent).</p><hr /><p><strong>Validation.</strong> <code>StratifiedKFold(n_splits=5, shuffle=True, random_state=0)</code>, <code>cross_val_score</code> on the training set (n=8,291). Full table: <code>outputs/tables/cv_table.csv</code>.</p></div>
 
+      <figure class="workflow-chart reveal"><img src="../assets/img/blog-banners/phishing-url-classification-workflow.jpg" alt="Workflow diagram: data, cleaning, features, XGBoost, evaluation, results — 97.29% accuracy." loading="lazy" decoding="async"><figcaption class="fig-cap">Workflow — from raw data to measured results.</figcaption></figure>
 <div class="detail-sec"><h2>5. Figures and observations</h2><p>Figure 3 records the confusion matrix [[1185, 40], [35, 1504]]: 40 phishing sites are missed and 35 legitimate sites are flagged. Figure 4: SSLfinal_State (0.2618) and URL_of_Anchor (0.2617) dominate the Random Forest importances, followed by web_traffic (0.0705). Figure 5: XGBoost ROC-AUC is 0.9968 and Random Forest 0.9889; Figure 6 is the learning curve.</p><figure><img src="../assets/img/blog/phishing-url-classification/eda05_target_balance.png" alt="Target balance" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 1.</strong> Target balance.</figcaption></figure><figure><img src="../assets/img/blog/phishing-url-classification/eda13_phishing_rate.png" alt="Phishing rate by feature value" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 2.</strong> Phishing rate by feature value.</figcaption></figure><figure><img src="../assets/img/blog/phishing-url-classification/confusion_matrix.png" alt="Confusion matrix" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 3.</strong> Confusion matrix.</figcaption></figure><figure><img src="../assets/img/blog/phishing-url-classification/feature_importance.png" alt="Feature importance" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 4.</strong> Feature importance.</figcaption></figure><figure><img src="../assets/img/blog/phishing-url-classification/roc_curve.png" alt="ROC curve" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 5.</strong> ROC curve.</figcaption></figure><figure><img src="../assets/img/blog/phishing-url-classification/learning_curve.png" alt="Learning curve" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 6.</strong> Learning curve.</figcaption></figure></div>
 
 <div class="detail-sec"><h2>6. Limitations</h2><div class="note"><strong>Read this honestly:</strong> The majority-class dummy baseline is 0.5568, so the models add about 42 points over guessing the majority class. XGBoost 5-fold CV mean accuracy is 0.9683 (std 0.0040), matching the test accuracy 0.9729, so the test number is not a lucky split. GaussianNB is far behind at 0.5955 because its independence assumption fails on these correlated ternary features.</div><ol><li><strong>Duplicated rows.</strong> 5,206 of the 11,055 rows are exact duplicates, kept as-is to match the baseline. Duplicates inflate the effective sample size and can leak near-identical rows across the train/test split, so the test accuracy is slightly optimistic.</li><li><strong>Single 75/25 split.</strong> All numbers come from one split (seed 0). The 5-fold CV mean (0.9683) agrees with the test accuracy (0.9729), which limits the split-luck concern, but no repeated-split estimate was computed.</li><li><strong>Hand-built ternary features.</strong> The 30 features are pre-computed −1/0/1 scores, not raw URLs. The model cannot be applied to a raw URL without the same feature-extraction step, which is not part of this notebook.</li><li><strong>No threshold tuning.</strong> The 0.5 decision threshold was not tuned; 40 phishing sites are missed. A lower threshold would catch more phishing at the cost of more false alarms.</li><li><strong>GaussianNB is a poor fit.</strong> Its 0.5955 accuracy shows the independence assumption fails on these correlated features; it is reported as-is because the baseline includes it.</li><li><strong>XGBoost label encoding.</strong> The baseline encodes the target to 0/1 only for the XGBoost fit; this run encodes it for both fit and scoring (see Section 1), which is the only pipeline change.</li><li><strong>Not a security tool.</strong> This is a learning / portfolio notebook. It must not be used to block or allow real websites.</li></ol><hr /></div>
@@ -955,6 +1064,21 @@ python -m nbconvert --to notebook --execute \
     sync();
   });
   sync();
+})();
+</script>
+<script>
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(function (el) { el.classList.add('visible'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(function (el) { io.observe(el); });
 })();
 </script>
 </body>

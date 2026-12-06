@@ -744,7 +744,114 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
   code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--paper-2);border:1px solid var(--line);border-radius:3px;padding:1px 5px}
   pre{background:var(--paper-2);border:1px solid var(--line);border-radius:4px;padding:14px 16px;overflow-x:auto;font-size:.86rem;line-height:1.55;margin:12px 0}
   pre code{background:none;border:none;padding:0;font-size:1em}
+/* Blog banners + workflow charts (staged 6 Dec 2026; animations.css) */
+/* --- Banner figures: shared base ----------------------------------------- */
+.post-banner,
+.blog-hero-banner,
+.field-banner,
+.workflow-chart {
+  margin: 0 0 28px;
+  border-radius: 14px;
+  overflow: hidden;
+  line-height: 0; /* no gap under the image */
+}
+.post-banner img,
+.blog-hero-banner img,
+.field-banner img,
+.workflow-chart img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform .6s ease;
+}
+/* Captions sit under the image, in normal text flow */
+.post-banner figcaption,
+.blog-hero-banner figcaption,
+.field-banner figcaption,
+.workflow-chart figcaption {
+  line-height: 1.55;
+  padding: 10px 4px 0;
+  font-size: .92rem;
+  color: var(--ink-soft, #6b7280);
+}
+
+/* --- Hero banners: fixed-height crop with slow Ken Burns zoom ------------ */
+.blog-hero-banner,
+.field-banner {
+  aspect-ratio: 21 / 9;
+}
+.blog-hero-banner img,
+.field-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.blog-hero-banner img.kenburns,
+.field-banner img.kenburns {
+  animation: zb-kenburns 30s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes zb-kenburns {
+  from { transform: scale(1); }
+  to   { transform: scale(1.08); }
+}
+
+/* --- Post banner: gentle hover zoom --------------------------------------- */
+.post-banner:hover img,
+.workflow-chart:hover img {
+  transform: scale(1.03);
+}
+
+/* --- Scroll-reveal fade-up (applied via .reveal + tiny JS below) --------- */
+/* Add class="reveal" to banner figures and blog cards. The .visible class
+   is added by the IntersectionObserver snippet in the merge notes; without
+   JS the elements stay fully visible (see the .no-js fallback). */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Stagger delays for card grids: set style="--d:.1s" etc. on each card */
+.blog .grid .card.reveal,
+.blog-grid .card.reveal {
+  transition-delay: var(--d, 0s);
+}
+/* No-JS fallback: if the observer never runs, show everything */
+.no-js .reveal,
+.reveal.no-observer {
+  opacity: 1;
+  transform: none;
+}
+
+/* --- Reduced motion: everything static and fully visible ------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .blog-hero-banner img.kenburns,
+  .field-banner img.kenburns {
+    animation: none;
+  }
+  .post-banner img,
+  .blog-hero-banner img,
+  .field-banner img,
+  .workflow-chart img {
+    transition: none;
+  }
+  .post-banner:hover img,
+  .workflow-chart:hover img {
+    transform: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
 </style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 <header class="nav">
@@ -775,11 +882,13 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
       <h1>SEC Company Restatement Prediction</h1>
       <p class="post-meta">6 December 2026 · Muhammad Zain Mushtaq — Bahauddin Zakariya University, Multan</p>
       <ul class="tags"><li>SEC Restatements</li><li>XGBoost</li><li>ROC-AUC</li></ul>
-      <div class="post-body"><p><strong>Abstract.</strong> XGBoost for predicting whether a company will restate its financials, from fundamentals rebuilt as originally filed, compared against LightGBM on a time-based split. Verified on a held-out test set (n = 20,787 company-years, 2023–2025): XGBoost scores test accuracy 0.8627, positive-class precision 0.7741, recall 0.8978, F1 0.8314, ROC-AUC 0.9438 and average precision 0.8907, with 3-fold TimeSeriesSplit cross-validation ROC-AUC 0.9476, against a majority-class baseline of 0.6229 and a dummy ROC-AUC of 0.5000. 90% was not honestly reachable on this target — and reaching it would need the restated values themselves as features, the leak this project removed.</p></div>
+            <figure class="post-banner reveal"><img src="../assets/img/blog-banners/sec-company-restatement-prediction-banner.jpg" alt="Financial filings and corporate accounting documents on an office desk" loading="lazy" decoding="async"></figure>
+<div class="post-body"><p><strong>Abstract.</strong> XGBoost for predicting whether a company will restate its financials, from fundamentals rebuilt as originally filed, compared against LightGBM on a time-based split. Verified on a held-out test set (n = 20,787 company-years, 2023–2025): XGBoost scores test accuracy 0.8627, positive-class precision 0.7741, recall 0.8978, F1 0.8314, ROC-AUC 0.9438 and average precision 0.8907, with 3-fold TimeSeriesSplit cross-validation ROC-AUC 0.9476, against a majority-class baseline of 0.6229 and a dummy ROC-AUC of 0.5000. 90% was not honestly reachable on this target — and reaching it would need the restated values themselves as features, the leak this project removed.</p></div>
 <div class="detail-sec"><h2>1. Objective</h2><p>To predict material restatements of company financials from as-filed fundamentals, and to record the measured test metrics for two gradient-boosted models on the same time-based split. XGBoost is the reported model: it is the best on test accuracy (0.8627) and ROC-AUC (0.9438).</p></div>
 <div class="detail-sec"><h2>2. Dataset</h2><p class="table-cap">Table 1. Dataset.</p><div class="table-scroll"><table class="data-table" aria-label="Table 1. Dataset"><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>Dataset used</td><td>SEC Company Fundamentals, Ratios &amp; Restatements dataset — <code>company_fundamentals_annual.csv</code> (230,187 rows, 34 cols), <code>restatement_and_amendment_signals.csv</code> (934,309 rows, 19 cols), <code>company_reference.csv</code> (16,918 rows, 6 cols)</td></tr><tr><td>Modelled population</td><td>138,673 company-years, 2009–2025, 35.67% positive</td></tr><tr><td>Target</td><td>Material restatement of any of 10 core metrics: |% change| &ge; 1% and |absolute change| &ge; 0.1% of period scale</td></tr><tr><td>Features</td><td>102 features, all rebuilt from earliest as-filed values</td></tr><tr><td>Models</td><td>XGBoost; LightGBM — all with seed 42</td></tr><tr><td>Split</td><td>Time-based, no shuffling: train period-ends &le; 2020 (100,868 rows, 36.25% positive); validation 2021–2022 (17,018, 29.79%); test 2023–2025 (20,787, 37.71%); 2026 excluded as right-censored</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p></div>
 <div class="detail-sec"><h2>3. Methodology</h2><p class="table-cap">Table 2. Methodology.</p><div class="table-scroll"><table class="data-table" aria-label="Table 2. Methodology"><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>Leakage</td><td>The annual table holds the <em>latest restated</em> values, not as-filed (latest value equals annual-table revenue in 79.48% of 30,804 matched rows; earliest in only 20.13%); all 102 features rebuilt from earliest values</td></tr><tr><td>Features</td><td>102 features rebuilt from earliest as-filed values; top features are filing-history features, not ratios (sig_rows 0.3411, rest_prev1 0.2447)</td></tr><tr><td>Class imbalance</td><td>None applied — the 35.67% positive rate is handled by reporting per-class precision/recall alongside accuracy</td></tr><tr><td>Models</td><td>XGBoost (300 trees, max depth 4, lr 0.05, subsample 0.8, colsample_bytree 0.8, seed 42); LightGBM</td></tr><tr><td>Threshold</td><td>Headline at the standard 0.5 threshold; threshold sweep best 0.7 &rarr; validation 0.8741</td></tr><tr><td>Validation</td><td>3-fold TimeSeriesSplit cross-validation (ROC-AUC) on the training set</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p></div>
 <div class="detail-sec"><h2>4. Results</h2><h3>Verified results (test n = 20,787)</h3><p class="table-cap">Table 3. Results.</p><div class="table-scroll"><table class="data-table" aria-label="Table 3. Results"><thead><tr><th>Model</th><th><span class="th-full">Test accuracy</span><span class="th-abbr">Test acc.</span></th><th><span class="th-full">Precision</span><span class="th-abbr">Prec.</span></th><th><span class="th-full">Recall</span><span class="th-abbr">Rec.</span></th><th>F1</th><th>ROC-AUC</th><th>Avg precision</th><th>CV ROC-AUC</th></tr></thead><tbody><tr><td>XGBoost</td><td>0.8627</td><td>0.7741</td><td>0.8978</td><td>0.8314</td><td>0.9438</td><td>0.8907</td><td>0.9476</td></tr><tr><td>LightGBM</td><td>0.8623</td><td>—</td><td>—</td><td>—</td><td>0.9437</td><td>0.8917</td><td>—</td></tr><tr><td>Majority-class baseline</td><td>0.6229</td><td>—</td><td>—</td><td>—</td><td>0.5000</td><td>0.3771</td><td>—</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>XGBoost is the reported model: it scores test accuracy 0.8627, positive-class precision 0.7741, recall 0.8978, F1 0.8314, ROC-AUC 0.9438 and average precision 0.8907, beating the majority-class dummy (0.6229) by 23.98 points. LightGBM is essentially tied (test 0.8623, ROC-AUC 0.9437) and has the highest average precision (0.8917 vs 0.8907).</p><p class="table-cap">Table 4. Confusion matrix, derived (test n = 20,787). True negatives are not stated in the report.</p><div class="table-scroll"><table class="data-table" aria-label="Table 4. Confusion matrix, derived (test n = 20,787)"><thead><tr><th></th><th>Predicted not restated</th><th>Predicted restated</th></tr></thead><tbody><tr><td>Actual not restated</td><td>—</td><td>~2,054</td></tr><tr><td>Actual restated</td><td>~801</td><td>~7,038</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>About 7,038 of 7,839 restated company-years are caught; about 801 are missed; about 2,054 false alarms of 9,092 predicted restatements. Train accuracy 0.8812, validation 0.8550; train&ndash;test gap 0.0186.</p><p>Validation. 3-fold TimeSeriesSplit cross-validation of the best model on the training set, ROC-AUC: 0.9476 (folds 0.9577, 0.9460, 0.9391); CV&ndash;test ROC-AUC gap 0.0038. No CV accuracy is reported.</p></div>
+      <figure class="workflow-chart reveal"><img src="../assets/img/blog-banners/sec-company-restatement-prediction-workflow.jpg" alt="Workflow diagram: data, cleaning, features, XGBoost, evaluation, results — 86.27% accuracy." loading="lazy" decoding="async"><figcaption class="fig-cap">Workflow — from raw data to measured results.</figcaption></figure>
 <div class="detail-sec"><h2>5. Figures and observations</h2><figure><img src="../assets/img/blog/sec-company-restatement-prediction/fig02_feature_importance.png" alt="Feature importance" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 1.</strong> Feature importance (top features: sig_rows 0.3411, rest_prev1 0.2447 — filing-history features, not ratios).</figcaption></figure><figure><img src="../assets/img/blog/sec-company-restatement-prediction/fig01_ratio_correlation_heatmap.png" alt="Ratio correlation heatmap" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 2.</strong> Ratio correlation heatmap.</figcaption></figure><p>Figure 1 shows feature importance, led by the filing-history features sig_rows (0.3411) and rest_prev1 (0.2447), not by ratios. Figure 2 is the ratio correlation heatmap. The repo has only these two figures — no confusion-matrix or learning-curve figure is published.</p></div>
 <div class="detail-sec"><h2>6. Limitations</h2><div class="note"><strong>Read this honestly:</strong> 90% was not honestly reachable on this target — reaching it would need the restated values themselves as features, the leak this project removed. The annual table holds the latest restated values, not as-filed, so all 102 features were rebuilt from earliest values. The majority-class baseline is 0.6229; the dummy ROC-AUC is 0.5000 and average precision 0.3771.</div><ol><li><strong>90% was not honestly reachable:</strong> no model comes close to 0.90 on this target.</li><li><strong>Threshold 0.7 scores validation 0.8741,</strong> but the headline stays at the standard 0.5 threshold.</li><li><strong>About 801 of 7,839 restated company-years are missed,</strong> and about 2,054 of 9,092 predicted restatements are false alarms.</li><li><strong>LightGBM has the highest average precision</strong> (0.8917 vs 0.8907) — the two models are essentially tied.</li><li><strong>2026 is excluded as right-censored;</strong> the model is validated on 2009–2025 data only.</li></ol><hr /></div>
 <div class="detail-sec"><h2>7. Reproducibility</h2><pre><code class="language-bash">python 65-sec-fundamentals-github.ipynb  # run with Jupyter/nbconvert; seed 42, 32 code cells, fully executed</code></pre><p>Requirements: Python 3, pandas, numpy, matplotlib, seaborn, scikit-learn, xgboost. The notebook is <code>65-sec-fundamentals-github.ipynb</code> in the repository, run with seed 42.</p></div>
@@ -947,6 +1056,21 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
     sync();
   });
   sync();
+})();
+</script>
+<script>
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(function (el) { el.classList.add('visible'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(function (el) { io.observe(el); });
 })();
 </script>
 </body>

@@ -744,7 +744,114 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
   code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--paper-2);border:1px solid var(--line);border-radius:3px;padding:1px 5px}
   pre{background:var(--paper-2);border:1px solid var(--line);border-radius:4px;padding:14px 16px;overflow-x:auto;font-size:.86rem;line-height:1.55;margin:12px 0}
   pre code{background:none;border:none;padding:0;font-size:1em}
+/* Blog banners + workflow charts (staged 6 Dec 2026; animations.css) */
+/* --- Banner figures: shared base ----------------------------------------- */
+.post-banner,
+.blog-hero-banner,
+.field-banner,
+.workflow-chart {
+  margin: 0 0 28px;
+  border-radius: 14px;
+  overflow: hidden;
+  line-height: 0; /* no gap under the image */
+}
+.post-banner img,
+.blog-hero-banner img,
+.field-banner img,
+.workflow-chart img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform .6s ease;
+}
+/* Captions sit under the image, in normal text flow */
+.post-banner figcaption,
+.blog-hero-banner figcaption,
+.field-banner figcaption,
+.workflow-chart figcaption {
+  line-height: 1.55;
+  padding: 10px 4px 0;
+  font-size: .92rem;
+  color: var(--ink-soft, #6b7280);
+}
+
+/* --- Hero banners: fixed-height crop with slow Ken Burns zoom ------------ */
+.blog-hero-banner,
+.field-banner {
+  aspect-ratio: 21 / 9;
+}
+.blog-hero-banner img,
+.field-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.blog-hero-banner img.kenburns,
+.field-banner img.kenburns {
+  animation: zb-kenburns 30s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes zb-kenburns {
+  from { transform: scale(1); }
+  to   { transform: scale(1.08); }
+}
+
+/* --- Post banner: gentle hover zoom --------------------------------------- */
+.post-banner:hover img,
+.workflow-chart:hover img {
+  transform: scale(1.03);
+}
+
+/* --- Scroll-reveal fade-up (applied via .reveal + tiny JS below) --------- */
+/* Add class="reveal" to banner figures and blog cards. The .visible class
+   is added by the IntersectionObserver snippet in the merge notes; without
+   JS the elements stay fully visible (see the .no-js fallback). */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Stagger delays for card grids: set style="--d:.1s" etc. on each card */
+.blog .grid .card.reveal,
+.blog-grid .card.reveal {
+  transition-delay: var(--d, 0s);
+}
+/* No-JS fallback: if the observer never runs, show everything */
+.no-js .reveal,
+.reveal.no-observer {
+  opacity: 1;
+  transform: none;
+}
+
+/* --- Reduced motion: everything static and fully visible ------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .blog-hero-banner img.kenburns,
+  .field-banner img.kenburns {
+    animation: none;
+  }
+  .post-banner img,
+  .blog-hero-banner img,
+  .field-banner img,
+  .workflow-chart img {
+    transition: none;
+  }
+  .post-banner:hover img,
+  .workflow-chart:hover img {
+    transform: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
 </style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 <header class="nav">
@@ -774,7 +881,8 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
       <h1>Pneumonia Detection from Chest X-rays</h1>
       <p class="post-meta">3 December 2026 · Muhammad Zain Mushtaq — Bahauddin Zakariya University, Multan</p>
       <ul class="tags"><li>CNN</li><li>X-Ray</li></ul>
-      <div class="post-body"><p><strong>Abstract.</strong> This report covers two chest X-ray studies. In the Chest X-Ray Images study the verified run (PCA + classical classifiers on 64×64 pixels) gives a best test accuracy of 0.9437 (RBF SVM, test n = 586); the notebook CNN and its 94.38% title claim were not run locally. In the Chest X-Ray Dataset study the verified run on a 1,200-image subset gives a best test accuracy of 0.8667 (RBF SVM, test n = 180); the ConvNeXtTiny model and its 98% title claim were not run locally.</p></div>
+            <figure class="post-banner reveal"><img src="../assets/img/blog-banners/pneumonia-detection-from-chest-x-rays-banner.jpg" alt="Chest X-ray on a lightbox in a hospital" loading="lazy" decoding="async"></figure>
+<div class="post-body"><p><strong>Abstract.</strong> This report covers two chest X-ray studies. In the Chest X-Ray Images study the verified run (PCA + classical classifiers on 64×64 pixels) gives a best test accuracy of 0.9437 (RBF SVM, test n = 586); the notebook CNN and its 94.38% title claim were not run locally. In the Chest X-Ray Dataset study the verified run on a 1,200-image subset gives a best test accuracy of 0.8667 (RBF SVM, test n = 180); the ConvNeXtTiny model and its 98% title claim were not run locally.</p></div>
 <div class="detail-sec"><h2>1. Objective</h2><p>To record the verified results of two chest X-ray studies, and to state plainly what was not run. The notebook CNN (94.38% title claim) and the ConvNeXtTiny model (98% title claim) were not run locally: this machine has no GPU and no torch/tensorflow installed, so full GPU CNN training was not done locally. The verified runs use 64×64 grayscale pixels with StandardScaler, PCA and classical classifiers.</p></div>
 <div class="detail-sec"><h2>2. Dataset</h2><h3>Chest X-Ray Images</h3><div class="table-scroll"><table class="data-table" aria-label="Table"><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>Dataset used</td><td>Chest X-Ray Images (Pneumonia) (<code>paultimothymooney/chest-xray-pneumonia</code>)</td></tr><tr><td>Models</td><td>PyTorch <code>XRayCNN</code> (4 conv blocks), 10 epochs, AdamW lr 0.001, batch 16, GPU P100, runtime 1h 35m 32s</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>The combined dataset comprises 5,856 images (NORMAL and PNEUMONIA). The verified run combines all three original splits and re-splits them 80% train / 10% validation / 10% test with seed 42 — train 4,684, validation 586, test 586.</p><p><strong>Important note on the claim:</strong> The downloaded <code>.ipynb</code> contains <strong>40 cells (29 code, 11 markdown) and 0 stored outputs</strong> (all execution counts are empty). That means <strong>no accuracy or other result can be read from the file itself</strong> — the &quot;94.38%&quot; exists only in the notebook&#x27;s Section 4 therefore lists the claim as &quot;title only, not recorded in the file&quot; and compares it with the numbers produced by the verified run in this repo. Nothing in this report is copied from a claim that does not exist in the file.</p><hr /><h3>Chest X-Ray Dataset</h3><div class="table-scroll"><table class="data-table" aria-label="Table"><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>Dataset used</td><td>Chest X-Ray Dataset (4 categories)</td></tr><tr><td>Models</td><td>ConvNeXtTiny (ImageNet weights), last 20 layers unfrozen, GAP + Dense(256, L2) + BatchNorm + ReLU + Dropout(0.5) + Dense(4, softmax); Adam lr 1e-5; 10 epochs; EarlyStopping (patience 3)</td></tr><tr><td>Notebook runtime</td><td>GPU P100, 13 m 38 s (818.5 s run, successful)</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>The verified run covers a subset of 1,200 images (300 per class × 4 classes); the full dataset comprises 7,132 images and is Pneumonia-dominated (59.9%), while the subset is artificially balanced.</p><p><strong>Important note on the file:</strong> The downloaded <code>.ipynb</code> contains <strong>41 cells (26 markdown, 15 code) and 0 stored outputs</strong>. That means <strong>no accuracy, loss curve or other result can be read from the file itself</strong> — there is no 98% number written in the file to copy. The 98% claim exists only in the notebook&#x27;s <strong>title</strong> (&quot;ACC:98% ConvNeXtTiny Chest X-Ray&quot;). Section 4 therefore lists the claim as &quot;title only, not in the file&quot; and compares it with the numbers produced by the small verified run. Nothing in this report is copied from a claim that does not exist in the file.</p><hr /></div>
 
@@ -782,6 +890,7 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
 
 <div class="detail-sec"><h2>4. Results</h2><h3>Chest X-Ray Images</h3><h3>Results (verified run, test set n=586, seed 42)</h3><p>Train / validation / test are reported separately — the train column is not the headline.</p><p class="table-cap">(Test acc. = test accuracy, Train acc. = train accuracy.)</p><div class="table-scroll"><table class="data-table" aria-label="Table"><thead><tr><th>Model</th><th><span class="th-full">Train accuracy</span><span class="th-abbr">Train acc.</span></th><th>Val accuracy</th><th><span class="th-full">Test accuracy</span><span class="th-abbr">Test acc.</span></th><th>Test precision</th><th>Test recall</th><th>Test F1</th><th>Test ROC-AUC</th></tr></thead><tbody><tr><td>Logistic Regression (PCA 150)</td><td>0.9473</td><td>0.9215</td><td>0.9096</td><td>0.9653</td><td>0.9089</td><td>0.9362</td><td>0.9693</td></tr><tr><td>RBF SVM C=10 (PCA 150)</td><td>0.9994</td><td>0.9573</td><td><strong>0.9437</strong></td><td>0.9604</td><td>0.9626</td><td>0.9615</td><td><strong>0.9815</strong></td></tr><tr><td>Small MLP 128 units (PCA 150)</td><td>1.0000</td><td>0.9608</td><td>0.9317</td><td>0.9512</td><td>0.9556</td><td>0.9534</td><td>0.9798</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>5-fold CV (training set, n=4,684): Logistic Regression accuracy 0.9340 ± 0.0052, RBF SVM accuracy 0.9526 ± 0.0061. PCA 150 components explain 92.25% of the variance. The SVM misses only 16 of 428 pneumonia cases in the test set (sensitivity 0.9626); Logistic Regression misses 39.</p><p>is the title of the notebook only. therefore honestly marked &quot;title only&quot;, and the &quot;Verified&quot; column is what this project actually measured with a <em>different</em> model family (PCA + classical classifiers on 64×64 pixels, not the CNN). The best verified test accuracy here is <strong>0.9437 (RBF SVM)</strong> — numerically almost identical to run of the CNN result. The CNN was never run locally and its 94.38% is neither confirmed nor refuted by this run.</p><p>Full table: <code>outputs/tables/model_comparison.csv</code>. <strong>What this means:</strong> all three verified models clear 0.90 test accuracy on the same 586-image test set, and the ranking is SVM &gt; MLP &gt; Logistic Regression. But train accuracy is 0.9994 (SVM) and 1.0000 (MLP) against validation 0.9573 / 0.9608 and test 0.9437 / 0.9317 — both models memorise the training pixels and lose 4–7 points on unseen images. Logistic Regression is the least overfit (train 0.9473 → test 0.9096) but also the weakest. The honest headline is the test column, not the train column. <strong>Best verified test accuracy (0.9437):</strong> RBF SVM C=10 (PCA 150). <strong>Best ROC-AUC (0.9815):</strong> RBF SVM. <strong>Best F1 (0.9615):</strong> RBF SVM.</p><hr /><p><strong>Validation.</strong> StratifiedKFold, 5 splits, shuffle, seed 42. Full table: <code>outputs/tables/cv_table.csv</code>. (MLP excluded from CV: 60-epoch fits × 5 folds was too slow for this run — stated in the notebook.)</p><h3>Chest X-Ray Dataset</h3><h3>Results (verified run)</h3><p class="table-cap">(Prec. (macro) = precision (macro), Rec. (macro) = recall (macro), F1 (mac.) = F1 (macro).)</p><div class="table-scroll"><table class="data-table" aria-label="Table"><thead><tr><th>Model</th><th>Split</th><th>n</th><th>Verified</th><th><span class="th-full">Precision (macro)</span><span class="th-abbr">Prec. (macro)</span></th><th><span class="th-full">Recall (macro)</span><span class="th-abbr">Rec. (macro)</span></th><th><span class="th-full">F1 (macro)</span><span class="th-abbr">F1 (mac.)</span></th></tr></thead><tbody><tr><td>Logistic Regression (PCA-128)</td><td>train</td><td>840</td><td><strong>1.0000</strong></td><td>1.0000</td><td>1.0000</td><td>1.0000</td></tr><tr><td>Logistic Regression (PCA-128)</td><td>validation</td><td>180</td><td><strong>0.8333</strong></td><td>0.8332</td><td>0.8333</td><td>0.8325</td></tr><tr><td>Logistic Regression (PCA-128)</td><td>test</td><td>180</td><td><strong>0.7833</strong></td><td>0.7809</td><td>0.7833</td><td>0.7803</td></tr><tr><td>RBF-SVM (PCA-128)</td><td>train</td><td>840</td><td><strong>1.0000</strong></td><td>1.0000</td><td>1.0000</td><td>1.0000</td></tr><tr><td>RBF-SVM (PCA-128)</td><td>validation</td><td>180</td><td><strong>0.9167</strong></td><td>0.9176</td><td>0.9167</td><td>0.9166</td></tr><tr><td>RBF-SVM (PCA-128)</td><td>test</td><td>180</td><td><strong>0.8667</strong></td><td>0.8676</td><td>0.8667</td><td>0.8659</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>Verified run: grayscale 64×64 pixels + StandardScaler + PCA(128, fit on train only) + classifier; 70/15/15 stratified split, seed 42. 5-fold CV (training set): Logistic Regression 0.7929 ± 0.0350, RBF-SVM 0.9048 ± 0.0232. The SVM beats Logistic Regression on every class; COVID19 is the hardest class for Logistic Regression (recall 0.6444). Both models fit the training set perfectly (1.0000), so only validation/test are meaningful — and the PCA sweep shows validation peaks at 32 components (0.8667), so the 128-component run is not cherry-picked.</p><p>Full table: <code>outputs/tables/model_comparison.csv</code>. <strong>What this means:</strong> the RBF-SVM is the better of the two verified models (test 0.8667 vs 0.7833; validation 0.9167 vs 0.8333). Both fit the training set perfectly (1.0000) — with 128 PCA components and only 840 training images, both models memorise the training data, so the training numbers say nothing and the validation/test numbers are the honest ones. The gap between validation (0.9167) and test (0.8667) for the SVM is 5 points on n=180 each, i.e. within the noise of a small test set (see §6). Neither verified pixel baselines, not the ConvNeXtTiny the claim is about. <strong>Per-class test results (n=45 per class)</strong> Logistic Regression:</p><p class="table-cap">(Prec. = precision, Rec. = recall.)</p><div class="table-scroll"><table class="data-table" aria-label="Table"><thead><tr><th>Class</th><th><span class="th-full">Precision</span><span class="th-abbr">Prec.</span></th><th><span class="th-full">Recall</span><span class="th-abbr">Rec.</span></th><th>F1</th><th>Support</th></tr></thead><tbody><tr><td>COVID19</td><td>0.7436</td><td>0.6444</td><td>0.6905</td><td>45</td></tr><tr><td>NORMAL</td><td>0.8039</td><td>0.9111</td><td>0.8542</td><td>45</td></tr><tr><td>PNEUMONIA</td><td>0.8261</td><td>0.8444</td><td>0.8352</td><td>45</td></tr><tr><td>TURBERCULOSIS</td><td>0.7500</td><td>0.7333</td><td>0.7416</td><td>45</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>RBF-SVM:</p><p class="table-cap">(Prec. = precision, Rec. = recall.)</p><div class="table-scroll"><table class="data-table" aria-label="Table"><thead><tr><th>Class</th><th><span class="th-full">Precision</span><span class="th-abbr">Prec.</span></th><th><span class="th-full">Recall</span><span class="th-abbr">Rec.</span></th><th>F1</th><th>Support</th></tr></thead><tbody><tr><td>COVID19</td><td>0.8837</td><td>0.8444</td><td>0.8636</td><td>45</td></tr><tr><td>NORMAL</td><td>0.8431</td><td>0.9556</td><td>0.8958</td><td>45</td></tr><tr><td>PNEUMONIA</td><td>0.8571</td><td>0.8000</td><td>0.8276</td><td>45</td></tr><tr><td>TURBERCULOSIS</td><td>0.8864</td><td>0.8667</td><td>0.8764</td><td>45</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>The SVM beats Logistic Regression on every class. COVID19 is the hardest class for Logistic Regression (recall 0.6444); NORMAL is the easiest for both (recall 0.9111 / 0.9556). Full table: <code>outputs/tables/classification_report.csv</code>.</p><hr /><p><strong>Validation.</strong> StratifiedKFold, 5 splits, shuffle, seed 42, on the PCA-128 training features. Full table: <code>outputs/tables/cv_table.csv</code>.</p></div>
 
+      <figure class="workflow-chart reveal"><img src="../assets/img/blog-banners/pneumonia-detection-from-chest-x-rays-workflow.jpg" alt="Workflow diagram: data, cleaning, features, RBF SVM, evaluation, results — 94.37% accuracy." loading="lazy" decoding="async"><figcaption class="fig-cap">Workflow — from raw data to measured results.</figcaption></figure>
 <div class="detail-sec"><h2>5. Figures and observations</h2><p>Chest X-Ray Images, Figures 4–5: the RBF SVM reaches test accuracy 0.9437 and ROC-AUC 0.9815, missing only 16 of 428 pneumonia cases; Logistic Regression misses 39. Figure 6: MLP training loss falls from 0.6347 to 0.0014 over 58 epochs. Chest X-Ray Dataset, Figure 8: Logistic Regression accuracy by PCA components peaks at 32 components (validation 0.8667), so the 128-component run is not cherry-picked; Figure 7 shows the mean images.</p><h3>Chest X-Ray Images</h3><figure><img src="../assets/img/blog/pneumonia-detection-from-chest-x-rays/eda07_sample_grid.png" alt="Sample grid" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 1.</strong> Sample grid.</figcaption></figure><figure><img src="../assets/img/blog/pneumonia-detection-from-chest-x-rays/eda05_class_balance.png" alt="Class balance" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 2.</strong> Class balance.</figcaption></figure><figure><img src="../assets/img/blog/pneumonia-detection-from-chest-x-rays/eda15_mean_images.png" alt="Mean images" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 3.</strong> Mean images.</figcaption></figure><figure><img src="../assets/img/blog/pneumonia-detection-from-chest-x-rays/confusion_matrices.png" alt="Confusion matrices" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 4.</strong> Confusion matrices.</figcaption></figure><figure><img src="../assets/img/blog/pneumonia-detection-from-chest-x-rays/roc_curves.png" alt="ROC curves" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 5.</strong> ROC curves.</figcaption></figure><figure><img src="../assets/img/blog/pneumonia-detection-from-chest-x-rays/mlp_loss_curve.png" alt="MLP training loss over 58 epochs" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 6.</strong> MLP training loss over 58 epochs.</figcaption></figure><h3>Chest X-Ray Dataset</h3><figure><img src="../assets/img/blog/pneumonia-detection-from-chest-x-rays/eda18_mean_images.png" alt="Mean images" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 7.</strong> Mean images.</figcaption></figure><figure><img src="../assets/img/blog/pneumonia-detection-from-chest-x-rays/tuning_pca.png" alt="Logistic Regression accuracy vs PCA components" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 8.</strong> Logistic Regression accuracy vs PCA components.</figcaption></figure></div>
 
 <div class="detail-sec"><h2>6. Limitations</h2><div class="note"><strong>Read this honestly:</strong> Repo 18&#x27;s title 94.38% is title only and refers to the CNN, which was never run locally; the verified SVM&#x27;s 0.9437 matching it numerically is a coincidence, not a confirmation. Repo 19&#x27;s title 98% is title only and refers to ConvNeXtTiny, also never run locally; the verified SVM test accuracy on the 1,200-image subset is 0.8667. Both models memorise training pixels (SVM train 0.9994, MLP train 1.0000 in repo 18; both train 1.0000 in repo 19), so only validation/test numbers are meaningful.</div><h3>Chest X-Ray Images</h3><p>locally — no GPU, no torch. The verified numbers come from PCA + classical classifiers on 64×64 pixels. The SVM&#x27;s 0.9437 test accuracy matching 94.38% numerically is a coincidence, not a confirmation.</p><ol><li><strong>64×64 pixels throw away most of the image.</strong> The notebook used 1024×1024 inputs; this run downsamples to 64×64 (4,096 features) and then to 150 PCA components. Fine detail that a radiologist or a CNN would use is gone.</li><li><strong>Non-clinical class signals.</strong> NORMAL images are systematically larger, bigger files and different aspect ratios than PNEUMONIA images, and 12 pneumonia images are RGB while the rest are grayscale. The models may partly learn file provenance instead of disease. The 64×64 resize removes the size signal but not the intensity/compression differences.</li><li><strong>Duplicates and leakage risk.</strong> 32 byte-identical duplicate files were kept, and the combined 80/10/10 re-split is random, not patient-disjoint — near-duplicate images of the same child can land in both train and test, which inflates test accuracy. The dataset has no patient IDs to split on.</li><li><strong>Overfitting.</strong> SVM train accuracy 0.9994 and MLP train accuracy 1.0000 vs test 0.9437 / 0.9317. The test numbers, the validation numbers and the 5-fold CV are the honest estimates, not the train numbers.</li><li><strong>Single test split, imbalanced classes.</strong> The test set has 586 images (428 pneumonia, 158 normal). A different split moves the numbers — see the cross-validation in Section 4. Pneumonia recall (0.9089–0.9626) and NORMAL recall (0.8671–0.9114) both leave real errors.</li><li><strong>Paediatric, single-centre data.</strong> All images are children from one hospital in Guangzhou. Results do not generalise to adults, other hospitals, or other X-ray equipment.</li><li><strong>Not a medical device.</strong> This is a learning / portfolio notebook. It must not be used to diagnose pneumonia or to make treatment decisions.</li></ol><hr /><h3>Chest X-Ray Dataset</h3><ol><li><strong>Subset, not the full dataset.</strong> Everything here covers 1,200 of 7,132 images (300/class, seed 42). The full dataset is Pneumonia-dominated (59.9%); the subset is artificially balanced. Results need not hold on the full dataset, and the full-dataset class counts in §2.1 come from the zip central directory, not from downloaded files. was not run locally (no GPU, no TensorFlow). The verified numbers (SVM test 0.8667, LR test 0.7833) are for a much weaker baseline and say nothing for or against the 98% claim.</li><li><strong>Weak baseline.</strong> 64×64 grayscale pixels throw away colour, fine detail and the original resolution (up to 4,757 px tall). A real model would use the full-resolution images.</li><li><strong>Training accuracy 1.0 = memorisation.</strong> Both models fit the 840 training images perfectly; only validation/test (n=180 each) are meaningful, and those estimates are noisy (±~5 points).</li><li><strong>TURBERCULOSIS is recognisable by size alone.</strong> That class is uniformly 512×512 PNG while the others vary wildly — a dataset-assembly artefact that inflates accuracy and would not survive in a properly normalised dataset.</li><li><strong>No patient IDs.</strong> If patients contribute multiple images, same-patient images can sit on both sides of the split, inflating scores. Unknown either way.</li><li><strong>Duplicate images.</strong> 2 files are byte-identical duplicates; if a pair straddles the split, the score is inflated slightly. They were kept because this notebook keeps them.</li><li><strong>Unknown provenance and no external test set.</strong> The dataset carries no stated licence or patient/source information in the listing retrieved here; all results are hold-outs from the same collection.</li><li><strong>Single test split, no ROC-AUC, no threshold tuning.</strong> The 0.5 decision rule (argmax) was not tuned.</li><li><strong>Not a medical device.</strong> This is a learning / portfolio notebook. It must not be used to diagnose COVID-19, pneumonia or tuberculosis or to make treatment decisions.</li></ol><hr /></div>
@@ -967,6 +1076,21 @@ chest-xray-convnexttiny-98.ipynb \
     sync();
   });
   sync();
+})();
+</script>
+<script>
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(function (el) { el.classList.add('visible'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(function (el) { io.observe(el); });
 })();
 </script>
 </body>

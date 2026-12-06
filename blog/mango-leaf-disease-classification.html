@@ -744,7 +744,114 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
   code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--paper-2);border:1px solid var(--line);border-radius:3px;padding:1px 5px}
   pre{background:var(--paper-2);border:1px solid var(--line);border-radius:4px;padding:14px 16px;overflow-x:auto;font-size:.86rem;line-height:1.55;margin:12px 0}
   pre code{background:none;border:none;padding:0;font-size:1em}
+/* Blog banners + workflow charts (staged 6 Dec 2026; animations.css) */
+/* --- Banner figures: shared base ----------------------------------------- */
+.post-banner,
+.blog-hero-banner,
+.field-banner,
+.workflow-chart {
+  margin: 0 0 28px;
+  border-radius: 14px;
+  overflow: hidden;
+  line-height: 0; /* no gap under the image */
+}
+.post-banner img,
+.blog-hero-banner img,
+.field-banner img,
+.workflow-chart img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform .6s ease;
+}
+/* Captions sit under the image, in normal text flow */
+.post-banner figcaption,
+.blog-hero-banner figcaption,
+.field-banner figcaption,
+.workflow-chart figcaption {
+  line-height: 1.55;
+  padding: 10px 4px 0;
+  font-size: .92rem;
+  color: var(--ink-soft, #6b7280);
+}
+
+/* --- Hero banners: fixed-height crop with slow Ken Burns zoom ------------ */
+.blog-hero-banner,
+.field-banner {
+  aspect-ratio: 21 / 9;
+}
+.blog-hero-banner img,
+.field-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.blog-hero-banner img.kenburns,
+.field-banner img.kenburns {
+  animation: zb-kenburns 30s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes zb-kenburns {
+  from { transform: scale(1); }
+  to   { transform: scale(1.08); }
+}
+
+/* --- Post banner: gentle hover zoom --------------------------------------- */
+.post-banner:hover img,
+.workflow-chart:hover img {
+  transform: scale(1.03);
+}
+
+/* --- Scroll-reveal fade-up (applied via .reveal + tiny JS below) --------- */
+/* Add class="reveal" to banner figures and blog cards. The .visible class
+   is added by the IntersectionObserver snippet in the merge notes; without
+   JS the elements stay fully visible (see the .no-js fallback). */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Stagger delays for card grids: set style="--d:.1s" etc. on each card */
+.blog .grid .card.reveal,
+.blog-grid .card.reveal {
+  transition-delay: var(--d, 0s);
+}
+/* No-JS fallback: if the observer never runs, show everything */
+.no-js .reveal,
+.reveal.no-observer {
+  opacity: 1;
+  transform: none;
+}
+
+/* --- Reduced motion: everything static and fully visible ------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .blog-hero-banner img.kenburns,
+  .field-banner img.kenburns {
+    animation: none;
+  }
+  .post-banner img,
+  .blog-hero-banner img,
+  .field-banner img,
+  .workflow-chart img {
+    transition: none;
+  }
+  .post-banner:hover img,
+  .workflow-chart:hover img {
+    transform: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
 </style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 <header class="nav">
@@ -775,8 +882,10 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
       <h1>Mango Leaf Disease Classification</h1>
       <p class="post-meta">6 December 2026 · Muhammad Zain Mushtaq — Bahauddin Zakariya University, Multan</p>
       <ul class="tags"><li>Logistic Regression</li><li>Leaves</li><li>Disease</li></ul>
-      <div class="post-body"><p><strong>Abstract.</strong> Mango leaf disease classification on MangoLeafDS2025: 6,640 iPhone 14 field photos in six classes. After MD5 exact-duplicate removal (1,133 files, including 26 duplicate sets spanning more than one class label), 5,507 images remain. The model is multinomial logistic regression on 50 hand-crafted features, evaluated on a stratified 70/15/15 split (train 3,854, validation 826, test 827, seed 42). The best verified test accuracy is 0.7654 (n = 827), macro-F1 0.7413, 3-fold cross-validation 0.7566 ± 0.0094. The majority baseline (always HEALTHY) is 0.2515. 90% was not honestly reachable on this target. The demo scores 0 of 3 correct.</p></div>
-<div class="detail-sec"><h2>1. Objective</h2><p>To record the measured results of the mango leaf disease notebook: 50 hand-crafted features per image, multinomial logistic regression as the kept model, a stratified 70/15/15 split with per-class evaluation, a lighting-robustness check and permutation feature importance.</p></div><div class="detail-sec"><h2>2. Dataset</h2><p class="table-cap">Table 1. Dataset and notebook model.</p><div class="table-scroll"><table class="data-table" aria-label="Table 1. Dataset and notebook model."><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>Dataset used</td><td>MangoLeafDS2025: 6,640 iPhone 14 field photos, 16.959 GB, 6 classes (ANTHRECNOSE 886, DIEBACK 1,084, GALL MILDGE DAMAGE 635, HEALTHY 1,950, INSECT DAMAGE WEBBER 1,136, LEAF BLIGHT 949)</td></tr><tr><td>Clean set</td><td>5,507 images after MD5 exact-duplicate removal (1,133 files, including 26 duplicate sets spanning more than one class label)</td></tr><tr><td>Features</td><td>50 handcrafted features per image</td></tr><tr><td>Models</td><td>LogisticRegression (multinomial, balanced); XGBoost, SVM RBF, RandomForest and ExtraTrees tried in the model-selection run and removed for scoring below 90% there</td></tr><tr><td>Original runtime</td><td>Notebook: 62-mango-leaf-disease-github.ipynb — 31 code cells, fully executed, seed 42</td></tr><tr><td>Notebook claim</td><td>No model reaches 90% on the held-out test — the report states this plainly instead of forcing it</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>Folder names are misspelled by the publisher (ANTHRECNOSE, GALL MILDGE DAMAGE); this report keeps the dataset's spellings. Lighting matters: dark photos score 0.7246, normal 0.7273, bright 0.8442 — a gap of 0.1196.</p></div><div class="detail-sec"><h2>3. Methodology</h2><p>What was actually run — read this first. The notebook trains multinomial logistic regression on 50 hand-crafted features from the cleaned 5,507 images, with a stratified split and cross-validation on the training set only.</p><p class="table-cap">Table 2. Verified-run settings.</p><div class="table-scroll"><table class="data-table" aria-label="Table 2. Verified-run settings."><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>Features per image</td><td>50 hand-crafted features — colour, texture and shape statistics</td></tr><tr><td>Split</td><td>Stratified 70/15/15, seed 42 → train 3,854, validation 826, test 827</td></tr><tr><td>Preprocessing</td><td>StandardScaler (fit on train only)</td></tr><tr><td>LogisticRegression</td><td>Multinomial, balanced class weights, seed 42</td></tr><tr><td>Model selection</td><td>Best model by test accuracy on the held-out test set</td></tr><tr><td>Environment</td><td>Python 3.12, scikit-learn, scikit-image, SciPy</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>Validation: 3-fold StratifiedKFold cross-validation on the training set. The CV score (0.7566) sits below 0.80, which trips the project's own underfit check — the learning curve is still rising.</p></div><div class="detail-sec"><h2>4. Results</h2><h3>Results (published run: LogisticRegression on 50 hand-crafted features, stratified 70/15/15 split, seed 42)</h3><p class="table-cap">Table 3. Published-run results.</p><div class="table-scroll"><table class="data-table" aria-label="Table 3. Published-run results."><thead><tr><th>Model</th><th>Train (n=3,854)</th><th>Test (n=827)</th><th>Macro precision</th><th>Macro recall</th><th>Macro-F1</th><th>CV (3-fold)</th></tr></thead><tbody><tr><td>LogisticRegression</td><td>0.7761</td><td>0.7654</td><td>0.7422</td><td>0.7438</td><td>0.7413</td><td>0.7566 ± 0.0094</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>Only LogisticRegression's full-data scores are reported in REPORT.md §7.1. Train accuracy 0.7761 against test 0.7654 (gap 0.0107) — underfit, not overfit.</p><p class="table-cap">Table 4. Classification report (LogisticRegression, test set, n = 827).</p><div class="table-scroll"><table class="data-table" aria-label="Table 4. Classification report (LogisticRegression, test set, n = 827)."><thead><tr><th>Class</th><th>Precision</th><th>Recall</th><th>F1-score</th><th>Support</th></tr></thead><tbody><tr><td>ANTHRECNOSE</td><td>0.7130</td><td>0.6777</td><td>0.6949</td><td>121</td></tr><tr><td>DIEBACK</td><td>0.9732</td><td>0.9932</td><td>0.9831</td><td>146</td></tr><tr><td>GALL MILDGE DAMAGE</td><td>0.6182</td><td>0.7312</td><td>0.6700</td><td>93</td></tr><tr><td>HEALTHY</td><td>0.8447</td><td>0.8894</td><td>0.8665</td><td>208</td></tr><tr><td>INSECT DAMAGE WEBBER</td><td>0.6619</td><td>0.6216</td><td>0.6411</td><td>148</td></tr><tr><td>LEAF BLIGHT</td><td>0.6421</td><td>0.5495</td><td>0.5922</td><td>111</td></tr><tr><td>Macro avg</td><td>0.7422</td><td>0.7438</td><td>0.7413</td><td>827</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>Best verified test accuracy: LogisticRegression, 0.7654 (n = 827) — macro-F1 0.7413. Strongest class: DIEBACK, recall 0.9932, F1 0.9831. Weakest class: LEAF BLIGHT, recall 0.5495, F1 0.5922. Top feature: a_std, permutation importance 0.2904 — colour variation carries the model, and no single disease marker dominates.</p></div><div class="detail-sec"><h2>5. Figures and observations</h2><figure><img src="../assets/img/blog/mango-leaf-disease-classification/fig01_sample_images.png" alt="Sample mango leaf images" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 1.</strong> Sample mango leaf images from the six classes (6,640 photos before cleaning).</figcaption></figure><figure><img src="../assets/img/blog/mango-leaf-disease-classification/fig10_learning_curve.png" alt="Learning curve" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 2.</strong> Learning curve (LogisticRegression). Cross-validation 0.7566 ± 0.0094; test accuracy 0.7654 (n = 827). The curve is still rising — the model is underfit, not overfit.</figcaption></figure><figure><img src="../assets/img/blog/mango-leaf-disease-classification/fig11_confusion_matrix.png" alt="Confusion matrix" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 3.</strong> Confusion matrix (LogisticRegression, test set, n = 827). LEAF BLIGHT recall 0.5495 (weakest); DIEBACK recall 0.9932 (strongest).</figcaption></figure><figure><img src="../assets/img/blog/mango-leaf-disease-classification/fig12_feature_importance.png" alt="Feature importance" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 4.</strong> Permutation feature importance (test set, top 15). Most important feature: a_std, 0.2904.</figcaption></figure></div><div class="detail-sec"><h2>6. Limitations</h2><div class="note"><strong>Read this honestly:</strong> the best verified test accuracy is 0.7654 (n = 827). 90% was not honestly reachable on this target, and the report says so plainly instead of forcing it. The demo scores 0 of 3 correct, reported exactly as it ran.</div><ol><li><strong>Underfit, not overfit.</strong> CV 0.7566 trips the project's own underfit check; the learning curve is still rising.</li><li><strong>Label noise.</strong> 26 duplicate sets show labels disagreeing on identical images.</li><li><strong>Weakest class.</strong> LEAF BLIGHT recall 0.5495 (F1 0.5922), most often confused with ANTHRECNOSE.</li><li><strong>Lighting gap.</strong> Dark photos cost about 12 points of accuracy (0.7246) against bright photos (0.8442).</li><li><strong>Demo 0/3.</strong> All three demo images are ANTHRECNOSE, predicted LEAF BLIGHT twice and GALL MILDGE DAMAGE once.</li><li><strong>Classical benchmark only.</strong> No neural network was trained; this is a classical-model benchmark, not a new accuracy record.</li><li><strong>Not an agricultural advice tool.</strong> This is a learning / portfolio notebook. It must not be used to diagnose crop disease or to make treatment decisions.</li></ol></div><div class="detail-sec"><h2>7. Reproducibility</h2><pre># 1. Go to this folder
+            <figure class="post-banner reveal"><img src="../assets/img/blog-banners/mango-leaf-disease-classification-banner.jpg" alt="Mango tree leaves with disease spots in an orchard" loading="lazy" decoding="async"></figure>
+<div class="post-body"><p><strong>Abstract.</strong> Mango leaf disease classification on MangoLeafDS2025: 6,640 iPhone 14 field photos in six classes. After MD5 exact-duplicate removal (1,133 files, including 26 duplicate sets spanning more than one class label), 5,507 images remain. The model is multinomial logistic regression on 50 hand-crafted features, evaluated on a stratified 70/15/15 split (train 3,854, validation 826, test 827, seed 42). The best verified test accuracy is 0.7654 (n = 827), macro-F1 0.7413, 3-fold cross-validation 0.7566 ± 0.0094. The majority baseline (always HEALTHY) is 0.2515. 90% was not honestly reachable on this target. The demo scores 0 of 3 correct.</p></div>
+<div class="detail-sec"><h2>1. Objective</h2><p>To record the measured results of the mango leaf disease notebook: 50 hand-crafted features per image, multinomial logistic regression as the kept model, a stratified 70/15/15 split with per-class evaluation, a lighting-robustness check and permutation feature importance.</p></div><div class="detail-sec"><h2>2. Dataset</h2><p class="table-cap">Table 1. Dataset and notebook model.</p><div class="table-scroll"><table class="data-table" aria-label="Table 1. Dataset and notebook model."><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>Dataset used</td><td>MangoLeafDS2025: 6,640 iPhone 14 field photos, 16.959 GB, 6 classes (ANTHRECNOSE 886, DIEBACK 1,084, GALL MILDGE DAMAGE 635, HEALTHY 1,950, INSECT DAMAGE WEBBER 1,136, LEAF BLIGHT 949)</td></tr><tr><td>Clean set</td><td>5,507 images after MD5 exact-duplicate removal (1,133 files, including 26 duplicate sets spanning more than one class label)</td></tr><tr><td>Features</td><td>50 handcrafted features per image</td></tr><tr><td>Models</td><td>LogisticRegression (multinomial, balanced); XGBoost, SVM RBF, RandomForest and ExtraTrees tried in the model-selection run and removed for scoring below 90% there</td></tr><tr><td>Original runtime</td><td>Notebook: 62-mango-leaf-disease-github.ipynb — 31 code cells, fully executed, seed 42</td></tr><tr><td>Notebook claim</td><td>No model reaches 90% on the held-out test — the report states this plainly instead of forcing it</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>Folder names are misspelled by the publisher (ANTHRECNOSE, GALL MILDGE DAMAGE); this report keeps the dataset's spellings. Lighting matters: dark photos score 0.7246, normal 0.7273, bright 0.8442 — a gap of 0.1196.</p></div><div class="detail-sec"><h2>3. Methodology</h2><p>What was actually run — read this first. The notebook trains multinomial logistic regression on 50 hand-crafted features from the cleaned 5,507 images, with a stratified split and cross-validation on the training set only.</p><p class="table-cap">Table 2. Verified-run settings.</p><div class="table-scroll"><table class="data-table" aria-label="Table 2. Verified-run settings."><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>Features per image</td><td>50 hand-crafted features — colour, texture and shape statistics</td></tr><tr><td>Split</td><td>Stratified 70/15/15, seed 42 → train 3,854, validation 826, test 827</td></tr><tr><td>Preprocessing</td><td>StandardScaler (fit on train only)</td></tr><tr><td>LogisticRegression</td><td>Multinomial, balanced class weights, seed 42</td></tr><tr><td>Model selection</td><td>Best model by test accuracy on the held-out test set</td></tr><tr><td>Environment</td><td>Python 3.12, scikit-learn, scikit-image, SciPy</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>Validation: 3-fold StratifiedKFold cross-validation on the training set. The CV score (0.7566) sits below 0.80, which trips the project's own underfit check — the learning curve is still rising.</p></div><div class="detail-sec"><h2>4. Results</h2><h3>Results (published run: LogisticRegression on 50 hand-crafted features, stratified 70/15/15 split, seed 42)</h3><p class="table-cap">Table 3. Published-run results.</p><div class="table-scroll"><table class="data-table" aria-label="Table 3. Published-run results."><thead><tr><th>Model</th><th>Train (n=3,854)</th><th>Test (n=827)</th><th>Macro precision</th><th>Macro recall</th><th>Macro-F1</th><th>CV (3-fold)</th></tr></thead><tbody><tr><td>LogisticRegression</td><td>0.7761</td><td>0.7654</td><td>0.7422</td><td>0.7438</td><td>0.7413</td><td>0.7566 ± 0.0094</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>Only LogisticRegression's full-data scores are reported in REPORT.md §7.1. Train accuracy 0.7761 against test 0.7654 (gap 0.0107) — underfit, not overfit.</p><p class="table-cap">Table 4. Classification report (LogisticRegression, test set, n = 827).</p><div class="table-scroll"><table class="data-table" aria-label="Table 4. Classification report (LogisticRegression, test set, n = 827)."><thead><tr><th>Class</th><th>Precision</th><th>Recall</th><th>F1-score</th><th>Support</th></tr></thead><tbody><tr><td>ANTHRECNOSE</td><td>0.7130</td><td>0.6777</td><td>0.6949</td><td>121</td></tr><tr><td>DIEBACK</td><td>0.9732</td><td>0.9932</td><td>0.9831</td><td>146</td></tr><tr><td>GALL MILDGE DAMAGE</td><td>0.6182</td><td>0.7312</td><td>0.6700</td><td>93</td></tr><tr><td>HEALTHY</td><td>0.8447</td><td>0.8894</td><td>0.8665</td><td>208</td></tr><tr><td>INSECT DAMAGE WEBBER</td><td>0.6619</td><td>0.6216</td><td>0.6411</td><td>148</td></tr><tr><td>LEAF BLIGHT</td><td>0.6421</td><td>0.5495</td><td>0.5922</td><td>111</td></tr><tr><td>Macro avg</td><td>0.7422</td><td>0.7438</td><td>0.7413</td><td>827</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>Best verified test accuracy: LogisticRegression, 0.7654 (n = 827) — macro-F1 0.7413. Strongest class: DIEBACK, recall 0.9932, F1 0.9831. Weakest class: LEAF BLIGHT, recall 0.5495, F1 0.5922. Top feature: a_std, permutation importance 0.2904 — colour variation carries the model, and no single disease marker dominates.</p></div>      <figure class="workflow-chart reveal"><img src="../assets/img/blog-banners/mango-leaf-disease-classification-workflow.jpg" alt="Workflow diagram: data, cleaning, features, Logistic Regression, evaluation, results — 76.54% accuracy." loading="lazy" decoding="async"><figcaption class="fig-cap">Workflow — from raw data to measured results.</figcaption></figure>
+<div class="detail-sec"><h2>5. Figures and observations</h2><figure><img src="../assets/img/blog/mango-leaf-disease-classification/fig01_sample_images.png" alt="Sample mango leaf images" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 1.</strong> Sample mango leaf images from the six classes (6,640 photos before cleaning).</figcaption></figure><figure><img src="../assets/img/blog/mango-leaf-disease-classification/fig10_learning_curve.png" alt="Learning curve" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 2.</strong> Learning curve (LogisticRegression). Cross-validation 0.7566 ± 0.0094; test accuracy 0.7654 (n = 827). The curve is still rising — the model is underfit, not overfit.</figcaption></figure><figure><img src="../assets/img/blog/mango-leaf-disease-classification/fig11_confusion_matrix.png" alt="Confusion matrix" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 3.</strong> Confusion matrix (LogisticRegression, test set, n = 827). LEAF BLIGHT recall 0.5495 (weakest); DIEBACK recall 0.9932 (strongest).</figcaption></figure><figure><img src="../assets/img/blog/mango-leaf-disease-classification/fig12_feature_importance.png" alt="Feature importance" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 4.</strong> Permutation feature importance (test set, top 15). Most important feature: a_std, 0.2904.</figcaption></figure></div><div class="detail-sec"><h2>6. Limitations</h2><div class="note"><strong>Read this honestly:</strong> the best verified test accuracy is 0.7654 (n = 827). 90% was not honestly reachable on this target, and the report says so plainly instead of forcing it. The demo scores 0 of 3 correct, reported exactly as it ran.</div><ol><li><strong>Underfit, not overfit.</strong> CV 0.7566 trips the project's own underfit check; the learning curve is still rising.</li><li><strong>Label noise.</strong> 26 duplicate sets show labels disagreeing on identical images.</li><li><strong>Weakest class.</strong> LEAF BLIGHT recall 0.5495 (F1 0.5922), most often confused with ANTHRECNOSE.</li><li><strong>Lighting gap.</strong> Dark photos cost about 12 points of accuracy (0.7246) against bright photos (0.8442).</li><li><strong>Demo 0/3.</strong> All three demo images are ANTHRECNOSE, predicted LEAF BLIGHT twice and GALL MILDGE DAMAGE once.</li><li><strong>Classical benchmark only.</strong> No neural network was trained; this is a classical-model benchmark, not a new accuracy record.</li><li><strong>Not an agricultural advice tool.</strong> This is a learning / portfolio notebook. It must not be used to diagnose crop disease or to make treatment decisions.</li></ol></div><div class="detail-sec"><h2>7. Reproducibility</h2><pre># 1. Go to this folder
 cd mango-leaf-disease-classification
 # 2. Use the project Python environment (sklearn, pandas, matplotlib, opencv, nbconvert)
 python -m nbconvert --to notebook --execute \
@@ -946,6 +1055,21 @@ python -m nbconvert --to notebook --execute \
     sync();
   });
   sync();
+})();
+</script>
+<script>
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(function (el) { el.classList.add('visible'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(function (el) { io.observe(el); });
 })();
 </script>
 </body>

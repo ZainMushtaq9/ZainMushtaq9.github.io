@@ -744,7 +744,114 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
   code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--paper-2);border:1px solid var(--line);border-radius:3px;padding:1px 5px}
   pre{background:var(--paper-2);border:1px solid var(--line);border-radius:4px;padding:14px 16px;overflow-x:auto;font-size:.86rem;line-height:1.55;margin:12px 0}
   pre code{background:none;border:none;padding:0;font-size:1em}
+/* Blog banners + workflow charts (staged 6 Dec 2026; animations.css) */
+/* --- Banner figures: shared base ----------------------------------------- */
+.post-banner,
+.blog-hero-banner,
+.field-banner,
+.workflow-chart {
+  margin: 0 0 28px;
+  border-radius: 14px;
+  overflow: hidden;
+  line-height: 0; /* no gap under the image */
+}
+.post-banner img,
+.blog-hero-banner img,
+.field-banner img,
+.workflow-chart img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform .6s ease;
+}
+/* Captions sit under the image, in normal text flow */
+.post-banner figcaption,
+.blog-hero-banner figcaption,
+.field-banner figcaption,
+.workflow-chart figcaption {
+  line-height: 1.55;
+  padding: 10px 4px 0;
+  font-size: .92rem;
+  color: var(--ink-soft, #6b7280);
+}
+
+/* --- Hero banners: fixed-height crop with slow Ken Burns zoom ------------ */
+.blog-hero-banner,
+.field-banner {
+  aspect-ratio: 21 / 9;
+}
+.blog-hero-banner img,
+.field-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.blog-hero-banner img.kenburns,
+.field-banner img.kenburns {
+  animation: zb-kenburns 30s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes zb-kenburns {
+  from { transform: scale(1); }
+  to   { transform: scale(1.08); }
+}
+
+/* --- Post banner: gentle hover zoom --------------------------------------- */
+.post-banner:hover img,
+.workflow-chart:hover img {
+  transform: scale(1.03);
+}
+
+/* --- Scroll-reveal fade-up (applied via .reveal + tiny JS below) --------- */
+/* Add class="reveal" to banner figures and blog cards. The .visible class
+   is added by the IntersectionObserver snippet in the merge notes; without
+   JS the elements stay fully visible (see the .no-js fallback). */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Stagger delays for card grids: set style="--d:.1s" etc. on each card */
+.blog .grid .card.reveal,
+.blog-grid .card.reveal {
+  transition-delay: var(--d, 0s);
+}
+/* No-JS fallback: if the observer never runs, show everything */
+.no-js .reveal,
+.reveal.no-observer {
+  opacity: 1;
+  transform: none;
+}
+
+/* --- Reduced motion: everything static and fully visible ------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .blog-hero-banner img.kenburns,
+  .field-banner img.kenburns {
+    animation: none;
+  }
+  .post-banner img,
+  .blog-hero-banner img,
+  .field-banner img,
+  .workflow-chart img {
+    transition: none;
+  }
+  .post-banner:hover img,
+  .workflow-chart:hover img {
+    transform: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
 </style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 <header class="nav">
@@ -775,7 +882,8 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
       <p class="version-note" style="margin:10px 0 0;padding:10px 14px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;color:var(--muted);font-size:.92rem">Updated December 2026 with the rebuilt notebook results. <a href="single-cell-rna-seq-archive.html">Previous version &rarr;</a></p>
       <p class="post-meta">3 December 2026 · Muhammad Zain Mushtaq — Bahauddin Zakariya University, Multan</p>
       <ul class="tags"><li>Genomics</li><li>Clustering</li></ul>
-      <div class="post-body"><p><strong>Abstract.</strong> This report clusters a 500-cell PBMC subsample by PCA (50 components) and KMeans (k = 5) on the top 10 PCs, with per-cluster marker genes and putative cell-type annotation. The k = 5 silhouette score is 0.3954, against −0.1195 for a random assignment with the same cluster sizes; silhouette peaks at k = 3 (0.4539). The top 10 PCs explain 33.9% of variance (PC1 14.3%, PC2 6.9%).</p></div>
+            <figure class="post-banner reveal"><img src="../assets/img/blog-banners/single-cell-rna-seq-banner.jpg" alt="Microscope, petri dish and DNA sequencing in a genetics lab" loading="lazy" decoding="async"></figure>
+<div class="post-body"><p><strong>Abstract.</strong> This report clusters a 500-cell PBMC subsample by PCA (50 components) and KMeans (k = 5) on the top 10 PCs, with per-cluster marker genes and putative cell-type annotation. The k = 5 silhouette score is 0.3954, against −0.1195 for a random assignment with the same cluster sizes; silhouette peaks at k = 3 (0.4539). The top 10 PCs explain 33.9% of variance (PC1 14.3%, PC2 6.9%).</p></div>
 <div class="detail-sec"><h2>1. Objective</h2><p>To cluster a 500-cell PBMC subsample by PCA and KMeans, to report per-cluster marker genes and putative cell-type annotation, and to record the silhouette evidence for the clustering against a random-assignment baseline. The analysis uses plain scikit-learn tools only.</p></div>
 <div class="detail-sec"><h2>2. Dataset</h2><div class="table-scroll"><table class="data-table" aria-label="Table"><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>Dataset used</td><td>PBMC 3k peripheral blood mononuclear cells, filtered gene-barcode count matrix (32,738 genes × 2,700 cells)</td></tr><tr><td>Shipped subsample</td><td>500 cells passing QC, 322 genes (top 300 by variance among genes detected in ≥10 sampled cells, plus a forced 36-gene marker panel), log-normalised — <code>data/pbmc3k_subsample_log1p.csv</code> (1.21 MB) + per-cell QC <code>data/pbmc3k_cell_qc.csv</code></td></tr><tr><td>QC filter</td><td>Cells with 200–5,000 detected genes and &lt;10% mitochondrial reads kept — 2,694 of 2,700 cells passed; 500 sampled at random (seed 42)</td></tr><tr><td>Normalisation</td><td>log1p(counts / total counts × 10,000) per cell</td></tr><tr><td>Model</td><td>PCA (50 components) on standardised log-expression → KMeans (k=5) on the top 10 PCs; marker genes per cluster by mean difference vs the rest + Welch t-test</td></tr><tr><td>Marker panel (36 genes)</td><td>CD3D, CD3E, CD79A, MS4A1, CD14, LYZ, S100A8, S100A9, GNLY, NKG7, FCGR3A, CD8A, CD4, IL7R, CCR7, PPBP, PF4, HBA1, HBB, LST1, FCER1A, CST3, CD68, CD19, GZMB, PRF1, KLRD1, HLA-DRA, CD1C, SELL, LEF1, TCF7, CD27, S100A12, VCAN, CD163</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><hr /></div>
 
@@ -783,6 +891,7 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
 
 <div class="detail-sec"><h2>4. Results</h2><h3>Results (verified, 500 cells, seed 42)</h3><p>KMeans (k=5) on the top 10 PCs: silhouette <strong>0.3954</strong>, against <strong>−0.1195</strong> for a random assignment with the same cluster sizes — the clusters are real structure, not chance.</p><div class="table-scroll"><table class="data-table" aria-label="Table"><thead><tr><th>Cluster</th><th>Cells</th><th>Putative type</th><th>Top marker gene (mean in cluster vs rest)</th></tr></thead><tbody><tr><td>0</td><td>253 (50.6%)</td><td>T cell</td><td>CD3D (2.42 vs 0.56)</td></tr><tr><td>1</td><td>123 (24.6%)</td><td>Monocyte</td><td>LYZ (5.18 vs 1.05)</td></tr><tr><td>2</td><td>64 (12.8%)</td><td>NK cell</td><td>NKG7 (4.70 vs 0.46)</td></tr><tr><td>3</td><td>6 (1.2%)</td><td>Platelet</td><td>PPBP (7.09 vs 0.06)</td></tr><tr><td>4</td><td>54 (10.8%)</td><td>B cell</td><td>HLA-DRA (4.92 vs 1.46); CD79A (3.06 vs 0.09), MS4A1 (2.38 vs 0.12)</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>Silhouette by k: k=2 → 0.4505; k=3 → <strong>0.4539</strong>; k=4 → 0.3643; k=5 → 0.3954; k=6 → 0.2856; k=7 → 0.2282; k=8 → 0.2147. <strong>Stated plainly:</strong> k=3 scores higher on silhouette (0.4539) than k=5 (0.3954) — three broad groups separate more cleanly than five. k=5 was kept because it resolves the five expected PBMC populations, each with clean textbook markers. Top 10 PCs explain 33.9% of variance (PC1 14.3%, PC2 6.9%).</p><p>&quot;Verified&quot; is what this project measured by running the code (500 cells, seed 42). <strong>The verified result: KMeans (k=5) on the top 10 PCs gives a silhouette score of 0.3954, against −0.1195 for a random assignment with the same cluster sizes — the clusters are real structure, not chance.</strong></p><p>Full tables: <code>outputs/tables/cluster_table.csv</code>, <code>outputs/tables/annotation_table.csv</code>, <code>outputs/tables/marker_table.csv</code>, <code>outputs/tables/top_markers_per_cluster.csv</code>. Top 5 markers per cluster (by mean difference vs rest):</p><ul><li><strong>Cluster 0 (T cell):</strong> CD3D, LDHB, LTB, IL32, CD3E</li><li><strong>Cluster 1 (Monocyte):</strong> LYZ, S100A9, CST3, TYROBP, S100A8</li><li><strong>Cluster 2 (NK cell):</strong> NKG7, CCL5, GNLY, GZMB, PRF1</li><li><strong>Cluster 3 (Platelet):</strong> PPBP, PF4, GPX1, CCL5, TIMP1</li><li><strong>Cluster 4 (B cell):</strong> HLA-DRA, CD79A, CD74, HLA-DPB1, HLA-DPA1</li></ul><h4>Silhouette by k (verified)</h4><div class="table-scroll"><table class="data-table" aria-label="Table"><thead><tr><th>k</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead><tbody><tr><td>Silhouette</td><td>0.4505</td><td><strong>0.4539</strong></td><td>0.3643</td><td>0.3954</td><td>0.2856</td><td>0.2282</td><td>0.2147</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>Full table: <code>outputs/tables/silhouette_by_k.csv</code>. Chart: <code>outputs/figures/silhouette_by_k.png</code>. <strong>Stated plainly:</strong> k=3 scores higher on silhouette (0.4539) than k=5 (0.3954) — three broad groups separate more cleanly than five. k=5 was kept because it resolves the five expected PBMC populations, each with clean, textbook markers (CD3D T cells, LYZ monocytes, NKG7 NK cells, PPBP platelets, CD79A/MS4A1 B cells). The 0.3954 is a verified measurement of the k=5 clustering, not a claim that 5 is the optimal k. The random-assignment baseline (−0.1195) shows the clustering is far above chance either way.</p><h4>Per-cluster QC (verified)</h4><div class="table-scroll"><table class="data-table" aria-label="Table"><thead><tr><th>Cluster</th><th>Mean n_genes</th><th>Mean total counts</th><th>Mean mito %</th></tr></thead><tbody><tr><td>0 (T)</td><td>834</td><td>2,453</td><td>2.04</td></tr><tr><td>1 (Monocyte)</td><td>962</td><td>2,751</td><td>2.33</td></tr><tr><td>2 (NK)</td><td>825</td><td>1,902</td><td>2.41</td></tr><tr><td>3 (Platelet)</td><td>285</td><td>678</td><td>2.01</td></tr><tr><td>4 (B)</td><td>642</td><td>1,626</td><td>2.45</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>Full table: <code>outputs/tables/cluster_qc.csv</code>. Platelets (cluster 3) have far fewer detected genes and counts — expected, platelets carry little RNA — which supports the label.</p><hr /><p><strong>Validation.</strong> KMeans k=5 silhouette <strong>0.3954</strong> vs random assignment <strong>−0.1195</strong> (same cluster sizes, labels shuffled, seed 42). The gap (0.51) is the evidence that the clusters capture real structure.</p></div>
 
+      <figure class="workflow-chart reveal"><img src="../assets/img/blog-banners/single-cell-rna-seq-workflow.jpg" alt="Workflow diagram: data, cleaning, features, PCA + KMeans, evaluation, results — Silhouette 0.3954." loading="lazy" decoding="async"><figcaption class="fig-cap">Workflow — from raw data to measured results.</figcaption></figure>
 <div class="detail-sec"><h2>5. Figures and observations</h2><p>Figure 4: silhouette peaks at k = 3 (0.4539) against 0.3954 at k = 5. Figure 2: CD3D, LYZ, NKG7, PPBP and HLA-DRA mark the five clusters. Figure 3: PC1 explains 14.3% and PC2 6.9% of variance. Figure 5 shows PC1 vs PC3 coloured by cluster.</p><figure><img src="../assets/img/blog/single-cell-rna-seq/eda16_pca_scree.png" alt="PCA scree" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 1.</strong> PCA scree.</figcaption></figure><figure><img src="../assets/img/blog/single-cell-rna-seq/marker_heatmap.png" alt="Marker heatmap" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 2.</strong> Marker heatmap.</figcaption></figure><figure><img src="../assets/img/blog/single-cell-rna-seq/pca_clusters_pc1_pc2.png" alt="PC1 vs PC2 by cluster" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 3.</strong> PC1 vs PC2 by cluster.</figcaption></figure><figure><img src="../assets/img/blog/single-cell-rna-seq/silhouette_by_k.png" alt="Silhouette by k" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 4.</strong> Silhouette by k.</figcaption></figure><figure><img src="../assets/img/blog/single-cell-rna-seq/pca_clusters_pc1_pc3.png" alt="PC1 vs PC3 coloured by cluster" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 5.</strong> PC1 vs PC3 coloured by cluster.</figcaption></figure></div>
 
 <div class="detail-sec"><h2>6. Limitations</h2><div class="note"><strong>Read this honestly:</strong> Silhouette 0.3954 at k=5 is a verified measurement of real structure (random assignment scores −0.1195) — but k=5 is a choice, not the optimum: k=3 scores higher (0.4539) and separates three broad groups more cleanly. The five clusters resolve the expected PBMC populations with clean textbook markers, yet the labels are putative: the same rule first mislabelled the B-cell cluster as dendritic. The platelet cluster has only 6 cells. This is a learning notebook, not a medical tool.</div><ol><li><strong>Subsample, not the full matrix.</strong> 500 of 2,700 cells and 322 of 32,738 genes. Rare populations (e.g. dendritic cells, ~1–2% of PBMC) may be absent or merged into other clusters; no dendritic cluster was found here.</li><li><strong>k=5 is a choice, not the optimum.</strong> Silhouette peaks at k=3 (0.4539) vs 0.3954 at k=5. Five clusters resolve the expected populations, but a reader who trusts silhouette alone would pick 3.</li><li><strong>Platelet cluster has 6 cells.</strong> The PPBP/PF4 signal is unambiguous, but any statistic on 6 cells (e.g. its QC means) is fragile.</li><li><strong>Annotations are putative.</strong> Labels rest on mean marker expression, not on a reference atlas or sorted populations. The B-cell cluster was initially mislabelled dendritic by the same rule (see §6.5) — the rule is fallible.</li><li><strong>Pre-filtered gene set.</strong> The shipped genes are the top 300 by variance plus markers, so sparsity (39% zeros) and detection rates describe the filtered set, not the full transcriptome.</li><li><strong>No batch or doublet handling.</strong> The subsample comes from one 10x run; no doublet detection or batch correction was done. Doublets (two cells in one droplet) would appear as mixed-marker cells.</li><li><strong>PCA + KMeans is a simple baseline.</strong> It finds the broad populations but cannot resolve T-cell subtypes (CD4 vs CD8) — CD4 and CD8A both sit inside the single T-cell cluster.</li><li><strong>Not a medical tool.</strong> This is a learning / portfolio notebook. It must not be used to assess immune status or to make health decisions.</li></ol><hr /></div>
@@ -955,6 +1064,21 @@ single-cell-rna-seq.ipynb \
     sync();
   });
   sync();
+})();
+</script>
+<script>
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(function (el) { el.classList.add('visible'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(function (el) { io.observe(el); });
 })();
 </script>
 </body>
