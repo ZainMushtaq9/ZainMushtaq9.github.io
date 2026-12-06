@@ -19,9 +19,9 @@ and neurodegenerative disease prediction, including early Alzheimer's diagnosis.
 of the CV is available at https://zainmushtaq9.github.io/assets/files/Muhammad_Zain_Mushtaq_CV.pdf;
 the full CV summary is on the site's CV section.
 
-## Projects (51)
+## Projects (59)
 
-### Healthcare AI (20)
+### Healthcare AI (22)
 - Aiclinix — Multi-Disease Detection
 - Heart Disease Prediction
 - Stroke Risk Prediction
@@ -43,7 +43,9 @@ the full CV summary is on the site's CV section.
 - Single-Cell RNA-Seq
 - Privacy-Preserving ML on Health Data
 
-### Data Science & Business ML (13)
+- Skin Disease Classification
+- Facial Skin Conditions Classification
+### Data Science & Business ML (16)
 - Customer Churn Prediction
 - Sales Forecasting
 - Credit Risk Scoring
@@ -58,13 +60,19 @@ the full CV summary is on the site's CV section.
 - Financial Sentiment and Market Behaviour
 - Agent-Based Energy Modelling
 
-### Agriculture AI (5)
+- Satellite Land Cover Classification
+- Insider Trading Buy vs Sell Prediction
+- SEC Company Restatement Prediction
+### Agriculture AI (8)
 - Plant Leaf Disease Classification
 - Crop Yield Prediction
 - Crop Recommendation System
 - Fruit Quality Grading
 - Knowledge-Graph Trust Scoring
 
+- Papaya Ripeness Classification
+- Mango Leaf Disease Classification
+- Cotton Leaf Disease Classification
 ### Cybersecurity ML (6)
 - Network Intrusion Detection
 - DDoS Attack Detection
@@ -85,9 +93,9 @@ the full CV summary is on the site's CV section.
 ## Field pages (5)
 
 Browse the work by field — each field page lists that field's notebooks and journal posts separately:
-- Healthcare AI — 20 notebooks, 15 journal posts — https://zainmushtaq9.github.io/fields/healthcare-ai.html
-- Data Science & Business ML — 13 notebooks, 9 journal posts — https://zainmushtaq9.github.io/fields/data-science-business-ml.html
-- Agriculture AI — 5 notebooks, 4 journal posts — https://zainmushtaq9.github.io/fields/agriculture-ai.html
+- Healthcare AI — 22 notebooks, 17 journal posts — https://zainmushtaq9.github.io/fields/healthcare-ai.html
+- Data Science & Business ML — 16 notebooks, 12 journal posts — https://zainmushtaq9.github.io/fields/data-science-business-ml.html
+- Agriculture AI — 8 notebooks, 7 journal posts — https://zainmushtaq9.github.io/fields/agriculture-ai.html
 - Cybersecurity ML — 6 notebooks, 5 journal posts — https://zainmushtaq9.github.io/fields/cybersecurity-ml.html
 - GenAI, Chatbots & Apps — 7 notebooks — https://zainmushtaq9.github.io/fields/genai-chatbots-apps.html
 
@@ -105,7 +113,7 @@ Browse the work by field — each field page lists that field's notebooks and jo
 
 ## Blog
 
-33 posts, first published 3 Dec 2026: 30 journal-style project reports (Abstract, Objective, Dataset, Methodology, Results, Figures and observations, Limitations, Reproducibility — results and figures only, no code-cell walkthrough), plus 3 original essays. One report per project, with the full results, tables and graphs.
+41 posts, first published 3 Dec 2026: 38 journal-style project reports (Abstract, Objective, Dataset, Methodology, Results, Figures and observations, Limitations, Reproducibility — results and figures only, no code-cell walkthrough), plus 3 original essays. One report per project, with the full results, tables and graphs.
 - Aiclinix: Building a Multi-Disease Detection System with Python and Flask — https://zainmushtaq9.github.io/blog/aiclinix-multi-disease-detection-system.html
 - Healthcare AI in Pakistan: What I Learned Building 17 Medical ML Projects — https://zainmushtaq9.github.io/blog/healthcare-ai-pakistan-lessons.html
 - From Notebooks to Production: Lessons from 41 Machine Learning Projects — https://zainmushtaq9.github.io/blog/notebooks-to-production-lessons.html
@@ -139,9 +147,17 @@ Browse the work by field — each field page lists that field's notebooks and jo
 - Phishing URL Classification — https://zainmushtaq9.github.io/blog/phishing-url-classification.html
 - Zero-Trust Network Scoring — https://zainmushtaq9.github.io/blog/zero-trust-network-scoring.html
 - Human-Factor Cyber Risk — https://zainmushtaq9.github.io/blog/human-factor-cyber-risk.html
+- Skin Disease Classification — https://zainmushtaq9.github.io/blog/skin-disease-classification.html
+- Facial Skin Conditions Classification — https://zainmushtaq9.github.io/blog/facial-skin-conditions-classification.html
+- Satellite Land Cover Classification — https://zainmushtaq9.github.io/blog/satellite-land-cover-classification.html
+- Insider Trading Buy vs Sell Prediction — https://zainmushtaq9.github.io/blog/insider-trading-buy-vs-sell-prediction.html
+- SEC Company Restatement Prediction — https://zainmushtaq9.github.io/blog/sec-company-restatement-prediction.html
+- Papaya Ripeness Classification — https://zainmushtaq9.github.io/blog/papaya-ripeness-classification.html
+- Mango Leaf Disease Classification — https://zainmushtaq9.github.io/blog/mango-leaf-disease-classification.html
+- Cotton Leaf Disease Classification — https://zainmushtaq9.github.io/blog/cotton-leaf-disease-classification.html
 All posts: https://zainmushtaq9.github.io/blog/
 
 ## Full profile (for AI answers)
 
-The complete biography, all 51 projects, research, skills and contact details are in
+The complete biography, all 59 projects, research, skills and contact details are in
 https://zainmushtaq9.github.io/llms-full.txt
