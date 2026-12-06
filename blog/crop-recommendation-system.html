@@ -744,7 +744,114 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
   code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--paper-2);border:1px solid var(--line);border-radius:3px;padding:1px 5px}
   pre{background:var(--paper-2);border:1px solid var(--line);border-radius:4px;padding:14px 16px;overflow-x:auto;font-size:.86rem;line-height:1.55;margin:12px 0}
   pre code{background:none;border:none;padding:0;font-size:1em}
+/* Blog banners + workflow charts (staged 6 Dec 2026; animations.css) */
+/* --- Banner figures: shared base ----------------------------------------- */
+.post-banner,
+.blog-hero-banner,
+.field-banner,
+.workflow-chart {
+  margin: 0 0 28px;
+  border-radius: 14px;
+  overflow: hidden;
+  line-height: 0; /* no gap under the image */
+}
+.post-banner img,
+.blog-hero-banner img,
+.field-banner img,
+.workflow-chart img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform .6s ease;
+}
+/* Captions sit under the image, in normal text flow */
+.post-banner figcaption,
+.blog-hero-banner figcaption,
+.field-banner figcaption,
+.workflow-chart figcaption {
+  line-height: 1.55;
+  padding: 10px 4px 0;
+  font-size: .92rem;
+  color: var(--ink-soft, #6b7280);
+}
+
+/* --- Hero banners: fixed-height crop with slow Ken Burns zoom ------------ */
+.blog-hero-banner,
+.field-banner {
+  aspect-ratio: 21 / 9;
+}
+.blog-hero-banner img,
+.field-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.blog-hero-banner img.kenburns,
+.field-banner img.kenburns {
+  animation: zb-kenburns 30s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes zb-kenburns {
+  from { transform: scale(1); }
+  to   { transform: scale(1.08); }
+}
+
+/* --- Post banner: gentle hover zoom --------------------------------------- */
+.post-banner:hover img,
+.workflow-chart:hover img {
+  transform: scale(1.03);
+}
+
+/* --- Scroll-reveal fade-up (applied via .reveal + tiny JS below) --------- */
+/* Add class="reveal" to banner figures and blog cards. The .visible class
+   is added by the IntersectionObserver snippet in the merge notes; without
+   JS the elements stay fully visible (see the .no-js fallback). */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Stagger delays for card grids: set style="--d:.1s" etc. on each card */
+.blog .grid .card.reveal,
+.blog-grid .card.reveal {
+  transition-delay: var(--d, 0s);
+}
+/* No-JS fallback: if the observer never runs, show everything */
+.no-js .reveal,
+.reveal.no-observer {
+  opacity: 1;
+  transform: none;
+}
+
+/* --- Reduced motion: everything static and fully visible ------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .blog-hero-banner img.kenburns,
+  .field-banner img.kenburns {
+    animation: none;
+  }
+  .post-banner img,
+  .blog-hero-banner img,
+  .field-banner img,
+  .workflow-chart img {
+    transition: none;
+  }
+  .post-banner:hover img,
+  .workflow-chart:hover img {
+    transform: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
 </style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 <header class="nav">
@@ -775,11 +882,13 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
       <p class="version-note" style="margin:10px 0 0;padding:10px 14px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;color:var(--muted);font-size:.92rem">Updated December 2026 with the rebuilt notebook results. <a href="crop-recommendation-system-archive.html">Previous version &rarr;</a></p>
       <p class="post-meta">3 December 2026 · Muhammad Zain Mushtaq — Bahauddin Zakariya University, Multan</p>
       <ul class="tags"><li>Scikit-learn</li><li>Classification</li></ul>
-      <div class="post-body"><p>Crop recommendation on the Crop Recommendation Dataset (2,200 rows, 22 classes). Four models were trained on one stratified 80/20 split (test n = 440, seed 42; 20 test rows per crop) with six engineered features added to the seven raw measurements. The best test accuracy is Random Forest at 0.9955 (438 of 440), with macro precision 0.9957, macro recall 0.9955, macro F1 0.9955 and one-vs-rest ROC-AUC 1.0000. Five-fold cross-validation confirms the same level (Random Forest 0.9938).</p></div>
+            <figure class="post-banner reveal"><img src="../assets/img/blog-banners/crop-recommendation-system-banner.jpg" alt="Farmer in a green field holding soil, crop rows behind" loading="lazy" decoding="async"></figure>
+<div class="post-body"><p>Crop recommendation on the Crop Recommendation Dataset (2,200 rows, 22 classes). Four models were trained on one stratified 80/20 split (test n = 440, seed 42; 20 test rows per crop) with six engineered features added to the seven raw measurements. The best test accuracy is Random Forest at 0.9955 (438 of 440), with macro precision 0.9957, macro recall 0.9955, macro F1 0.9955 and one-vs-rest ROC-AUC 1.0000. Five-fold cross-validation confirms the same level (Random Forest 0.9938).</p></div>
 <div class="detail-sec"><h2>1. Objective</h2><p>To record the measured test metrics, cross-validation and prediction-confidence audit of the rebuilt crop recommendation notebook. The rebuilt notebook runs 33 code cells: data-quality checks, six engineered features, a stratified 80/20 split (seed 42) and four models compared on the same split with five metrics each. Only the variable names were renamed consistently throughout the notebook. No new models were added and nothing in the training pipeline was changed.</p></div>
 <div class="detail-sec"><h2>2. Dataset</h2><p class="table-cap">Table 1. Dataset.</p><div class="table-scroll"><table class="data-table" aria-label="Table 1. Dataset"><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>Dataset used</td><td>Crop Recommendation Dataset (<code>Crop_recommendation.csv</code>)</td></tr><tr><td>Models</td><td>Random Forest, XGBoost, Logistic Regression, k-nearest neighbours (k=5) — compared on one shared stratified split, with 5-fold cross-validation and a prediction-confidence audit</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>The rebuilt notebook is <code>23-crop-recommendation-99-45-github.ipynb</code> — 33 code cells, 0 markdown cells, 0 comments, 0 error outputs, fully executed. The "99.45%" claim comes from the old headline figure; the rebuilt run scores 0.9955. Section 4 therefore compares the headline figure with the numbers produced by running the code.</p></div>
 <div class="detail-sec"><h2>3. Methodology</h2><p>Preprocessing is label encoding of the target (<code>LabelEncoder</code> on <code>label</code>, 22 classes) plus six engineered features — <code>npk_total</code>, <code>n_share</code>, <code>p_share</code>, <code>k_share</code>, <code>temp_humidity_index</code> and <code>ph_deviation</code> — giving 13 model features. No scaling, no imputation, no feature selection was needed (0 missing, 0 duplicates).</p><p class="table-cap">Table 2. Grid search.</p><div class="table-scroll"><table class="data-table" aria-label="Table 2. Model settings"><thead><tr><th>Model</th><th>Settings</th></tr></thead><tbody><tr><td>Random Forest</td><td>200 trees, random_state=42</td></tr><tr><td>XGBoost</td><td>200 trees, max depth 6, learning rate 0.08, mlogloss objective</td></tr><tr><td>Logistic Regression</td><td>StandardScaler + Logistic Regression (C=1.0, max_iter=2000), in a Pipeline</td></tr><tr><td>kNN (k=5)</td><td>StandardScaler + 5 neighbours, in a Pipeline</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>Features: 13 in total (7 raw + 6 engineered). The split is stratified 80/20 with <code>random_state=42</code>: 1,760 training rows, 440 test rows, exactly 20 test rows per crop. Validation is 5-fold stratified cross-validation (shuffled, <code>random_state=42</code>) on the training set for all four models, plus a train-vs-test gap table, a learning curve and a prediction-confidence audit for the winner.</p><p>Seeds: the rebuilt notebook fixes <code>random_state=42</code> for the train/test split, the cross-validation shuffling, the Random Forest, the XGBoost model, the learning curve and the 3-row prediction demo sampling, so a rerun gives the same numbers.</p><hr /></div>
 <div class="detail-sec"><h2>4. Results</h2><h3>Results (verified, test set n=550, seed 42)</h3><p>These numbers were produced by running the code. Random Forest scores 0.9955 (438 of 440).</p><p class="table-cap">Table 3. Results (test set, n = 440).</p><div class="table-scroll"><table class="data-table" aria-label="Table 3. Results (test set, n = 440)"><thead><tr><th>Model</th><th>Test accuracy</th><th>Precision (macro)</th><th>Recall (macro)</th><th>F1 (macro)</th><th>ROC-AUC (macro, OvR)</th><th>CV accuracy (5-fold)</th></tr></thead><tbody><tr><td>Random Forest</td><td>0.9955</td><td>0.9957</td><td>0.9955</td><td>0.9955</td><td>1.0000</td><td>0.9938</td></tr><tr><td>Logistic Regression</td><td>0.9886</td><td>0.9891</td><td>0.9886</td><td>0.9886</td><td>1.0000</td><td>0.9727</td></tr><tr><td>XGBoost</td><td>0.9795</td><td>0.9804</td><td>0.9795</td><td>0.9795</td><td>0.9999</td><td>0.9864</td></tr><tr><td>kNN (k=5)</td><td>0.9682</td><td>0.9705</td><td>0.9682</td><td>0.9681</td><td>0.9986</td><td>0.9585</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>5-fold stratified CV (training set, n=1,760): Random Forest 0.9938, XGBoost 0.9864, Logistic Regression 0.9727, kNN 0.9585. Strongest features: rainfall (0.1729) and humidity (0.1463); three of the six engineered features sit in the top six. The 22 classes are well separated — each crop has a narrow band of nutrients, temperature, humidity, pH and rainfall — which is why ~99% accuracy is plausible on this clean, balanced dataset. It will not transfer unchanged to messy field data.</p><p>Best test accuracy: Random Forest, 0.9955 (438 of 440). Per-class F1 is 1.0000 for 18 of the 22 crops; the only misses are one blackgram row and one rice row (recall 0.9500 each).</p><p>The split is stratified 80/20 with seed 42 (train accuracy 1.0000, test accuracy 0.9955, gap 0.0045). Three independent estimates agree within 0.0035 of each other: 5-fold CV 0.9938, learning-curve final validation 0.992, held-out test 0.9955. The prediction-confidence audit gives mean top probability 0.9397, with 78.86% of test rows predicted at confidence ≥ 0.90 and only 0.45% below 0.50.</p><p>What this means: all four models score above 0.96 on the test set, and Random Forest leads on test accuracy, macro precision, macro recall and macro F1. That is consistent with the EDA finding that the 22 classes are well separated. The claim is plausible for this dataset — the same dataset is reported at 99.09–99.8% accuracy in independent work — but it is a property of the dataset (clean, balanced, well-separated classes), not of any special modelling: the classes barely overlap.</p><p>Validation. 5-fold stratified cross-validation (shuffled, random_state=42) on the training set for all four models. Full table: outputs/tables/cv_table.csv.</p></div>
+      <figure class="workflow-chart reveal"><img src="../assets/img/blog-banners/crop-recommendation-system-workflow.jpg" alt="Workflow diagram: data, cleaning, features, Random Forest, evaluation, results — 99.55% accuracy." loading="lazy" decoding="async"><figcaption class="fig-cap">Workflow — from raw data to measured results.</figcaption></figure>
 <div class="detail-sec"><h2>5. Figures and observations</h2><figure><img src="../assets/img/blog/crop-recommendation-system/eda05_target_balance.png" alt="Target balance" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 1.</strong> Target balance.</figcaption></figure><figure><img src="../assets/img/blog/crop-recommendation-system/eda11_correlation_heatmap.png" alt="Correlation heatmap" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 2.</strong> Correlation heatmap.</figcaption></figure><figure><img src="../assets/img/blog/crop-recommendation-system/eda29_crop_profiles.png" alt="Per-crop mean profiles" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 3.</strong> Per-crop mean profiles.</figcaption></figure><figure><img src="../assets/img/blog/crop-recommendation-system/confusion_matrix.png" alt="Confusion matrix" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 4.</strong> Confusion matrix.</figcaption></figure><figure><img src="../assets/img/blog/crop-recommendation-system/model_comparison.png" alt="Test accuracy comparison" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 5.</strong> Test accuracy comparison.</figcaption></figure><figure><img src="../assets/img/blog/crop-recommendation-system/feature_importance.png" alt="Feature importance" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 6.</strong> Feature importance.</figcaption></figure><figure><img src="../assets/img/blog/crop-recommendation-system/cv_comparison.png" alt="5-fold CV mean accuracy of the 5 tuned models" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 7.</strong> 5-fold CV mean accuracy of the 4 models.</figcaption></figure><p>Figure 3 shows the per-crop mean profiles: each crop occupies a narrow band of nutrients, temperature, humidity, pH and rainfall, which is why the classes separate so cleanly. Figure 4 is the confusion matrix for the test set (n=440); Figure 5 compares test accuracy across the four models (Random Forest 0.9955, Logistic Regression 0.9886, XGBoost 0.9795, kNN 0.9682); Figure 6 shows feature importance, led by rainfall (0.1729) and humidity (0.1463); Figure 7 compares the 5-fold CV mean accuracy of the four models (Random Forest 0.9938, XGBoost 0.9864).</p></div>
 <div class="detail-sec"><h2>6. Limitations</h2><div class="note"><strong>Read this honestly:</strong> Random Forest scores 0.9955 (438 of 440) on the seed-42 split, and 5-fold cross-validation confirms the same level (0.9938). The high scores reflect the dataset: 22 well-separated, perfectly balanced classes.</div><ol><li><strong>The split is stratified 80/20 with seed 42.</strong> The test set holds exactly 20 rows per crop (440 total). The 5-fold CV is the seed-independent estimate and confirms the same level (Random Forest 0.9938).</li><li><strong>The dataset is unusually easy.</strong> 22 well-separated, perfectly balanced classes with no missing values. ~99% accuracy here says more about the data than about the model, and it will not transfer to messier field data (real soil sensors are noisy, classes are not balanced, and the weather bands overlap).</li><li><strong>No external test set.</strong> The data is a single curated file; there is no separate farm, region or season to check the model on. The "recommendation" is a label for idealised conditions, not validated agronomic advice.</li><li><strong>Not agronomic advice.</strong> This is a learning / portfolio notebook. It must not be used to decide what to plant without local agronomic expertise.</li></ol><hr /></div>
 <div class="detail-sec"><h2>7. Reproducibility</h2><pre># 1. Go to this folder
@@ -952,6 +1061,21 @@ python -m nbconvert --to notebook --execute \
     sync();
   });
   sync();
+})();
+</script>
+<script>
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(function (el) { el.classList.add('visible'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(function (el) { io.observe(el); });
 })();
 </script>
 </body>

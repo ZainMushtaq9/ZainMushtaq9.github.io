@@ -700,7 +700,114 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
   .post-body p{margin-bottom:1em;color:var(--ink-soft)}
   .post-date{font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
   @media (max-width:640px){.page{padding-top:28px;padding-bottom:8px}.page-hero{margin-bottom:20px}}
+/* Blog banners + workflow charts (staged 6 Dec 2026; animations.css) */
+/* --- Banner figures: shared base ----------------------------------------- */
+.post-banner,
+.blog-hero-banner,
+.field-banner,
+.workflow-chart {
+  margin: 0 0 28px;
+  border-radius: 14px;
+  overflow: hidden;
+  line-height: 0; /* no gap under the image */
+}
+.post-banner img,
+.blog-hero-banner img,
+.field-banner img,
+.workflow-chart img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform .6s ease;
+}
+/* Captions sit under the image, in normal text flow */
+.post-banner figcaption,
+.blog-hero-banner figcaption,
+.field-banner figcaption,
+.workflow-chart figcaption {
+  line-height: 1.55;
+  padding: 10px 4px 0;
+  font-size: .92rem;
+  color: var(--ink-soft, #6b7280);
+}
+
+/* --- Hero banners: fixed-height crop with slow Ken Burns zoom ------------ */
+.blog-hero-banner,
+.field-banner {
+  aspect-ratio: 21 / 9;
+}
+.blog-hero-banner img,
+.field-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.blog-hero-banner img.kenburns,
+.field-banner img.kenburns {
+  animation: zb-kenburns 30s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes zb-kenburns {
+  from { transform: scale(1); }
+  to   { transform: scale(1.08); }
+}
+
+/* --- Post banner: gentle hover zoom --------------------------------------- */
+.post-banner:hover img,
+.workflow-chart:hover img {
+  transform: scale(1.03);
+}
+
+/* --- Scroll-reveal fade-up (applied via .reveal + tiny JS below) --------- */
+/* Add class="reveal" to banner figures and blog cards. The .visible class
+   is added by the IntersectionObserver snippet in the merge notes; without
+   JS the elements stay fully visible (see the .no-js fallback). */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Stagger delays for card grids: set style="--d:.1s" etc. on each card */
+.blog .grid .card.reveal,
+.blog-grid .card.reveal {
+  transition-delay: var(--d, 0s);
+}
+/* No-JS fallback: if the observer never runs, show everything */
+.no-js .reveal,
+.reveal.no-observer {
+  opacity: 1;
+  transform: none;
+}
+
+/* --- Reduced motion: everything static and fully visible ------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .blog-hero-banner img.kenburns,
+  .field-banner img.kenburns {
+    animation: none;
+  }
+  .post-banner img,
+  .blog-hero-banner img,
+  .field-banner img,
+  .workflow-chart img {
+    transition: none;
+  }
+  .post-banner:hover img,
+  .workflow-chart:hover img {
+    transform: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
 </style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 <header class="nav">
@@ -730,7 +837,8 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
       <h1>Healthcare AI in Pakistan: What I Learned Building 17 Medical ML Projects</h1>
       <p class="post-meta">3 December 2026 · Muhammad Zain Mushtaq</p>
       <ul class="tags"><li>Healthcare AI</li><li>Pakistan</li><li>Machine Learning</li></ul>
-      <div class="post-body"><p>Seventeen of my forty-one projects are healthcare AI. They started with Aiclinix, my BS thesis at Bahauddin Zakariya University, and grew into a set that covers heart, stroke, liver, pneumonia, diabetes, kidney disease, breast cancer, Parkinson&#x27;s voice signals, hospital readmissions and more. Building that many medical models in Pakistan, as a student and then as a freelancer and an intern, taught me things no single project could.</p><p>The first lesson is that data comes before models. Clinical data is messy in specific ways: missing lab values, classes that are badly imbalanced, measurements recorded in different units. In my stroke work I spent more time on resampling and on recall — making sure high-risk patients are not missed — than on the classifier itself. A model that is highly accurate and misses the patients who need help is a failure, not a result.</p><p>The second lesson is that validation has to be honest, and it has to be reported honestly. I validate on held-out splits and say so. Aiclinix reached up to 99% accuracy on held-out data across its disease models; my gallstone risk model reports test accuracy 0.86 and AUROC 0.76, and its manuscript draft is under supervisor review. Those are the only two accuracy claims I make anywhere in this portfolio, because they are the only two I can stand behind. Everything else is reported as what it is: a model, a validation split, and the limits of both.</p><p>The third lesson is about scope. These systems are screening and decision support, not doctors. A pneumonia classifier that separates pneumonia from normal chest X-rays is useful only if the person using it understands what it cannot do. I try to keep that boundary visible in every project page: what the model was trained on, how it was validated, and what it was not tested on.</p><p>The fourth lesson is practical and local. I built most of this with free tools — Python, scikit-learn, TensorFlow, Flask — while freelancing as an ML engineer from September 2023 to March 2025, and later as an AI and chatbot developer intern at ABIT Consulting in Multan from March to August 2025. There was no lab budget and no GPU cluster. What there was: public datasets, careful validation, and the habit of shipping something that works — a Flask API, a small web app — instead of another notebook.</p><p>The work continues. My brain-age estimation study on ADNI MRI data is in progress, exploring the brain-age gap as an early Alzheimer&#x27;s signal. It is labelled in progress for a reason: the honest answer about unfinished research is that it is unfinished. If there is one thread through all seventeen projects, it is that: explore the data first, validate on data the model has never seen, and report only what that validation supports.</p></div>
+            <figure class="post-banner reveal"><img src="../assets/img/blog-banners/healthcare-ai-pakistan-lessons-banner.jpg" alt="Pakistani hospital corridor, doctor with a tablet" loading="lazy" decoding="async"></figure>
+<div class="post-body"><p>Seventeen of my forty-one projects are healthcare AI. They started with Aiclinix, my BS thesis at Bahauddin Zakariya University, and grew into a set that covers heart, stroke, liver, pneumonia, diabetes, kidney disease, breast cancer, Parkinson&#x27;s voice signals, hospital readmissions and more. Building that many medical models in Pakistan, as a student and then as a freelancer and an intern, taught me things no single project could.</p><p>The first lesson is that data comes before models. Clinical data is messy in specific ways: missing lab values, classes that are badly imbalanced, measurements recorded in different units. In my stroke work I spent more time on resampling and on recall — making sure high-risk patients are not missed — than on the classifier itself. A model that is highly accurate and misses the patients who need help is a failure, not a result.</p><p>The second lesson is that validation has to be honest, and it has to be reported honestly. I validate on held-out splits and say so. Aiclinix reached up to 99% accuracy on held-out data across its disease models; my gallstone risk model reports test accuracy 0.86 and AUROC 0.76, and its manuscript draft is under supervisor review. Those are the only two accuracy claims I make anywhere in this portfolio, because they are the only two I can stand behind. Everything else is reported as what it is: a model, a validation split, and the limits of both.</p><p>The third lesson is about scope. These systems are screening and decision support, not doctors. A pneumonia classifier that separates pneumonia from normal chest X-rays is useful only if the person using it understands what it cannot do. I try to keep that boundary visible in every project page: what the model was trained on, how it was validated, and what it was not tested on.</p><p>The fourth lesson is practical and local. I built most of this with free tools — Python, scikit-learn, TensorFlow, Flask — while freelancing as an ML engineer from September 2023 to March 2025, and later as an AI and chatbot developer intern at ABIT Consulting in Multan from March to August 2025. There was no lab budget and no GPU cluster. What there was: public datasets, careful validation, and the habit of shipping something that works — a Flask API, a small web app — instead of another notebook.</p><p>The work continues. My brain-age estimation study on ADNI MRI data is in progress, exploring the brain-age gap as an early Alzheimer&#x27;s signal. It is labelled in progress for a reason: the honest answer about unfinished research is that it is unfinished. If there is one thread through all seventeen projects, it is that: explore the data first, validate on data the model has never seen, and report only what that validation supports.</p></div>
       <div class="page-actions">
         <a class="btn ghost" href="./">&larr; Back to blog</a>
       </div>
@@ -894,6 +1002,21 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
     sync();
   });
   sync();
+})();
+</script>
+<script>
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(function (el) { el.classList.add('visible'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(function (el) { io.observe(el); });
 })();
 </script>
 </body>

@@ -744,7 +744,114 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
   code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--paper-2);border:1px solid var(--line);border-radius:3px;padding:1px 5px}
   pre{background:var(--paper-2);border:1px solid var(--line);border-radius:4px;padding:14px 16px;overflow-x:auto;font-size:.86rem;line-height:1.55;margin:12px 0}
   pre code{background:none;border:none;padding:0;font-size:1em}
+/* Blog banners + workflow charts (staged 6 Dec 2026; animations.css) */
+/* --- Banner figures: shared base ----------------------------------------- */
+.post-banner,
+.blog-hero-banner,
+.field-banner,
+.workflow-chart {
+  margin: 0 0 28px;
+  border-radius: 14px;
+  overflow: hidden;
+  line-height: 0; /* no gap under the image */
+}
+.post-banner img,
+.blog-hero-banner img,
+.field-banner img,
+.workflow-chart img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform .6s ease;
+}
+/* Captions sit under the image, in normal text flow */
+.post-banner figcaption,
+.blog-hero-banner figcaption,
+.field-banner figcaption,
+.workflow-chart figcaption {
+  line-height: 1.55;
+  padding: 10px 4px 0;
+  font-size: .92rem;
+  color: var(--ink-soft, #6b7280);
+}
+
+/* --- Hero banners: fixed-height crop with slow Ken Burns zoom ------------ */
+.blog-hero-banner,
+.field-banner {
+  aspect-ratio: 21 / 9;
+}
+.blog-hero-banner img,
+.field-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.blog-hero-banner img.kenburns,
+.field-banner img.kenburns {
+  animation: zb-kenburns 30s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes zb-kenburns {
+  from { transform: scale(1); }
+  to   { transform: scale(1.08); }
+}
+
+/* --- Post banner: gentle hover zoom --------------------------------------- */
+.post-banner:hover img,
+.workflow-chart:hover img {
+  transform: scale(1.03);
+}
+
+/* --- Scroll-reveal fade-up (applied via .reveal + tiny JS below) --------- */
+/* Add class="reveal" to banner figures and blog cards. The .visible class
+   is added by the IntersectionObserver snippet in the merge notes; without
+   JS the elements stay fully visible (see the .no-js fallback). */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Stagger delays for card grids: set style="--d:.1s" etc. on each card */
+.blog .grid .card.reveal,
+.blog-grid .card.reveal {
+  transition-delay: var(--d, 0s);
+}
+/* No-JS fallback: if the observer never runs, show everything */
+.no-js .reveal,
+.reveal.no-observer {
+  opacity: 1;
+  transform: none;
+}
+
+/* --- Reduced motion: everything static and fully visible ------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .blog-hero-banner img.kenburns,
+  .field-banner img.kenburns {
+    animation: none;
+  }
+  .post-banner img,
+  .blog-hero-banner img,
+  .field-banner img,
+  .workflow-chart img {
+    transition: none;
+  }
+  .post-banner:hover img,
+  .workflow-chart:hover img {
+    transform: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
 </style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 <header class="nav">
@@ -775,11 +882,13 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
       <p class="version-note" style="margin:10px 0 0;padding:10px 14px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;color:var(--muted);font-size:.92rem">Updated December 2026 with the rebuilt notebook results. <a href="credit-risk-scoring-archive.html">Previous version &rarr;</a></p>
       <p class="post-meta">3 December 2026 · Muhammad Zain Mushtaq — Bahauddin Zakariya University, Multan</p>
       <ul class="tags"><li>Finance</li><li>Classification</li></ul>
-      <div class="post-body"><p><strong>Abstract.</strong> Loan default classification on 119,384 loans. A leakage check changes the headline: four columns carry the answer for every defaulted loan, so the honest verified number comes from a clean run without them. Clean XGBoost scores test accuracy 0.8557 (20,430 of 23,876), macro precision 0.8488, macro recall 0.7592, macro F1 0.7883 and ROC-AUC 0.8434, against a majority-class baseline of 0.7381. The 99.5% figure in the baseline\'s title does not hold once the leaking columns are removed.</p></div>
+            <figure class="post-banner reveal"><img src="../assets/img/blog-banners/credit-risk-scoring-banner.jpg" alt="Bank loan documents, calculator and charts on a desk" loading="lazy" decoding="async"></figure>
+<div class="post-body"><p><strong>Abstract.</strong> Loan default classification on 119,384 loans. A leakage check changes the headline: four columns carry the answer for every defaulted loan, so the honest verified number comes from a clean run without them. Clean XGBoost scores test accuracy 0.8557 (20,430 of 23,876), macro precision 0.8488, macro recall 0.7592, macro F1 0.7883 and ROC-AUC 0.8434, against a majority-class baseline of 0.7381. The 99.5% figure in the baseline\'s title does not hold once the leaking columns are removed.</p></div>
 <div class="detail-sec"><h2>1. Objective</h2><p>To reproduce the loan-default notebook by executing the code, to verify the 99.5% headline figure, and to audit the features for leakage. The headline does not survive the audit: with the leaking columns in, Random Forest scores 0.9942 on the test set; without them, the verified result is the clean run in Section 4.</p></div>
 <div class="detail-sec"><h2>2. Dataset</h2><p class="table-cap">Table 1. Dataset.</p><div class="table-scroll"><table class="data-table" aria-label="Table 1. Dataset"><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>Dataset used</td><td>Loan Default, ML-ready loan file — 119,384 loans, 24 columns</td></tr><tr><td>Target</td><td><code>Status</code>: <strong>0 = non-default (88,118, 73.81%)</strong>, 1 = default (31,266, 26.19%)</td></tr><tr><td>Models</td><td>Logistic Regression, Decision Tree, Random Forest, XGBoost, Gradient Boosting — clean re-run without the four leaking columns</td></tr><tr><td>Split</td><td>80/20, seed 42 → train 95,504, test 23,876 (test: 6,253 defaults, 17,623 non-defaults)</td></tr><tr><td>Headline result</td><td>Clean XGBoost test accuracy 0.8557 (20,430/23,876) — the 99.5% figure in the baseline\'s title does not hold once the leaking columns are removed (see Section 5)</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>Four columns leak the answer: Interest_rate_spread is exactly 0.441357 for every defaulted loan, and Upfront_charges (= 2598.735) and rate_of_interest (= 4.043794) are also constant for defaults, while Status_str is a text copy of the target. Non-default loans spread across 45,684 Upfront_charges values and 74 rate_of_interest values.</p></div>
 <div class="detail-sec"><h2>3. Methodology</h2><p class="table-cap">Table 2. Methodology.</p><div class="table-scroll"><table class="data-table" aria-label="Table 2. Methodology"><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>Cleaning</td><td>No missing values, no duplicates; <code>Status_str</code>, <code>rate_of_interest</code>, <code>Upfront_charges</code> and <code>Interest_rate_spread</code> dropped before modelling so they cannot leak; binary columns label-encoded, multi-value text columns one-hot encoded</td></tr><tr><td>Preprocessing</td><td>Median imputation and standard scaling for the 6 numeric columns; most-frequent imputation and one-hot encoding for the 13 categorical columns, fitted on train only</td></tr><tr><td>Class imbalance</td><td>None applied — the 26.19% default rate is handled by reporting per-class precision/recall alongside accuracy</td></tr><tr><td>Models</td><td>Logistic Regression; Decision Tree; Random Forest; XGBoost; Gradient Boosting — all <code>random_state=42</code></td></tr><tr><td>Validation</td><td>3-fold stratified cross-validation of the best model (XGBoost) on the training set</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p></div>
 <div class="detail-sec"><h2>4. Results</h2><h3>4.1 Verified results (clean run, test n = 23,876)</h3><p>Without the four leaking columns, the verified results are:</p><p class="table-cap">Table 3. Clean results.</p><div class="table-scroll"><table class="data-table" aria-label="Table 3. Clean results"><thead><tr><th>Model</th><th><span class="th-full">Test accuracy</span><span class="th-abbr">Test acc.</span></th><th><span class="th-full">Precision</span><span class="th-abbr">Prec.</span></th><th><span class="th-full">Recall</span><span class="th-abbr">Rec.</span></th><th>F1</th><th>ROC-AUC</th><th>CV accuracy</th></tr></thead><tbody><tr><td>XGBoost (clean)</td><td>0.8557</td><td>0.8488</td><td>0.7592</td><td>0.7883</td><td>0.8434</td><td>0.8544</td></tr><tr><td>Gradient Boosting (clean)</td><td>0.8533</td><td>0.8584</td><td>0.7459</td><td>0.7786</td><td>0.8398</td><td>—</td></tr><tr><td>Random Forest (clean)</td><td>0.8493</td><td>0.8395</td><td>0.7494</td><td>0.7781</td><td>0.8307</td><td>—</td></tr><tr><td>Decision Tree (clean)</td><td>0.7652</td><td>0.6980</td><td>0.7036</td><td>0.7006</td><td>0.7036</td><td>—</td></tr><tr><td>Logistic Regression (clean)</td><td>0.7600</td><td>0.7128</td><td>0.5710</td><td>0.5658</td><td>0.6852</td><td>—</td></tr><tr><td>Majority-class baseline</td><td>0.7381</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>Clean XGBoost gets 20,430 of 23,876 test loans right (0.8557), beating the majority baseline (0.7381) by 11.76 points. It is very good at spotting non-defaults (recall 0.9619) and catches only 55.65% of defaults. The 99.5% figure in the baseline\'s title does not hold once the leaking columns are removed.</p><p>With the leaking columns kept in (for comparison only, same 80/20 split, seed 42): Random Forest 0.9942, XGBoost 0.9941, Decision Tree 0.9865, Logistic Regression 0.8276, SVM 0.8963, KNN 0.8458 (SVM and KNN trained on a stratified 20,000-row subsample of the training set).</p><p><strong>What the data says:</strong> income is the strongest genuine signal — default rate 37.57% for income under 3,000 vs 18.78% above 9,000; LTV above 100 defaults at 84.26% vs 20.12% for LTV 60–75; loans under 100k default at 39.83% vs 16.69% above 500k; lump-sum-payment loans default at 78.49% vs 24.89% without. Credit score bands barely differ (25.75%–31.25%), and the two leaking columns together carry 96.25% of a full-feature tree's importance (Upfront 0.7098, rate 0.2527).</p><p>Verified on the held-out test set (n = 23,876): the clean XGBoost model scores test accuracy 0.8557 (20,430/23,876), macro precision 0.8488, macro recall 0.7592, macro F1 0.7883, ROC-AUC 0.8434.</p><h4>4.2 Full-feature comparison (test set, n = 23,877 — includes the leaking columns, for comparison only)</h4><p class="table-cap">Table 4. Full-feature comparison.</p><div class="table-scroll"><table class="data-table" aria-label="Table 4. Full-feature comparison"><thead><tr><th>Model</th><th><span class="th-full">Train accuracy</span><span class="th-abbr">Train acc.</span></th><th><span class="th-full">Test accuracy</span><span class="th-abbr">Test acc.</span></th><th>Test precision</th><th>Test recall</th><th>Test F1</th></tr></thead><tbody><tr><td>Random Forest</td><td>1.0000</td><td><strong>0.9942</strong></td><td>0.9943</td><td>0.9942</td><td>0.9942</td></tr><tr><td>XGBoost</td><td>0.9947</td><td>0.9941</td><td>0.9943</td><td>0.9941</td><td>0.9942</td></tr><tr><td>Decision Tree</td><td>1.0000</td><td>0.9865</td><td>0.9865</td><td>0.9865</td><td>0.9865</td></tr><tr><td>SVM (subsample-trained)</td><td>0.9121</td><td>0.8963</td><td>0.8968</td><td>0.8963</td><td>0.8965</td></tr><tr><td>K-Nearest Neighbors (subsample-trained)</td><td>0.8997</td><td>0.8458</td><td>0.8458</td><td>0.8458</td><td>0.8458</td></tr><tr><td>Logistic Regression</td><td>0.8313</td><td>0.8276</td><td>0.8201</td><td>0.8276</td><td>0.8206</td></tr><tr><td>Majority-class baseline</td><td>—</td><td>0.7354</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><h4>4.3 Seven-feature models (test set, n = 23,877, split seed 10 — also include the leaking columns)</h4><p class="table-cap">Table 5. Seven-feature models.</p><div class="table-scroll"><table class="data-table" aria-label="Table 5. Seven-feature models"><thead><tr><th>Model</th><th><span class="th-full">Train accuracy</span><span class="th-abbr">Train acc.</span></th><th><span class="th-full">Test accuracy</span><span class="th-abbr">Test acc.</span></th><th><span class="th-full">Precision</span><span class="th-abbr">Prec.</span></th><th><span class="th-full">Recall</span><span class="th-abbr">Rec.</span></th><th>F1</th></tr></thead><tbody><tr><td>Random Forest</td><td>0.9999</td><td><strong>0.9935</strong></td><td>0.9761</td><td>0.9994</td><td>0.9876</td></tr><tr><td>XGBoost</td><td>0.9942</td><td>0.9935</td><td>0.9758</td><td>0.9998</td><td>0.9877</td></tr><tr><td>Decision Tree</td><td>0.9999</td><td>0.9879</td><td>0.9769</td><td>0.9764</td><td>0.9767</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>Grid search (3-fold CV) on the seven features: Random Forest best CV 0.9941, test 0.9936; Decision Tree best CV 0.9941, test 0.9936 (best depth 5); Logistic Regression best CV 0.7802, test 0.7794. Depth-limited trees: depth 3 → 0.9912, depth 5 → 0.9936, depth 8 → 0.9936. A depth-3 tree already scores 0.9912 — a single split on the leaking values is nearly enough, which is the leak showing again.</p><h4>4.4 Clean run — without the four leaking columns (test set, n = 23,876)</h4><p>Per-class results, clean XGBoost (test set, n = 23,876):</p><p class="table-cap">Table 6. Clean XGBoost per-class results.</p><div class="table-scroll"><table class="data-table" aria-label="Table 6. Clean XGBoost per-class results"><thead><tr><th>Class</th><th><span class="th-full">Precision</span><span class="th-abbr">Prec.</span></th><th><span class="th-full">Recall</span><span class="th-abbr">Rec.</span></th><th>F1</th><th>Support</th></tr></thead><tbody><tr><td>0 = non-default</td><td>0.8594</td><td>0.9619</td><td>0.9078</td><td>17,623</td></tr><tr><td>1 = default</td><td>0.8382</td><td>0.5565</td><td>0.6689</td><td>6,253</td></tr><tr><td>Accuracy</td><td></td><td></td><td>0.8557</td><td>23,876</td></tr><tr><td>Macro avg</td><td>0.8488</td><td>0.7592</td><td>0.7883</td><td>23,876</td></tr><tr><td>Weighted avg</td><td>0.8538</td><td>0.8557</td><td>0.8452</td><td>23,876</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p class="table-cap">Table 7. Clean XGBoost confusion matrix.</p><div class="table-scroll"><table class="data-table" aria-label="Table 7. Clean XGBoost confusion matrix"><thead><tr><th></th><th>Predicted non-default</th><th>Predicted default</th></tr></thead><tbody><tr><td>Actual non-default</td><td>16,951</td><td>672</td></tr><tr><td>Actual default</td><td>2,773</td><td>3,480</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>The clean model misses 2,773 of 6,253 defaults — it is much better at confirming safe loans than at catching defaults. XGBoost generalises best (train 0.8716 vs test 0.8557, gap 0.0159), so it is the reported model.</p><p><strong>Validation.</strong> <code>Upfront_charges</code>: 1 unique value among defaults (2598.735, std 0.0) vs 45,684 among non-defaults (std 2,421.65). <code>rate_of_interest</code>: 1 unique value among defaults (4.043794, std 0.0) vs 74 among non-defaults (std 0.4664). Full-feature Decision Tree importance: Upfront 0.7098, rate 0.2527 — together 0.9625 of total importance; the next feature (Interest_rate_spread) is 0.0079. Tree depth 37, 1,026 leaves. The seven-feature Decision Tree confusion matrix shows the same pattern: [[17,526, 152], [0, 6,199]] — it misses zero defaults.</p></div>
+      <figure class="workflow-chart reveal"><img src="../assets/img/blog-banners/credit-risk-scoring-workflow.jpg" alt="Workflow diagram: data, cleaning, features, XGBoost, evaluation, results — 85.57% accuracy." loading="lazy" decoding="async"><figcaption class="fig-cap">Workflow — from raw data to measured results.</figcaption></figure>
 <div class="detail-sec"><h2>5. Figures and observations</h2><figure><img src="../assets/img/blog/credit-risk-scoring/eda04_target_balance.png" alt="Target balance" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 1.</strong> Target balance.</figcaption></figure><figure><img src="../assets/img/blog/credit-risk-scoring/eda11_upfront_by_target.png" alt="Upfront charges and rate by target — the leak" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 2.</strong> Upfront charges and rate by target — the leak.</figcaption></figure><figure><img src="../assets/img/blog/credit-risk-scoring/confusion_matrix_clean.png" alt="Confusion matrix, clean run" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 3.</strong> Confusion matrix, clean run.</figcaption></figure><figure><img src="../assets/img/blog/credit-risk-scoring/roc_curves_clean.png" alt="ROC curves, clean run" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 4.</strong> ROC curves, clean run.</figcaption></figure><figure><img src="../assets/img/blog/credit-risk-scoring/model_comparison_clean.png" alt="Model comparison, clean run" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 5.</strong> Model comparison, clean run.</figcaption></figure><figure><img src="../assets/img/blog/credit-risk-scoring/feature_importance.png" alt="Feature importance, full features" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 6.</strong> Feature importance, full features.</figcaption></figure><figure><img src="../assets/img/blog/credit-risk-scoring/confusion_matrix.png" alt="confusion matrix, seven-feature Decision Tree" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 7.</strong> confusion matrix, seven-feature Decision Tree.</figcaption></figure><figure><img src="../assets/img/blog/credit-risk-scoring/roc_curve.png" alt="ROC curve, seven-feature Decision Tree" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 8.</strong> ROC curve, seven-feature Decision Tree.</figcaption></figure><p>Figure 2 shows the leak directly: upfront charges and rate are constant for every defaulted loan. Figures 3–5 are the clean run (confusion matrix, ROC curves, model comparison). Figure 6 shows feature importance on the full features, dominated by the two leaking columns (0.7098 and 0.2527). Figures 7–8 are the seven-feature Decision Tree, which misses zero defaults — the leak again, not loan information.</p></div>
 <div class="detail-sec"><h2>6. Limitations</h2><div class="note"><strong>Read this honestly:</strong> The 99.5% title figure does not hold once the leaking columns are removed: with them in, Random Forest scores 0.9942 on the same test set, but that number is produced by the leak — Interest_rate_spread is exactly 0.441357 for every defaulted loan. The honest verified accuracy is the clean run\'s 0.8557. The majority-class baseline is 0.7381.</div><ol><li><strong>The 99.5% figure in the baseline\'s title is not a real result on this data:</strong> four columns leak the answer for every defaulted loan, so any model that uses them scores ~0.99 by reading the leak. The honest verified accuracy is the clean run\'s 0.8557.</li><li><strong>The clean model catches only 55.65% of defaults (recall)</strong> — nearly half of defaulting loans look like safe loans on the 19 clean features. A model with this recall would miss most defaults in production.</li><li><strong>The three tree ensembles cluster at 0.849–0.856</strong> while the linear model and the single tree sit at 0.76–0.77 — a 9-point gap that says the signal in this file is non-linear.</li><li><strong>The clean run uses one stratified 80/20 split (seed 42):</strong> train 95,504, test 23,876.</li><li><strong>Several small groups have extreme default rates on tiny counts</strong> (land-secured 32 loans at 100%, open credit 35 loans at 82.86%, 280-month term 1 loan) — those rates are noise, not signal.</li><li><strong><code>term</code> is heavily skewed (−2.259) with 17.27% IQR outliers, and the file is a cleaned ML-ready copy, not the raw loan records</strong> — any upstream cleaning is already baked in.</li><li><strong>Credit score, the feature a lender would expect to matter most, barely separates the classes</strong> (default rates 25.75%–31.25% across bands; group means 699.59 vs 700.44).</li></ol><hr /></div>
 <div class="detail-sec"><h2>7. Reproducibility</h2><pre><code class="language-bash"># 1. Go to this folder
@@ -948,6 +1057,21 @@ python -m nbconvert --to notebook --execute 38-loan-default-99-5-github.ipynb --
     sync();
   });
   sync();
+})();
+</script>
+<script>
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(function (el) { el.classList.add('visible'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(function (el) { io.observe(el); });
 })();
 </script>
 </body>

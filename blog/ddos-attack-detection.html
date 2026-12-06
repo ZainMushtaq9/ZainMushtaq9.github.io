@@ -744,7 +744,114 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
   code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--paper-2);border:1px solid var(--line);border-radius:3px;padding:1px 5px}
   pre{background:var(--paper-2);border:1px solid var(--line);border-radius:4px;padding:14px 16px;overflow-x:auto;font-size:.86rem;line-height:1.55;margin:12px 0}
   pre code{background:none;border:none;padding:0;font-size:1em}
+/* Blog banners + workflow charts (staged 6 Dec 2026; animations.css) */
+/* --- Banner figures: shared base ----------------------------------------- */
+.post-banner,
+.blog-hero-banner,
+.field-banner,
+.workflow-chart {
+  margin: 0 0 28px;
+  border-radius: 14px;
+  overflow: hidden;
+  line-height: 0; /* no gap under the image */
+}
+.post-banner img,
+.blog-hero-banner img,
+.field-banner img,
+.workflow-chart img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform .6s ease;
+}
+/* Captions sit under the image, in normal text flow */
+.post-banner figcaption,
+.blog-hero-banner figcaption,
+.field-banner figcaption,
+.workflow-chart figcaption {
+  line-height: 1.55;
+  padding: 10px 4px 0;
+  font-size: .92rem;
+  color: var(--ink-soft, #6b7280);
+}
+
+/* --- Hero banners: fixed-height crop with slow Ken Burns zoom ------------ */
+.blog-hero-banner,
+.field-banner {
+  aspect-ratio: 21 / 9;
+}
+.blog-hero-banner img,
+.field-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.blog-hero-banner img.kenburns,
+.field-banner img.kenburns {
+  animation: zb-kenburns 30s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes zb-kenburns {
+  from { transform: scale(1); }
+  to   { transform: scale(1.08); }
+}
+
+/* --- Post banner: gentle hover zoom --------------------------------------- */
+.post-banner:hover img,
+.workflow-chart:hover img {
+  transform: scale(1.03);
+}
+
+/* --- Scroll-reveal fade-up (applied via .reveal + tiny JS below) --------- */
+/* Add class="reveal" to banner figures and blog cards. The .visible class
+   is added by the IntersectionObserver snippet in the merge notes; without
+   JS the elements stay fully visible (see the .no-js fallback). */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Stagger delays for card grids: set style="--d:.1s" etc. on each card */
+.blog .grid .card.reveal,
+.blog-grid .card.reveal {
+  transition-delay: var(--d, 0s);
+}
+/* No-JS fallback: if the observer never runs, show everything */
+.no-js .reveal,
+.reveal.no-observer {
+  opacity: 1;
+  transform: none;
+}
+
+/* --- Reduced motion: everything static and fully visible ------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .blog-hero-banner img.kenburns,
+  .field-banner img.kenburns {
+    animation: none;
+  }
+  .post-banner img,
+  .blog-hero-banner img,
+  .field-banner img,
+  .workflow-chart img {
+    transition: none;
+  }
+  .post-banner:hover img,
+  .workflow-chart:hover img {
+    transform: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
 </style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 <header class="nav">
@@ -775,11 +882,13 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
       <p class="version-note" style="margin:10px 0 0;padding:10px 14px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;color:var(--muted);font-size:.92rem">Updated December 2026 with the rebuilt notebook results. <a href="ddos-attack-detection-archive.html">Previous version &rarr;</a></p>
       <p class="post-meta">3 December 2026 · Muhammad Zain Mushtaq — Bahauddin Zakariya University, Multan</p>
       <ul class="tags"><li>Security</li><li>Anomaly</li></ul>
-      <div class="post-body"><p><strong>Abstract.</strong> This report evaluates four models on the NSL-KDD benchmark (train on KDDTrain+, test on KDDTest+). The best honest accuracy is 0.8003 (HistGradientBoosting) on the official test set (n = 22,544), against a 0.5692 majority-attack baseline. The same Random Forest scores 0.9985 in 2-fold cross-validation on the training file and 0.7784 on KDDTest+ — an illusion gap of 22.01 percentage points — and XGBoost recall on the unseen-attack rows alone is 0.3765. The 99% figure is real only on the easy evaluation; the honest headline is 0.8003, not 99%.</p></div>
+            <figure class="post-banner reveal"><img src="../assets/img/blog-banners/ddos-attack-detection-banner.jpg" alt="Network security operations centre with server racks and glowing screens" loading="lazy" decoding="async"></figure>
+<div class="post-body"><p><strong>Abstract.</strong> This report evaluates four models on the NSL-KDD benchmark (train on KDDTrain+, test on KDDTest+). The best honest accuracy is 0.8003 (HistGradientBoosting) on the official test set (n = 22,544), against a 0.5692 majority-attack baseline. The same Random Forest scores 0.9985 in 2-fold cross-validation on the training file and 0.7784 on KDDTest+ — an illusion gap of 22.01 percentage points — and XGBoost recall on the unseen-attack rows alone is 0.3765. The 99% figure is real only on the easy evaluation; the honest headline is 0.8003, not 99%.</p></div>
 <div class="detail-sec"><h2>1. Objective</h2><p>To measure four models on the official NSL-KDD test set, to test whether the widely quoted 99% accuracy holds under an honest evaluation, and to quantify performance on attack types absent from training. All models use seed 42 throughout.</p></div>
 <div class="detail-sec"><h2>2. Dataset</h2><div class="table-scroll"><table class="data-table" aria-label="Table 1. Scope"><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>Dataset used</td><td>NSL-KDD (<code>KDDTrain+</code> / <code>KDDTest+</code>), 41 features</td></tr><tr><td>Train / test</td><td><code>KDDTrain+</code> n = 125,973; <code>KDDTest+</code> n = 22,544 (9,711 normal, 12,833 attacks; 56.9% attacks)</td></tr><tr><td>Target</td><td>Binary: normal vs attack. Attack classes: DoS, Probe, R2L, U2R</td></tr><tr><td>Unseen attacks</td><td><code>KDDTest+</code> contains 17 attack types not found in training (n = 3,750 rows)</td></tr><tr><td>Models</td><td>Logistic Regression, Random Forest, XGBoost, HistGradientBoosting</td></tr><tr><td>Majority baseline</td><td>0.5692 (majority-attack)</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p><strong>File record.</strong> The downloaded <code>.ipynb</code> contains <strong>34 code cells, 35 markdown cells and 0 stored outputs</strong> (all execution counts are empty). No accuracy or other result can be read from the file itself. The claims live in its markdown text instead: Decision Tree wins at <strong>80.90%</strong>, Naive Bayes fails at <strong>~51.2%</strong>, a model at <strong>~81%</strong> on <code>KDDTest+</code> is &ldquo;performing exceptionally well&rdquo;, and the test set contains <strong>17 attack types</strong> not found in training. Section 4 compares those text claims with the numbers produced by running the code.</p></div>
 <div class="detail-sec"><h2>3. Methodology</h2><p>All models train on <code>KDDTrain+</code> (n = 125,973) and are tested on <code>KDDTest+</code> (n = 22,544) — the honest split. No model ever sees the test set during training. Preprocessing: constant columns and <code>outcome</code> dropped, features with &gt;95% correlation dropped, one-hot encoding, train-only scaling, seed 42.</p><div class="table-scroll"><table class="data-table" aria-label="Table 2. Settings"><thead><tr><th>Model</th><th>Settings</th></tr></thead><tbody><tr><td>Logistic Regression</td><td><code>max_iter=1000</code>, seed 42</td></tr><tr><td>Random Forest</td><td><code>n_estimators=50</code>, seed 42</td></tr><tr><td>XGBoost</td><td><code>n_estimators=150, max_depth=6, learning_rate=0.08, eval_metric="logloss"</code>, seed 42</td></tr><tr><td>HistGradientBoosting</td><td><code>max_iter=200, learning_rate=0.08</code>, seed 42</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>The easy-mode proof is 2-fold stratified cross-validation on KDDTrain+ only (Section 4.1): Random Forest scores 0.9985 there against 0.7784 on KDDTest+.</p></div>
 <div class="detail-sec"><h2>4. Results</h2><h3>4.1 Naive vs honest evaluation</h3><div class="table-scroll"><table class="data-table" aria-label="Table 3. Naive vs honest evaluation"><thead><tr><th>Evaluation</th><th>Accuracy</th><th>n</th></tr></thead><tbody><tr><td>Naive: Random Forest, 2-fold CV on KDDTrain+</td><td>0.9985</td><td>125,973</td></tr><tr><td>Honest: Random Forest, KDDTest+</td><td>0.7784</td><td>22,544</td></tr><tr><td>Honest: XGBoost recall, unseen-attack rows only</td><td>0.3765</td><td>3,750</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>The same Random Forest scores 0.9985 in 2-fold cross-validation on the training file and 0.7784 on KDDTest+ — an illusion gap of 22.01 percentage points. On the unseen-attack rows alone XGBoost recall is 0.3765: it catches fewer than two in five zero-day attacks. CV-mode Random Forest: ROC-AUC 1.0000, attack recall 0.9975 — the model is near-perfect on data it has already seen.</p><h3>4.2 Honest evaluation: train on <code>KDDTrain+</code>, test on <code>KDDTest+</code> (n = 22,544)</h3><p class="table-cap">(Prec. = precision, Rec. = recall, for the attack class.)</p><div class="table-scroll"><table class="data-table" aria-label="Table 4. Honest evaluation"><thead><tr><th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>ROC-AUC</th></tr></thead><tbody><tr><td>HistGradientBoosting</td><td>0.8003</td><td>0.9688</td><td>0.6708</td><td>0.7928</td><td>0.9630</td></tr><tr><td>XGBoost</td><td>0.7932</td><td>0.9684</td><td>0.6582</td><td>0.7837</td><td>0.9637</td></tr><tr><td>Random Forest</td><td>0.7784</td><td>0.9698</td><td>0.6304</td><td>0.7641</td><td>0.9558</td></tr><tr><td>Logistic Regression</td><td>0.7539</td><td>0.9175</td><td>0.6238</td><td>0.7426</td><td>0.7914</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>The best model reaches 0.8003, and every model beats the 0.5692 majority-attack baseline but none comes close to 99%. Best honest accuracy (0.8003): HistGradientBoosting. Best ROC-AUC (0.9637): XGBoost — but its accuracy (0.7932) is still below HistGradientBoosting&rsquo;s, because ROC-AUC rewards ranking while accuracy rewards the 0.5-threshold decision. Worst (0.7539): Logistic Regression, with attack recall 0.6238: it misses 38% of attacks. XGBoost is good at recognising normal traffic (9,435 of 9,711 correctly identified) and bad at catching attacks: 4,386 of 12,833 real attacks missed.</p><h3>4.3 Honest breakdown: attack recall by test group (XGBoost, <code>KDDTest+</code>, n = 22,544)</h3><div class="table-scroll"><table class="data-table" aria-label="Table 5. Attack recall by test group, XGBoost"><thead><tr><th>Group</th><th>Recall</th><th>Attacks missed</th></tr></thead><tbody><tr><td>DoS</td><td>0.9990</td><td>6</td></tr><tr><td>probe</td><td>0.9991</td><td>1</td></tr><tr><td>other (novel attacks)</td><td>0.3765</td><td>2,338</td></tr><tr><td>R2L</td><td>0.0859</td><td>2,010</td></tr><tr><td>U2R</td><td>0.1622</td><td>31</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>XGBoost catches essentially every DoS (0.9990) and probe (0.9991) attack — the frequent, well-represented kinds — and misses 91.41% of remote-to-local attacks (recall 0.0859) and 83.78% of user-to-root attacks (recall 0.1622). The novel “other” group is caught at 0.3765. For the unseen-attack rows, accuracy equals recall (every unseen row is an attack, so “accuracy on unseen rows” is just the fraction caught).</p><h3>4.4 The 17 unseen (zero-day) attack types</h3><p class="table-cap">(Rec. = recall.)</p><div class="table-scroll"><p>The 17 attack types in KDDTest+ that never appear in training: apache2, httptunnel, mailbomb, mscan, named, processtable, ps, saint, sendmail, snmpgetattack, snmpguess, sqlattack, udpstorm, worm, xlock, xsnoop, xterm (3,750 rows in total). XGBoost recall on this novel group is 0.3765 — 2,338 of 3,750 missed.</p></div><p class="scroll-hint">Swipe &rarr;</p><p>The model catches the frequent, well-represented kinds and misses the rare, novel ones: R2L recall 0.0859 (2,010 of 2,199 missed) and U2R recall 0.1622 (31 of 37 missed). Overall unseen recall is 0.3765.</p></div>
+      <figure class="workflow-chart reveal"><img src="../assets/img/blog-banners/ddos-attack-detection-workflow.jpg" alt="Workflow diagram: data, cleaning, features, HistGradientBoosting, evaluation, results — 80.03% accuracy." loading="lazy" decoding="async"><figcaption class="fig-cap">Workflow — from raw data to measured results.</figcaption></figure>
 <div class="detail-sec"><h2>5. Figures and observations</h2><figure><img src="../assets/img/blog/ddos-attack-detection/naive_vs_honest.png" alt="Naive vs honest evaluation" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 1.</strong> Naive vs honest evaluation.</figcaption></figure><figure><img src="../assets/img/blog/ddos-attack-detection/honest_breakdown.png" alt="Honest evaluation by test group" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 2.</strong> Honest evaluation by test group.</figcaption></figure><figure><img src="../assets/img/blog/ddos-attack-detection/unseen_recall_by_type.png" alt="Decision Tree recall per unseen attack type" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 3.</strong> Decision Tree recall per unseen attack type.</figcaption></figure><figure><img src="../assets/img/blog/ddos-attack-detection/roc_curves.png" alt="ROC curves on KDDTest+" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 4.</strong> ROC curves on KDDTest+.</figcaption></figure><figure><img src="../assets/img/blog/ddos-attack-detection/confusion_matrices.png" alt="Confusion matrices on KDDTest+" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 5.</strong> Confusion matrices on KDDTest+.</figcaption></figure><figure><img src="../assets/img/blog/ddos-attack-detection/feature_importance.png" alt="Decision Tree feature importance" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 6.</strong> Decision Tree feature importance.</figcaption></figure><figure><img src="../assets/img/blog/ddos-attack-detection/timing.png" alt="Training + prediction time per model" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 7.</strong> Training + prediction time per model.</figcaption></figure><p>Figure 1 shows the illusion: 0.9985 in cross-validation on the training file against 0.7784 on KDDTest+. Figure 2 shows the collapse is specific to unseen attacks (XGBoost recall 0.3765 on the novel group) while DoS and probe stay at 0.9990–0.9991. Figure 3 shows the 17 unseen attack types. Figure 4 shows XGBoost with the best ROC-AUC (0.9637) despite lower accuracy than HistGradientBoosting. Figure 6 shows src_bytes is the top Random Forest feature (importance 0.1640); the strongest honest signal is connection rates (same_srv_rate −0.752, serror_rate 0.651), not raw byte counts.</p></div>
 <div class="detail-sec"><h2>6. Limitations</h2><div class="note"><strong>Read this honestly:</strong> This notebook covers DoS/DDoS detection as one of five attack classes (Normal, DoS, Probe, R2L, U2R), with DoS types including neptune, smurf, back, teardrop, pod, apache2, processtable, mailbomb and udpstorm — but it trains binary normal-vs-attack models, so there is no DoS-only accuracy to report; the tables above are the binary result. On unseen-attack rows alone XGBoost recall is 0.3765 (2,338 of 3,750 missed). The 99% figure is the illusion: Random Forest scores 0.9985 in 2-fold cross-validation on the training file but 0.7784 on KDDTest+.</div><ol><li><strong>No numbers in the file to verify against.</strong> The downloaded file&rsquo;s claims are markdown text (Decision Tree 80.90%, Naive Bayes ~51.2%), not from a recorded run. Both reproduce exactly, which is the strongest check available.</li><li><strong>NSL-KDD is old and synthetic.</strong> The traffic is from 1998–1999, simulated, and the attack taxonomy (neptune, smurf, satan…) does not match modern threats. Results measure generalisation within this benchmark, not readiness for a real network.</li><li><strong>Binary framing hides the hard part.</strong> The models only decide normal vs attack. They are not asked to name the attack type, and the honest breakdown shows they fail most on exactly the rows where naming the type would matter.</li><li><strong>One feature dominates.</strong> <code>src_bytes</code> is the top Random Forest feature (importance 0.1640). A detector this dependent on one feature is easy to evade.</li><li><strong>Attack recall is low everywhere.</strong> Even the best model misses 33% of all attacks (attack recall 0.6708) and far more of the unseen ones. No model here is deployable as a detector; the honest numbers say so, and that is the point of the notebook.</li><li><strong>2-fold cross-validation, no threshold tuning, no calibration.</strong> The notebook runs 2-fold cross-validation on KDDTrain+ only (Random Forest 0.9985) and evaluates on the single official test split with the default 0.5 threshold. The honest-evaluation breakdown (Section 4.3) is the validation that matters here, not a CV average.</li><li><strong>Not a security product.</strong> This is a learning / portfolio notebook about honest evaluation. It must not be used to protect a real network.</li></ol></div>
 <div class="detail-sec"><h2>7. Reproducibility</h2><pre><code class="language-bash"># 1. Go to this folder\ncd 25-nsl-kdd-99-illusion\n# 2. Use the project Python environment (sklearn, xgboost, pandas, matplotlib, seaborn, nbconvert)\npython -m nbconvert --to notebook --execute \\
@@ -948,6 +1057,21 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
     sync();
   });
   sync();
+})();
+</script>
+<script>
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(function (el) { el.classList.add('visible'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(function (el) { io.observe(el); });
 })();
 </script>
 </body>

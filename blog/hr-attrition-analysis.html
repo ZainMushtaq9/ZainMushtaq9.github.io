@@ -744,7 +744,114 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
   code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--paper-2);border:1px solid var(--line);border-radius:3px;padding:1px 5px}
   pre{background:var(--paper-2);border:1px solid var(--line);border-radius:4px;padding:14px 16px;overflow-x:auto;font-size:.86rem;line-height:1.55;margin:12px 0}
   pre code{background:none;border:none;padding:0;font-size:1em}
+/* Blog banners + workflow charts (staged 6 Dec 2026; animations.css) */
+/* --- Banner figures: shared base ----------------------------------------- */
+.post-banner,
+.blog-hero-banner,
+.field-banner,
+.workflow-chart {
+  margin: 0 0 28px;
+  border-radius: 14px;
+  overflow: hidden;
+  line-height: 0; /* no gap under the image */
+}
+.post-banner img,
+.blog-hero-banner img,
+.field-banner img,
+.workflow-chart img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform .6s ease;
+}
+/* Captions sit under the image, in normal text flow */
+.post-banner figcaption,
+.blog-hero-banner figcaption,
+.field-banner figcaption,
+.workflow-chart figcaption {
+  line-height: 1.55;
+  padding: 10px 4px 0;
+  font-size: .92rem;
+  color: var(--ink-soft, #6b7280);
+}
+
+/* --- Hero banners: fixed-height crop with slow Ken Burns zoom ------------ */
+.blog-hero-banner,
+.field-banner {
+  aspect-ratio: 21 / 9;
+}
+.blog-hero-banner img,
+.field-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.blog-hero-banner img.kenburns,
+.field-banner img.kenburns {
+  animation: zb-kenburns 30s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes zb-kenburns {
+  from { transform: scale(1); }
+  to   { transform: scale(1.08); }
+}
+
+/* --- Post banner: gentle hover zoom --------------------------------------- */
+.post-banner:hover img,
+.workflow-chart:hover img {
+  transform: scale(1.03);
+}
+
+/* --- Scroll-reveal fade-up (applied via .reveal + tiny JS below) --------- */
+/* Add class="reveal" to banner figures and blog cards. The .visible class
+   is added by the IntersectionObserver snippet in the merge notes; without
+   JS the elements stay fully visible (see the .no-js fallback). */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Stagger delays for card grids: set style="--d:.1s" etc. on each card */
+.blog .grid .card.reveal,
+.blog-grid .card.reveal {
+  transition-delay: var(--d, 0s);
+}
+/* No-JS fallback: if the observer never runs, show everything */
+.no-js .reveal,
+.reveal.no-observer {
+  opacity: 1;
+  transform: none;
+}
+
+/* --- Reduced motion: everything static and fully visible ------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .blog-hero-banner img.kenburns,
+  .field-banner img.kenburns {
+    animation: none;
+  }
+  .post-banner img,
+  .blog-hero-banner img,
+  .field-banner img,
+  .workflow-chart img {
+    transition: none;
+  }
+  .post-banner:hover img,
+  .workflow-chart:hover img {
+    transform: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
 </style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 <header class="nav">
@@ -775,11 +882,13 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
       <p class="version-note" style="margin:10px 0 0;padding:10px 14px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;color:var(--muted);font-size:.92rem">Updated December 2026 with the rebuilt notebook results. <a href="hr-attrition-analysis-archive.html">Previous version &rarr;</a></p>
       <p class="post-meta">3 December 2026 · Muhammad Zain Mushtaq — Bahauddin Zakariya University, Multan</p>
       <ul class="tags"><li>HR</li><li>ML</li></ul>
-      <div class="post-body"><p><strong>Abstract.</strong> This report tests six models for employee attrition on 1,470 employees (237 leavers, 16.12%). The best verified test accuracy is 0.8798 (Logistic Regression, 388/441), above the 0.8388 majority-class baseline by 4.08 points. The 95% figure in the notebook title does not hold on the test set: the baseline\'s score table used training accuracy (Random Forest 1.0000, Bagging 0.9806 on train). Logistic Regression finds only 30 of the 71 leavers in the test set (recall 0.4225). Accuracy is the wrong headline for this data; the per-class numbers are the result.</p></div>
+            <figure class="post-banner reveal"><img src="../assets/img/blog-banners/hr-attrition-analysis-banner.jpg" alt="Modern office, HR team meeting around a table" loading="lazy" decoding="async"></figure>
+<div class="post-body"><p><strong>Abstract.</strong> This report tests six models for employee attrition on 1,470 employees (237 leavers, 16.12%). The best verified test accuracy is 0.8798 (Logistic Regression, 388/441), above the 0.8388 majority-class baseline by 4.08 points. The 95% figure in the notebook title does not hold on the test set: the baseline\'s score table used training accuracy (Random Forest 1.0000, Bagging 0.9806 on train). Logistic Regression finds only 30 of the 71 leavers in the test set (recall 0.4225). Accuracy is the wrong headline for this data; the per-class numbers are the result.</p></div>
 <div class="detail-sec"><h2>1. Objective</h2><p>To predict employee attrition with six models through a common preprocessing pipeline, and to report test-set — not training-set — performance. The split uses the fixed seed 42.</p></div>
 <div class="detail-sec"><h2>2. Dataset</h2><div class="table-scroll"><table class="data-table" aria-label="Table 1. Scope"><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>Dataset used</td><td>HR Employee Attrition — 1,470 employees, 35 columns</td></tr><tr><td>Target</td><td><code>Attrition</code>: <strong>Yes = left the company (237, 16.12%)</strong>, No = stayed (1,233, 83.88%)</td></tr><tr><td>Models</td><td>Logistic Regression, KNN, Random Forest, AdaBoost, Gradient Boosting, MLP — each run through the same pipeline: ColumnTransformer preprocessing + classifier</td></tr><tr><td>Split</td><td>70/30, seed 42 &rarr; train 1,029, test 441</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p></div>
 <div class="detail-sec"><h2>3. Methodology</h2><div class="table-scroll"><table class="data-table" aria-label="Table 2. Settings"><thead><tr><th>Step</th><th>Settings</th></tr></thead><tbody><tr><td>Train / test split</td><td>70/30, <code>random_state=42</code> (fixed here; the baseline set no seed) &rarr; train 1,029, test 441</td></tr><tr><td>Numeric preprocessing</td><td><code>SimpleImputer(strategy=&quot;median&quot;)</code> + <code>StandardScaler(with_mean=True)</code></td></tr><tr><td>Categorical preprocessing</td><td><code>SimpleImputer(strategy=&quot;most_frequent&quot;)</code> + <code>OneHotEncoder()</code> + <code>StandardScaler(with_mean=False)</code></td></tr><tr><td>Constant columns</td><td>EmployeeCount, EmployeeNumber, Over18, StandardHours — dropped before modelling (constant across all 1,470 rows)</td></tr><tr><td>Models</td><td>LogisticRegression(max_iter=1000), KNeighborsClassifier(n_neighbors=5), RandomForestClassifier(n_estimators=100), AdaBoostClassifier(), GradientBoostingClassifier(), MLPClassifier() — all random_state=42</td></tr><tr><td>Preprocessing</td><td>No manual feature selection; 30 features go into the pipeline after the 4 constant columns are dropped</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>The four constant columns are dropped before modelling instead of being left in as noise; no dimensionality reduction is used, so all 30 features reach the models.</p></div>
 <div class="detail-sec"><h2>4. Results</h2><h3>4.1 Test results (test set n = 441, seed 42)</h3><p class="table-cap">(Prec. (macro) = precision (macro), Rec. (macro) = recall (macro), F1 (mac.) = F1 (macro).)</p><div class="table-scroll"><table class="data-table" aria-label="Table 3. Test results"><thead><tr><th>Model</th><th><span class="th-full">Test accuracy</span><span class="th-abbr">Test acc.</span></th><th><span class="th-full">Precision (macro)</span><span class="th-abbr">Prec. (macro)</span></th><th><span class="th-full">Recall (macro)</span><span class="th-abbr">Rec. (macro)</span></th><th><span class="th-full">F1 (macro)</span><span class="th-abbr">F1 (mac.)</span></th><th>ROC-AUC</th><th>CV accuracy</th></tr></thead><tbody><tr><td>Logistic Regression</td><td>0.8798</td><td>0.8058</td><td>0.6951</td><td>0.7310</td><td>0.8227</td><td>0.8824</td></tr><tr><td>MLP</td><td>0.8526</td><td>0.7250</td><td>0.6675</td><td>0.6887</td><td>0.7517</td><td>—</td></tr><tr><td>AdaBoost</td><td>0.8481</td><td>0.7143</td><td>0.6249</td><td>0.6493</td><td>0.7879</td><td>—</td></tr><tr><td>KNN</td><td>0.8435</td><td>0.7057</td><td>0.5596</td><td>0.5689</td><td>0.6877</td><td>—</td></tr><tr><td>Gradient Boosting</td><td>0.8435</td><td>0.6996</td><td>0.5994</td><td>0.6208</td><td>0.7995</td><td>—</td></tr><tr><td>Random Forest</td><td>0.8413</td><td>0.6905</td><td>0.5640</td><td>0.5753</td><td>0.7702</td><td>—</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>Per class (Logistic Regression, test set, n = 441): No (stayed): precision 0.8972, recall 0.9676, F1 0.9311; Yes (left): precision 0.7143, recall 0.4225, F1 0.5310. Confusion matrix (test, n = 441): [[358, 12], [41, 30]] — the model misses most leavers (41 of 71). 5-fold CV accuracy (training data, Logistic Regression): 0.8824, std 0.0214; folds 0.8932, 0.8981, 0.8447, 0.9029, 0.8732. Majority-class baseline: 0.8388 (0.8390 on the test set).</p><h3>4.2 Verified test accuracy</h3><p>The 95% figure in the title does not hold on the test set. The baseline&rsquo;s score table used training accuracy — Random Forest scores 1.0000 and Bagging 0.9806 on the training set, but 0.8594 and 0.8322 on the test set. Test accuracy is the honest number and is what is reported here.</p><p class="table-cap">(Train acc. = train accuracy.)</p><div class="table-scroll"><table class="data-table" aria-label="Table 4. Verified test accuracy"><thead><tr><th>Model</th><th>Verified test accuracy</th></tr></thead><tbody><tr><td>Logistic Regression</td><td>0.8798 (388/441)</td></tr><tr><td>MLP</td><td>0.8526 (376/441)</td></tr><tr><td>AdaBoost</td><td>0.8481 (374/441)</td></tr><tr><td>KNN</td><td>0.8435 (372/441)</td></tr><tr><td>Gradient Boosting</td><td>0.8435 (372/441)</td></tr><tr><td>Random Forest</td><td>0.8413 (371/441)</td></tr><tr><td>Majority-class baseline (always predict “No”)</td><td>0.8390 (370/441)</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>The best model beats the majority-class baseline by 4.08 points. Accuracy is the wrong headline for this data: with only 16% leavers, a model that predicts “nobody leaves” already scores 0.8390 on this test set. The useful numbers are the per-class ones below.</p><h3>4.3 Per-class results, Gradient Boosting (test set, n = 441)</h3><p class="table-cap">(Prec. = precision, Rec. = recall.)</p><div class="table-scroll"><table class="data-table" aria-label="Table 5. Per-class results, Logistic Regression"><thead><tr><th>Class</th><th><span class="th-full">Precision</span><span class="th-abbr">Prec.</span></th><th><span class="th-full">Recall</span><span class="th-abbr">Rec.</span></th><th>F1</th><th>Support</th></tr></thead><tbody><tr><td>No = stayed</td><td>0.8972</td><td>0.9676</td><td>0.9311</td><td>370</td></tr><tr><td>Yes = left</td><td>0.7143</td><td>0.4225</td><td>0.5310</td><td>71</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>The model finds only 30 of the 71 leavers (recall 0.4225) and misses 41. Its ROC-AUC is 0.8227 — better than chance (0.5) but the leaver recall is weak. No model is good at spotting leavers; they mostly learn “predict No”.</p></div>
+      <figure class="workflow-chart reveal"><img src="../assets/img/blog-banners/hr-attrition-analysis-workflow.jpg" alt="Workflow diagram: data, cleaning, features, Logistic Regression, evaluation, results — 87.98% accuracy." loading="lazy" decoding="async"><figcaption class="fig-cap">Workflow — from raw data to measured results.</figcaption></figure>
 <div class="detail-sec"><h2>5. Figures and observations</h2><figure><img src="../assets/img/blog/hr-attrition-analysis/eda05_target_balance.png" alt="Target balance" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 1.</strong> Target balance.</figcaption></figure><figure><img src="../assets/img/blog/hr-attrition-analysis/eda17_overtime_attrition.png" alt="Attrition rate by OverTime" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 2.</strong> Attrition rate by OverTime.</figcaption></figure><figure><img src="../assets/img/blog/hr-attrition-analysis/eda28_age_bands.png" alt="Attrition rate by age band" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 3.</strong> Attrition rate by age band.</figcaption></figure><figure><img src="../assets/img/blog/hr-attrition-analysis/confusion_matrix.png" alt="Confusion matrix" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 4.</strong> Confusion matrix.</figcaption></figure><figure><img src="../assets/img/blog/hr-attrition-analysis/roc_curves.png" alt="ROC curves" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 5.</strong> ROC curves.</figcaption></figure><figure><img src="../assets/img/blog/hr-attrition-analysis/learning_curve.png" alt="Learning curve" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 6.</strong> Learning curve.</figcaption></figure><figure><img src="../assets/img/blog/hr-attrition-analysis/model_comparison.png" alt="Model comparison (test accuracy)" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 7.</strong> Model comparison (test accuracy).</figcaption></figure><p>Figure 1 shows the 84/16 imbalance behind the misleading accuracy. Figures 2 and 3 show the signal the EDA found — attrition by OverTime and by age band — spread across overtime, tenure, age, income and satisfaction. Figure 4 shows the confusion matrix [[358, 12], [41, 30]]: 41 of 71 leavers missed. Figure 5 shows the ROC curves (best ROC-AUC 0.8227, Logistic Regression). Figure 7 shows the test accuracies clustered at 0.84–0.88, around the 0.8390 baseline.</p></div>
 <div class="detail-sec"><h2>6. Limitations</h2><div class="note"><strong>Read this honestly:</strong> The 95% title figure does not hold on the test set: the baseline\'s score table used training accuracy (Random Forest 1.0000, Bagging 0.9806 on train). The best verified test accuracy is 0.8798, above the 0.8388 majority-class baseline by 4.08 points. Logistic Regression finds only 30 of 71 leavers (recall 0.4225).</div><ol><li><strong>The baseline\'s score table used <code>model.score(X_train, y_train)</code></strong> — Random Forest 1.0000 and Bagging 0.9806 on train. On the held-out test set the best model scores 0.8798, above the 0.8388 majority-class baseline by 4.08 points.</li><li><strong>No dimensionality reduction is used.</strong> The four constant columns are dropped before modelling; all 30 remaining features reach the models. The EDA shows the signal is spread across overtime, tenure, age, income and satisfaction, and importance stays thin — the top Random Forest feature holds only 0.0764.</li><li><strong>The model barely finds leavers.</strong> Recall for Yes is 0.4225 — 41 of 71 leavers are missed. Accuracy looks fine only because leavers are 16% of the data. Precision/recall/F1 for the Yes class are the numbers that matter here, not accuracy.</li><li><strong>Small, single-company dataset.</strong> 1,470 employees from one (anonymised) company. Results do not generalise to other companies, industries, or time periods without external validation.</li><li><strong>No seed in the baseline split.</strong> The baseline&rsquo;s 70/30 split had no random state, so its exact test set changed on every run. This run fixes seed 42; a different seed moves the numbers by a few points.</li><li><strong>Constant columns dropped.</strong> EmployeeCount, EmployeeNumber, Over18 and StandardHours are constant across all 1,470 rows; this run drops them before modelling instead of leaving them in as noise.</li><li><strong>No threshold tuning, no class weighting, no calibration.</strong> The 0.5 decision threshold was not tuned, no class weights were used despite the 84/16 imbalance, and no separate test population was used to check the model.</li><li><strong>Not a hiring or HR decision tool.</strong> This is a learning / portfolio notebook. It must not be used to make employment decisions about real people.</li></ol></div>
 <div class="detail-sec"><h2>7. Reproducibility</h2><pre><code class="language-bash"># 1. Go to this folder
@@ -948,6 +1057,21 @@ python -m nbconvert --to notebook --execute 40-employee-attrition-95-github.ipyn
     sync();
   });
   sync();
+})();
+</script>
+<script>
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(function (el) { el.classList.add('visible'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(function (el) { io.observe(el); });
 })();
 </script>
 </body>

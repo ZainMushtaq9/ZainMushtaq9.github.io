@@ -744,7 +744,114 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
   code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--paper-2);border:1px solid var(--line);border-radius:3px;padding:1px 5px}
   pre{background:var(--paper-2);border:1px solid var(--line);border-radius:4px;padding:14px 16px;overflow-x:auto;font-size:.86rem;line-height:1.55;margin:12px 0}
   pre code{background:none;border:none;padding:0;font-size:1em}
+/* Blog banners + workflow charts (staged 6 Dec 2026; animations.css) */
+/* --- Banner figures: shared base ----------------------------------------- */
+.post-banner,
+.blog-hero-banner,
+.field-banner,
+.workflow-chart {
+  margin: 0 0 28px;
+  border-radius: 14px;
+  overflow: hidden;
+  line-height: 0; /* no gap under the image */
+}
+.post-banner img,
+.blog-hero-banner img,
+.field-banner img,
+.workflow-chart img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform .6s ease;
+}
+/* Captions sit under the image, in normal text flow */
+.post-banner figcaption,
+.blog-hero-banner figcaption,
+.field-banner figcaption,
+.workflow-chart figcaption {
+  line-height: 1.55;
+  padding: 10px 4px 0;
+  font-size: .92rem;
+  color: var(--ink-soft, #6b7280);
+}
+
+/* --- Hero banners: fixed-height crop with slow Ken Burns zoom ------------ */
+.blog-hero-banner,
+.field-banner {
+  aspect-ratio: 21 / 9;
+}
+.blog-hero-banner img,
+.field-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.blog-hero-banner img.kenburns,
+.field-banner img.kenburns {
+  animation: zb-kenburns 30s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes zb-kenburns {
+  from { transform: scale(1); }
+  to   { transform: scale(1.08); }
+}
+
+/* --- Post banner: gentle hover zoom --------------------------------------- */
+.post-banner:hover img,
+.workflow-chart:hover img {
+  transform: scale(1.03);
+}
+
+/* --- Scroll-reveal fade-up (applied via .reveal + tiny JS below) --------- */
+/* Add class="reveal" to banner figures and blog cards. The .visible class
+   is added by the IntersectionObserver snippet in the merge notes; without
+   JS the elements stay fully visible (see the .no-js fallback). */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Stagger delays for card grids: set style="--d:.1s" etc. on each card */
+.blog .grid .card.reveal,
+.blog-grid .card.reveal {
+  transition-delay: var(--d, 0s);
+}
+/* No-JS fallback: if the observer never runs, show everything */
+.no-js .reveal,
+.reveal.no-observer {
+  opacity: 1;
+  transform: none;
+}
+
+/* --- Reduced motion: everything static and fully visible ------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .blog-hero-banner img.kenburns,
+  .field-banner img.kenburns {
+    animation: none;
+  }
+  .post-banner img,
+  .blog-hero-banner img,
+  .field-banner img,
+  .workflow-chart img {
+    transition: none;
+  }
+  .post-banner:hover img,
+  .workflow-chart:hover img {
+    transform: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
 </style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 <header class="nav">
@@ -775,11 +882,13 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
       <p class="version-note" style="margin:10px 0 0;padding:10px 14px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;color:var(--muted);font-size:.92rem">Updated December 2026 with the rebuilt notebook results. <a href="heart-disease-prediction-archive.html">Previous version &rarr;</a></p>
       <p class="post-meta">3 December 2026 · Muhammad Zain Mushtaq — Bahauddin Zakariya University, Multan</p>
       <ul class="tags"><li>Scikit-learn</li><li>Classification</li></ul>
-      <div class="post-body"><p><strong>Abstract.</strong> This report tests four imbalance-handling approaches on the CDC BRFSS 2020 heart-disease indicators (301,717 rows after de-duplication), with five models per approach. The notebook&rsquo;s &ldquo;97%&rdquo; exists only in its title. The best pipeline number — Random Forest on the upsampled test set, 0.9664 accuracy — is inflated: the split happens after resampling, so the test set contains exact copies of training rows (recall 0.9997). On the untouched imbalanced test set (stratified 80/20 split, n = 60,344, with 5,452 cases) the best model, XGBoost, scores 0.9114 accuracy, 0.5636 precision, 0.0853 recall, 0.1482 F1 and 0.8359 ROC-AUC — below the do-nothing dummy&rsquo;s 0.9098 accuracy. The real performance on new patients is an F1 of 0.24 and an AUC of 0.78, not 97%.</p></div>
+            <figure class="post-banner reveal"><img src="../assets/img/blog-banners/heart-disease-prediction-banner.jpg" alt="Cardiology monitor showing an ECG heartbeat trace, stethoscope beside it" loading="lazy" decoding="async"></figure>
+<div class="post-body"><p><strong>Abstract.</strong> This report tests four imbalance-handling approaches on the CDC BRFSS 2020 heart-disease indicators (301,717 rows after de-duplication), with five models per approach. The notebook&rsquo;s &ldquo;97%&rdquo; exists only in its title. The best pipeline number — Random Forest on the upsampled test set, 0.9664 accuracy — is inflated: the split happens after resampling, so the test set contains exact copies of training rows (recall 0.9997). On the untouched imbalanced test set (stratified 80/20 split, n = 60,344, with 5,452 cases) the best model, XGBoost, scores 0.9114 accuracy, 0.5636 precision, 0.0853 recall, 0.1482 F1 and 0.8359 ROC-AUC — below the do-nothing dummy&rsquo;s 0.9098 accuracy. The real performance on new patients is an F1 of 0.24 and an AUC of 0.78, not 97%.</p></div>
 <div class="detail-sec"><h2>1. Objective</h2><p>To compare four imbalance-handling approaches (resample upsample, resample downsample, SMOTE, BalancedBagging) on heart-disease prediction, and to measure, with an honest hold-out check, what the headline number is really worth. Seed 42 throughout.</p></div>
 <div class="detail-sec"><h2>2. Dataset</h2><div class="table-scroll"><table class="data-table" aria-label="Table 1. Scope"><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>Dataset used</td><td>Indicators of Heart Disease (2022 UPDATE), file <code>heart_2020_cleaned.csv</code> — CDC BRFSS 2020, US adults, self-reported diagnoses and behaviours</td></tr><tr><td>Rows</td><td>319,795 &rarr; 301,717 after dropping exact duplicate rows</td></tr><tr><td>Target</td><td><code>HeartDisease</code>: Yes / No; 14 categorical columns, LabelEncoder on all 14</td></tr><tr><td>Models</td><td>Majority dummy, plain and class-weighted Logistic Regression, HistGradientBoosting, XGBoost, class-weighted LightGBM; four engineered features (comorbidity count, unhealthy days, sleep deviation, age midpoint)</td></tr><tr><td>Notebook claim</td><td>&ldquo;97%&rdquo; — title only (&ldquo;Heart disease prediction 97% and imbalanced data&rdquo;), not recorded in the file</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p><strong>File record.</strong> The downloaded <code>.ipynb</code> contains <strong>60 code cells, 13 markdown cells and 0 stored outputs</strong> (all execution counts are empty). No accuracy, precision or recall number is written in the file to copy. The &ldquo;97%&rdquo; exists only in the notebook&rsquo;s title, with no number in the code or its (empty) outputs to support it. Section 4 therefore lists the claim as &ldquo;title only, not recorded in the file&rdquo; and compares it with the numbers produced by running the code.</p><p><strong>Design flaw in the pipeline, found by running it:</strong> in all three resampling approaches the train/test split happens <strong>after</strong> resampling. For upsampling that means the test set contains exact copies of training rows (the same minority patient can appear in both train and test); for SMOTE it contains synthetic neighbours of training rows. Test accuracy measured that way is inflated and is not an honest estimate of performance on new patients. Section 4.2 measures the same Random Forest the honest way (split first, resample only the training part) so the size of the inflation is visible. Nothing in the pipeline was changed to produce the verified numbers — the honest check is an addition, clearly labelled, and reported alongside, not instead of, the notebook&rsquo;s numbers.</p></div>
 <div class="detail-sec"><h2>3. Methodology</h2><h3>3.1 Preprocessing</h3><p>Drop exact duplicate rows (319,795 &rarr; 301,717). LabelEncoder on the 14 categorical columns. No scaling, no imputation (there is nothing missing to impute), no feature selection. Two environment-only fixes were needed to run the notebook on current pandas / scikit-learn: direct assignment instead of the failing <code>df2.update(E)</code>, and <code>n_jobs=2</code> plus memory cleanup so the 100-tree forests fit in 8 GB. No hyperparameter, split or resampling step was changed.</p><h3>3.2 The four approaches</h3><div class="table-scroll"><table class="data-table" aria-label="Table 2. The four approaches"><thead><tr><th>Approach</th><th>What the notebook does</th><th>Resampled frame</th><th>Split (75/25, seed 42, not stratified)</th></tr></thead><tbody><tr><td>Original imbalanced data</td><td>No resampling; four engineered features added (comorbidity count, unhealthy days, sleep deviation, age midpoint)</td><td>301,717 rows</td><td>Train 241,373; test 60,344 (54,892 No / 5,452 Yes)</td></tr><tr><td>Threshold tuning</td><td>Thresholds chosen on out-of-fold training predictions only (XGBoost 0.18, LightGBM 0.65)</td><td>—</td><td>Scored once on the test set</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><h3>3.3 Models</h3><div class="table-scroll"><table class="data-table" aria-label="Table 3. Model settings"><thead><tr><th>Model</th><th>Settings</th></tr></thead><tbody><tr><td>XGBoost</td><td><code>XGBClassifier</code>, 200 trees, depth 4, learning rate 0.05</td></tr><tr><td>HistGradientBoosting</td><td><code>HistGradientBoostingClassifier</code>, defaults</td></tr><tr><td>LightGBM (class-weighted)</td><td><code>LGBMClassifier</code>, 300 trees</td></tr><tr><td>Logistic Regression (plain)</td><td><code>LogisticRegression(max_iter=1000)</code></td></tr><tr><td>Logistic Regression (balanced)</td><td><code>LogisticRegression(max_iter=1000, class_weight='balanced')</code></td></tr><tr><td>Dummy (majority)</td><td>Predicts 'no disease' for everyone</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><h3>3.4 Dummy / majority baseline (addition)</h3><p class="table-cap">(Prec. = precision, Rec. = recall, Acc. = accuracy.)</p><div class="table-scroll"><table class="data-table" aria-label="Table 4. Dummy baseline"><thead><tr><th>Baseline</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>Test n</th></tr></thead><tbody><tr><td>Dummy (most_frequent — predict &ldquo;No&rdquo; for everyone)</td><td><strong>0.9097</strong></td><td>0.0000</td><td>0.0000</td><td>0.0000</td><td>60,344</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>On the original data, doing nothing scores 0.9098 accuracy with 0.0000 recall. On the balanced test sets (upsample, downsample, SMOTE) the same &ldquo;predict No for everyone&rdquo; dummy scores 0.50. So a 0.97 accuracy on a balanced test set is 47 points above dummy, while a 0.97 on the original test set would be only 6 points above dummy — and the notebook never says which test set its title refers to, because the file contains no numbers at all. A dummy/majority baseline and a fairness check by sex were added; the original post reports no numbers for the fairness check.</p></div>
 <div class="detail-sec"><h2>4. Results</h2><h3>4.1 Verified results by approach</h3><p class="table-cap">(Prec. = precision, Rec. = recall, Acc. = accuracy. Precision / recall / F1 are for the &ldquo;Yes&rdquo; class.)</p><div class="table-scroll"><table class="data-table" aria-label="Table 5. Results by approach"><thead><tr><th>Approach</th><th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>ROC-AUC</th></tr></thead><tbody><tr><td>Imbalanced test set</td><td>XGBoost</td><td>0.9114</td><td>0.5636</td><td>0.0853</td><td>0.1482</td><td>0.8359</td></tr><tr><td>Imbalanced test set</td><td>XGBoost (tuned threshold 0.18)</td><td>0.8444</td><td>0.3054</td><td>0.5671</td><td>0.3970</td><td>0.8359</td></tr><tr><td>Imbalanced test set</td><td>HistGradientBoosting</td><td>0.9114</td><td>0.5630</td><td>0.0844</td><td>0.1468</td><td>0.8360</td></tr><tr><td>Imbalanced test set</td><td>LightGBM</td><td>0.7337</td><td>0.2239</td><td>0.7898</td><td>0.3489</td><td>0.8351</td></tr><tr><td>Imbalanced test set</td><td>LightGBM (tuned threshold 0.65)</td><td>0.8220</td><td>0.2823</td><td>0.6293</td><td>0.3898</td><td>0.8351</td></tr><tr><td>Imbalanced test set</td><td>Logistic Regression (plain)</td><td>0.9111</td><td>0.5421</td><td>0.1062</td><td>0.1776</td><td>0.8318</td></tr><tr><td>Imbalanced test set</td><td>Logistic Regression (balanced)</td><td>0.7407</td><td>0.2272</td><td>0.7786</td><td>0.3517</td><td>0.8324</td></tr><tr><td>Imbalanced test set</td><td>Dummy (majority)</td><td>0.9097</td><td>0.0000</td><td>0.0000</td><td>0.0000</td><td>0.5000</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>Test sizes: upsample and SMOTE test n = 137,228 (balanced, ~50/50); downsample test n = 13,631 (balanced); BalancedBagging test n = 75,430 (original 91/9 split). The title&rsquo;s &ldquo;97%&rdquo; is the Random Forest on the upsampled test set: 0.9664. That test set contains exact copies of training rows (the split happens after upsampling), and the forest&rsquo;s recall on it is 0.9997 — it missed only 19 of 68,707 &ldquo;Yes&rdquo; patients, because most of them are copies of patients it was trained on. That is memorisation, not prediction. The same test set exposes the leak: XGBoost (0.7835) and AdaBoost (0.7555) on the identical upsampled test set score far lower — models that cannot memorise duplicated rows do not benefit from the leak. Decision Tree (0.9518, recall 0.9995) benefits for the same reason as the forest — deep trees memorise. With only unique patients, the forest scores 0.7462. On the downsampled test set (13,631 patients, no duplicated rows, no synthetic rows) every model lands at 0.68–0.76 and the forest is nothing special (AdaBoost is best at 0.7578). SMOTE sits in between (forest 0.9006, recall 0.9178): synthetic neighbours of training rows leak less than exact copies, but they still leak. On the original distribution, accuracy collapses. BalancedBagging on the untouched 91/9 test set scores 0.7568 accuracy — below the do-nothing dummy&rsquo;s 0.9098 — with precision 0.2304, recall 0.7251 and F1 0.3497. It finds 72.5% of true cases but only 23% of its &ldquo;Yes&rdquo; predictions are right (16,478 false positives vs 4,933 true positives). The notebook&rsquo;s verdict (&ldquo;the worst &lsquo;balanced&rsquo; classifier&rdquo;) is right on accuracy, but the per-class numbers show the real story: it is the only model that actually trades precision for recall on the real distribution. Best accuracy in the pipeline: Random Forest (upsample), 0.9664. Best F1: the same model, 0.9675 — both on the leaked test set.</p><h3>4.2 Honest hold-out (split before resampling, addition)</h3><div class="table-scroll"><table class="data-table" aria-label="Table 6. Honest hold-out, Random Forest"><thead><tr><th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>ROC-AUC</th><th>Test n</th></tr></thead><tbody><tr><td>XGBoost, tuned threshold 0.18</td><td><strong>0.8444</strong></td><td>0.3054</td><td>0.5671</td><td>0.3970</td><td>0.8359</td><td>60,344</td></tr><tr><td>LightGBM, tuned threshold 0.65</td><td>0.8220</td><td>0.2823</td><td>0.6293</td><td>0.3898</td><td>0.8351</td><td>60,344</td></tr><tr><td>Dummy (most_frequent)</td><td>0.9097</td><td>0.0000</td><td>0.0000</td><td>0.0000</td><td>—</td><td>60,344</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>On the untouched test set XGBoost scores 0.9114 accuracy with disease recall 0.0853 — it catches 465 of 5,452 cases — barely above the dummy's 0.9097 accuracy. At the tuned threshold of 0.18, recall rises to 0.5671 at F1 0.3970 and accuracy 0.8444. On the honest hold-out it misses 5,418 of 6,815 &ldquo;Yes&rdquo; patients; the upsample Random Forest misses 19 of 68,707 and the upsample Decision Tree misses 34 — both artefacts of the leaked test set — and on the downsampled test set the same forest misses 1,573 of 6,820. Strongest signals: age (rate 0.6% at 18–24 &rarr; 22.6% at 80+), general health (2.2% Excellent &rarr; 34.1% Poor), prior stroke (36.4%), kidney disease (29.3%). Random Forest feature importance: BMI 0.2812, AgeCategory 0.1919, SleepTime 0.0859.</p></div>
+      <figure class="workflow-chart reveal"><img src="../assets/img/blog-banners/heart-disease-prediction-workflow.jpg" alt="Workflow diagram: data, cleaning, features, XGBoost, evaluation, results — F1 0.24, AUC 0.78." loading="lazy" decoding="async"><figcaption class="fig-cap">Workflow — from raw data to measured results.</figcaption></figure>
 <div class="detail-sec"><h2>5. Figures and observations</h2><figure><img src="../assets/img/blog/heart-disease-prediction/eda05_target_balance.png" alt="Target balance" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 1.</strong> Target balance.</figcaption></figure><figure><img src="../assets/img/blog/heart-disease-prediction/eda16_agecategory_rate.png" alt="Heart disease rate by age" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 2.</strong> Heart disease rate by age.</figcaption></figure><figure><img src="../assets/img/blog/heart-disease-prediction/upsample_confusion_matrices.png" alt="Confusion matrices, upsample" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 3.</strong> Confusion matrices, upsample.</figcaption></figure><figure><img src="../assets/img/blog/heart-disease-prediction/upsample_roc_curves.png" alt="ROC curves, upsample" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 4.</strong> ROC curves, upsample.</figcaption></figure><figure><img src="../assets/img/blog/heart-disease-prediction/feature_importance.png" alt="Random Forest feature importance" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 5.</strong> Random Forest feature importance.</figcaption></figure><figure><img src="../assets/img/blog/heart-disease-prediction/downsample_confusion_matrices.png" alt="Confusion matrices, RF / DT / XGBoost (downsample)" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 6.</strong> Confusion matrices, RF / DT / XGBoost (downsample).</figcaption></figure><figure><img src="../assets/img/blog/heart-disease-prediction/downsample_roc_curves.png" alt="ROC curves (downsample)" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 7.</strong> ROC curves (downsample).</figcaption></figure><figure><img src="../assets/img/blog/heart-disease-prediction/smote_confusion_matrices.png" alt="Confusion matrices, RF / DT / XGBoost (SMOTE)" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 8.</strong> Confusion matrices, RF / DT / XGBoost (SMOTE).</figcaption></figure><p>Figure 2 shows the age gradient (0.6% at 18–24 to 22.6% at 80+). Figure 3 shows the upsample confusion matrices — the near-perfect Random Forest and Decision Tree panels are the leak, not prediction. Figure 5 shows XGBoost feature importance (gain): age_mid 0.099, comorbidity_count 0.088, DiffWalking_No 0.085. Figures 6–8 show the downsample and SMOTE confusion matrices, where the same models miss far more cases.</p></div>
 <div class="detail-sec"><h2>6. Limitations</h2><div class="note"><strong>Read this honestly:</strong> The 96.64% is inflated: the split happens after upsampling, so the test set contains exact copies of training rows (recall 0.9997 — only 19 of 68,707 Yes cases missed). The live report models the original imbalanced data: XGBoost scores 0.9114 accuracy, 0.5636 precision, 0.0853 recall, 0.1482 F1 and 0.8359 ROC-AUC on the untouched test set — below the do-nothing dummy&rsquo;s 0.9098 accuracy. The real performance on new patients is an F1 of 0.24 and an AUC of 0.78, not 97%.</div><ol><li><strong>Test-set leakage in the pipeline.</strong> The split happens after resampling, so the upsample and SMOTE test sets overlap the training data (Section 2). Those accuracies are inflated; the honest hold-out in Section 4.2 is the better estimate of performance on new patients.</li><li><strong>Accuracy is the wrong headline metric here.</strong> The data is 91.44% &ldquo;No&rdquo;, so a do-nothing classifier scores 0.9098 accuracy with 0.0000 recall (Section 3.4). Precision, recall and F1 for the &ldquo;Yes&rdquo; class are the numbers that matter, and they are reported alongside accuracy everywhere in this report.</li><li><strong>Self-reported survey data, one country, one year.</strong> CDC BRFSS 2020, US adults, self-reported diagnoses and behaviours. Results do not generalise to clinical measurements, other populations or other years.</li><li><strong>Alphabetical label encoding.</strong> The 14 categorical columns are encoded as integers in alphabetical order (Section 2). That invents an ordering (e.g. GenHealth: Excellent 0, Fair 1, Good 2, Poor 3, Very good 4) that tree models tolerate but linear models misread. Kept unchanged.</li><li><strong>No scaling, no tuning, no cross-validation.</strong> The notebook uses default hyperparameters throughout and a single 75/25 split per approach. A different split changes the numbers; no separate population was used to check the model.</li><li><strong>No calibration, no threshold tuning.</strong> The 0.5 decision threshold was not tuned, and the hard Voting classifier cannot produce probabilities at all.</li><li><strong>Not a medical device.</strong> This is a learning / portfolio notebook. It must not be used to diagnose heart disease or to make treatment decisions.</li></ol></div>
 <div class="detail-sec"><h2>7. Reproducibility</h2><pre><code class="language-bash"># 1. Go to this folder
@@ -951,6 +1060,21 @@ heart-disease-97.ipynb \
     sync();
   });
   sync();
+})();
+</script>
+<script>
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(function (el) { el.classList.add('visible'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(function (el) { io.observe(el); });
 })();
 </script>
 </body>

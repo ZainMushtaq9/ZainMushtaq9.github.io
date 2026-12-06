@@ -744,7 +744,114 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
   code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--paper-2);border:1px solid var(--line);border-radius:3px;padding:1px 5px}
   pre{background:var(--paper-2);border:1px solid var(--line);border-radius:4px;padding:14px 16px;overflow-x:auto;font-size:.86rem;line-height:1.55;margin:12px 0}
   pre code{background:none;border:none;padding:0;font-size:1em}
+/* Blog banners + workflow charts (staged 6 Dec 2026; animations.css) */
+/* --- Banner figures: shared base ----------------------------------------- */
+.post-banner,
+.blog-hero-banner,
+.field-banner,
+.workflow-chart {
+  margin: 0 0 28px;
+  border-radius: 14px;
+  overflow: hidden;
+  line-height: 0; /* no gap under the image */
+}
+.post-banner img,
+.blog-hero-banner img,
+.field-banner img,
+.workflow-chart img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform .6s ease;
+}
+/* Captions sit under the image, in normal text flow */
+.post-banner figcaption,
+.blog-hero-banner figcaption,
+.field-banner figcaption,
+.workflow-chart figcaption {
+  line-height: 1.55;
+  padding: 10px 4px 0;
+  font-size: .92rem;
+  color: var(--ink-soft, #6b7280);
+}
+
+/* --- Hero banners: fixed-height crop with slow Ken Burns zoom ------------ */
+.blog-hero-banner,
+.field-banner {
+  aspect-ratio: 21 / 9;
+}
+.blog-hero-banner img,
+.field-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.blog-hero-banner img.kenburns,
+.field-banner img.kenburns {
+  animation: zb-kenburns 30s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes zb-kenburns {
+  from { transform: scale(1); }
+  to   { transform: scale(1.08); }
+}
+
+/* --- Post banner: gentle hover zoom --------------------------------------- */
+.post-banner:hover img,
+.workflow-chart:hover img {
+  transform: scale(1.03);
+}
+
+/* --- Scroll-reveal fade-up (applied via .reveal + tiny JS below) --------- */
+/* Add class="reveal" to banner figures and blog cards. The .visible class
+   is added by the IntersectionObserver snippet in the merge notes; without
+   JS the elements stay fully visible (see the .no-js fallback). */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Stagger delays for card grids: set style="--d:.1s" etc. on each card */
+.blog .grid .card.reveal,
+.blog-grid .card.reveal {
+  transition-delay: var(--d, 0s);
+}
+/* No-JS fallback: if the observer never runs, show everything */
+.no-js .reveal,
+.reveal.no-observer {
+  opacity: 1;
+  transform: none;
+}
+
+/* --- Reduced motion: everything static and fully visible ------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .blog-hero-banner img.kenburns,
+  .field-banner img.kenburns {
+    animation: none;
+  }
+  .post-banner img,
+  .blog-hero-banner img,
+  .field-banner img,
+  .workflow-chart img {
+    transition: none;
+  }
+  .post-banner:hover img,
+  .workflow-chart:hover img {
+    transform: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
 </style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 <header class="nav">
@@ -775,8 +882,10 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
       <h1>Cotton Leaf Disease Classification</h1>
       <p class="post-meta">6 December 2026 · Muhammad Zain Mushtaq — Bahauddin Zakariya University, Multan</p>
       <ul class="tags"><li>Random Forest</li><li>Leaves</li><li>Disease</li></ul>
-      <div class="post-body"><p><strong>Abstract.</strong> Cotton leaf disease classification on the Cotton Leaf Diseases dataset (Ripon et al., Data in Brief, October 2025): 1,373 original field photos in five classes, plus 4,963 augmented images. An aHash audit shows 2,151 of the augmented images (43.34%) are near-duplicates of an original, so the augmented set was excluded from training entirely. After removing 224 exact duplicates, the clean set is 1,149 images, split stratified 804 / 172 / 173 (train / validation / test). The model is a random forest on 227 hand-crafted colour, texture and shape features. The best verified test accuracy is 0.9191 (n = 173), macro-F1 0.9203, 5-fold cross-validation 0.9328 ± 0.0254 (published run). The majority baseline (always Fusarium Wilt) is 0.2775. The demo scores 3 of 3 correct.</p></div>
-<div class="detail-sec"><h2>1. Objective</h2><p>To record the measured results of the cotton leaf disease notebook: 227 hand-crafted features per image, seven classical models tried with only the random forest test-evaluated, a stratified split on original photos only, and a controlled leakage demonstration with the augmented set.</p></div><div class="detail-sec"><h2>2. Dataset</h2><p class="table-cap">Table 1. Dataset and notebook model.</p><div class="table-scroll"><table class="data-table" aria-label="Table 1. Dataset and notebook model."><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>Dataset used</td><td>Cotton Leaf Diseases dataset (Ripon et al., Data in Brief, October 2025): 1,373 original field photos in 5 classes (Fusarium Wilt 337, Healthy Leaf 333, Verticillium Wilt 312, Bacterial Blight 218, Alternaria Leaf Spot 173) + 4,963 augmented images; 420 MB total</td></tr><tr><td>Site</td><td>Single site: Sher-e-Bangla Agricultural University, Dhaka</td></tr><tr><td>Clean set</td><td>1,149 images after removing 224 exact duplicates (222 groups, mostly cross-class); augmented set excluded entirely — aHash audit: 2,151 of 4,963 (43.34%) are near-duplicates of an original</td></tr><tr><td>Features</td><td>227 handcrafted features per image — colour, texture and shape</td></tr><tr><td>Models</td><td>RandomForest (300 trees, class_weight=balanced_subsample); HistGradientBoosting, ExtraTrees, XGBoost, SVM RBF, LogisticRegression, kNN tried — only RandomForest test-evaluated</td></tr><tr><td>Original runtime</td><td>Notebook: 63-cotton-leaf-disease-github.ipynb — 34 code cells, fully executed, seed 42; published run 11m 12s</td></tr><tr><td>Notebook claim</td><td>First classical, leakage-free benchmark on this dataset — not a new accuracy record; the published deep-learning bar is 95.35%</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>The augmented set was excluded from training entirely: the aHash audit shows 2,151 of the 4,963 augmented images (43.34%) are near-duplicates of an original, so training on them would leak test leaves into training.</p></div><div class="detail-sec"><h2>3. Methodology</h2><p>What was actually run — read this first. The notebook trains classical models on 227 hand-crafted features from the cleaned 1,149 original photos, with a stratified split and cross-validation on the training set only, plus a leakage demonstration.</p><p class="table-cap">Table 2. Verified-run settings.</p><div class="table-scroll"><table class="data-table" aria-label="Table 2. Verified-run settings."><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>Features per image</td><td>227 hand-crafted features — colour, texture and shape</td></tr><tr><td>Split</td><td>Stratified → train 804, validation 172, test 173 (of clean 1,149)</td></tr><tr><td>Preprocessing</td><td>StandardScaler (fit on train only); augmented images excluded</td></tr><tr><td>RandomForest</td><td>300 trees, class_weight=balanced_subsample, seed 42</td></tr><tr><td>Model selection</td><td>Only model clearing 90% on the held-out test is kept and test-evaluated</td></tr><tr><td>Environment</td><td>Python 3.12, scikit-learn, scikit-image, SciPy</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>Validation: 5-fold StratifiedKFold cross-validation on the training set (folds 0.9441, 0.9627, 0.8944, 0.9503, 0.9125). Leakage demonstration: adding 1,110 augmented copies of test leaves to training gives test accuracy 0.9017 — inflation of −1.73 points, i.e. no inflation.</p></div><div class="detail-sec"><h2>4. Results</h2><h3>Results (published run: RandomForest on 227 hand-crafted features, stratified split, seed 42)</h3><p class="table-cap">Table 3. Published-run results.</p><div class="table-scroll"><table class="data-table" aria-label="Table 3. Published-run results."><thead><tr><th>Model</th><th>Train (n=804)</th><th>CV (5-fold)</th><th>Validation (n=172)</th><th>Val macro-F1</th><th>Test (n=173)</th><th>Test macro-F1</th></tr></thead><tbody><tr><td>RandomForest</td><td>1.0000</td><td>0.9328 ± 0.0254</td><td>0.9535</td><td>0.9524</td><td>0.9191</td><td>0.9203</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>Only RandomForest was test-evaluated. Train accuracy 1.0 against test 0.9191 (gap 0.0809); the learning-curve gap is 0.0672, below the 0.10 tolerance.</p><p class="table-cap">Table 4. Classification report (RandomForest, test set, n = 173).</p><div class="table-scroll"><table class="data-table" aria-label="Table 4. Classification report (RandomForest, test set, n = 173)."><thead><tr><th>Class</th><th>Precision</th><th>Recall</th><th>F1</th><th>Support</th></tr></thead><tbody><tr><td>Alternaria Leaf Spot</td><td>1.0000</td><td>0.9231</td><td>0.9600</td><td>26</td></tr><tr><td>Bacterial Blight</td><td>0.9130</td><td>0.7241</td><td>0.8077</td><td>29</td></tr><tr><td>Fusarium Wilt</td><td>0.9574</td><td>0.9375</td><td>0.9474</td><td>48</td></tr><tr><td>Healthy Leaf</td><td>1.0000</td><td>1.0000</td><td>1.0000</td><td>26</td></tr><tr><td>Verticillium Wilt</td><td>0.8113</td><td>0.9773</td><td>0.8866</td><td>44</td></tr><tr><td>Macro avg</td><td>0.9363</td><td>0.9124</td><td>0.9203</td><td>173</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>Best verified test accuracy: RandomForest, 0.9191 (n = 173) — macro-F1 0.9203. Strongest result: Healthy Leaf, recall 1.0000; Alternaria Leaf Spot recall 0.9231, against 0.7407 reported for the same class by the published hybrid CNN-KAN model (indicative only — test sets differ). Weakest class: Bacterial Blight, recall 0.7241.</p></div><div class="detail-sec"><h2>5. Figures and observations</h2><figure><img src="../assets/img/blog/cotton-leaf-disease-classification/fig01_sample_images.png" alt="Sample cotton leaf images" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 1.</strong> Sample cotton leaf images from the five classes (1,373 original field photos).</figcaption></figure><figure><img src="../assets/img/blog/cotton-leaf-disease-classification/fig02_mean_histograms.png" alt="Mean histograms" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 2.</strong> Mean colour histograms by class.</figcaption></figure><figure><img src="../assets/img/blog/cotton-leaf-disease-classification/fig03_confusion_matrix.png" alt="Confusion matrix" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 3.</strong> Confusion matrix (RandomForest, test set, n = 173). Bacterial Blight recall 0.7241 (weakest); Healthy Leaf recall 1.0000.</figcaption></figure></div><div class="detail-sec"><h2>6. Limitations</h2><div class="note"><strong>Read this honestly:</strong> the verified test accuracy is 0.9191 (n = 173). It sits 3.44 points below the published deep-learning bar of 95.35% — this is the first classical, leakage-free benchmark on this dataset, not a new accuracy record. Labels are noisy: about 200 of the 1,149 clean images carry an alphabetically-first label that may not be the true label.</div><ol><li><strong>Memorisation.</strong> Train accuracy is 1.0 against test 0.9191 (gap 0.0809); the headline rests on CV (0.9328) and test.</li><li><strong>Noisy labels.</strong> About 200 clean-set images carry an alphabetically-first label that may not be the true label.</li><li><strong>Weakest class.</strong> Bacterial Blight recall 0.7241 (8 of 29 missed); Verticillium Wilt is over-predicted (precision 0.8113, the lowest).</li><li><strong>Single site.</strong> Photos come from one university in Dhaka; results do not transfer to other fields without testing.</li><li><strong>Demo caveat.</strong> The first three test rows are the two best-recalled classes.</li><li><strong>Classical benchmark only.</strong> No neural network was trained; the headline sits below the deep-learning bar of 95.35%.</li><li><strong>Not an agricultural advice tool.</strong> This is a learning / portfolio notebook. It must not be used to diagnose crop disease or to make treatment decisions.</li></ol></div><div class="detail-sec"><h2>7. Reproducibility</h2><pre># 1. Go to this folder
+            <figure class="post-banner reveal"><img src="../assets/img/blog-banners/cotton-leaf-disease-classification-banner.jpg" alt="Cotton plant leaf with disease spots, close-up in a field" loading="lazy" decoding="async"></figure>
+<div class="post-body"><p><strong>Abstract.</strong> Cotton leaf disease classification on the Cotton Leaf Diseases dataset (Ripon et al., Data in Brief, October 2025): 1,373 original field photos in five classes, plus 4,963 augmented images. An aHash audit shows 2,151 of the augmented images (43.34%) are near-duplicates of an original, so the augmented set was excluded from training entirely. After removing 224 exact duplicates, the clean set is 1,149 images, split stratified 804 / 172 / 173 (train / validation / test). The model is a random forest on 227 hand-crafted colour, texture and shape features. The best verified test accuracy is 0.9191 (n = 173), macro-F1 0.9203, 5-fold cross-validation 0.9328 ± 0.0254 (published run). The majority baseline (always Fusarium Wilt) is 0.2775. The demo scores 3 of 3 correct.</p></div>
+<div class="detail-sec"><h2>1. Objective</h2><p>To record the measured results of the cotton leaf disease notebook: 227 hand-crafted features per image, seven classical models tried with only the random forest test-evaluated, a stratified split on original photos only, and a controlled leakage demonstration with the augmented set.</p></div><div class="detail-sec"><h2>2. Dataset</h2><p class="table-cap">Table 1. Dataset and notebook model.</p><div class="table-scroll"><table class="data-table" aria-label="Table 1. Dataset and notebook model."><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>Dataset used</td><td>Cotton Leaf Diseases dataset (Ripon et al., Data in Brief, October 2025): 1,373 original field photos in 5 classes (Fusarium Wilt 337, Healthy Leaf 333, Verticillium Wilt 312, Bacterial Blight 218, Alternaria Leaf Spot 173) + 4,963 augmented images; 420 MB total</td></tr><tr><td>Site</td><td>Single site: Sher-e-Bangla Agricultural University, Dhaka</td></tr><tr><td>Clean set</td><td>1,149 images after removing 224 exact duplicates (222 groups, mostly cross-class); augmented set excluded entirely — aHash audit: 2,151 of 4,963 (43.34%) are near-duplicates of an original</td></tr><tr><td>Features</td><td>227 handcrafted features per image — colour, texture and shape</td></tr><tr><td>Models</td><td>RandomForest (300 trees, class_weight=balanced_subsample); HistGradientBoosting, ExtraTrees, XGBoost, SVM RBF, LogisticRegression, kNN tried — only RandomForest test-evaluated</td></tr><tr><td>Original runtime</td><td>Notebook: 63-cotton-leaf-disease-github.ipynb — 34 code cells, fully executed, seed 42; published run 11m 12s</td></tr><tr><td>Notebook claim</td><td>First classical, leakage-free benchmark on this dataset — not a new accuracy record; the published deep-learning bar is 95.35%</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>The augmented set was excluded from training entirely: the aHash audit shows 2,151 of the 4,963 augmented images (43.34%) are near-duplicates of an original, so training on them would leak test leaves into training.</p></div><div class="detail-sec"><h2>3. Methodology</h2><p>What was actually run — read this first. The notebook trains classical models on 227 hand-crafted features from the cleaned 1,149 original photos, with a stratified split and cross-validation on the training set only, plus a leakage demonstration.</p><p class="table-cap">Table 2. Verified-run settings.</p><div class="table-scroll"><table class="data-table" aria-label="Table 2. Verified-run settings."><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>Features per image</td><td>227 hand-crafted features — colour, texture and shape</td></tr><tr><td>Split</td><td>Stratified → train 804, validation 172, test 173 (of clean 1,149)</td></tr><tr><td>Preprocessing</td><td>StandardScaler (fit on train only); augmented images excluded</td></tr><tr><td>RandomForest</td><td>300 trees, class_weight=balanced_subsample, seed 42</td></tr><tr><td>Model selection</td><td>Only model clearing 90% on the held-out test is kept and test-evaluated</td></tr><tr><td>Environment</td><td>Python 3.12, scikit-learn, scikit-image, SciPy</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>Validation: 5-fold StratifiedKFold cross-validation on the training set (folds 0.9441, 0.9627, 0.8944, 0.9503, 0.9125). Leakage demonstration: adding 1,110 augmented copies of test leaves to training gives test accuracy 0.9017 — inflation of −1.73 points, i.e. no inflation.</p></div><div class="detail-sec"><h2>4. Results</h2><h3>Results (published run: RandomForest on 227 hand-crafted features, stratified split, seed 42)</h3><p class="table-cap">Table 3. Published-run results.</p><div class="table-scroll"><table class="data-table" aria-label="Table 3. Published-run results."><thead><tr><th>Model</th><th>Train (n=804)</th><th>CV (5-fold)</th><th>Validation (n=172)</th><th>Val macro-F1</th><th>Test (n=173)</th><th>Test macro-F1</th></tr></thead><tbody><tr><td>RandomForest</td><td>1.0000</td><td>0.9328 ± 0.0254</td><td>0.9535</td><td>0.9524</td><td>0.9191</td><td>0.9203</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>Only RandomForest was test-evaluated. Train accuracy 1.0 against test 0.9191 (gap 0.0809); the learning-curve gap is 0.0672, below the 0.10 tolerance.</p><p class="table-cap">Table 4. Classification report (RandomForest, test set, n = 173).</p><div class="table-scroll"><table class="data-table" aria-label="Table 4. Classification report (RandomForest, test set, n = 173)."><thead><tr><th>Class</th><th>Precision</th><th>Recall</th><th>F1</th><th>Support</th></tr></thead><tbody><tr><td>Alternaria Leaf Spot</td><td>1.0000</td><td>0.9231</td><td>0.9600</td><td>26</td></tr><tr><td>Bacterial Blight</td><td>0.9130</td><td>0.7241</td><td>0.8077</td><td>29</td></tr><tr><td>Fusarium Wilt</td><td>0.9574</td><td>0.9375</td><td>0.9474</td><td>48</td></tr><tr><td>Healthy Leaf</td><td>1.0000</td><td>1.0000</td><td>1.0000</td><td>26</td></tr><tr><td>Verticillium Wilt</td><td>0.8113</td><td>0.9773</td><td>0.8866</td><td>44</td></tr><tr><td>Macro avg</td><td>0.9363</td><td>0.9124</td><td>0.9203</td><td>173</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>Best verified test accuracy: RandomForest, 0.9191 (n = 173) — macro-F1 0.9203. Strongest result: Healthy Leaf, recall 1.0000; Alternaria Leaf Spot recall 0.9231, against 0.7407 reported for the same class by the published hybrid CNN-KAN model (indicative only — test sets differ). Weakest class: Bacterial Blight, recall 0.7241.</p></div>      <figure class="workflow-chart reveal"><img src="../assets/img/blog-banners/cotton-leaf-disease-classification-workflow.jpg" alt="Workflow diagram: data, cleaning, features, Random Forest, evaluation, results — 91.91% accuracy." loading="lazy" decoding="async"><figcaption class="fig-cap">Workflow — from raw data to measured results.</figcaption></figure>
+<div class="detail-sec"><h2>5. Figures and observations</h2><figure><img src="../assets/img/blog/cotton-leaf-disease-classification/fig01_sample_images.png" alt="Sample cotton leaf images" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 1.</strong> Sample cotton leaf images from the five classes (1,373 original field photos).</figcaption></figure><figure><img src="../assets/img/blog/cotton-leaf-disease-classification/fig02_mean_histograms.png" alt="Mean histograms" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 2.</strong> Mean colour histograms by class.</figcaption></figure><figure><img src="../assets/img/blog/cotton-leaf-disease-classification/fig03_confusion_matrix.png" alt="Confusion matrix" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 3.</strong> Confusion matrix (RandomForest, test set, n = 173). Bacterial Blight recall 0.7241 (weakest); Healthy Leaf recall 1.0000.</figcaption></figure></div><div class="detail-sec"><h2>6. Limitations</h2><div class="note"><strong>Read this honestly:</strong> the verified test accuracy is 0.9191 (n = 173). It sits 3.44 points below the published deep-learning bar of 95.35% — this is the first classical, leakage-free benchmark on this dataset, not a new accuracy record. Labels are noisy: about 200 of the 1,149 clean images carry an alphabetically-first label that may not be the true label.</div><ol><li><strong>Memorisation.</strong> Train accuracy is 1.0 against test 0.9191 (gap 0.0809); the headline rests on CV (0.9328) and test.</li><li><strong>Noisy labels.</strong> About 200 clean-set images carry an alphabetically-first label that may not be the true label.</li><li><strong>Weakest class.</strong> Bacterial Blight recall 0.7241 (8 of 29 missed); Verticillium Wilt is over-predicted (precision 0.8113, the lowest).</li><li><strong>Single site.</strong> Photos come from one university in Dhaka; results do not transfer to other fields without testing.</li><li><strong>Demo caveat.</strong> The first three test rows are the two best-recalled classes.</li><li><strong>Classical benchmark only.</strong> No neural network was trained; the headline sits below the deep-learning bar of 95.35%.</li><li><strong>Not an agricultural advice tool.</strong> This is a learning / portfolio notebook. It must not be used to diagnose crop disease or to make treatment decisions.</li></ol></div><div class="detail-sec"><h2>7. Reproducibility</h2><pre># 1. Go to this folder
 cd cotton-leaf-disease-classification
 # 2. Use the project Python environment (sklearn, pandas, matplotlib, opencv, nbconvert)
 python -m nbconvert --to notebook --execute \
@@ -946,6 +1055,21 @@ python -m nbconvert --to notebook --execute \
     sync();
   });
   sync();
+})();
+</script>
+<script>
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(function (el) { el.classList.add('visible'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(function (el) { io.observe(el); });
 })();
 </script>
 </body>

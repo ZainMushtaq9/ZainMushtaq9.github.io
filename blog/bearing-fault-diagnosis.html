@@ -744,7 +744,114 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
   code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--paper-2);border:1px solid var(--line);border-radius:3px;padding:1px 5px}
   pre{background:var(--paper-2);border:1px solid var(--line);border-radius:4px;padding:14px 16px;overflow-x:auto;font-size:.86rem;line-height:1.55;margin:12px 0}
   pre code{background:none;border:none;padding:0;font-size:1em}
+/* Blog banners + workflow charts (staged 6 Dec 2026; animations.css) */
+/* --- Banner figures: shared base ----------------------------------------- */
+.post-banner,
+.blog-hero-banner,
+.field-banner,
+.workflow-chart {
+  margin: 0 0 28px;
+  border-radius: 14px;
+  overflow: hidden;
+  line-height: 0; /* no gap under the image */
+}
+.post-banner img,
+.blog-hero-banner img,
+.field-banner img,
+.workflow-chart img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform .6s ease;
+}
+/* Captions sit under the image, in normal text flow */
+.post-banner figcaption,
+.blog-hero-banner figcaption,
+.field-banner figcaption,
+.workflow-chart figcaption {
+  line-height: 1.55;
+  padding: 10px 4px 0;
+  font-size: .92rem;
+  color: var(--ink-soft, #6b7280);
+}
+
+/* --- Hero banners: fixed-height crop with slow Ken Burns zoom ------------ */
+.blog-hero-banner,
+.field-banner {
+  aspect-ratio: 21 / 9;
+}
+.blog-hero-banner img,
+.field-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.blog-hero-banner img.kenburns,
+.field-banner img.kenburns {
+  animation: zb-kenburns 30s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes zb-kenburns {
+  from { transform: scale(1); }
+  to   { transform: scale(1.08); }
+}
+
+/* --- Post banner: gentle hover zoom --------------------------------------- */
+.post-banner:hover img,
+.workflow-chart:hover img {
+  transform: scale(1.03);
+}
+
+/* --- Scroll-reveal fade-up (applied via .reveal + tiny JS below) --------- */
+/* Add class="reveal" to banner figures and blog cards. The .visible class
+   is added by the IntersectionObserver snippet in the merge notes; without
+   JS the elements stay fully visible (see the .no-js fallback). */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Stagger delays for card grids: set style="--d:.1s" etc. on each card */
+.blog .grid .card.reveal,
+.blog-grid .card.reveal {
+  transition-delay: var(--d, 0s);
+}
+/* No-JS fallback: if the observer never runs, show everything */
+.no-js .reveal,
+.reveal.no-observer {
+  opacity: 1;
+  transform: none;
+}
+
+/* --- Reduced motion: everything static and fully visible ------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .blog-hero-banner img.kenburns,
+  .field-banner img.kenburns {
+    animation: none;
+  }
+  .post-banner img,
+  .blog-hero-banner img,
+  .field-banner img,
+  .workflow-chart img {
+    transition: none;
+  }
+  .post-banner:hover img,
+  .workflow-chart:hover img {
+    transform: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
 </style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 <header class="nav">
@@ -775,11 +882,13 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
       <p class="version-note" style="margin:10px 0 0;padding:10px 14px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;color:var(--muted);font-size:.92rem">Updated December 2026 with the rebuilt notebook results. <a href="bearing-fault-diagnosis-archive.html">Previous version &rarr;</a></p>
       <p class="post-meta">3 December 2026 · Muhammad Zain Mushtaq — Bahauddin Zakariya University, Multan</p>
       <ul class="tags"><li>Vibration</li><li>XGBoost</li></ul>
-      <div class="post-body"><p>This report documents time-frequency fault diagnosis on bearing vibration recordings (CWRU, drive-end accelerometer, 12 kHz). Random Forest and XGBoost both score 1.0000 (52/52) on the test windows (n = 52) under a per-excerpt timeline split with a one-window guard gap, so no sample is shared between train and test. These are verified measurements of window classification on four 4-second recordings, not of diagnosing unseen bearings.</p></div>
+            <figure class="post-banner reveal"><img src="../assets/img/blog-banners/bearing-fault-diagnosis-banner.jpg" alt="Close-up of an industrial machine bearing with a vibration sensor" loading="lazy" decoding="async"></figure>
+<div class="post-body"><p>This report documents time-frequency fault diagnosis on bearing vibration recordings (CWRU, drive-end accelerometer, 12 kHz). Random Forest and XGBoost both score 1.0000 (52/52) on the test windows (n = 52) under a per-excerpt timeline split with a one-window guard gap, so no sample is shared between train and test. These are verified measurements of window classification on four 4-second recordings, not of diagnosing unseen bearings.</p></div>
 <div class="detail-sec"><h2>1. Objective</h2><p>To classify bearing faults (Normal, Ball fault, Inner race fault, Outer race fault) from vibration windows using time-frequency features, and to report XGBoost feature importance. All results were measured by running the code (seed 42).</p></div>
 <div class="detail-sec"><h2>2. Dataset</h2><p class="table-cap">Table 1. Dataset.</p><div class="table-scroll"><table class="data-table" aria-label="Table 1. Dataset"><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>Dataset used</td><td>CWRU bearing vibration recordings — drive-end accelerometer, 12 kHz sampling, ~1,770 rpm, 1 HP load; 4 classes, one 4-second excerpt (48,000 samples) per class</td></tr><tr><td>Windows</td><td>1,024 samples, non-overlapping hop → 180 windows (45 per class)</td></tr><tr><td>Features (21)</td><td>Time-domain: mean, std, RMS, peak, peak-to-peak, crest factor, kurtosis, skewness, zero-crossing rate, energy; frequency-domain: FFT band shares (0–1, 1–2, 2–3, 3–4, 4–6 kHz), dominant frequency, spectral centroid, spectral entropy; Hilbert envelope: RMS, peak, kurtosis</td></tr><tr><td>Models</td><td>XGBoost (n_estimators=300, max_depth=5, learning_rate=0.1) and RandomForest (n_estimators=300), both <code>random_state=42</code></td></tr><tr><td>Split</td><td>Per-excerpt timeline split (first 70% train, one-window guard gap, last 30% test) → train 128 windows, test 52 windows (13 per class)</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>Four classes, one 4-second excerpt (48,000 samples) per class, windowed at 1,024 samples with a non-overlapping hop into 180 windows (45 per class).</p></div>
 <div class="detail-sec"><h2>3. Methodology</h2><p>21 time-frequency features per 1,024-sample window. XGBoost and Random Forest, both with random_state=42. XGBoost gain feature importance and permutation importance on the test set.</p><p class="table-cap">Table 2. Methodology.</p><div class="table-scroll"><table class="data-table" aria-label="Table 2. Methodology"><thead><tr><th>Step</th><th>Settings</th></tr></thead><tbody><tr><td>Features</td><td>21 time-frequency features per 1,024-sample window (§1)</td></tr><tr><td>Target</td><td><code>fault</code>: Normal / Ball fault / Inner race fault / Outer race fault</td></tr><tr><td>Train / test split</td><td>Per-excerpt timeline split, random_state=42 → train 128, test 52</td></tr><tr><td>XGBoost</td><td>fault names encoded 0–3 in the order Ball fault, Inner race fault, Normal, Outer race fault</td></tr><tr><td>RandomForest</td><td><code>RandomForestClassifier(n_estimators=300, random_state=42)</code></td></tr><tr><td>Explanation</td><td>XGBoost gain feature importance; permutation importance on the test set</td><td>SHAP</td><td>averaged over the 4 classes</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p></div>
 <div class="detail-sec"><h2>4. Results</h2><h3>Results (verified, test set n = 52 windows, timeline split)</h3><p>These numbers were produced by running the code. Random Forest and XGBoost both score 1.0000 (52/52) on the test windows.</p><p class="table-cap">Table 3. Model comparison.</p><div class="table-scroll"><table class="data-table" aria-label="Table 3. Model comparison"><thead><tr><th>Model</th><th>Accuracy</th><th>F1 (macro)</th><th>ROC-AUC (macro, OvR)</th></tr></thead><tbody><tr><td>RandomForest</td><td>1.0000</td><td>1.0000</td><td>1.0000</td></tr><tr><td>XGBoost</td><td>1.0000</td><td>1.0000</td><td>1.0000</td></tr><tr><td>Majority baseline</td><td>0.25</td><td>0.0000</td><td>—</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>Full table: <code>outputs/tables/model_comparison.csv</code>. Per-class report: <code>outputs/tables/classification_report.csv</code>.</p><p class="table-cap">Per-class results, XGBoost (test set, n = 52)</p><p class="table-cap">Table 4. Per-class results, XGBoost.</p><div class="table-scroll"><table class="data-table" aria-label="Table 4. Per-class results, XGBoost"><thead><tr><th>Class</th><th>Precision</th><th>Recall</th><th>F1</th><th>Support</th></tr></thead><tbody><tr><td>Ball fault</td><td>1.00</td><td>1.00</td><td>1.00</td><td>13</td></tr><tr><td>Inner race fault</td><td>1.00</td><td>1.00</td><td>1.00</td><td>13</td></tr><tr><td>Normal</td><td>1.00</td><td>1.00</td><td>1.00</td><td>13</td></tr><tr><td>Outer race fault</td><td>1.00</td><td>1.00</td><td>1.00</td><td>13</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>Both confusion matrices are perfectly diagonal (13 correct per class, 0 off-diagonal), and both models reach macro ROC-AUC 1.0. The most-frequent-class baseline scores 0.25, so both models are far above it.</p><p>Validation. 5-fold cross-validation on the training set: XGBoost mean 0.984, Random Forest mean 1.0000. Full table: outputs/tables/cv_table.csv. XGBoost gain top feature: spectral centroid (0.267), then RMS (0.156), crest factor (0.114).</p><p>Read plainly: the scores are perfect because the 21 features genuinely separate these four classes on this data under a timeline split with a guard gap — the models classify windows within these recordings; they do not prove diagnosis of unseen bearings.</p></div>
+      <figure class="workflow-chart reveal"><img src="../assets/img/blog-banners/bearing-fault-diagnosis-workflow.jpg" alt="Workflow diagram: data, cleaning, features, XGBoost, evaluation, results — 100% accuracy." loading="lazy" decoding="async"><figcaption class="fig-cap">Workflow — from raw data to measured results.</figcaption></figure>
 <div class="detail-sec"><h2>5. Figures and observations</h2><figure><img src="../assets/img/blog/bearing-fault-diagnosis/eda09_rms_by_class.png" alt="RMS by class" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 1.</strong> RMS by class.</figcaption></figure><p>RMS by class: the classes differ 16&times; in RMS, so the models mostly learn level.</p><figure><img src="../assets/img/blog/bearing-fault-diagnosis/eda08_waveforms_by_class.png" alt="Waveforms by class" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 2.</strong> Waveforms by class.</figcaption></figure><p>Waveforms by class, from the four 4-second excerpts.</p><figure><img src="../assets/img/blog/bearing-fault-diagnosis/eda18_band_shares.png" alt="Band shares" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 3.</strong> Band shares.</figcaption></figure><p>FFT band shares (0&ndash;1, 1&ndash;2, 2&ndash;3, 3&ndash;4, 4&ndash;6 kHz) by class.</p><figure><img src="../assets/img/blog/bearing-fault-diagnosis/confusion_matrix_xgb.png" alt="Confusion matrix XGBoost" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 4.</strong> Confusion matrix XGBoost.</figcaption></figure><p>XGBoost confusion matrix (test set, n = 52): no errors — both confusion matrices are perfectly diagonal.</p><figure><img src="../assets/img/blog/bearing-fault-diagnosis/shap_importance.png" alt="SHAP importance" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 5.</strong> SHAP importance.</figcaption></figure><p>XGBoost gain importance: spectral centroid (0.267) first, then RMS (0.156), crest factor (0.114), std (0.103), envelope kurtosis (0.089).</p><figure><img src="../assets/img/blog/bearing-fault-diagnosis/roc_curves.png" alt="ROC curves" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 6.</strong> ROC curves.</figcaption></figure><p>One-vs-rest ROC curves: both models macro ROC-AUC 1.0.</p><figure><img src="../assets/img/blog/bearing-fault-diagnosis/confusion_matrix_rf.png" alt="Confusion matrix — RandomForest (test set, n=52)" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 7.</strong> Confusion matrix — RandomForest (test set, n=52).</figcaption></figure><p>Random Forest confusion matrix (test set, n = 52): no errors.</p><figure><img src="../assets/img/blog/bearing-fault-diagnosis/learning_curve.png" alt="Learning curve — XGBoost" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 8.</strong> Learning curve — XGBoost.</figcaption></figure><p>XGBoost learning curve (3-fold).</p></div>
 <div class="detail-sec"><h2>6. Limitations</h2><div class="note"><strong>Read this honestly:</strong> Random Forest 1.0000 and XGBoost 1.0000 are verified measurements — of window classification on four 4-second recordings, not of diagnosing unseen bearings. Train and test windows come from the same excerpts under a timeline split with a one-window guard gap, so no sample is shared between train and test. One window changing sides moves test accuracy by about 1.9 points. This is a learning notebook, not a diagnostic tool.</div><ol><li><strong>Same-excerpt split (the main caveat).</strong> Train and test windows come from the same four 4-second excerpts — train on the first 70% of each timeline, test on the last 30% with a one-window guard gap, so no sample is shared. The 100% / 100% scores measure window classification within these recordings, not diagnosis of unseen bearings. A clean evaluation would split by recording (train on one recording per class, test on a different one).</li><li><strong>One recording per class.</strong> Each fault class is a single 4-second excerpt from one test rig at one speed and load. Nothing here shows the model works at other speeds, loads, or on other machines.</li><li><strong>Tiny test set.</strong> The test set has 52 windows — one window changing sides moves accuracy by about 1.9 points, and a 100% on 52 windows is weak evidence.</li><li><strong>Only the 0.007 in fault size.</strong> The rig also has 0.014 in and 0.021 in faults; this notebook uses only the smallest fault size, so severity generalisation is untested.</li><li><strong>Only 4 seconds shipped per class.</strong> The full recordings are about 40 seconds each; the notebook uses the first 4 seconds, so later parts of each recording (and any drift within them) are not covered.</li><li><strong>RMS dominates.</strong> The classes differ 16× in RMS, so the models mostly learn level. A fault that does not change vibration level would be much harder, and the XGBoost gain ranking puts spectral centroid (0.267) first, then RMS (0.156).</li><li><strong>Not a diagnostic tool.</strong> This is a learning / portfolio notebook. It must not be used to diagnose real bearings or to make maintenance decisions.</li></ol></div>
 <div class="detail-sec"><h2>7. Reproducibility</h2><pre># 1. Go to this folder
@@ -951,6 +1060,21 @@ python -m nbconvert --to notebook --execute \
     sync();
   });
   sync();
+})();
+</script>
+<script>
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(function (el) { el.classList.add('visible'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(function (el) { io.observe(el); });
 })();
 </script>
 </body>

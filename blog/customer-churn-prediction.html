@@ -744,7 +744,114 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
   code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--paper-2);border:1px solid var(--line);border-radius:3px;padding:1px 5px}
   pre{background:var(--paper-2);border:1px solid var(--line);border-radius:4px;padding:14px 16px;overflow-x:auto;font-size:.86rem;line-height:1.55;margin:12px 0}
   pre code{background:none;border:none;padding:0;font-size:1em}
+/* Blog banners + workflow charts (staged 6 Dec 2026; animations.css) */
+/* --- Banner figures: shared base ----------------------------------------- */
+.post-banner,
+.blog-hero-banner,
+.field-banner,
+.workflow-chart {
+  margin: 0 0 28px;
+  border-radius: 14px;
+  overflow: hidden;
+  line-height: 0; /* no gap under the image */
+}
+.post-banner img,
+.blog-hero-banner img,
+.field-banner img,
+.workflow-chart img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform .6s ease;
+}
+/* Captions sit under the image, in normal text flow */
+.post-banner figcaption,
+.blog-hero-banner figcaption,
+.field-banner figcaption,
+.workflow-chart figcaption {
+  line-height: 1.55;
+  padding: 10px 4px 0;
+  font-size: .92rem;
+  color: var(--ink-soft, #6b7280);
+}
+
+/* --- Hero banners: fixed-height crop with slow Ken Burns zoom ------------ */
+.blog-hero-banner,
+.field-banner {
+  aspect-ratio: 21 / 9;
+}
+.blog-hero-banner img,
+.field-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.blog-hero-banner img.kenburns,
+.field-banner img.kenburns {
+  animation: zb-kenburns 30s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes zb-kenburns {
+  from { transform: scale(1); }
+  to   { transform: scale(1.08); }
+}
+
+/* --- Post banner: gentle hover zoom --------------------------------------- */
+.post-banner:hover img,
+.workflow-chart:hover img {
+  transform: scale(1.03);
+}
+
+/* --- Scroll-reveal fade-up (applied via .reveal + tiny JS below) --------- */
+/* Add class="reveal" to banner figures and blog cards. The .visible class
+   is added by the IntersectionObserver snippet in the merge notes; without
+   JS the elements stay fully visible (see the .no-js fallback). */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Stagger delays for card grids: set style="--d:.1s" etc. on each card */
+.blog .grid .card.reveal,
+.blog-grid .card.reveal {
+  transition-delay: var(--d, 0s);
+}
+/* No-JS fallback: if the observer never runs, show everything */
+.no-js .reveal,
+.reveal.no-observer {
+  opacity: 1;
+  transform: none;
+}
+
+/* --- Reduced motion: everything static and fully visible ------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .blog-hero-banner img.kenburns,
+  .field-banner img.kenburns {
+    animation: none;
+  }
+  .post-banner img,
+  .blog-hero-banner img,
+  .field-banner img,
+  .workflow-chart img {
+    transition: none;
+  }
+  .post-banner:hover img,
+  .workflow-chart:hover img {
+    transform: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
 </style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 <header class="nav">
@@ -775,11 +882,13 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
       <p class="version-note" style="margin:10px 0 0;padding:10px 14px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;color:var(--muted);font-size:.92rem">Updated December 2026 with the rebuilt notebook results. <a href="customer-churn-prediction-archive.html">Previous version &rarr;</a></p>
       <p class="post-meta">3 December 2026 · Muhammad Zain Mushtaq — Bahauddin Zakariya University, Multan</p>
       <ul class="tags"><li>Churn</li><li>XGBoost</li></ul>
-      <div class="post-body"><p><strong>Abstract.</strong> Logistic Regression for predicting which telecom customers will churn, compared against four other classifiers on the same stratified split. Verified on a held-out test set (n = 1,405): Logistic Regression scores test accuracy 0.8028 (1,128 of 1,405), macro precision 0.7508, macro recall 0.7137, macro F1 0.7277 and ROC-AUC 0.8403, with 5-fold cross-validation accuracy 0.8036, against a majority-class baseline of 0.7352. The 97.7% figure from the baseline\'s title does not hold on held-out data — and churn recall is only 0.5242, so 177 of 372 churners are missed.</p></div>
+            <figure class="post-banner reveal"><img src="../assets/img/blog-banners/customer-churn-prediction-banner.jpg" alt="Business analytics dashboard with subscription charts" loading="lazy" decoding="async"></figure>
+<div class="post-body"><p><strong>Abstract.</strong> Logistic Regression for predicting which telecom customers will churn, compared against four other classifiers on the same stratified split. Verified on a held-out test set (n = 1,405): Logistic Regression scores test accuracy 0.8028 (1,128 of 1,405), macro precision 0.7508, macro recall 0.7137, macro F1 0.7277 and ROC-AUC 0.8403, with 5-fold cross-validation accuracy 0.8036, against a majority-class baseline of 0.7352. The 97.7% figure from the baseline\'s title does not hold on held-out data — and churn recall is only 0.5242, so 177 of 372 churners are missed.</p></div>
 <div class="detail-sec"><h2>1. Objective</h2><p>To reproduce the customer churn notebook by executing the code, and to record the measured test metrics for five classifiers on the same stratified split. Logistic Regression is the reported model: it is the best on test accuracy (0.8028) and macro F1 (0.7277).</p></div>
 <div class="detail-sec"><h2>2. Dataset</h2><p class="table-cap">Table 1. Dataset.</p><div class="table-scroll"><table class="data-table" aria-label="Table 1. Dataset"><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>Dataset used</td><td>Telco Customer Churn — 7,043 customers, 21 columns</td></tr><tr><td>Target</td><td><code>Churn</code>: <strong>Yes = customer left (1,869, 26.54%)</strong>, No = stayed (5,174, 73.46%)</td></tr><tr><td>Models</td><td>Logistic Regression; Decision Tree; Random Forest; XGBoost; tuned XGBoost — all with seed 42</td></tr><tr><td>Split</td><td>Stratified 80/20, seed 42 → train 5,616, test 1,405 (test: 372 churned, 1,033 stayed)</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p></div>
 <div class="detail-sec"><h2>3. Methodology</h2><p class="table-cap">Table 2. Methodology.</p><div class="table-scroll"><table class="data-table" aria-label="Table 2. Methodology"><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>Cleaning</td><td>Drop <code>customerID</code>; <code>TotalCharges</code> coerced to numeric (11 blanks → NaN, median-imputed inside the pipeline); categorical columns one-hot encoded; the two EDA band columns (<code>tenure_band</code>, <code>monthly_band</code>) are dropped before modelling so they cannot leak</td></tr><tr><td>Preprocessing</td><td>Median imputation and standard scaling for numeric features; most-frequent imputation and one-hot encoding for categorical features, fitted on train only, inside each pipeline</td></tr><tr><td>Class imbalance</td><td>None applied — the 26.54% churn rate is handled by reporting per-class precision/recall alongside accuracy</td></tr><tr><td>Models</td><td>Logistic Regression (max_iter 1,000); Decision Tree; Random Forest (100 trees); XGBoost; tuned XGBoost — all <code>random_state=42</code></td></tr><tr><td>Validation</td><td>5-fold stratified cross-validation of the best model (Logistic Regression) on the training set</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p></div>
 <div class="detail-sec"><h2>4. Results</h2><h3>Verified results (test n = 1,405)</h3><p class="table-cap">Table 3. Results.</p><div class="table-scroll"><table class="data-table" aria-label="Table 3. Results"><thead><tr><th>Model</th><th><span class="th-full">Test accuracy</span><span class="th-abbr">Test acc.</span></th><th><span class="th-full">Precision</span><span class="th-abbr">Prec.</span></th><th><span class="th-full">Recall</span><span class="th-abbr">Rec.</span></th><th>F1</th><th>ROC-AUC</th><th>CV accuracy</th></tr></thead><tbody><tr><td>Logistic Regression</td><td>0.8028</td><td>0.7508</td><td>0.7137</td><td>0.7277</td><td>0.8403</td><td>0.8036</td></tr><tr><td>XGBoost tuned</td><td>0.7936</td><td>0.7386</td><td>0.6945</td><td>0.7098</td><td>0.8391</td><td>—</td></tr><tr><td>Random Forest</td><td>0.7815</td><td>0.7196</td><td>0.6785</td><td>0.6925</td><td>0.8112</td><td>—</td></tr><tr><td>XGBoost</td><td>0.7815</td><td>0.7184</td><td>0.6889</td><td>0.7001</td><td>0.8234</td><td>—</td></tr><tr><td>Decision Tree</td><td>0.7196</td><td>0.6456</td><td>0.6528</td><td>0.6487</td><td>0.6538</td><td>—</td></tr><tr><td>Majority-class baseline</td><td>0.7352</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>Logistic Regression is the reported model: it catches 52.42% of churners with macro F1 0.7277 and ROC-AUC 0.8403, beating the majority-class dummy (0.7352) by 6.76 points. 5-fold CV on train: accuracy 0.8036, std 0.0127; folds 0.8149, 0.8068, 0.7952, 0.8175, 0.7836.</p><p>month-to-month contracts churn at 42.64% vs 2.83% for two-year contracts; customers in their first six months churn at 53.31% vs 9.51% after four years; fibre-optic customers churn at 41.78% vs 18.89% for DSL; electronic-check payers at 45.15%. Top model features: Contract_Month-to-month (0.3811) and InternetService_Fiber optic (0.2697).</p><p>Verified on the held-out test set (n = 1,405): Logistic Regression scores test accuracy 0.8028 (1,128/1,405), macro precision 0.7508, macro recall 0.7137, macro F1 0.7277, ROC-AUC 0.8403.</p><p>Notes: the simple linear model wins — Logistic Regression (0.8028) beats tuned XGBoost (0.7936) and both forests (0.7815 each). The Decision Tree is worst on every metric (0.7196, ROC-AUC 0.6538). The majority-class dummy scores 0.7352, so the best model adds 6.76 points over guessing. Classification report, Logistic Regression (test n = 1,405):</p><p class="table-cap">Table 4. Per-class results.</p><div class="table-scroll"><table class="data-table" aria-label="Table 4. Per-class results"><thead><tr><th>Class</th><th><span class="th-full">Precision</span><span class="th-abbr">Prec.</span></th><th><span class="th-full">Recall</span><span class="th-abbr">Rec.</span></th><th>F1</th><th>Support</th></tr></thead><tbody><tr><td>No (stayed)</td><td>0.8405</td><td>0.9032</td><td>0.8707</td><td>1,033</td></tr><tr><td>Yes (churned)</td><td>0.6610</td><td>0.5242</td><td>0.5847</td><td>372</td></tr><tr><td>Accuracy</td><td></td><td></td><td>0.8028</td><td>1,405</td></tr><tr><td>Macro avg</td><td>0.7508</td><td>0.7137</td><td>0.7277</td><td>1,405</td></tr><tr><td>Weighted avg</td><td>0.7930</td><td>0.8028</td><td>0.7950</td><td>1,405</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p class="table-cap">Table 5. Confusion matrix.</p><div class="table-scroll"><table class="data-table" aria-label="Table 5. Confusion matrix"><thead><tr><th></th><th>Predicted No</th><th>Predicted Yes</th></tr></thead><tbody><tr><td>Actual No</td><td>933</td><td>100</td></tr><tr><td>Actual Yes</td><td>177</td><td>195</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>Top features (XGBoost importance): Contract_Month-to-month 0.3811, InternetService_Fiber optic 0.2697, InternetService_DSL 0.0337, OnlineSecurity_No 0.0296, PhoneService_No 0.0254, Contract_Two year 0.0242, TechSupport_No 0.0202.</p><p>Validation. 5-fold stratified cross-validation of the best model (Logistic Regression) on the training set (n = 5,616): accuracy 0.8036, std 0.0127; folds 0.8149, 0.8068, 0.7952, 0.8175, 0.7836.</p></div>
+      <figure class="workflow-chart reveal"><img src="../assets/img/blog-banners/customer-churn-prediction-workflow.jpg" alt="Workflow diagram: data, cleaning, features, Logistic Regression, evaluation, results — 80.28% accuracy." loading="lazy" decoding="async"><figcaption class="fig-cap">Workflow — from raw data to measured results.</figcaption></figure>
 <div class="detail-sec"><h2>5. Figures and observations</h2><figure><img src="../assets/img/blog/customer-churn-prediction/confusion_matrix.png" alt="Confusion matrix" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 1.</strong> Confusion matrix.</figcaption></figure><figure><img src="../assets/img/blog/customer-churn-prediction/roc_curve.png" alt="ROC curve" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 2.</strong> ROC curve.</figcaption></figure><figure><img src="../assets/img/blog/customer-churn-prediction/feature_importance.png" alt="Feature importance" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 3.</strong> Feature importance.</figcaption></figure><figure><img src="../assets/img/blog/customer-churn-prediction/model_comparison.png" alt="Model comparison" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 4.</strong> Model comparison.</figcaption></figure><figure><img src="../assets/img/blog/customer-churn-prediction/learning_curve.png" alt="Learning curve" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 5.</strong> Learning curve.</figcaption></figure><figure><img src="../assets/img/blog/customer-churn-prediction/eda17_contract_churn.png" alt="Contract vs churn" loading="lazy" decoding="async" /><figcaption class="fig-cap"><strong>Figure 6.</strong> Contract vs churn.</figcaption></figure><p>Figure 1 is the confusion matrix for the reported model (933 stayers and 195 churners correctly predicted; 100 false positives, 177 missed churners). Figure 2 is the ROC curve (AUC 0.8403). Figure 3 shows feature importance, led by Contract_Month-to-month (0.3811) and InternetService_Fiber optic (0.2697). Figure 4 compares the models; Figure 5 is the learning curve. Figure 6 shows contract vs churn: month-to-month contracts churn at 42.64% vs 2.83% for two-year contracts.</p></div>
 <div class="detail-sec"><h2>6. Limitations</h2><div class="note"><strong>Read this honestly:</strong> The 97.7% figure from the baseline title does not hold on a held-out test set: the baseline evaluated a pre-trained model on the full data. The verified held-out accuracy is 0.8028 (1,128/1,405). The majority-class baseline is 0.7352.</div><ol><li><strong>The 97.7% figure from the baseline\'s title does not hold on held-out data:</strong> the baseline evaluated a pre-trained model on the full data. The verified held-out accuracy is 0.8028.</li><li><strong>Only Logistic Regression was cross-validated</strong> — 5-fold, mean 0.8036; the other four models rest on the single held-out test set.</li><li><strong>The best model trades precision for recall:</strong> it still flags 100 stayers as churners (false positives) and misses 177 churners. Precision on the churn class is only 0.6610 — about a third of predicted churners are actually stayers, and churn recall is 0.5242.</li><li><strong>The dataset is a single telecom snapshot (7,043 customers);</strong> churn drivers here (contract type and internet service) may not transfer to another company or time period.</li><li><strong>TotalCharges has 11 missing values (blank strings);</strong> they were kept as NaN and median-imputed inside the pipeline.</li></ol><hr /></div>
 <div class="detail-sec"><h2>7. Reproducibility</h2><pre><code class="language-bash">python 39-customer-churn-97-7-github.ipynb  # run with Jupyter/nbconvert; needs the dataset in data/
@@ -946,6 +1055,21 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
     sync();
   });
   sync();
+})();
+</script>
+<script>
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(function (el) { el.classList.add('visible'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(function (el) { io.observe(el); });
 })();
 </script>
 </body>

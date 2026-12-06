@@ -700,7 +700,114 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
   .post-body p{margin-bottom:1em;color:var(--ink-soft)}
   .post-date{font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
   @media (max-width:640px){.page{padding-top:28px;padding-bottom:8px}.page-hero{margin-bottom:20px}}
+/* Blog banners + workflow charts (staged 6 Dec 2026; animations.css) */
+/* --- Banner figures: shared base ----------------------------------------- */
+.post-banner,
+.blog-hero-banner,
+.field-banner,
+.workflow-chart {
+  margin: 0 0 28px;
+  border-radius: 14px;
+  overflow: hidden;
+  line-height: 0; /* no gap under the image */
+}
+.post-banner img,
+.blog-hero-banner img,
+.field-banner img,
+.workflow-chart img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform .6s ease;
+}
+/* Captions sit under the image, in normal text flow */
+.post-banner figcaption,
+.blog-hero-banner figcaption,
+.field-banner figcaption,
+.workflow-chart figcaption {
+  line-height: 1.55;
+  padding: 10px 4px 0;
+  font-size: .92rem;
+  color: var(--ink-soft, #6b7280);
+}
+
+/* --- Hero banners: fixed-height crop with slow Ken Burns zoom ------------ */
+.blog-hero-banner,
+.field-banner {
+  aspect-ratio: 21 / 9;
+}
+.blog-hero-banner img,
+.field-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.blog-hero-banner img.kenburns,
+.field-banner img.kenburns {
+  animation: zb-kenburns 30s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes zb-kenburns {
+  from { transform: scale(1); }
+  to   { transform: scale(1.08); }
+}
+
+/* --- Post banner: gentle hover zoom --------------------------------------- */
+.post-banner:hover img,
+.workflow-chart:hover img {
+  transform: scale(1.03);
+}
+
+/* --- Scroll-reveal fade-up (applied via .reveal + tiny JS below) --------- */
+/* Add class="reveal" to banner figures and blog cards. The .visible class
+   is added by the IntersectionObserver snippet in the merge notes; without
+   JS the elements stay fully visible (see the .no-js fallback). */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Stagger delays for card grids: set style="--d:.1s" etc. on each card */
+.blog .grid .card.reveal,
+.blog-grid .card.reveal {
+  transition-delay: var(--d, 0s);
+}
+/* No-JS fallback: if the observer never runs, show everything */
+.no-js .reveal,
+.reveal.no-observer {
+  opacity: 1;
+  transform: none;
+}
+
+/* --- Reduced motion: everything static and fully visible ------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .blog-hero-banner img.kenburns,
+  .field-banner img.kenburns {
+    animation: none;
+  }
+  .post-banner img,
+  .blog-hero-banner img,
+  .field-banner img,
+  .workflow-chart img {
+    transition: none;
+  }
+  .post-banner:hover img,
+  .workflow-chart:hover img {
+    transform: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
 </style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 <header class="nav">
@@ -730,7 +837,9 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
       <h1>Aiclinix: Building a Multi-Disease Detection System with Python and Flask</h1>
       <p class="post-meta">3 December 2026 · Muhammad Zain Mushtaq</p>
       <ul class="tags"><li>Aiclinix</li><li>Healthcare AI</li><li>Flask</li><li>BS Thesis</li></ul>
-      <div class="post-body"><p>My final year at Bahauddin Zakariya University in Multan ended with a question I could not shake: could a student-built system actually help a clinic sort patients faster? That question became Aiclinix, my BS Information Technology thesis — a multi-disease detection system that looks at clinical values and chest imaging and gives a risk prediction for five conditions: heart disease, stroke, liver disease, pneumonia and diabetes.</p><p>The work started long before any model was trained. For each disease I checked the clinical values and the imaging first — the ranges, the missing values, the balance between classes. Heart data does not behave like liver data, and a model trained without understanding that will happily learn the wrong thing. That exploratory step was repeated for every condition the system covers, and it shaped every modelling choice that followed.</p><p>I trained a separate classifier or CNN for each condition, using only the features relevant to that disease. Keeping the models separate was a deliberate choice: a heart-disease model should not have to learn pneumonia at the same time, and a doctor reading a result should be able to tell which model produced it. The trained models were then served through a Flask API, so a prediction comes back in real time instead of living in a notebook.</p><p>Validation used held-out splits — data the models had never seen during training — and across the disease models accuracy reached up to 99%. I want to be plain about what that number is and is not. It is the result on held-out thesis data, measured the way the system would actually be used, through the API. It is not a clinical trial, and it is not a promise about a real hospital ward. Reporting only what the held-out data supports is the discipline the whole project taught me.</p><p>Building the web application around the API taught me the second half of the lesson: a model is only half a product. The Flask app takes a patient&#x27;s inputs through a form, calls the right model, and shows the result on a dashboard. That is the part a user ever sees, and it is where most student projects stop. Getting it deployed and working end to end mattered more than squeezing another fraction of accuracy out of a notebook.</p><p>Aiclinix is also where my research direction started. The same instinct — learn from medical data, validate honestly, keep the result explainable — now runs through my other healthcare projects, including the brain-age study on ADNI MRI data I am working on and a gallstone risk model whose manuscript draft is under supervisor review. The thesis was the first system; it was not the last.</p></div>
+            <figure class="post-banner reveal"><img src="../assets/img/blog-banners/aiclinix-multi-disease-detection-system-banner.jpg" alt="Doctor in a hospital holding a tablet showing medical scans" loading="lazy" decoding="async"></figure>
+<div class="post-body"><p>My final year at Bahauddin Zakariya University in Multan ended with a question I could not shake: could a student-built system actually help a clinic sort patients faster? That question became Aiclinix, my BS Information Technology thesis — a multi-disease detection system that looks at clinical values and chest imaging and gives a risk prediction for five conditions: heart disease, stroke, liver disease, pneumonia and diabetes.</p><p>The work started long before any model was trained. For each disease I checked the clinical values and the imaging first — the ranges, the missing values, the balance between classes. Heart data does not behave like liver data, and a model trained without understanding that will happily learn the wrong thing. That exploratory step was repeated for every condition the system covers, and it shaped every modelling choice that followed.</p><p>I trained a separate classifier or CNN for each condition, using only the features relevant to that disease. Keeping the models separate was a deliberate choice: a heart-disease model should not have to learn pneumonia at the same time, and a doctor reading a result should be able to tell which model produced it. The trained models were then served through a Flask API, so a prediction comes back in real time instead of living in a notebook.</p><p>Validation used held-out splits — data the models had never seen during training — and across the disease models accuracy reached up to 99%. I want to be plain about what that number is and is not. It is the result on held-out thesis data, measured the way the system would actually be used, through the API. It is not a clinical trial, and it is not a promise about a real hospital ward. Reporting only what the held-out data supports is the discipline the whole project taught me.</p><p>Building the web application around the API taught me the second half of the lesson: a model is only half a product. The Flask app takes a patient&#x27;s inputs through a form, calls the right model, and shows the result on a dashboard. That is the part a user ever sees, and it is where most student projects stop. Getting it deployed and working end to end mattered more than squeezing another fraction of accuracy out of a notebook.</p><p>Aiclinix is also where my research direction started. The same instinct — learn from medical data, validate honestly, keep the result explainable — now runs through my other healthcare projects, including the brain-age study on ADNI MRI data I am working on and a gallstone risk model whose manuscript draft is under supervisor review. The thesis was the first system; it was not the last.</p></div>
+      <figure class="workflow-chart reveal"><img src="../assets/img/blog-banners/aiclinix-multi-disease-detection-system-workflow.jpg" alt="Workflow diagram: data, cleaning, features, Classifier + CNN, evaluation, results — Up to 99% accuracy." loading="lazy" decoding="async"><figcaption class="fig-cap">Workflow — from raw data to measured results.</figcaption></figure>
       <div class="page-actions">
         <a class="btn ghost" href="./">&larr; Back to blog</a>
       </div>
@@ -894,6 +1003,21 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
     sync();
   });
   sync();
+})();
+</script>
+<script>
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(function (el) { el.classList.add('visible'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(function (el) { io.observe(el); });
 })();
 </script>
 </body>
