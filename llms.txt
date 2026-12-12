@@ -1,7 +1,7 @@
 # Muhammad Zain Mushtaq — AI/ML Engineer & Data Scientist
 
 > Personal portfolio of Muhammad Zain Mushtaq, an AI/ML Engineer and Data Scientist from Multan, Pakistan.
-> BS Information Technology, Bahauddin Zakariya University (BZU), Multan, 2020-2025.
+> BS Information Technology, Bahauddin Zakariya University (BZU), Multan, 2020-2024.
 > Research interests: AI in healthcare and computational neuroscience — explainable AI/ML for healthcare
 > diagnostics and neurodegenerative disease prediction, including early Alzheimer's diagnosis.
 > Thesis: Aiclinix — multi-disease detection (heart, stroke, liver, pneumonia, diabetes) with a Flask API,
@@ -11,7 +11,7 @@
 ## Curriculum Vitae (CV)
 
 CV of Muhammad Zain Mushtaq, AI/ML Engineer & Data Scientist (Multan, Pakistan). BS Information
-Technology, Bahauddin Zakariya University (BZU), Multan, 2020-2025, University Merit
+Technology, Bahauddin Zakariya University (BZU), Multan, 2020-2024, University Merit
 Award. Thesis: Aiclinix — multi-disease detection (heart, stroke, liver, pneumonia, diabetes), up to
 99% accuracy, Flask API. AI and Chatbot Developer (Internship), ABIT Consulting, Multan, Mar-Aug
 2025; freelance ML Engineer, Sep 2023-Mar 2025. Research: explainable AI for healthcare diagnostics
