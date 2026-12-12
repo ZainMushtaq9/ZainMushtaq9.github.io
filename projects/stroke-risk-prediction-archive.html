@@ -34,7 +34,6 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
     "url": "https://zainmushtaq9.github.io/"
   },
   "url": "https://zainmushtaq9.github.io/projects/stroke-risk-prediction.html",
-  "codeRepository": "https://github.com/ZainMushtaq9/stroke-xgboost-97",
   "datePublished": "2026-12-03"
 }
 </script>
@@ -841,7 +840,6 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
       <div class="detail-sec rv"><h2>6. Limitations</h2><ul class="facts"><li>Repo 10: SMOTE before the split — headline scores are optimistic; a leak-free run would score lower.</li><li>Repo 11: models barely detect strokes — tuned XGBoost finds 4 of 54 test strokes; nothing here is a usable stroke detector.</li><li>Repo 11: only 54 stroke cases in the test set, so each stroke recall moves ~1.9 points per patient; the split is not stratified.</li></ul><p><strong>Caveats:</strong></p><ul class="facts"><li>Do not claim 97% accuracy for either repo: repo 10&#x27;s 97% is a rounded F1 on a leaked balanced test set; repo 11&#x27;s 97% is a CV mean on synthetic training data.</li><li>Do not present repo 10&#x27;s precision/recall as real-patient performance — its test set is ~50% stroke while the real rate is 4.98%.</li><li>Do not claim the models diagnose stroke risk; both reports state they are learning/portfolio notebooks, not medical devices.</li></ul></div>
       <p class="tech"><strong>Tech stack:</strong> ML · Healthcare</p>
       <div class="page-actions">
-        <a class="btn solid" href="https://github.com/ZainMushtaq9/stroke-xgboost-97" target="_blank" rel="noopener">View on GitHub &rarr;</a>
         <a class="btn ghost" href="https://zainmushtaq9.github.io/#projects">&larr; Back to all projects</a>
       </div>
       <div class="detail-sec rv"><h2>7. References</h2><p class="references">Sources: results and numbers on this page come from the project report: github-200-notebooks/10-brain-stroke-f1-97/REPORT.md; github-200-notebooks/11-stroke-xgboost-97/REPORT.md.</p></div>

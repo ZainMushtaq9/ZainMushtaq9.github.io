@@ -34,7 +34,6 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
     "url": "https://zainmushtaq9.github.io/"
   },
   "url": "https://zainmushtaq9.github.io/projects/privacy-preserving-ml-on-health-data.html",
-  "codeRepository": "https://github.com/ZainMushtaq9/privacy-preserving-ml-health",
   "datePublished": "2026-12-03"
 }
 </script>
@@ -841,7 +840,6 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
       <div class="detail-sec rv"><h2>6. Limitations</h2><ul class="facts"><li>Follow-up time is not a baseline risk factor: time is the length of follow-up, and patients who die stop being followed up, so short follow-up mechanically goes with death (85.7% death rate at 60 days or less vs 5.2% at 201+ days). It is the strongest coefficient (−1.58) but it cannot be used to assess a new patient at admission. A clean risk model would drop time.</li><li>Tiny test set: the test set has only 60 patients — one patient changing sides moves accuracy by about 1.7 points. The federated-vs-centralised gap (50 vs 49 correct) is noise.</li><li>Tiny, single-source sample: 299 patients from one clinical records file. Results do not generalise to other hospitals or populations.</li><li>Simulated federation and DP, not real sites or a formal guarantee: the 3 clients are random stratified shards of one dataset, not real hospitals with different patient mixes, and the Laplace noise uses a stated sensitivity bound (0.1 per coefficient) chosen for this demonstration — no formal sensitivity analysis was done, so the epsilon values are illustrative, not certified privacy guarantees.</li><li>Death-class recall is weak: the federated model catches only 11 of 19 deaths (recall 0.58). For a clinical use this would be unacceptable; the model is a methods demonstration, not a medical tool.</li><li>Not a health tool: this is a learning / portfolio notebook. It must not be used to assess heart-failure risk or to make health decisions.</li></ul><p><strong>Caveats:</strong></p><ul class="facts"><li>The federated-vs-centralised gap is one patient (50 vs 49 of 60) — noise, not proof federated training is better.</li><li>Follow-up time is the strongest coefficient (−1.58) but cannot be used to assess a new patient at admission.</li></ul></div>
       <p class="tech"><strong>Tech stack:</strong> Federated Learning · Privacy</p>
       <div class="page-actions">
-        <a class="btn solid" href="https://github.com/ZainMushtaq9/privacy-preserving-ml-health" target="_blank" rel="noopener">View on GitHub &rarr;</a>
         <a class="btn ghost" href="https://zainmushtaq9.github.io/#projects">&larr; Back to all projects</a>
       </div>
       <div class="detail-sec rv"><h2>7. References</h2><p class="references">Sources: results and numbers on this page come from the project report: github-200-notebooks/56-privacy-preserving-ml-health/REPORT.md.</p></div>

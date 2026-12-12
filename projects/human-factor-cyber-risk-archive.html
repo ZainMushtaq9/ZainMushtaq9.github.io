@@ -34,7 +34,6 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
     "url": "https://zainmushtaq9.github.io/"
   },
   "url": "https://zainmushtaq9.github.io/projects/human-factor-cyber-risk.html",
-  "codeRepository": "https://github.com/ZainMushtaq9/human-factor-cyber-risk",
   "datePublished": "2026-12-03"
 }
 </script>
@@ -841,7 +840,6 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
       <div class="detail-sec rv"><h2>6. Limitations</h2><ul class="facts"><li>Near-separation by one feature (the main caveat): technical background nearly determines the target — 755 of 803 non-technical participants are high-risk and only 6 of 444 technical participants are. The 96% accuracy mostly measures that split, not a general human-factor model. On a population where technical background does not separate risk this cleanly, accuracy would be far lower.</li><li>Circular features excluded, but the target is still a threshold: high_risk is a 0.5 threshold on the high-pressure click rate, and the risk score is a weighted mix of the three click rates. Both describe the same behaviour rather than predicting future behaviour.</li><li>The three click rates are near-identical: they correlate 0.999 with each other, so the three pressure conditions carry almost no independent information — each participant&#x27;s click tendency is one latent number scaled by pressure.</li><li>Training shows almost no effect: trained vs untrained differ by about 5 points in high-risk rate and months since training shows no decay pattern, which is surprising for a training intervention and suggests the training variable is not doing the work it is assumed to do in this data.</li><li>Self-reported survey scores from a single survey of 12 organisations: awareness and behaviour scores are survey answers, not observed behaviour, so they carry reporting bias, and results do not generalise to other organisations, sectors or countries.</li><li>Not a security tool: this is a learning / portfolio notebook. It must not be used to judge individual employees or to make employment or security decisions about people.</li></ul><p><strong>Caveats:</strong></p><ul class="facts"><li>The 96% accuracy mostly measures one binary split (technical background), not a general human-factor model.</li><li>Click-rate columns were excluded from the features because the target is built from the high-pressure click rate — using them would be circular.</li></ul></div>
       <p class="tech"><strong>Tech stack:</strong> Security · Behaviour</p>
       <div class="page-actions">
-        <a class="btn solid" href="https://github.com/ZainMushtaq9/human-factor-cyber-risk" target="_blank" rel="noopener">View on GitHub &rarr;</a>
         <a class="btn ghost" href="https://zainmushtaq9.github.io/#projects">&larr; Back to all projects</a>
       </div>
       <div class="detail-sec rv"><h2>7. References</h2><p class="references">Sources: results and numbers on this page come from the project report: github-200-notebooks/54-human-factor-cyber-risk/REPORT.md.</p></div>

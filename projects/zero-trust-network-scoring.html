@@ -34,7 +34,6 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
     "url": "https://zainmushtaq9.github.io/"
   },
   "url": "https://zainmushtaq9.github.io/projects/zero-trust-network-scoring.html",
-  "codeRepository": "https://github.com/ZainMushtaq9/zero-trust-network-scoring",
   "datePublished": "2026-12-03"
 }
 </script>
@@ -841,7 +840,6 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
       <div class="detail-sec rv"><h2>6. Limitations</h2><ul class="facts"><li>One benchmark, one subsample: all 20,000 flows come from a single benchmark&#x27;s training file, so accuracy here does not promise the same accuracy on live traffic, where the mix of attacks and the TTL/duration signals may differ.</li><li>No IP columns, so no per-host trust: the shipped file carries no source/destination IPs, so trust is scored per flow and per service group, not per host as a real zero-trust deployment would.</li><li>Rare categories are unlearnable here: Worms has 11 flows, Shellcode 92, Backdoor 142 — the models cannot learn these categories, and the per-class scores are for the binary label only, not per attack type.</li><li>Trust calibration is not done: the per-flow trust score is the predicted P(normal); no calibration curve or threshold study was run, so the trust cutoff is untested.</li><li>Training accuracy is high but not 1.0: XGBoost trains at 0.9921 (gap 0.0225) and Random Forest at 0.9998, so the test and cross-validation numbers are the honest ones; the training accuracy is not.</li><li>Not a security tool: this is a learning / portfolio notebook. It must not be used to allow or block real network traffic.</li></ul><p><strong>Caveats:</strong></p><ul class="facts"><li>Duplicates were removed before the split: the plain duplicate check reports 0 because id makes every row unique — only after dropping id do the 4,581 duplicates appear, and identical flows on both sides of a split would inflate the score.</li><li>Some services are always attack in this subsample (dhcp, snmp, ssl, pop3, irc all 100% attack), but on tiny counts (ssl 7, snmp 6, dhcp 1, irc 2 flows), so those rates are noise.</li></ul></div>
       <p class="tech"><strong>Tech stack:</strong> Security · Zero-Trust</p>
       <div class="page-actions">
-        <a class="btn solid" href="https://github.com/ZainMushtaq9/zero-trust-network-scoring" target="_blank" rel="noopener">View on GitHub &rarr;</a>
         <a class="btn ghost" href="https://zainmushtaq9.github.io/#projects">&larr; Back to all projects</a>
       </div>
       <div class="detail-sec rv"><h2>7. References</h2><p class="references">Sources: results and numbers on this page come from the project report: github-200-notebooks/48-zero-trust-network-scoring/REPORT.md.</p></div>

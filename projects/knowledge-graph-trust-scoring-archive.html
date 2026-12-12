@@ -34,7 +34,6 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
     "url": "https://zainmushtaq9.github.io/"
   },
   "url": "https://zainmushtaq9.github.io/projects/knowledge-graph-trust-scoring.html",
-  "codeRepository": "https://github.com/ZainMushtaq9/knowledge-graph-trust-scoring",
   "datePublished": "2026-12-03"
 }
 </script>
@@ -841,7 +840,6 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
       <div class="detail-sec rv"><h2>6. Limitations</h2><ul class="facts"><li>Tiny graph, noisy numbers: 198 triples, 27 entities, 37 test triples. One triple moving rank changes Hits@1 by 2.7 points and MRR by up to 0.03 — nothing here is a precise measurement.</li><li>Hits@10 is nearly meaningless at this size: with 27 entities a random ranker already scores Hits@10 0.3708; the model&#x27;s 0.9730 is good, but MRR (0.4384 vs 0.1441 random) is the number to quote.</li><li>Trust does not predict rank: the trust score (data support) has no useful relationship with link-prediction rank in this run (Spearman +0.172, wrong direction). Do not use it as a confidence score for predictions.</li><li>The graph is derived, not observed: the triples are quintile bins of crop means, not facts from an agricultural knowledge base. A crop&#x27;s level can flip if the bin edges move, and pH levels are weakly supported (mean support 0.249).</li><li>Only tail prediction is evaluated: head prediction (given relation + tail, find the head) is not measured; similar_to is symmetric but modelled as directed.</li><li>Not an agronomy tool: this is a learning / portfolio notebook. Its crop-condition levels must not be used to choose what to plant.</li></ul><p><strong>Caveats:</strong></p><ul class="facts"><li>Hits@10 is nearly meaningless at this size — quote MRR (0.4384 vs 0.1441 random), not Hits@10.</li><li>The trust score measures row-level data support, not prediction confidence; it must not be used as a confidence score.</li></ul></div>
       <p class="tech"><strong>Tech stack:</strong> Knowledge Graph · Crops</p>
       <div class="page-actions">
-        <a class="btn solid" href="https://github.com/ZainMushtaq9/knowledge-graph-trust-scoring" target="_blank" rel="noopener">View on GitHub &rarr;</a>
         <a class="btn ghost" href="https://zainmushtaq9.github.io/#projects">&larr; Back to all projects</a>
       </div>
       <div class="detail-sec rv"><h2>7. References</h2><p class="references">Sources: results and numbers on this page come from the project report: github-200-notebooks/49-knowledge-graph-trust-scoring/REPORT.md.</p></div>

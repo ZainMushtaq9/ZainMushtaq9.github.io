@@ -34,7 +34,6 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
     "url": "https://zainmushtaq9.github.io/"
   },
   "url": "https://zainmushtaq9.github.io/projects/single-cell-rna-seq.html",
-  "codeRepository": "https://github.com/ZainMushtaq9/single-cell-rna-seq",
   "datePublished": "2026-12-03"
 }
 </script>
@@ -841,7 +840,6 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
       <div class="detail-sec rv"><h2>6. Limitations</h2><ul class="facts"><li>Subsample, not the full matrix: 500 of 2,700 cells and 322 of 32,738 genes (top 300 by variance plus markers); no doublet detection or batch correction was done, and rare populations such as dendritic cells may be absent or merged — no dendritic cluster was found here.</li><li>k=5 is a choice, not the optimum: silhouette peaks at k=3 (0.4539) vs 0.3954 at k=5. Five clusters resolve the expected populations, but a reader who trusts silhouette alone would pick 3.</li><li>Platelet cluster has 6 cells: the PPBP/PF4 signal is unambiguous, but any statistic on 6 cells (for example its QC means) is fragile.</li><li>Annotations are putative: labels rest on mean marker expression, not on a reference atlas or sorted populations. The B-cell cluster was initially mislabelled dendritic by the same rule — the rule is fallible.</li><li>PCA + KMeans is a simple baseline: it finds the broad populations but cannot resolve T-cell subtypes (CD4 vs CD8) — CD4 and CD8A both sit inside the single T-cell cluster.</li><li>Not a medical tool: this is a learning / portfolio notebook. It must not be used to assess immune status or to make health decisions.</li></ul><p><strong>Caveats:</strong></p><ul class="facts"><li>k=5 is a resolution choice, not the optimum: silhouette peaks at k=3 (0.4539).</li><li>The B-cell cluster was first mislabelled dendritic by the same annotation rule — the labels are putative.</li></ul></div>
       <p class="tech"><strong>Tech stack:</strong> Genomics · Clustering</p>
       <div class="page-actions">
-        <a class="btn solid" href="https://github.com/ZainMushtaq9/single-cell-rna-seq" target="_blank" rel="noopener">View on GitHub &rarr;</a>
         <a class="btn ghost" href="https://zainmushtaq9.github.io/#projects">&larr; Back to all projects</a>
       </div>
       <div class="detail-sec rv"><h2>7. References</h2><p class="references">Sources: results and numbers on this page come from the project report: github-200-notebooks/55-single-cell-rna-seq/REPORT.md.</p></div>

@@ -34,7 +34,6 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
     "url": "https://zainmushtaq9.github.io/"
   },
   "url": "https://zainmushtaq9.github.io/projects/time-series-anomaly-detection.html",
-  "codeRepository": "https://github.com/ZainMushtaq9/time-series-anomaly-detection",
   "datePublished": "2026-12-03"
 }
 </script>
@@ -841,7 +840,6 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
       <div class="detail-sec rv"><h2>6. Limitations</h2><ul class="facts"><li>Point accuracy misleads: the always-normal baseline has the highest accuracy (0.9002) and detects nothing, and the long labelled windows (16–47 hours) make about 10% of points anomalous, so point recall mostly measures how much of each window a detector flags. Judge the detectors on anomaly precision/recall and event recall, not accuracy.</li><li>Only two series, one split: results come from a single chronological 50/50 split of two series. A different split or a different series would give different numbers; the only cross-validation is a 3-fold TimeSeriesSplit on the training set (RandomForest F1 folds 0.6393, 0.0, 0.1807; mean 0.2733), and its folds are unstable because the labelled windows are few and long.</li><li>The z-score detector adapts to the fault: its 1-day baseline absorbs the sustained temperature drop, which is why its recall is 0.0180. A shorter window or a frozen baseline would behave differently.</li><li>The supervised model does not transfer across series: RandomForest misses the only EC2 window in the test half (0 of 201 points flagged) after learning mostly from the larger machine-temperature series.</li><li>Labels are windows, not points: every point inside a window is labelled anomalous, including hours of ordinary readings at the window edges, so even a perfect detector scores imperfect point-level precision.</li><li>Not a monitoring tool: this is a learning / portfolio notebook. It must not be used to monitor real machines or cloud servers, or to make operational decisions.</li></ul><p><strong>Caveats:</strong></p><ul class="facts"><li>Point-level accuracy is the wrong metric here: the always-normal baseline scores 0.9002 and detects nothing.</li><li>The supervised model misses the only EC2 window in the test half entirely (0 of 201 points flagged) after learning mostly from the larger machine-temperature series.</li></ul></div>
       <p class="tech"><strong>Tech stack:</strong> Time Series · Anomaly</p>
       <div class="page-actions">
-        <a class="btn solid" href="https://github.com/ZainMushtaq9/time-series-anomaly-detection" target="_blank" rel="noopener">View on GitHub &rarr;</a>
         <a class="btn ghost" href="https://zainmushtaq9.github.io/#projects">&larr; Back to all projects</a>
       </div>
       <div class="detail-sec rv"><h2>7. References</h2><p class="references">Sources: results and numbers on this page come from the project report: github-200-notebooks/53-time-series-anomaly-detection/REPORT.md.</p></div>

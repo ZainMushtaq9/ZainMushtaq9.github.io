@@ -34,7 +34,6 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
     "url": "https://zainmushtaq9.github.io/"
   },
   "url": "https://zainmushtaq9.github.io/projects/medical-image-3d-segmentation.html",
-  "codeRepository": "https://github.com/ZainMushtaq9/medical-image-3d-segmentation",
   "datePublished": "2026-12-03"
 }
 </script>
@@ -841,7 +840,6 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
       <div class="detail-sec rv"><h2>6. Limitations</h2><ul class="facts"><li>Weak Dice (the main caveat): mean Dice 0.28 on two unseen patients — the method finds 72% of tumour voxels but with precision 0.18. Local intensity/texture features cannot separate tumour from bright healthy tissue across patients.</li><li>Only 2 test patients: Dice 0.35 on one patient and 0.20 on the other — with two patients, the mean is fragile and patient-specific.</li><li>Only 8 training patients: the classifier saw 28,090 tumour voxels from 8 patients; more patients would likely help, but this notebook uses a small subset by design.</li><li>Downsampled to 128×128: halving the resolution loses fine tumour boundaries; the original slices are 256×256.</li><li>Training accuracy is 1.0: the forest memorised its balanced training voxels, so training metrics say nothing about transfer — only the patient-held-out test matters.</li><li>Single FLAIR contrast and no shape prior: only FLAIR slices are used, and a voxel classifier has no notion of a connected tumour, so 3D cleanup removes only small specks while the false positives here are large regions.</li><li>Not a medical tool: this is a learning / portfolio notebook. It must not be used to assess brain scans, diagnose tumours, or make health decisions.</li></ul><p><strong>Caveats:</strong></p><ul class="facts"><li>Voxel accuracy is meaningless here: the majority baseline scores 0.9844 while segmenting nothing (Dice 0.0000).</li><li>Per-slice Dice is 0.0 on tumour-free slices of patient 5393 — the model flags thousands of false-positive pixels where there is no tumour.</li></ul></div>
       <p class="tech"><strong>Tech stack:</strong> MRI · Segmentation</p>
       <div class="page-actions">
-        <a class="btn solid" href="https://github.com/ZainMushtaq9/medical-image-3d-segmentation" target="_blank" rel="noopener">View on GitHub &rarr;</a>
         <a class="btn ghost" href="https://zainmushtaq9.github.io/#projects">&larr; Back to all projects</a>
       </div>
       <div class="detail-sec rv"><h2>7. References</h2><p class="references">Sources: results and numbers on this page come from the project report: github-200-notebooks/51-medical-image-3d-segmentation/REPORT.md.</p></div>

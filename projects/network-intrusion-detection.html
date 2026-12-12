@@ -34,7 +34,6 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
     "url": "https://zainmushtaq9.github.io/"
   },
   "url": "https://zainmushtaq9.github.io/projects/network-intrusion-detection.html",
-  "codeRepository": "https://github.com/ZainMushtaq9/intrusion-detection-99",
   "datePublished": "2026-12-03"
 }
 </script>
@@ -841,7 +840,6 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
       <div class="detail-sec rv"><h2>6. Limitations</h2><ul class="facts"><li>Rare attacks are the weak spot: U2R accuracy is 0.5000 (4 of 8 test rows) and the worst per-class F1 is 0.667 (buffer_overflow, imap, rootkit); R2L accuracy is 0.9643.</li><li>All 41 features are used; connection-rate features dominate the importance (same_srv_rate 0.1334, diff_srv_rate 0.1053, flag_SF 0.0928, src_bytes 0.0839).</li><li>Dedupe-first, stratified split in repo 26: duplicates are removed before the split, the 6 rare labels are dropped, and the 80/20 split is stratified, so every class appears in both parts.</li></ul><p><strong>Caveats:</strong></p><ul class="facts"><li>Do not claim 99% accuracy without naming the protocol; the verified number is 0.9994 on the deduped, stratified test set (macro F1 0.9112) — the raw file&#x27;s duplicates would have inflated it.</li><li>Do not claim the model detects new or unseen attacks — repo 25 shows XGBoost recall collapses to 0.3765 on unseen-attack rows.</li><li>Do not present 0.9994 accuracy as a working intrusion detector; U2R accuracy is only 0.5000 (4 of 8) and the worst per-class F1 is 0.667.</li></ul></div>
       <p class="tech"><strong>Tech stack:</strong> Security · IDS</p>
       <div class="page-actions">
-        <a class="btn solid" href="https://github.com/ZainMushtaq9/intrusion-detection-99" target="_blank" rel="noopener">View on GitHub &rarr;</a>
         <a class="btn ghost" href="https://zainmushtaq9.github.io/#projects">&larr; Back to all projects</a>
       </div>
       <div class="detail-sec rv"><h2>7. References</h2><p class="references">Sources: results and numbers on this page come from the project report: github-200-notebooks/26-intrusion-detection-99/REPORT.md; github-200-notebooks/25-nsl-kdd-99-illusion/REPORT.md.</p></div>
