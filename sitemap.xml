@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://zainmushtaq9.github.io/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -12,10 +12,40 @@
     </image:image>
   </url>
   <url>
-    <loc>https://zainmushtaq9.github.io/assets/files/Muhammad_Zain_Mushtaq_CV.pdf</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://zainmushtaq9.github.io/blog/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://zainmushtaq9.github.io/fields/healthcare-ai.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zainmushtaq9.github.io/fields/data-science-business-ml.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zainmushtaq9.github.io/fields/agriculture-ai.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zainmushtaq9.github.io/fields/cybersecurity-ml.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zainmushtaq9.github.io/fields/genai-chatbots-apps.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/projects/aiclinix-multi-disease-detection.html</loc>
@@ -26,30 +56,6 @@
   <url>
     <loc>https://zainmushtaq9.github.io/projects/heart-disease-prediction.html</loc>
     <lastmod>2026-12-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/projects/stroke-risk-prediction.html</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/projects/liver-disease-classification.html</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/projects/pneumonia-detection-from-chest-x-rays.html</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/projects/diabetes-prediction.html</loc>
-    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -66,157 +72,97 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zainmushtaq9.github.io/projects/brain-tumour-segmentation.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://zainmushtaq9.github.io/projects/skin-disease-classification.html</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zainmushtaq9.github.io/projects/covid-19-chest-imaging-classifier.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://zainmushtaq9.github.io/projects/facial-skin-conditions-classification.html</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zainmushtaq9.github.io/projects/breast-cancer-classification.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://zainmushtaq9.github.io/projects/tonicai-clinical-conversations.html</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zainmushtaq9.github.io/projects/chronic-kidney-disease-prediction.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://zainmushtaq9.github.io/projects/satellite-land-cover-classification.html</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zainmushtaq9.github.io/projects/parkinson-s-voice-classification.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://zainmushtaq9.github.io/projects/insider-trading-buy-vs-sell-prediction.html</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zainmushtaq9.github.io/projects/medical-insurance-cost-regression.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://zainmushtaq9.github.io/projects/sec-company-restatement-prediction.html</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zainmushtaq9.github.io/projects/hospital-readmission-risk.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://zainmushtaq9.github.io/projects/3gpp-telecom-knowledge-graph.html</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zainmushtaq9.github.io/projects/mental-health-text-screening.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://zainmushtaq9.github.io/projects/idm-indonesia-village-development.html</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zainmushtaq9.github.io/projects/drug-review-sentiment-analysis.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://zainmushtaq9.github.io/projects/wri-power-plant-knowledge-graph.html</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zainmushtaq9.github.io/projects/customer-churn-prediction.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://zainmushtaq9.github.io/projects/uk-epc-energy-ratings.html</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zainmushtaq9.github.io/projects/sales-forecasting.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://zainmushtaq9.github.io/projects/hungarian-hotel-od-flow.html</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zainmushtaq9.github.io/projects/credit-risk-scoring.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://zainmushtaq9.github.io/projects/papaya-ripeness-classification.html</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zainmushtaq9.github.io/projects/house-price-regression.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://zainmushtaq9.github.io/projects/mango-leaf-disease-classification.html</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zainmushtaq9.github.io/projects/e-commerce-recommendation.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://zainmushtaq9.github.io/projects/cotton-leaf-disease-classification.html</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zainmushtaq9.github.io/projects/stock-trend-classification.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://zainmushtaq9.github.io/projects/morocco-drought-forecasting.html</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zainmushtaq9.github.io/projects/customer-segmentation.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/projects/air-quality-prediction.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/projects/hr-attrition-analysis.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/projects/plant-leaf-disease-classification.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/projects/crop-yield-prediction.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/projects/crop-recommendation-system.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/projects/fruit-quality-grading.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/projects/network-intrusion-detection.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/projects/ddos-attack-detection.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/projects/sql-injection-detection.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/projects/phishing-url-classification.html</loc>
+    <loc>https://zainmushtaq9.github.io/projects/zero-trust-network-scoring.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -246,151 +192,13 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zainmushtaq9.github.io/projects/sentiment-analysis-dashboard.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/projects/urdu-text-classification.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://zainmushtaq9.github.io/projects/ai-study-assistant-chatbot.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zainmushtaq9.github.io/projects/medical-image-3d-segmentation.html</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/projects/single-cell-rna-seq.html</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/projects/privacy-preserving-ml-on-health-data.html</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/projects/bearing-fault-diagnosis.html</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/projects/time-series-anomaly-detection.html</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/projects/financial-sentiment-and-market-behaviour.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/projects/agent-based-energy-modelling.html</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/projects/knowledge-graph-trust-scoring.html</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/projects/zero-trust-network-scoring.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/projects/human-factor-cyber-risk.html</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/projects/skin-disease-classification.html</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/projects/facial-skin-conditions-classification.html</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/projects/satellite-land-cover-classification.html</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/projects/insider-trading-buy-vs-sell-prediction.html</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/projects/sec-company-restatement-prediction.html</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/projects/papaya-ripeness-classification.html</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/projects/mango-leaf-disease-classification.html</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/projects/cotton-leaf-disease-classification.html</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/blog/</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://zainmushtaq9.github.io/blog/aiclinix-multi-disease-detection-system.html</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/blog/healthcare-ai-pakistan-lessons.html</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/blog/notebooks-to-production-lessons.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -402,175 +210,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zainmushtaq9.github.io/blog/stroke-risk-prediction.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/blog/liver-disease-classification.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/blog/pneumonia-detection-from-chest-x-rays.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/blog/diabetes-prediction.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://zainmushtaq9.github.io/blog/gallstone-risk-prediction.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/blog/brain-tumour-segmentation.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/blog/breast-cancer-classification.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/blog/chronic-kidney-disease-prediction.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/blog/parkinson-s-voice-classification.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/blog/medical-image-3d-segmentation.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/blog/single-cell-rna-seq.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/blog/privacy-preserving-ml-on-health-data.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/blog/customer-churn-prediction.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/blog/credit-risk-scoring.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/blog/air-quality-prediction.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/blog/hr-attrition-analysis.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/blog/bearing-fault-diagnosis.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/blog/time-series-anomaly-detection.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/blog/financial-sentiment-and-market-behaviour.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/blog/agent-based-energy-modelling.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/blog/plant-leaf-disease-classification.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/blog/crop-yield-prediction.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/blog/crop-recommendation-system.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/blog/knowledge-graph-trust-scoring.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/blog/network-intrusion-detection.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/blog/ddos-attack-detection.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/blog/phishing-url-classification.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/blog/zero-trust-network-scoring.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/blog/human-factor-cyber-risk.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -584,6 +224,12 @@
   <url>
     <loc>https://zainmushtaq9.github.io/blog/facial-skin-conditions-classification.html</loc>
     <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zainmushtaq9.github.io/blog/tonicai-clinical-conversations.html</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -606,6 +252,36 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://zainmushtaq9.github.io/blog/3gpp-telecom-knowledge-graph.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zainmushtaq9.github.io/blog/idm-indonesia-village-development.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zainmushtaq9.github.io/blog/wri-power-plant-knowledge-graph.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zainmushtaq9.github.io/blog/uk-epc-energy-ratings.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zainmushtaq9.github.io/blog/hungarian-hotel-od-flow.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://zainmushtaq9.github.io/blog/papaya-ripeness-classification.html</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
@@ -624,32 +300,14 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zainmushtaq9.github.io/fields/healthcare-ai.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <loc>https://zainmushtaq9.github.io/blog/morocco-drought-forecasting.html</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zainmushtaq9.github.io/fields/data-science-business-ml.html</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/fields/agriculture-ai.html</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/fields/cybersecurity-ml.html</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zainmushtaq9.github.io/fields/genai-chatbots-apps.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <loc>https://zainmushtaq9.github.io/blog/zero-trust-network-scoring.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

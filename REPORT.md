@@ -305,7 +305,7 @@ Commits and times below are as reported by the browser deploy tasks (not indepen
 | Project counts | ✅ Pass | FIELDS 17+9+4+4+7 = 41; `main.js` PROJECTS = 41 entries; JSON-LD ItemList = 41 items; `IMG_MAP` = 41 entries; `SLUG` = 41 entries; 41 project pages on disk |
 | Image files on disk | ✅ Pass | All 41 `IMG_MAP` files exist; 54 JPGs counted on disk; all 1920×1280 JPEG (magic bytes `ffd8ff`); total 25,904,646 bytes |
 | Per-project pages | ✅ Pass | `verify_pages.py`: 46 pages parse with zero unclosed tags; all 41 `SLUG`-map and `main.js` card links resolve to existing files; all 41 GitHub buttons + JSON-LD `codeRepository` values match `GH_MAP`/fallback; every `<img>` on generated pages has a non-empty descriptive alt |
-| Detail reports (content) | ✅ Pass | `DETAILS`: 41 entries (`eda` / `train` / `val`), 123 sections, 2–3 sentences each — all within the 2–4 sentence rule; only allowed numbers: Aiclinix "up to 99%" (1 mention in its DETAILS), gallstone 0.86 / AUROC 0.91 |
+| Detail reports (content) | ✅ Pass | `DETAILS`: 41 entries (`eda` / `train` / `val`), 123 sections, 2–3 sentences each — all within the 2–4 sentence rule; only allowed numbers: Aiclinix "up to 99%" (1 mention in its DETAILS), gallstone 0.86 / AUROC 0.76 (corrected 3 Dec 2026 — 0.91 was the majority-baseline accuracy, not AUROC) |
 | Filter buttons | ✅ Pass | Headless test: "agri" shows only `field-agri`; "All" restores all 5 sections; 6 chips present; chips wrap (4 rows at 390 px, 2 rows at 820 px, 1 row at 1440 px) |
 | Chatbot | ✅ Pass | "What is Aiclinix?" answered correctly; "How can I contact him?" lists email/GitHub/LinkedIn/Scholar/WhatsApp/WeChat; personal question ("home address?") correctly refused; final live QA re-verified Aiclinix + education answers against the CV |
 | Mobile overflow (headless, exact widths) | ✅ Pass | Zero horizontal overflow at **390×844, 820×1180, 1440×1000**; hero photo 200 px at 390 px; fab does not overlap the hero name at any width; header sticky (top 0 after scroll); chatbot opens cleanly at 390 px |
@@ -347,3 +347,23 @@ The final live QA flagged two card images as flat illustrations, not photographs
 ---
 
 *Report first generated 3 Dec 2026, updated 3 Dec 2026, 01:40 PKT to the final live state, from the files in `~/workspace/your_files/miladicode-style-portfolio-v2/`. Counts were computed from `index.html`, `assets/js/main.js`, `assets/img/projects/MANIFEST.md`, `projects/PAGES.md`, `sitemap.xml`, `llms.txt` and the files on disk (re-counted at update time). Deploy history and live-QA results are as reported by the browser deploy/QA tasks; the two "illustration" flags were cleared by MD5 comparison of the live files against local files. Nothing is estimated and nothing is invented.*
+
+## Blog posts from repo reports (3 Dec 2026)
+
+30 complete blog posts (blog/<slug>.html), one per mapped project, written from its GitHub repo REPORT.md + README.md (verbatim numbers, README graphs copied to blog/<slug>/figures/, lazy-loaded). Project pages untouched; no post links to any REPORT.md / README.md file. 208 images, 26.51 MB. Builder: build_blog_posts.py; manifest: blog_posts_manifest.json. Blog index, sitemap.xml and llms.txt list all 30 posts.
+
+## Blog posts from repo reports (3 Dec 2026)
+
+30 complete blog posts (blog/<slug>.html), one per mapped project, written from its GitHub repo REPORT.md + README.md (verbatim numbers, README graphs copied to blog/<slug>/figures/, lazy-loaded). Project pages untouched; no post links to any REPORT.md / README.md file. 208 images, 26.51 MB. Builder: build_blog_posts.py; manifest: blog_posts_manifest.json. Blog index, sitemap.xml and llms.txt list all 30 posts.
+
+## Blog posts from repo reports (3 Dec 2026)
+
+30 complete blog posts (blog/<slug>.html), one per mapped project, written from its GitHub repo REPORT.md + README.md (verbatim numbers, README graphs copied to blog/<slug>/figures/, lazy-loaded). Project pages untouched; no post links to any REPORT.md / README.md file. 208 images, 26.51 MB. Builder: build_blog_posts.py; manifest: blog_posts_manifest.json. Blog index, sitemap.xml and llms.txt list all 30 posts.
+
+## Blog posts from repo reports (3 Dec 2026)
+
+30 complete blog posts (blog/<slug>.html), one per mapped project, written from its GitHub repo REPORT.md + README.md (verbatim numbers, README graphs copied to blog/<slug>/figures/, lazy-loaded). Project pages untouched; no post links to any REPORT.md / README.md file. 208 images, 26.51 MB. Builder: build_blog_posts.py; manifest: blog_posts_manifest.json. Blog index, sitemap.xml and llms.txt list all 30 posts.
+
+## Blog posts from repo reports (3 Dec 2026)
+
+30 complete blog posts (blog/<slug>.html), one per mapped project, written from its GitHub repo REPORT.md + README.md (verbatim numbers, README graphs copied to blog/<slug>/figures/, lazy-loaded). Project pages untouched; no post links to any REPORT.md / README.md file. 208 images, 26.51 MB. Builder: build_blog_posts.py; manifest: blog_posts_manifest.json. Blog index, sitemap.xml and llms.txt list all 30 posts.

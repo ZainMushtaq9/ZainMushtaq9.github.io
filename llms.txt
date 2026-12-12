@@ -1,7 +1,7 @@
 # Muhammad Zain Mushtaq — AI/ML Engineer & Data Scientist
 
 > Personal portfolio of Muhammad Zain Mushtaq, an AI/ML Engineer and Data Scientist from Multan, Pakistan.
-> BS Information Technology, Bahauddin Zakariya University (BZU), Multan, 2020-2024.
+> BS Information Technology, Bahauddin Zakariya University (BZU), Multan, 2020–2024.
 > Research interests: AI in healthcare and computational neuroscience — explainable AI/ML for healthcare
 > diagnostics and neurodegenerative disease prediction, including early Alzheimer's diagnosis.
 > Thesis: Aiclinix — multi-disease detection (heart, stroke, liver, pneumonia, diabetes) with a Flask API,
@@ -11,7 +11,7 @@
 ## Curriculum Vitae (CV)
 
 CV of Muhammad Zain Mushtaq, AI/ML Engineer & Data Scientist (Multan, Pakistan). BS Information
-Technology, Bahauddin Zakariya University (BZU), Multan, 2020-2024, University Merit
+Technology, Bahauddin Zakariya University (BZU), Multan, 2020–2024, University Merit
 Award. Thesis: Aiclinix — multi-disease detection (heart, stroke, liver, pneumonia, diabetes), up to
 99% accuracy, Flask API. AI and Chatbot Developer (Internship), ABIT Consulting, Multan, Mar-Aug
 2025; freelance ML Engineer, Sep 2023-Mar 2025. Research: explainable AI for healthcare diagnostics
@@ -19,85 +19,54 @@ and neurodegenerative disease prediction, including early Alzheimer's diagnosis.
 of the CV is available at https://zainmushtaq9.github.io/assets/files/Muhammad_Zain_Mushtaq_CV.pdf;
 the full CV summary is on the site's CV section.
 
-## Projects (59)
+## Projects (25)
 
-### Healthcare AI (22)
+### Healthcare AI (7)
 - Aiclinix — Multi-Disease Detection
 - Heart Disease Prediction
-- Stroke Risk Prediction
-- Liver Disease Classification
-- Pneumonia Detection from Chest X-rays
-- Diabetes Prediction
 - Gallstone Risk Prediction
 - Brain-Age Estimation (ADNI)
-- Brain Tumour Segmentation
-- COVID-19 Chest Imaging Classifier
-- Breast Cancer Classification
-- Chronic Kidney Disease Prediction
-- Parkinson's Voice Classification
-- Medical Insurance Cost Regression
-- Hospital Readmission Risk
-- Mental-Health Text Screening
-- Drug Review Sentiment Analysis
-- Medical Image 3D Segmentation
-- Single-Cell RNA-Seq
-- Privacy-Preserving ML on Health Data
 
 - Skin Disease Classification
 - Facial Skin Conditions Classification
-### Data Science & Business ML (16)
-- Customer Churn Prediction
-- Sales Forecasting
-- Credit Risk Scoring
-- House Price Regression
-- E-commerce Recommendation
-- Stock Trend Classification
-- Customer Segmentation
-- Air Quality Prediction
-- HR Attrition Analysis
-- Bearing Fault Diagnosis
-- Time-Series Anomaly Detection
-- Financial Sentiment and Market Behaviour
-- Agent-Based Energy Modelling
+- Synthetic Clinical Conversations Benchmark — TF-IDF classifiers memorise the train renderer (train accuracy 1.0) and collapse cross-generator on synthetic clinical conversations, while a rule-based extractor reaches F1 0.6915 but misses attribute-level counterfactual flips. (https://zainmushtaq9.github.io/projects/tonicai-clinical-conversations.html)
+
+### Data Science & Business ML (8)
 
 - Satellite Land Cover Classification
 - Insider Trading Buy vs Sell Prediction
 - SEC Company Restatement Prediction
-### Agriculture AI (8)
-- Plant Leaf Disease Classification
-- Crop Yield Prediction
-- Crop Recommendation System
-- Fruit Quality Grading
-- Knowledge-Graph Trust Scoring
+- 3GPP Telecom Knowledge Graph — First link-prediction and two-hop QA benchmark on the GSMA 3GPP Release 19 telecom knowledge graph: TransE reaches test MRR 0.0741, but relation labels add only ~0.002 MRR and a TF-IDF baseline wins the QA task. (https://zainmushtaq9.github.io/projects/3gpp-telecom-knowledge-graph.html)
+- Indonesia Village Development Index (IDM) — Predicting Indonesia's village development index for 67,554 villages from satellite embeddings and geospatial covariates reaches test R² 0.4537 — but a province-only model already scores 0.3106 and embeddings add only +0.0058 R². (https://zainmushtaq9.github.io/projects/idm-indonesia-village-development.html)
+- WRI Power Plant Knowledge Graph — On 33,397 power plants, tabular HistGradientBoosting predicts 14-class primary fuel at 0.9316 test accuracy and knowledge-graph features do not help (−0.0057); the headline is largely a capacity-factor mapping. (https://zainmushtaq9.github.io/projects/wri-power-plant-knowledge-graph.html)
+- UK EPC Energy Ratings Prediction — Direct 7-class EPC-band prediction on 200,000 England and Wales homes reaches 0.7296 test accuracy (XGBoost, CV-selected; LightGBM 0.7439 on test), with a measured drift penalty and a large fuel subgroup gap. (https://zainmushtaq9.github.io/projects/uk-epc-energy-ratings.html)
+- Hungarian Hotel Origin–Destination Flows — First ML benchmark on the Hungarian KSH hotel origin–destination panel: a regularised random forest predicts high-flow years at 0.9390 held-out test accuracy (2023–2025), beating the pair-majority baseline by 2 rows. (https://zainmushtaq9.github.io/projects/hungarian-hotel-od-flow.html)
+
+### Agriculture AI (4)
 
 - Papaya Ripeness Classification
 - Mango Leaf Disease Classification
 - Cotton Leaf Disease Classification
-### Cybersecurity ML (6)
-- Network Intrusion Detection
-- DDoS Attack Detection
-- SQL Injection Detection
-- Phishing URL Classification
-- Zero-Trust Network Scoring
-- Human-Factor Cyber Risk
+- Morocco Drought Forecasting (SPI-12) — Autoregressive ridge on 8 SPI-12 lags forecasts Morocco drought one month ahead at test R² 0.8767 across 75 provinces; skill collapses by 12 months (−0.6195), and simple persistence beats every learned model on drought-event F1. (https://zainmushtaq9.github.io/projects/morocco-drought-forecasting.html)
 
-### GenAI / Chatbots / Apps (7)
+### Cybersecurity ML (1)
+- Zero-Trust Network Scoring
+
+### GenAI / Chatbots / Apps (5)
 - SQL Query Agent
 - University Helpdesk Bot
 - ERP/MRP Automation Assistant
 - Aiclinix Web Application
-- Sentiment Analysis Dashboard
-- Urdu Text Classification
 - AI Study Assistant Chatbot
 
 ## Field pages (5)
 
 Browse the work by field — each field page lists that field's notebooks and journal posts separately:
-- Healthcare AI — 22 notebooks, 17 journal posts — https://zainmushtaq9.github.io/fields/healthcare-ai.html
-- Data Science & Business ML — 16 notebooks, 12 journal posts — https://zainmushtaq9.github.io/fields/data-science-business-ml.html
-- Agriculture AI — 8 notebooks, 7 journal posts — https://zainmushtaq9.github.io/fields/agriculture-ai.html
-- Cybersecurity ML — 6 notebooks, 5 journal posts — https://zainmushtaq9.github.io/fields/cybersecurity-ml.html
-- GenAI, Chatbots & Apps — 7 notebooks — https://zainmushtaq9.github.io/fields/genai-chatbots-apps.html
+- Healthcare AI — 7 notebooks, 6 journal posts — https://zainmushtaq9.github.io/fields/healthcare-ai.html
+- Data Science & Business ML — 8 notebooks, 8 journal posts — https://zainmushtaq9.github.io/fields/data-science-business-ml.html
+- Agriculture AI — 4 notebooks, 4 journal posts — https://zainmushtaq9.github.io/fields/agriculture-ai.html
+- Cybersecurity ML — 1 notebook, 1 journal post — https://zainmushtaq9.github.io/fields/cybersecurity-ml.html
+- GenAI, Chatbots & Apps — 5 notebooks, 0 journal posts — https://zainmushtaq9.github.io/fields/genai-chatbots-apps.html
 
 ## Contact
 
@@ -113,40 +82,11 @@ Browse the work by field — each field page lists that field's notebooks and jo
 
 ## Blog
 
-41 posts, first published 3 Dec 2026: 38 journal-style project reports (Abstract, Objective, Dataset, Methodology, Results, Figures and observations, Limitations, Reproducibility — results and figures only, no code-cell walkthrough), plus 3 original essays. One report per project, with the full results, tables and graphs.
+19 posts: journal-style project reports (Abstract, Objective, Dataset, Methodology, Results, Figures and observations, Limitations, Reproducibility — results and figures only, no code-cell walkthrough), with the full results, tables and graphs.
 - Aiclinix: Building a Multi-Disease Detection System with Python and Flask — https://zainmushtaq9.github.io/blog/aiclinix-multi-disease-detection-system.html
-- Healthcare AI in Pakistan: What I Learned Building 17 Medical ML Projects — https://zainmushtaq9.github.io/blog/healthcare-ai-pakistan-lessons.html
-- From Notebooks to Production: Lessons from 41 Machine Learning Projects — https://zainmushtaq9.github.io/blog/notebooks-to-production-lessons.html
 - Heart Disease Prediction — https://zainmushtaq9.github.io/blog/heart-disease-prediction.html
-- Stroke Risk Prediction — https://zainmushtaq9.github.io/blog/stroke-risk-prediction.html
-- Liver Disease Classification — https://zainmushtaq9.github.io/blog/liver-disease-classification.html
-- Pneumonia Detection from Chest X-rays — https://zainmushtaq9.github.io/blog/pneumonia-detection-from-chest-x-rays.html
-- Diabetes Prediction — https://zainmushtaq9.github.io/blog/diabetes-prediction.html
 - Gallstone Risk Prediction — https://zainmushtaq9.github.io/blog/gallstone-risk-prediction.html
-- Brain Tumour Segmentation — https://zainmushtaq9.github.io/blog/brain-tumour-segmentation.html
-- Breast Cancer Classification — https://zainmushtaq9.github.io/blog/breast-cancer-classification.html
-- Chronic Kidney Disease Prediction — https://zainmushtaq9.github.io/blog/chronic-kidney-disease-prediction.html
-- Parkinson's Voice Classification — https://zainmushtaq9.github.io/blog/parkinson-s-voice-classification.html
-- Medical Image 3D Segmentation — https://zainmushtaq9.github.io/blog/medical-image-3d-segmentation.html
-- Single-Cell RNA-Seq — https://zainmushtaq9.github.io/blog/single-cell-rna-seq.html
-- Privacy-Preserving ML on Health Data — https://zainmushtaq9.github.io/blog/privacy-preserving-ml-on-health-data.html
-- Customer Churn Prediction — https://zainmushtaq9.github.io/blog/customer-churn-prediction.html
-- Credit Risk Scoring — https://zainmushtaq9.github.io/blog/credit-risk-scoring.html
-- Air Quality Prediction — https://zainmushtaq9.github.io/blog/air-quality-prediction.html
-- HR Attrition Analysis — https://zainmushtaq9.github.io/blog/hr-attrition-analysis.html
-- Bearing Fault Diagnosis — https://zainmushtaq9.github.io/blog/bearing-fault-diagnosis.html
-- Time-Series Anomaly Detection — https://zainmushtaq9.github.io/blog/time-series-anomaly-detection.html
-- Financial Sentiment and Market Behaviour — https://zainmushtaq9.github.io/blog/financial-sentiment-and-market-behaviour.html
-- Agent-Based Energy Modelling — https://zainmushtaq9.github.io/blog/agent-based-energy-modelling.html
-- Plant Leaf Disease Classification — https://zainmushtaq9.github.io/blog/plant-leaf-disease-classification.html
-- Crop Yield Prediction — https://zainmushtaq9.github.io/blog/crop-yield-prediction.html
-- Crop Recommendation System — https://zainmushtaq9.github.io/blog/crop-recommendation-system.html
-- Knowledge-Graph Trust Scoring — https://zainmushtaq9.github.io/blog/knowledge-graph-trust-scoring.html
-- Network Intrusion Detection — https://zainmushtaq9.github.io/blog/network-intrusion-detection.html
-- DDoS Attack Detection — https://zainmushtaq9.github.io/blog/ddos-attack-detection.html
-- Phishing URL Classification — https://zainmushtaq9.github.io/blog/phishing-url-classification.html
 - Zero-Trust Network Scoring — https://zainmushtaq9.github.io/blog/zero-trust-network-scoring.html
-- Human-Factor Cyber Risk — https://zainmushtaq9.github.io/blog/human-factor-cyber-risk.html
 - Skin Disease Classification — https://zainmushtaq9.github.io/blog/skin-disease-classification.html
 - Facial Skin Conditions Classification — https://zainmushtaq9.github.io/blog/facial-skin-conditions-classification.html
 - Satellite Land Cover Classification — https://zainmushtaq9.github.io/blog/satellite-land-cover-classification.html
@@ -155,9 +95,16 @@ Browse the work by field — each field page lists that field's notebooks and jo
 - Papaya Ripeness Classification — https://zainmushtaq9.github.io/blog/papaya-ripeness-classification.html
 - Mango Leaf Disease Classification — https://zainmushtaq9.github.io/blog/mango-leaf-disease-classification.html
 - Cotton Leaf Disease Classification — https://zainmushtaq9.github.io/blog/cotton-leaf-disease-classification.html
+- Synthetic Clinical Conversations Benchmark — https://zainmushtaq9.github.io/blog/tonicai-clinical-conversations.html
+- 3GPP Telecom Knowledge Graph — https://zainmushtaq9.github.io/blog/3gpp-telecom-knowledge-graph.html
+- Indonesia Village Development Index (IDM) — https://zainmushtaq9.github.io/blog/idm-indonesia-village-development.html
+- WRI Power Plant Knowledge Graph — https://zainmushtaq9.github.io/blog/wri-power-plant-knowledge-graph.html
+- UK EPC Energy Ratings Prediction — https://zainmushtaq9.github.io/blog/uk-epc-energy-ratings.html
+- Hungarian Hotel Origin–Destination Flows — https://zainmushtaq9.github.io/blog/hungarian-hotel-od-flow.html
+- Morocco Drought Forecasting (SPI-12) — https://zainmushtaq9.github.io/blog/morocco-drought-forecasting.html
 All posts: https://zainmushtaq9.github.io/blog/
 
 ## Full profile (for AI answers)
 
-The complete biography, all 59 projects, research, skills and contact details are in
+The complete biography, all 25 projects, 19 journal reports, research, skills and contact details are in
 https://zainmushtaq9.github.io/llms-full.txt
