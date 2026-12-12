@@ -34,7 +34,6 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
     "url": "https://zainmushtaq9.github.io/"
   },
   "url": "https://zainmushtaq9.github.io/projects/crop-yield-prediction.html",
-  "codeRepository": "https://github.com/ZainMushtaq9/crop-yield-97",
   "datePublished": "2026-12-03"
 }
 </script>
@@ -841,7 +840,6 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
       <div class="detail-sec rv"><h2>6. Limitations</h2><ul class="facts"><li>The R2 is mostly crop identity: one dummy (Crop_Coconut) carries 84.61% of the best model's feature importance, and Coconut rows (mean 8,652) stretch the variance.</li><li>Absolute errors are large for typical rows: MAE 9.8939 against median Yield 1.03, residuals from -3,375.26 to +4,466.03; test RMSE 130.62 exceeds the test mean yield of 79.22.</li><li>Random split, not a time split: train and test rows share the same crops, states and years, so the test measures interpolation, not forecasting.</li></ul><p><strong>Caveats:</strong></p><ul class="facts"><li>Do not call 97% or 0.9787 &#x27;accuracy&#x27; — this is regression and the number is R2.</li><li>Do not claim the model predicts typical yields well; MAE 9.8939 is about ten times the median yield of 1.03.</li><li>Do not use Production as a feature; Yield is defined as production per unit area (Production correlates 0.5708 with Yield), so including Production would leak the target.</li></ul></div>
       <p class="tech"><strong>Tech stack:</strong> Regression · Agriculture</p>
       <div class="page-actions">
-        <a class="btn solid" href="https://github.com/ZainMushtaq9/crop-yield-97" target="_blank" rel="noopener">View on GitHub &rarr;</a>
         <a class="btn ghost" href="https://zainmushtaq9.github.io/#projects">&larr; Back to all projects</a>
       </div>
       <div class="detail-sec rv"><h2>7. References</h2><p class="references">Sources: results and numbers on this page come from the project report: github-200-notebooks/22-crop-yield-97/REPORT.md.</p></div>

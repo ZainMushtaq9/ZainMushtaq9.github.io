@@ -34,7 +34,6 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
     "url": "https://zainmushtaq9.github.io/"
   },
   "url": "https://zainmushtaq9.github.io/projects/ddos-attack-detection.html",
-  "codeRepository": "https://github.com/ZainMushtaq9/nsl-kdd-99-illusion",
   "datePublished": "2026-12-03"
 }
 </script>
@@ -841,7 +840,6 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
       <div class="detail-sec rv"><h2>6. Limitations</h2><ul class="facts"><li>Every model collapses on unseen attacks (XGBoost recall 0.3765 on the novel group, 0.0859 on R2L, 0.1622 on U2R); the best model misses 33% of all attacks and far more of the unseen ones.</li><li>One feature dominates: src_bytes is the top Random Forest feature (importance 0.1640), making the detector brittle against attacks that vary byte counts.</li><li>NSL-KDD is old and synthetic (1998-1999 traffic); its attack taxonomy does not match modern threats.</li></ul><p><strong>Caveats:</strong></p><ul class="facts"><li>Do not claim 99% accuracy — that is the easy train-split score (2-fold CV on KDDTrain+ reaches 0.9990); the honest KDDTest+ best is 0.8003.</li><li>Do not present the binary accuracy as a DoS-only or DDoS-only accuracy; the DoS number is a per-group recall (XGBoost 0.9990), not an accuracy.</li><li>Do not claim zero-day DoS detection: XGBoost recall on the novel (unseen) group is only 0.3765, on R2L 0.0859 and on U2R 0.1622.</li></ul></div>
       <p class="tech"><strong>Tech stack:</strong> Security · Anomaly</p>
       <div class="page-actions">
-        <a class="btn solid" href="https://github.com/ZainMushtaq9/nsl-kdd-99-illusion" target="_blank" rel="noopener">View on GitHub &rarr;</a>
         <a class="btn ghost" href="https://zainmushtaq9.github.io/#projects">&larr; Back to all projects</a>
       </div>
       <div class="detail-sec rv"><h2>7. References</h2><p class="references">Sources: results and numbers on this page come from the project report: github-200-notebooks/25-nsl-kdd-99-illusion/REPORT.md.</p></div>

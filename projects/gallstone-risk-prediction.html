@@ -34,7 +34,6 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
     "url": "https://zainmushtaq9.github.io/"
   },
   "url": "https://zainmushtaq9.github.io/projects/gallstone-risk-prediction.html",
-  "codeRepository": "https://github.com/ZainMushtaq9/gallstone-prediction",
   "datePublished": "2026-12-03"
 }
 </script>
@@ -842,7 +841,6 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
       <div class="detail-sec rv"><h2>6. Limitations</h2><ul class="facts"><li>By Riley&#x27;s sample-size criteria the 114-feature wide model is underpowered (15,670 required vs 12,815 available) — stated as a limitation in the manuscript.</li><li>The stacking model does not beat the simpler logistic regression on the external cohort (AUROC 0.7071 vs 0.7172).</li><li>Calibration does not transport: external calibration intercept −0.822, slope 0.755 (mean predicted 0.141 vs observed 0.099); isotonic recalibration on a held-out half restores it.</li><li>Held-out sensitivity 0.374 fell below the 0.40 floor the threshold was chosen for — threshold sampling noise, reported transparently; the threshold was not re-tuned on the test set.</li><li>Triage use is strictly exploratory — a proposed concept needing clinical validation, not a clinical recommendation.</li></ul><p><strong>Caveats:</strong></p><ul class="facts"><li>The figure &#x27;AUROC 0.91&#x27; does not appear in any verified run: the NHANES test AUROC is 0.7600, the UCI study ROC-AUC is 0.9258, and 0.9103 is the majority-baseline accuracy. It is not repeated on this page.</li><li>The UCI notebook study below (n=319) is a separate small study, not the NHANES manuscript — its numbers are reported separately and never mixed with the NHANES numbers.</li></ul></div>
       <p class="tech"><strong>Tech stack:</strong> NHANES · XGBoost</p>
       <div class="page-actions">
-        <a class="btn solid" href="https://github.com/ZainMushtaq9/gallstone-prediction" target="_blank" rel="noopener">View on GitHub &rarr;</a>
         <a class="btn ghost" href="https://zainmushtaq9.github.io/#projects">&larr; Back to all projects</a>
       </div>
       <div class="detail-sec rv"><h2>7. References</h2><p class="references">Sources: results and numbers on this page come from the project report: goals/gallstone-prediction-nhanes-external-validation-and-publication/files/Gallstone_NHANES_Final/step12_summary.md; goals/gallstone-prediction-nhanes-external-validation-and-publication/files/Gallstone_NHANES_Final/step15_summary.md; github-200-notebooks/27-gallstone-xgboost-87-5/REPORT.md.</p></div>

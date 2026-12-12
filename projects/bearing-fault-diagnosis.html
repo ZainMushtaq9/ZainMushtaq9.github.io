@@ -34,7 +34,6 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
     "url": "https://zainmushtaq9.github.io/"
   },
   "url": "https://zainmushtaq9.github.io/projects/bearing-fault-diagnosis.html",
-  "codeRepository": "https://github.com/ZainMushtaq9/bearing-fault-diagnosis",
   "datePublished": "2026-12-03"
 }
 </script>
@@ -841,7 +840,6 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
       <div class="detail-sec rv"><h2>6. Limitations</h2><ul class="facts"><li>Same-excerpt split (the main caveat): train and test windows come from the same four 4-second excerpts — train on the first 70% of each timeline, test on the last 30% with a one-window guard gap, so no sample is shared — but the 100% / 100% scores still measure window classification within these recordings, not diagnosis of unseen bearings.</li><li>One recording per class: each fault class is a single 4-second excerpt from one test rig at one speed and load — only the first 4 seconds of about 40-second recordings are used. Nothing here shows the model works at other speeds, loads, or on other machines.</li><li>Tiny test set: the test set has 52 windows — one window changing sides moves accuracy by about 1.9 points, and a 100% on 52 windows is weak evidence.</li><li>Only the 0.007 in fault size: the rig also has 0.014 in and 0.021 in faults; this notebook uses only the smallest fault size, so severity generalisation is untested.</li><li>RMS dominates: the classes differ 16× in RMS, so the models mostly learn level. A fault that does not change vibration level would be much harder, and the XGBoost gain ranking puts spectral centroid (0.267) first, then RMS (0.156).</li><li>Not a diagnostic tool: this is a learning / portfolio notebook. It must not be used to diagnose real bearings or to make maintenance decisions.</li></ul><p><strong>Caveats:</strong></p><ul class="facts"><li>The 1.0000 / 1.0000 scores measure window classification within four recordings, not diagnosis of unseen bearings.</li><li>The classes differ 16× in RMS, so the models mostly learn vibration level.</li></ul></div>
       <p class="tech"><strong>Tech stack:</strong> Vibration · XGBoost</p>
       <div class="page-actions">
-        <a class="btn solid" href="https://github.com/ZainMushtaq9/bearing-fault-diagnosis" target="_blank" rel="noopener">View on GitHub &rarr;</a>
         <a class="btn ghost" href="https://zainmushtaq9.github.io/#projects">&larr; Back to all projects</a>
       </div>
       <div class="detail-sec rv"><h2>7. References</h2><p class="references">Sources: results and numbers on this page come from the project report: github-200-notebooks/52-bearing-fault-diagnosis/REPORT.md.</p></div>

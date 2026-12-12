@@ -34,7 +34,6 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
     "url": "https://zainmushtaq9.github.io/"
   },
   "url": "https://zainmushtaq9.github.io/projects/financial-sentiment-and-market-behaviour.html",
-  "codeRepository": "https://github.com/ZainMushtaq9/financial-sentiment-market",
   "datePublished": "2026-12-03"
 }
 </script>
@@ -841,7 +840,6 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
       <div class="detail-sec rv"><h2>6. Limitations</h2><ul class="facts"><li>The market link is absent, not weak: correlations of 0.0001–0.0162 with p-values 0.27–0.995, and a direction model below its baseline, mean there is no usable sentiment-to-returns signal in this panel. Any trading use would be unjustified.</li><li>The two files answer different questions: the phrasebank sentences have no dates, so the classifier trained here never sees the panel&#x27;s daily sentiment scores, and the panel&#x27;s scores come from other scorers (VADER, TextBlob, FinBERT). Do not describe the direction test as testing the classifier.</li><li>Narrow phrasebank: the sentences are mostly Finnish listed-company news. The classifier&#x27;s 0.71 accuracy may not transfer to US earnings calls, social-media posts, or other markets.</li><li>Negative class is poorly learned: recall 0.1221 on 172 test sentences — the model misses almost 9 in 10 negative sentences. Macro F1 (0.5647), not accuracy (0.7100), is the honest summary.</li><li>Short, imbalanced panel: 4,720 ticker-days over 11 months and 25 tickers; one market regime. A correlation near zero in this window does not prove sentiment never matters — it proves it does not show up here.</li><li>Not a trading tool: this is a learning / portfolio notebook. It must not be used to buy or sell securities.</li></ul><p><strong>Caveats:</strong></p><ul class="facts"><li>The direction test does not test the classifier: the panel&#x27;s sentiment scores come from VADER, TextBlob and FinBERT, not from the classifier trained on the phrasebank.</li><li>Macro F1 (0.5647), not accuracy (0.7100), is the honest summary of the sentiment classifier.</li></ul></div>
       <p class="tech"><strong>Tech stack:</strong> NLP · Finance</p>
       <div class="page-actions">
-        <a class="btn solid" href="https://github.com/ZainMushtaq9/financial-sentiment-market" target="_blank" rel="noopener">View on GitHub &rarr;</a>
         <a class="btn ghost" href="https://zainmushtaq9.github.io/#projects">&larr; Back to all projects</a>
       </div>
       <div class="detail-sec rv"><h2>7. References</h2><p class="references">Sources: results and numbers on this page come from the project report: github-200-notebooks/50-financial-sentiment-market/REPORT.md.</p></div>
