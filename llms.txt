@@ -5,15 +5,14 @@
 > Research interests: AI in healthcare and computational neuroscience — explainable AI/ML for healthcare
 > diagnostics and neurodegenerative disease prediction, including early Alzheimer's diagnosis.
 > Thesis: Aiclinix — multi-disease detection (heart, stroke, liver, pneumonia, diabetes) with a Flask API,
-> up to 99% accuracy. Work: AI and Chatbot Developer (Internship), ABIT Consulting, Multan, Mar-Aug 2025;
+> documented accuracy: pneumonia 92%, stroke 88% (wider claim withdrawn in the December 2026 audit). Work: AI and Chatbot Developer (Internship), ABIT Consulting, Multan, Mar-Aug 2025;
 > freelance ML Engineer, Sep 2023-Mar 2025.
 
 ## Curriculum Vitae (CV)
 
 CV of Muhammad Zain Mushtaq, AI/ML Engineer & Data Scientist (Multan, Pakistan). BS Information
 Technology, Bahauddin Zakariya University (BZU), Multan, 2020–2024, University Merit
-Award. Thesis: Aiclinix — multi-disease detection (heart, stroke, liver, pneumonia, diabetes), up to
-99% accuracy, Flask API. AI and Chatbot Developer (Internship), ABIT Consulting, Multan, Mar-Aug
+Award. Thesis: Aiclinix — multi-disease detection (heart, stroke, liver, pneumonia, diabetes), documented accuracy pneumonia 92% and stroke 88%, Flask API. AI and Chatbot Developer (Internship), ABIT Consulting, Multan, Mar-Aug
 2025; freelance ML Engineer, Sep 2023-Mar 2025. Research: explainable AI for healthcare diagnostics
 and neurodegenerative disease prediction, including early Alzheimer's diagnosis. A downloadable PDF
 of the CV is available at https://zainmushtaq9.github.io/assets/files/Muhammad_Zain_Mushtaq_CV.pdf;
