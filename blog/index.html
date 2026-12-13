@@ -6,13 +6,13 @@
 <meta name="color-scheme" content="light dark" />
 <script>/* theme before first paint: stored choice, else OS preference, else dark */
 try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTheme!=="light"){__zmTheme=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.setAttribute("data-theme",__zmTheme)}catch(__zmErr){document.documentElement.setAttribute("data-theme","dark")}</script>
-<title>Blog — Muhammad Zain Mushtaq</title>
-<meta name="description" content="Journal-style project reports by Muhammad Zain Mushtaq: 20 reports with results, tables and graphs from 25 machine learning projects." />
+<title>Blog — Medical AI Journal Reports — Muhammad Zain Mushtaq</title>
+<meta name="description" content="Medical AI journal reports by Muhammad Zain Mushtaq, pinned first: 20 reports with verified results, tables, graphs, limitations and expert-review status, from 25 machine learning projects." />
 <link rel="canonical" href="https://zainmushtaq9.github.io/blog/" />
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
 <meta name="author" content="Muhammad Zain Mushtaq" />
-<meta property="og:title" content="Blog — Muhammad Zain Mushtaq" />
-<meta property="og:description" content="Journal-style project reports by Muhammad Zain Mushtaq: 20 reports with results, tables and graphs from 25 machine learning projects." />
+<meta property="og:title" content="Blog — Medical AI Journal Reports — Muhammad Zain Mushtaq" />
+<meta property="og:description" content="Medical AI journal reports by Muhammad Zain Mushtaq, pinned first: 20 reports with verified results, tables, graphs, limitations and expert-review status, from 25 machine learning projects." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://zainmushtaq9.github.io/blog/" />
 <meta property="og:image" content="https://zainmushtaq9.github.io/assets/img/projects/p01.jpg" />
@@ -22,8 +22,8 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
 <meta property="og:locale" content="en_PK" />
 <meta property="og:site_name" content="Muhammad Zain Mushtaq" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Blog — Muhammad Zain Mushtaq" />
-<meta name="twitter:description" content="Journal-style project reports by Muhammad Zain Mushtaq: 20 reports with results, tables and graphs from 25 machine learning projects." />
+<meta name="twitter:title" content="Blog — Medical AI Journal Reports — Muhammad Zain Mushtaq" />
+<meta name="twitter:description" content="Medical AI journal reports by Muhammad Zain Mushtaq, pinned first: 20 reports with verified results, tables, graphs, limitations and expert-review status, from 25 machine learning projects." />
 <meta name="twitter:image" content="https://zainmushtaq9.github.io/assets/img/projects/p01.jpg" />
 <meta name="twitter:image:alt" content="Blog — Muhammad Zain Mushtaq — preview image" />
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon.png" />
@@ -810,7 +810,16 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
   }
 }
 </style>
-<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}
+  /* Medical-first grouped blog index (13 Dec 2026) */
+  .blog-group{padding:34px 0 6px}
+  .blog-group-title{font-family:var(--serif);font-size:clamp(1.45rem,3vw,2rem);font-weight:700;line-height:1.15;color:var(--ink);margin:0 0 6px}
+  .blog-group-lede{max-width:760px;color:var(--ink-soft);margin:0 0 18px}
+  .card-meta{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 6px}
+  .field-tag,.expert-chip{font-size:.72rem;font-weight:700;letter-spacing:.05em;padding:4px 9px;border-radius:999px;border:1px solid var(--line)}
+  .field-tag{color:var(--accent-deep);background:var(--accent-soft)}
+  .expert-chip{color:var(--ink-soft);background:var(--paper-2)}
+</style></noscript>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -827,6 +836,136 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
       "position": 2,
       "name": "Blog",
       "item": "https://zainmushtaq9.github.io/blog/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Muhammad Zain Mushtaq — Journal Reports (medical AI first)",
+  "numberOfItems": 20,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Gallstone Risk Prediction",
+      "url": "https://zainmushtaq9.github.io/blog/gallstone-risk-prediction.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Heart Disease Prediction",
+      "url": "https://zainmushtaq9.github.io/blog/heart-disease-prediction.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Skin Disease Classification",
+      "url": "https://zainmushtaq9.github.io/blog/skin-disease-classification.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Facial Skin Conditions Classification",
+      "url": "https://zainmushtaq9.github.io/blog/facial-skin-conditions-classification.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "Synthetic Clinical Conversations Benchmark",
+      "url": "https://zainmushtaq9.github.io/blog/tonicai-clinical-conversations.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "Aiclinix: Building a Multi-Disease Detection System with Python and Flask",
+      "url": "https://zainmushtaq9.github.io/blog/aiclinix-multi-disease-detection-system.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "name": "Cotton Leaf Disease Classification",
+      "url": "https://zainmushtaq9.github.io/blog/cotton-leaf-disease-classification.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "name": "Mango Leaf Disease Classification",
+      "url": "https://zainmushtaq9.github.io/blog/mango-leaf-disease-classification.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "name": "Papaya Ripeness Classification",
+      "url": "https://zainmushtaq9.github.io/blog/papaya-ripeness-classification.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "name": "Morocco Drought Forecasting (SPI-12)",
+      "url": "https://zainmushtaq9.github.io/blog/morocco-drought-forecasting.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 11,
+      "name": "SEC Company Restatement Prediction",
+      "url": "https://zainmushtaq9.github.io/blog/sec-company-restatement-prediction.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 12,
+      "name": "Insider Trading Buy vs Sell Prediction",
+      "url": "https://zainmushtaq9.github.io/blog/insider-trading-buy-vs-sell-prediction.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 13,
+      "name": "Zero-Trust Network Scoring",
+      "url": "https://zainmushtaq9.github.io/blog/zero-trust-network-scoring.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 14,
+      "name": "3GPP Telecom Knowledge Graph",
+      "url": "https://zainmushtaq9.github.io/blog/3gpp-telecom-knowledge-graph.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 15,
+      "name": "WRI Power Plant Knowledge Graph",
+      "url": "https://zainmushtaq9.github.io/blog/wri-power-plant-knowledge-graph.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 16,
+      "name": "Indonesia Village Development Index (IDM)",
+      "url": "https://zainmushtaq9.github.io/blog/idm-indonesia-village-development.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 17,
+      "name": "UK EPC Energy Ratings Prediction",
+      "url": "https://zainmushtaq9.github.io/blog/uk-epc-energy-ratings.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 18,
+      "name": "Satellite Land Cover Classification",
+      "url": "https://zainmushtaq9.github.io/blog/satellite-land-cover-classification.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 19,
+      "name": "Hungarian Hotel Origin–Destination Flows",
+      "url": "https://zainmushtaq9.github.io/blog/hungarian-hotel-od-flow.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 20,
+      "name": "I Audited My Own 79 Machine Learning Projects",
+      "url": "https://zainmushtaq9.github.io/blog/master-audit-79-projects.html"
     }
   ]
 }
@@ -856,90 +995,124 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
 <main>
   <div class="wrap page">
     <div class="sec-head"><span class="sec-num">✦</span><h1>Blog</h1></div>
-    <p class="sec-lede">Twenty journal-style project reports documenting the development of healthcare AI and machine learning systems, drawn from 25 machine learning projects.</p>
+    <p class="sec-lede">I publish 20 journal reports here, with my healthcare and medical AI work pinned first. Each report gives the verified results, tables and graphs, the limitations I found, and its expert-review status — drawn from my 25 machine learning projects.</p>
     <figure class="blog-hero-banner reveal"><img class="kenburns" src="../assets/img/blog-banners/blog-index-hero.jpg" alt="Open research notebook and laptop showing data charts on a dark desk" loading="lazy" decoding="async"></figure>
-    <div class="grid">
-        <a class="card" href="heart-disease-prediction.html">
-          <div class="art art-health"><img src="../assets/img/projects/p06.jpg" alt="Heart Disease Prediction — Healthcare AI machine learning project" loading="lazy" /></div>
-          <div class="body"><span class="post-date">3 December 2026</span><h4>Heart Disease Prediction</h4><p>Heart-disease prediction measured on an honest imbalanced hold-out, no resampling — with an honest hold-out check of what the headline number is worth.</p><ul class="tags"><li>Scikit-learn</li><li>Classification</li></ul><span class="report-link">Read post &rarr;</span></div>
-        </a>
+    <section class="blog-group" aria-labelledby="group-healthcare-medical-ai">
+      <h2 class="blog-group-title" id="group-healthcare-medical-ai">Healthcare &amp; Medical AI</h2>
+      <p class="blog-group-lede">My medical AI journal reports, pinned first: clinical prediction, dermatology image classification, clinical conversations and my multi-disease thesis system — each with verified results, tables, graphs and stated limitations.</p>
+      <div class="grid">
         <a class="card" href="gallstone-risk-prediction.html">
           <div class="art art-health"><img src="../assets/img/projects/p04.jpg" alt="Gallstone Risk Prediction — Healthcare AI machine learning project" loading="lazy" /></div>
-          <div class="body"><span class="post-date">3 December 2026</span><h4>Gallstone Risk Prediction</h4><p>Gallstone status predicted with XGBoost after RFE feature selection — test AUROC 0.76, accuracy 83.38% at the sensitivity ≥ 0.40 threshold.</p><ul class="tags"><li>NHANES</li><li>XGBoost</li></ul><span class="report-link">Read post &rarr;</span></div>
+          <div class="body"><span class="post-date">3 December 2026</span><h4>Gallstone Risk Prediction</h4><p>Gallstone status predicted with XGBoost after RFE feature selection — test AUROC 0.76, accuracy 83.38% at the sensitivity ≥ 0.40 threshold.</p><ul class="tags"><li>NHANES</li><li>XGBoost</li></ul><p class="card-meta"><span class="field-tag">Healthcare &amp; Medical AI</span> <span class="expert-chip">Expert review: pending</span></p><span class="report-link">Read post &rarr;</span></div>
+        </a>
+        <a class="card" href="heart-disease-prediction.html">
+          <div class="art art-health"><img src="../assets/img/projects/p06.jpg" alt="Heart Disease Prediction — Healthcare AI machine learning project" loading="lazy" /></div>
+          <div class="body"><span class="post-date">3 December 2026</span><h4>Heart Disease Prediction</h4><p>Heart-disease prediction measured on an honest imbalanced hold-out, no resampling — with an honest hold-out check of what the headline number is worth.</p><ul class="tags"><li>Scikit-learn</li><li>Classification</li></ul><p class="card-meta"><span class="field-tag">Healthcare &amp; Medical AI</span> <span class="expert-chip">Expert review: pending</span></p><span class="report-link">Read post &rarr;</span></div>
         </a>
         <a class="card" href="skin-disease-classification.html">
           <div class="art art-health"><img src="../assets/img/projects/p52.jpg" alt="Skin Disease Classification — Healthcare AI machine learning project" loading="lazy" /></div>
-          <div class="body"><span class="post-date">6 December 2026</span><h4>Skin Disease Classification</h4><p>ExtraTrees classifies 23 skin disease classes from clinical photos — with an honest account of what the low headline number is worth.</p><ul class="tags"><li>Scikit-learn</li><li>Classification</li></ul><span class="report-link">Read post &rarr;</span></div>
+          <div class="body"><span class="post-date">6 December 2026</span><h4>Skin Disease Classification</h4><p>ExtraTrees classifies 23 skin disease classes from clinical photos — with an honest account of what the low headline number is worth.</p><ul class="tags"><li>Scikit-learn</li><li>Classification</li></ul><p class="card-meta"><span class="field-tag">Healthcare &amp; Medical AI</span> <span class="expert-chip">Expert review: pending</span></p><span class="report-link">Read post &rarr;</span></div>
         </a>
         <a class="card" href="facial-skin-conditions-classification.html">
           <div class="art art-health"><img src="../assets/img/projects/p53.jpg" alt="Facial Skin Conditions Classification — Healthcare AI machine learning project" loading="lazy" /></div>
-          <div class="body"><span class="post-date">6 December 2026</span><h4>Facial Skin Conditions Classification</h4><p>SVM classifies six facial skin conditions from real photos — with duplicate-aware splits that rule out leakage.</p><ul class="tags"><li>SVM</li><li>Healthcare</li></ul><span class="report-link">Read post &rarr;</span></div>
-        </a>
-        <a class="card" href="satellite-land-cover-classification.html">
-          <div class="art art-data"><img src="../assets/img/projects/p54.jpg" alt="Satellite Land Cover Classification — Data Science & Business ML machine learning project" loading="lazy" /></div>
-          <div class="body"><span class="post-date">6 December 2026</span><h4>Satellite Land Cover Classification</h4><p>Regularised XGBoost maps five land-cover classes from Sentinel-2 patches over Pakistan — without beating the deep-learning bar.</p><ul class="tags"><li>XGBoost</li><li>Remote Sensing</li></ul><span class="report-link">Read post &rarr;</span></div>
-        </a>
-        <a class="card" href="insider-trading-buy-vs-sell-prediction.html">
-          <div class="art art-data"><img src="../assets/img/projects/p55.jpg" alt="Insider Trading Buy vs Sell Prediction — Data Science & Business ML machine learning project" loading="lazy" /></div>
-          <div class="body"><span class="post-date">6 December 2026</span><h4>Insider Trading Buy vs Sell Prediction</h4><p>XGBoost predicts buy vs sell on insider filings — after two leak fields were proven and excluded.</p><ul class="tags"><li>XGBoost</li><li>Finance</li></ul><span class="report-link">Read post &rarr;</span></div>
-        </a>
-        <a class="card" href="sec-company-restatement-prediction.html">
-          <div class="art art-data"><img src="../assets/img/projects/p56.jpg" alt="SEC Company Restatement Prediction — Data Science & Business ML machine learning project" loading="lazy" /></div>
-          <div class="body"><span class="post-date">6 December 2026</span><h4>SEC Company Restatement Prediction</h4><p>XGBoost predicts SEC restatements from as-filed fundamentals — after the restated-values trap was caught and removed.</p><ul class="tags"><li>XGBoost</li><li>Finance</li></ul><span class="report-link">Read post &rarr;</span></div>
-        </a>
-        <a class="card" href="papaya-ripeness-classification.html">
-          <div class="art art-agri"><img src="../assets/img/projects/p57.jpg" alt="Papaya Ripeness Classification — Agriculture AI machine learning project" loading="lazy" /></div>
-          <div class="body"><span class="post-date">6 December 2026</span><h4>Papaya Ripeness Classification</h4><p>LightGBM grades ripe vs unripe papaya photos — with the published numbers separated from the notebook’s local-run prints.</p><ul class="tags"><li>LightGBM</li><li>Agriculture</li></ul><span class="report-link">Read post &rarr;</span></div>
-        </a>
-        <a class="card" href="mango-leaf-disease-classification.html">
-          <div class="art art-agri"><img src="../assets/img/projects/p58.jpg" alt="Mango Leaf Disease Classification — Agriculture AI machine learning project" loading="lazy" /></div>
-          <div class="body"><span class="post-date">6 December 2026</span><h4>Mango Leaf Disease Classification</h4><p>Logistic regression classifies six mango leaf diseases — with 90% honestly out of reach, stated plainly.</p><ul class="tags"><li>Scikit-learn</li><li>Agriculture</li></ul><span class="report-link">Read post &rarr;</span></div>
-        </a>
-        <a class="card" href="cotton-leaf-disease-classification.html">
-          <div class="art art-agri"><img src="../assets/img/projects/p59.jpg" alt="Cotton Leaf Disease Classification — Agriculture AI machine learning project" loading="lazy" /></div>
-          <div class="body"><span class="post-date">6 December 2026</span><h4>Cotton Leaf Disease Classification</h4><p>Random forest classifies five cotton leaf diseases on leakage-free original photos only — augmented copies excluded.</p><ul class="tags"><li>Random Forest</li><li>Agriculture</li></ul><span class="report-link">Read post &rarr;</span></div>
-        </a>
-        <a class="card" href="zero-trust-network-scoring.html">
-          <div class="art art-cyber"><img src="../assets/img/projects/p38.jpg" alt="Zero-Trust Network Scoring — Cybersecurity ML machine learning project" loading="lazy" /></div>
-          <div class="body"><span class="post-date">3 December 2026</span><h4>Zero-Trust Network Scoring</h4><p>Trust scoring for network flows on a 20,000-flow subsample of UNSW-NB15 — measured test metrics, cross-validation and trust outcomes.</p><ul class="tags"><li>Security</li><li>Zero-Trust</li></ul><span class="report-link">Read post &rarr;</span></div>
-        </a>
-<a class="card" href="aiclinix-multi-disease-detection-system.html">
-          <div class="art art-health"><img src="../assets/img/projects/p01.jpg" alt="Aiclinix multi-disease detection — hospital lab photograph" loading="lazy" /></div>
-          <div class="body"><span class="post-date">3 December 2026</span><h4>Aiclinix: Building a Multi-Disease Detection System with Python and Flask</h4><p>How my BS thesis at BZU Multan became a Flask-powered system that predicts five diseases — and what held-out validation really taught me.</p><ul class="tags"><li>Aiclinix</li><li>Healthcare AI</li><li>Flask</li><li>BS Thesis</li></ul><span class="report-link">Read post &rarr;</span></div>
+          <div class="body"><span class="post-date">6 December 2026</span><h4>Facial Skin Conditions Classification</h4><p>SVM classifies six facial skin conditions from real photos — with duplicate-aware splits that rule out leakage.</p><ul class="tags"><li>SVM</li><li>Healthcare</li></ul><p class="card-meta"><span class="field-tag">Healthcare &amp; Medical AI</span> <span class="expert-chip">Expert review: pending</span></p><span class="report-link">Read post &rarr;</span></div>
         </a>
         <a class="card" href="tonicai-clinical-conversations.html">
           <div class="art art-health"><img src="../assets/img/projects/tonicai-clinical-conversations.jpg" alt="Synthetic Clinical Conversations Benchmark — machine learning project by Muhammad Zain Mushtaq" loading="lazy" /></div>
-          <div class="body"><span class="post-date">12 December 2026</span><h4>Synthetic Clinical Conversations Benchmark</h4><p>TF-IDF classifiers memorise the train renderer (train accuracy 1.0) and collapse cross-generator on synthetic clinical conversations, while a rule-based extractor reaches F1 0.6915 but misses attribute-level counterfactual flips.</p><ul class="tags"><li>TF-IDF</li><li>NLP</li></ul><span class="report-link">Read post &rarr;</span></div>
+          <div class="body"><span class="post-date">12 December 2026</span><h4>Synthetic Clinical Conversations Benchmark</h4><p>TF-IDF classifiers memorise the train renderer (train accuracy 1.0) and collapse cross-generator on synthetic clinical conversations, while a rule-based extractor reaches F1 0.6915 but misses attribute-level counterfactual flips.</p><ul class="tags"><li>TF-IDF</li><li>NLP</li></ul><p class="card-meta"><span class="field-tag">Healthcare &amp; Medical AI</span> <span class="expert-chip">Expert review: pending</span></p><span class="report-link">Read post &rarr;</span></div>
         </a>
-        <a class="card" href="3gpp-telecom-knowledge-graph.html">
-          <div class="art art-data"><img src="../assets/img/projects/3gpp-telecom-knowledge-graph.jpg" alt="3GPP Telecom Knowledge Graph — machine learning project by Muhammad Zain Mushtaq" loading="lazy" /></div>
-          <div class="body"><span class="post-date">12 December 2026</span><h4>3GPP Telecom Knowledge Graph</h4><p>First link-prediction and two-hop QA benchmark on the GSMA 3GPP Release 19 telecom knowledge graph: TransE reaches test MRR 0.0741, but relation labels add only ~0.002 MRR and a TF-IDF baseline wins the QA task.</p><ul class="tags"><li>Knowledge Graph</li><li>TransE</li></ul><span class="report-link">Read post &rarr;</span></div>
+        <a class="card" href="aiclinix-multi-disease-detection-system.html">
+          <div class="art art-health"><img src="../assets/img/projects/p01.jpg" alt="Aiclinix multi-disease detection — hospital lab photograph" loading="lazy" /></div>
+          <div class="body"><span class="post-date">3 December 2026</span><h4>Aiclinix: Building a Multi-Disease Detection System with Python and Flask</h4><p>How my BS thesis at BZU Multan became a Flask-powered system that predicts five diseases — and what held-out validation really taught me.</p><ul class="tags"><li>Aiclinix</li><li>Healthcare AI</li><li>Flask</li><li>BS Thesis</li></ul><p class="card-meta"><span class="field-tag">Healthcare &amp; Medical AI</span> <span class="expert-chip">Expert review: pending</span></p><span class="report-link">Read post &rarr;</span></div>
         </a>
-        <a class="card" href="idm-indonesia-village-development.html">
-          <div class="art art-data"><img src="../assets/img/projects/idm-indonesia-village-development.jpg" alt="Indonesia Village Development Index (IDM) — machine learning project by Muhammad Zain Mushtaq" loading="lazy" /></div>
-          <div class="body"><span class="post-date">12 December 2026</span><h4>Indonesia Village Development Index (IDM)</h4><p>Predicting Indonesia&#x27;s village development index for 67,554 villages from satellite embeddings and geospatial covariates reaches test R² 0.4537 — but a province-only model already scores 0.3106 and embeddings add only +0.0058 R².</p><ul class="tags"><li>Satellite Embeddings</li><li>XGBoost</li></ul><span class="report-link">Read post &rarr;</span></div>
+      </div>
+    </section>
+    <section class="blog-group" aria-labelledby="group-agriculture-climate">
+      <h2 class="blog-group-title" id="group-agriculture-climate">Agriculture &amp; Climate</h2>
+      <p class="blog-group-lede">Crop and climate journal reports with honest held-out results and limitations.</p>
+      <div class="grid">
+        <a class="card" href="cotton-leaf-disease-classification.html">
+          <div class="art art-agri"><img src="../assets/img/projects/p59.jpg" alt="Cotton Leaf Disease Classification — Agriculture AI machine learning project" loading="lazy" /></div>
+          <div class="body"><span class="post-date">6 December 2026</span><h4>Cotton Leaf Disease Classification</h4><p>Random forest classifies five cotton leaf diseases on leakage-free original photos only — augmented copies excluded.</p><ul class="tags"><li>Random Forest</li><li>Agriculture</li></ul><p class="card-meta"><span class="field-tag">Agriculture &amp; Climate</span> <span class="expert-chip">Expert review: pending</span></p><span class="report-link">Read post &rarr;</span></div>
         </a>
-        <a class="card" href="wri-power-plant-knowledge-graph.html">
-          <div class="art art-data"><img src="../assets/img/projects/wri-power-plant-knowledge-graph.jpg" alt="WRI Power Plant Knowledge Graph — machine learning project by Muhammad Zain Mushtaq" loading="lazy" /></div>
-          <div class="body"><span class="post-date">12 December 2026</span><h4>WRI Power Plant Knowledge Graph</h4><p>On 33,397 power plants, tabular HistGradientBoosting predicts 14-class primary fuel at 0.9316 test accuracy and knowledge-graph features do not help (−0.0057); the headline is largely a capacity-factor mapping.</p><ul class="tags"><li>Knowledge Graph</li><li>Classification</li></ul><span class="report-link">Read post &rarr;</span></div>
+        <a class="card" href="mango-leaf-disease-classification.html">
+          <div class="art art-agri"><img src="../assets/img/projects/p58.jpg" alt="Mango Leaf Disease Classification — Agriculture AI machine learning project" loading="lazy" /></div>
+          <div class="body"><span class="post-date">6 December 2026</span><h4>Mango Leaf Disease Classification</h4><p>Logistic regression classifies six mango leaf diseases — with 90% honestly out of reach, stated plainly.</p><ul class="tags"><li>Scikit-learn</li><li>Agriculture</li></ul><p class="card-meta"><span class="field-tag">Agriculture &amp; Climate</span> <span class="expert-chip">Expert review: pending</span></p><span class="report-link">Read post &rarr;</span></div>
         </a>
-        <a class="card" href="uk-epc-energy-ratings.html">
-          <div class="art art-data"><img src="../assets/img/projects/uk-epc-energy-ratings.jpg" alt="UK EPC Energy Ratings Prediction — machine learning project by Muhammad Zain Mushtaq" loading="lazy" /></div>
-          <div class="body"><span class="post-date">12 December 2026</span><h4>UK EPC Energy Ratings Prediction</h4><p>Direct 7-class EPC-band prediction on 200,000 England and Wales homes reaches 0.7296 test accuracy (XGBoost, CV-selected; LightGBM 0.7439 on test), with a measured drift penalty and a large fuel subgroup gap.</p><ul class="tags"><li>XGBoost</li><li>Classification</li></ul><span class="report-link">Read post &rarr;</span></div>
-        </a>
-        <a class="card" href="hungarian-hotel-od-flow.html">
-          <div class="art art-data"><img src="../assets/img/projects/hungarian-hotel-od-flow.jpg" alt="Hungarian Hotel Origin–Destination Flows — machine learning project by Muhammad Zain Mushtaq" loading="lazy" /></div>
-          <div class="body"><span class="post-date">12 December 2026</span><h4>Hungarian Hotel Origin–Destination Flows</h4><p>First ML benchmark on the Hungarian KSH hotel origin–destination panel: a regularised random forest predicts high-flow years at 0.9390 held-out test accuracy (2023–2025), beating the pair-majority baseline by 2 rows.</p><ul class="tags"><li>Random Forest</li><li>Classification</li></ul><span class="report-link">Read post &rarr;</span></div>
+        <a class="card" href="papaya-ripeness-classification.html">
+          <div class="art art-agri"><img src="../assets/img/projects/p57.jpg" alt="Papaya Ripeness Classification — Agriculture AI machine learning project" loading="lazy" /></div>
+          <div class="body"><span class="post-date">6 December 2026</span><h4>Papaya Ripeness Classification</h4><p>LightGBM grades ripe vs unripe papaya photos — with the published numbers separated from the notebook’s local-run prints.</p><ul class="tags"><li>LightGBM</li><li>Agriculture</li></ul><p class="card-meta"><span class="field-tag">Agriculture &amp; Climate</span> <span class="expert-chip">Expert review: pending</span></p><span class="report-link">Read post &rarr;</span></div>
         </a>
         <a class="card" href="morocco-drought-forecasting.html">
           <div class="art art-agri"><img src="../assets/img/projects/morocco-drought-forecasting.jpg" alt="Morocco Drought Forecasting (SPI-12) — machine learning project by Muhammad Zain Mushtaq" loading="lazy" /></div>
-          <div class="body"><span class="post-date">12 December 2026</span><h4>Morocco Drought Forecasting (SPI-12)</h4><p>Autoregressive ridge on 8 SPI-12 lags forecasts Morocco drought one month ahead at test R² 0.8767 across 75 provinces; skill collapses by 12 months (−0.6195), and simple persistence beats every learned model on drought-event F1.</p><ul class="tags"><li>SPI-12</li><li>Forecasting</li></ul><span class="report-link">Read post &rarr;</span></div>
+          <div class="body"><span class="post-date">12 December 2026</span><h4>Morocco Drought Forecasting (SPI-12)</h4><p>Autoregressive ridge on 8 SPI-12 lags forecasts Morocco drought one month ahead at test R² 0.8767 across 75 provinces; skill collapses by 12 months (−0.6195), and simple persistence beats every learned model on drought-event F1.</p><ul class="tags"><li>SPI-12</li><li>Forecasting</li></ul><p class="card-meta"><span class="field-tag">Agriculture &amp; Climate</span> <span class="expert-chip">Expert review: pending</span></p><span class="report-link">Read post &rarr;</span></div>
         </a>
+      </div>
+    </section>
+    <section class="blog-group" aria-labelledby="group-finance-business">
+      <h2 class="blog-group-title" id="group-finance-business">Finance &amp; Business</h2>
+      <p class="blog-group-lede">Finance journal reports checked for leakage before any headline number is trusted.</p>
+      <div class="grid">
+        <a class="card" href="sec-company-restatement-prediction.html">
+          <div class="art art-data"><img src="../assets/img/projects/p56.jpg" alt="SEC Company Restatement Prediction — Data Science & Business ML machine learning project" loading="lazy" /></div>
+          <div class="body"><span class="post-date">6 December 2026</span><h4>SEC Company Restatement Prediction</h4><p>XGBoost predicts SEC restatements from as-filed fundamentals — after the restated-values trap was caught and removed.</p><ul class="tags"><li>XGBoost</li><li>Finance</li></ul><p class="card-meta"><span class="field-tag">Finance &amp; Business</span> <span class="expert-chip">Expert review: pending</span></p><span class="report-link">Read post &rarr;</span></div>
+        </a>
+        <a class="card" href="insider-trading-buy-vs-sell-prediction.html">
+          <div class="art art-data"><img src="../assets/img/projects/p55.jpg" alt="Insider Trading Buy vs Sell Prediction — Data Science & Business ML machine learning project" loading="lazy" /></div>
+          <div class="body"><span class="post-date">6 December 2026</span><h4>Insider Trading Buy vs Sell Prediction</h4><p>XGBoost predicts buy vs sell on insider filings — after two leak fields were proven and excluded.</p><ul class="tags"><li>XGBoost</li><li>Finance</li></ul><p class="card-meta"><span class="field-tag">Finance &amp; Business</span> <span class="expert-chip">Expert review: pending</span></p><span class="report-link">Read post &rarr;</span></div>
+        </a>
+      </div>
+    </section>
+    <section class="blog-group" aria-labelledby="group-cybersecurity">
+      <h2 class="blog-group-title" id="group-cybersecurity">Cybersecurity</h2>
+      <p class="blog-group-lede">Cybersecurity machine learning, reported with its evaluation limits.</p>
+      <div class="grid">
+        <a class="card" href="zero-trust-network-scoring.html">
+          <div class="art art-cyber"><img src="../assets/img/projects/p38.jpg" alt="Zero-Trust Network Scoring — Cybersecurity ML machine learning project" loading="lazy" /></div>
+          <div class="body"><span class="post-date">3 December 2026</span><h4>Zero-Trust Network Scoring</h4><p>Trust scoring for network flows on a 20,000-flow subsample of UNSW-NB15 — measured test metrics, cross-validation and trust outcomes.</p><ul class="tags"><li>Security</li><li>Zero-Trust</li></ul><p class="card-meta"><span class="field-tag">Cybersecurity</span> <span class="expert-chip">Expert review: pending</span></p><span class="report-link">Read post &rarr;</span></div>
+        </a>
+      </div>
+    </section>
+    <section class="blog-group" aria-labelledby="group-data-science-other">
+      <h2 class="blog-group-title" id="group-data-science-other">Data Science &amp; Other</h2>
+      <p class="blog-group-lede">Data science journal reports across telecom, energy, development, housing, remote sensing and hospitality.</p>
+      <div class="grid">
+        <a class="card" href="3gpp-telecom-knowledge-graph.html">
+          <div class="art art-data"><img src="../assets/img/projects/3gpp-telecom-knowledge-graph.jpg" alt="3GPP Telecom Knowledge Graph — machine learning project by Muhammad Zain Mushtaq" loading="lazy" /></div>
+          <div class="body"><span class="post-date">12 December 2026</span><h4>3GPP Telecom Knowledge Graph</h4><p>First link-prediction and two-hop QA benchmark on the GSMA 3GPP Release 19 telecom knowledge graph: TransE reaches test MRR 0.0741, but relation labels add only ~0.002 MRR and a TF-IDF baseline wins the QA task.</p><ul class="tags"><li>Knowledge Graph</li><li>TransE</li></ul><p class="card-meta"><span class="field-tag">Data Science &amp; Other</span> <span class="expert-chip">Expert review: pending</span></p><span class="report-link">Read post &rarr;</span></div>
+        </a>
+        <a class="card" href="wri-power-plant-knowledge-graph.html">
+          <div class="art art-data"><img src="../assets/img/projects/wri-power-plant-knowledge-graph.jpg" alt="WRI Power Plant Knowledge Graph — machine learning project by Muhammad Zain Mushtaq" loading="lazy" /></div>
+          <div class="body"><span class="post-date">12 December 2026</span><h4>WRI Power Plant Knowledge Graph</h4><p>On 33,397 power plants, tabular HistGradientBoosting predicts 14-class primary fuel at 0.9316 test accuracy and knowledge-graph features do not help (−0.0057); the headline is largely a capacity-factor mapping.</p><ul class="tags"><li>Knowledge Graph</li><li>Classification</li></ul><p class="card-meta"><span class="field-tag">Data Science &amp; Other</span> <span class="expert-chip">Expert review: pending</span></p><span class="report-link">Read post &rarr;</span></div>
+        </a>
+        <a class="card" href="idm-indonesia-village-development.html">
+          <div class="art art-data"><img src="../assets/img/projects/idm-indonesia-village-development.jpg" alt="Indonesia Village Development Index (IDM) — machine learning project by Muhammad Zain Mushtaq" loading="lazy" /></div>
+          <div class="body"><span class="post-date">12 December 2026</span><h4>Indonesia Village Development Index (IDM)</h4><p>Predicting Indonesia&#x27;s village development index for 67,554 villages from satellite embeddings and geospatial covariates reaches test R² 0.4537 — but a province-only model already scores 0.3106 and embeddings add only +0.0058 R².</p><ul class="tags"><li>Satellite Embeddings</li><li>XGBoost</li></ul><p class="card-meta"><span class="field-tag">Data Science &amp; Other</span> <span class="expert-chip">Expert review: pending</span></p><span class="report-link">Read post &rarr;</span></div>
+        </a>
+        <a class="card" href="uk-epc-energy-ratings.html">
+          <div class="art art-data"><img src="../assets/img/projects/uk-epc-energy-ratings.jpg" alt="UK EPC Energy Ratings Prediction — machine learning project by Muhammad Zain Mushtaq" loading="lazy" /></div>
+          <div class="body"><span class="post-date">12 December 2026</span><h4>UK EPC Energy Ratings Prediction</h4><p>Direct 7-class EPC-band prediction on 200,000 England and Wales homes reaches 0.7296 test accuracy (XGBoost, CV-selected; LightGBM 0.7439 on test), with a measured drift penalty and a large fuel subgroup gap.</p><ul class="tags"><li>XGBoost</li><li>Classification</li></ul><p class="card-meta"><span class="field-tag">Data Science &amp; Other</span> <span class="expert-chip">Expert review: pending</span></p><span class="report-link">Read post &rarr;</span></div>
+        </a>
+        <a class="card" href="satellite-land-cover-classification.html">
+          <div class="art art-data"><img src="../assets/img/projects/p54.jpg" alt="Satellite Land Cover Classification — Data Science & Business ML machine learning project" loading="lazy" /></div>
+          <div class="body"><span class="post-date">6 December 2026</span><h4>Satellite Land Cover Classification</h4><p>Regularised XGBoost maps five land-cover classes from Sentinel-2 patches over Pakistan — without beating the deep-learning bar.</p><ul class="tags"><li>XGBoost</li><li>Remote Sensing</li></ul><p class="card-meta"><span class="field-tag">Data Science &amp; Other</span> <span class="expert-chip">Expert review: pending</span></p><span class="report-link">Read post &rarr;</span></div>
+        </a>
+        <a class="card" href="hungarian-hotel-od-flow.html">
+          <div class="art art-data"><img src="../assets/img/projects/hungarian-hotel-od-flow.jpg" alt="Hungarian Hotel Origin–Destination Flows — machine learning project by Muhammad Zain Mushtaq" loading="lazy" /></div>
+          <div class="body"><span class="post-date">12 December 2026</span><h4>Hungarian Hotel Origin–Destination Flows</h4><p>First ML benchmark on the Hungarian KSH hotel origin–destination panel: a regularised random forest predicts high-flow years at 0.9390 held-out test accuracy (2023–2025), beating the pair-majority baseline by 2 rows.</p><ul class="tags"><li>Random Forest</li><li>Classification</li></ul><p class="card-meta"><span class="field-tag">Data Science &amp; Other</span> <span class="expert-chip">Expert review: pending</span></p><span class="report-link">Read post &rarr;</span></div>
+        </a>
+      </div>
+    </section>
+    <section class="blog-group" aria-labelledby="group-research-integrity">
+      <h2 class="blog-group-title" id="group-research-integrity">Research Integrity</h2>
+      <p class="blog-group-lede">My audit of my own portfolio: corrected numbers, withdrawn claims and what verification actually found.</p>
+      <div class="grid">
         <a class="card" href="master-audit-79-projects.html">
           <div class="art art-data"><img src="../assets/img/social-preview.jpg" alt="Master audit of 79 machine learning projects by Muhammad Zain Mushtaq" loading="lazy" /></div>
-          <div class="body"><span class="post-date">13 December 2026</span><h4>I Audited My Own 79 Machine Learning Projects</h4><p>I audited all 79 projects in my portfolio: 75 verified with limitations, 1 not verified, 3 blocked, 0 plain verified. Leakage and test-set selection inflated the old headlines — here are the corrected numbers.</p><ul class="tags"><li>Model Audit</li><li>Data Leakage</li></ul><span class="report-link">Read post &rarr;</span></div>
+          <div class="body"><span class="post-date">13 December 2026</span><h4>I Audited My Own 79 Machine Learning Projects</h4><p>I audited all 79 projects in my portfolio: 75 verified with limitations, 1 not verified, 3 blocked, 0 plain verified. Leakage and test-set selection inflated the old headlines — here are the corrected numbers.</p><ul class="tags"><li>Model Audit</li><li>Data Leakage</li></ul><p class="card-meta"><span class="field-tag">Research Integrity</span> <span class="expert-chip">Expert review: pending</span></p><span class="report-link">Read post &rarr;</span></div>
         </a>
-    </div>
+      </div>
+    </section>
   </div>
 </main>
 
