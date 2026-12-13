@@ -23,7 +23,7 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
 <meta property="og:site_name" content="Muhammad Zain Mushtaq" />
 <meta property="article:author" content="https://zainmushtaq9.github.io/" />
 <meta property="article:published_time" content="2026-12-12" />
-<meta property="article:modified_time" content="2026-12-12" />
+<meta property="article:modified_time" content="2026-12-13" />
 <meta property="article:section" content="Journal Reports" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Indonesian Village Development Index (IDM) 2024 Benchmark — Project Report — Muhammad Zain Mushtaq" />
@@ -48,7 +48,7 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
   "image": "https://zainmushtaq9.github.io/assets/img/blog-banners/idm-indonesia-village-development-banner.jpg",
   "url": "https://zainmushtaq9.github.io/blog/idm-indonesia-village-development.html",
   "@id": "https://zainmushtaq9.github.io/blog/idm-indonesia-village-development.html#article",
-  "dateModified": "2026-12-12",
+  "dateModified": "2026-12-13",
   "inLanguage": "en",
   "mainEntityOfPage": {
     "@type": "WebPage",
@@ -934,6 +934,7 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
       <p class="post-meta">12 December 2026 · Muhammad Zain Mushtaq — Bahauddin Zakariya University, Multan</p>
       <p><em>First Satellite-Embedding-Based Benchmark of the Indonesian Village Development Index (IDM) 2024: A Measured Partial Signal That Is Mostly Geography</em></p>
       <ul class="tags"><li>Satellite Embeddings</li><li>XGBoost</li><li>Village Development</li></ul>
+      <div class="note expert-review-status" role="note"><strong>Expert review status: Pending.</strong> I have prepared this report for independent expert review; verified corrections will be recorded here with the date received.</div>
             <figure class="post-banner reveal"><img src="../assets/img/blog-banners/idm-indonesia-village-development-banner.jpg" alt="Geography decomposition: province-mean control R² 0.3106 vs coordinates-only 0.2282 vs embeddings-only 0.3652 vs covariates-only 0.4479 vs full 0.4537 (XGBoost, test n = 8,644)." loading="lazy" decoding="async"></figure>
 <div class="post-body"><p><strong>Abstract.</strong> We predict the Indonesian Village Development Index (IDM) 2024 and its five-class status for 67,554 villages from satellite embeddings plus geospatial covariates: 64-dimensional AlphaEarth satellite embedding means per village polygon, geospatial covariates, and village coordinates. No survey sub-index is used as a feature. Evaluation is grouped by regency with zero regency overlap. XGBoost (150 trees), selected by validation R², reaches test R² 0.4537 (bootstrap 95% CI 0.4352–0.4714; RMSE 0.0711, MAE 0.0567) and test accuracy 0.5223 (macro-F1 0.4458); LightGBM is statistically tied (test R² 0.4532, accuracy 0.5162, macro-F1 0.4536). A model that knows only a village's province scores R² 0.3106, the covariates alone 0.4479, and the embeddings add only +0.0058 R² on top. Cross-island transfer fails outright (clean held-out R² −0.2739 / −0.3043). This is a first satellite-embedding benchmark on this exact dataset and a measured partial signal — not a substitute for the IDM survey and not a village-targeting tool. Manuscript status as stated in the repo: not submitted.</p></div>
 <div class="detail-sec"><h2>1. Objective</h2><p>Benchmark satellite-embedding prediction of a national composite development index and its status classes under leakage-safe regency-grouped evaluation, and measure how much signal is embeddings vs geography/covariates.</p></div>
