@@ -79,3 +79,7 @@ The owner said the professorial redesign had made the animated site static, so m
 ## Status (3 Dec 2026, 07:52 PKT — animation restoration + liver fix ready, not yet deployed)
 
 Animation restoration complete locally: hamburger menu on mobile, 4-role typewriter cycle, count-up counters, scroll reveals, footer wave, chatbot typing dots, chart-bar animation; liver table captions moved out of tables (fully readable at 390px), all 54 project JPGs resized to 1200×800 (liver page ~191 KB total, was ~525 KB), card thumbnails lazy-load. Local verification passed: generator verify 0 failures, HTML parse 0 errors, `node --check` on both JS files, headless CDP 41/41 checks pass at 390/820/1440 px (zero horizontal overflow, hamburger opens/closes at 390px, role line cycles all 4 roles, counters reach real values, 0 console errors, 0 broken images). Deploy to GitHub Pages follows via the browser; the owner checks on his own phone afterwards. Daily SEO check runs via cron `portfolio-daily-seo-check` (~10:52 PKT). No first-page ranking is claimed — see `SEO-NOTES.md` for honest expectations. Google Search Console / Bing submission still needs the owner.
+
+---
+
+**Free tools:** [CreatorToolbox](https://zainmushtaq9.github.io/creator-toolbox/) — 60 free online tools for creators, no sign-up
