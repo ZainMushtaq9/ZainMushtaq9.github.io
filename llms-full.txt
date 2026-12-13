@@ -8,7 +8,7 @@ and Data Scientist from Multan, Pakistan.
 Muhammad Zain Mushtaq (Zain Mushtaq) holds a BS in Information Technology from Bahauddin
 Zakariya University (BZU), Multan, Pakistan (2020–2024, University Merit
 Award). His BS thesis was Aiclinix — Multi-Disease Detection using Python Flask: AI/ML models
-for heart disease, stroke, liver disease, pneumonia and diabetes, with up to 99% accuracy,
+for heart disease, stroke, liver disease, pneumonia and diabetes, with documented accuracy of 92% for pneumonia and 88% for stroke,
 integrated into a Flask API for real-time diagnostics. He worked as an AI and Chatbot
 Developer (Internship) at ABIT Consulting (Pvt.) Ltd., Multan, from March to August 2025
 (SQL Query Agent, University Helpdesk Bot, ERP/MRP automation with a 20% efficiency
@@ -51,7 +51,7 @@ Spoken Interaction B1.
 
 - 3GPP Telecom Knowledge Graph: First link-prediction and two-hop QA benchmark on the GSMA 3GPP Release 19 telecom knowledge graph: TransE reaches test MRR 0.0741, but relation labels add only ~0.002 MRR and a TF-IDF baseline wins the QA task. (https://zainmushtaq9.github.io/projects/3gpp-telecom-knowledge-graph.html)
 - AI Study Assistant Chatbot: Gemini-powered study assistant concept answering course questions, built and tested with educator workflows. Course questions and educator workflows were reviewed. A Gemini-powered study assistant was built to answer course questions. The assistant was built and tested with educator workflows. (https://zainmushtaq9.github.io/projects/ai-study-assistant-chatbot.html)
-- Aiclinix — Multi-Disease Detection: Thesis system predicting heart disease, stroke, liver disease, pneumonia and diabetes from clinical inputs. EDA-driven feature checks per disease, models trained and validated on held-out splits, served through a Flask API for real-time diagnostics at up to 99% accuracy. (https://zainmushtaq9.github.io/projects/aiclinix-multi-disease-detection.html)
+- Aiclinix — Multi-Disease Detection: Thesis system predicting heart disease, stroke, liver disease, pneumonia and diabetes from clinical inputs. EDA-driven feature checks per disease, models trained and validated on held-out splits, served through a Flask API for real-time diagnostics with documented accuracy of 92% for pneumonia and 88% for stroke. (https://zainmushtaq9.github.io/projects/aiclinix-multi-disease-detection.html)
 - Aiclinix Web Application: The Flask web app behind the thesis: multi-disease prediction forms, model APIs and result dashboards in one deployable system. The thesis system's prediction forms and APIs were planned as one app. A Flask web app was built with multi-disease prediction forms, model APIs and result dashboards. (https://zainmushtaq9.github.io/projects/aiclinix-web-application.html)
 - Brain-Age Estimation (ADNI): In-progress deep-learning study estimating brain age from ADNI MRI data, exploring the brain-age gap as an early Alzheimer's signal. ADNI MRI data and related variables were explored for the brain-age study. Deep-learning models for brain-age estimation are in progress. (https://zainmushtaq9.github.io/projects/brain-age-estimation-adni.html)
 - Cotton Leaf Disease Classification: Random forest on 227 hand-crafted features classifies five cotton leaf disease classes — test accuracy 0.9191 (n = 173), macro-F1 0.9203. Built on the Cotton Leaf Diseases dataset (Ripon et al., Data in Brief, 2025) — 1,149 clean images after dedupe. (https://zainmushtaq9.github.io/projects/cotton-leaf-disease-classification.html)
