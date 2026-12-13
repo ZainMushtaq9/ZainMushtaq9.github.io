@@ -23,7 +23,7 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
 <meta property="og:site_name" content="Muhammad Zain Mushtaq" />
 <meta property="article:author" content="https://zainmushtaq9.github.io/" />
 <meta property="article:published_time" content="2026-12-12" />
-<meta property="article:modified_time" content="2026-12-12" />
+<meta property="article:modified_time" content="2026-12-13" />
 <meta property="article:section" content="Journal Reports" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="High-Flow Classification on the Hungarian Hotel Origin–Destination Panel — Project Report — Muhammad Zain Mushtaq" />
@@ -48,7 +48,7 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
   "image": "https://zainmushtaq9.github.io/assets/img/blog-banners/hungarian-hotel-od-flow-banner.jpg",
   "url": "https://zainmushtaq9.github.io/blog/hungarian-hotel-od-flow.html",
   "@id": "https://zainmushtaq9.github.io/blog/hungarian-hotel-od-flow.html#article",
-  "dateModified": "2026-12-12",
+  "dateModified": "2026-12-13",
   "inLanguage": "en",
   "mainEntityOfPage": {
     "@type": "WebPage",
@@ -934,6 +934,7 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
       <p class="post-meta">12 December 2026 · Muhammad Zain Mushtaq — Bahauddin Zakariya University, Multan</p>
       <p><em>High-Flow Classification on the Hungarian KSH Hotel Origin–Destination Panel: A First Benchmark with Leakage-Safe Temporal Validation</em></p>
       <ul class="tags"><li>Random Forest</li><li>Tourism Flows</li><li>Temporal Validation</li></ul>
+      <div class="note expert-review-status" role="note"><strong>Expert review status: Pending.</strong> I have prepared this report for independent expert review; verified corrections will be recorded here with the date received.</div>
             <figure class="post-banner reveal"><img src="../assets/img/blog-banners/hungarian-hotel-od-flow-banner.jpg" alt="Mean annual flow by origin and destination." loading="lazy" decoding="async"></figure>
 <div class="post-body"><p><strong>Abstract.</strong> This paper presents the first machine-learning benchmark on the Hungarian Hotel Statistics (KSH, 2013–2026) origin–destination panel, compiled from the Hungarian Central Statistical Office. The task is binary classification: predict whether an origin–destination tourism flow in a given year is a high flow, defined as exceeding the training-period median of 485.79 thousand tourism days. A regularised random forest using origin, destination, year, household and income features, the same pair's previous-year flows, and the pair's own training-period history reaches test accuracy 0.9390 (200 of 213), test F1 0.9412 and ROC-AUC 0.9834 on the held-out years 2023–2025, with train accuracy 0.9444 and a train–test gap of 0.0055. The win over the pair-majority baseline (0.9296) is narrow (2 rows), and the headline does not survive including the recovery year 2022 in the test window (0.8807).</p></div>
 <div class="detail-sec"><h2>1. Objective</h2><p>Establish the first leakage-safe temporal benchmark for high-flow classification on this origin–destination tourism panel.</p></div>
