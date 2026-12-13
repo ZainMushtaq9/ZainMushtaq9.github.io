@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Muhammad Zain Mushtaq — Journal Reports</title>
+<link>https://zainmushtaq9.github.io/blog/</link>
+<atom:link href="https://zainmushtaq9.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+<description>Journal reports by Muhammad Zain Mushtaq, AI/ML Engineer and Data Scientist from Multan, Pakistan: measured machine-learning benchmarks with verified results and stated limitations.</description>
+<language>en</language>
+<lastBuildDate>Sun, 13 Dec 2026 00:00:00 +0000</lastBuildDate>
+<item>
+<title>WRI Power Plant Knowledge Graph Benchmark — Project Report — Muhammad Zain Mushtaq</title>
+<link>https://zainmushtaq9.github.io/blog/wri-power-plant-knowledge-graph.html</link>
+<guid isPermaLink="true">https://zainmushtaq9.github.io/blog/wri-power-plant-knowledge-graph.html</guid>
+<pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
+<description>Journal report by Muhammad Zain Mushtaq — On 33,397 power plants, tabular HistGradientBoosting predicts 14-class primary fuel at 0.9316 test accuracy, and the knowledge-graph features do not help (−0.0057).</description>
+</item>
+<item>
+<title>Multi-Horizon SPI-12 Forecasting for Morocco — Project Report — Muhammad Zain Mushtaq</title>
+<link>https://zainmushtaq9.github.io/blog/morocco-drought-forecasting.html</link>
+<guid isPermaLink="true">https://zainmushtaq9.github.io/blog/morocco-drought-forecasting.html</guid>
+<pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
+<description>Journal report by Muhammad Zain Mushtaq — Forecasting SPI-12 drought in 75 Morocco provinces: AR-Ridge reaches test R² 0.8767 at 1 month, but persistence wins drought-event F1 at every horizon.</description>
+</item>
+<item>
+<title>Link Prediction and Two-Hop QA on the 3GPP Telecom Knowledge Graph — Project Report — Muhammad Zain Mushtaq</title>
+<link>https://zainmushtaq9.github.io/blog/3gpp-telecom-knowledge-graph.html</link>
+<guid isPermaLink="true">https://zainmushtaq9.github.io/blog/3gpp-telecom-knowledge-graph.html</guid>
+<pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
+<description>Journal report by Muhammad Zain Mushtaq — First link-prediction and two-hop QA benchmark on the GSMA 3GPP Release 19 telecom knowledge graph: TransE test MRR 0.0741, with relation labels adding only about 0.002 MRR.</description>
+</item>
+<item>
+<title>Indonesian Village Development Index (IDM) 2024 Benchmark — Project Report — Muhammad Zain Mushtaq</title>
+<link>https://zainmushtaq9.github.io/blog/idm-indonesia-village-development.html</link>
+<guid isPermaLink="true">https://zainmushtaq9.github.io/blog/idm-indonesia-village-development.html</guid>
+<pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
+<description>Journal report by Muhammad Zain Mushtaq — Predicting Indonesia's village development index for 67,554 villages from satellite embeddings: XGBoost test R² 0.4537, but most of the signal is geography.</description>
+</item>
+<item>
+<title>High-Flow Classification on the Hungarian Hotel Origin–Destination Panel — Project Report — Muhammad Zain Mushtaq</title>
+<link>https://zainmushtaq9.github.io/blog/hungarian-hotel-od-flow.html</link>
+<guid isPermaLink="true">https://zainmushtaq9.github.io/blog/hungarian-hotel-od-flow.html</guid>
+<pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
+<description>Journal report by Muhammad Zain Mushtaq — First ML benchmark on the Hungarian KSH hotel origin–destination panel by Muhammad Zain Mushtaq: a regularised random forest reaches 0.9390 held-out test accuracy (2023–2025).</description>
+</item>
+<item>
+<title>Direct 7-Class EPC-Band Prediction in England and Wales — Project Report — Muhammad Zain Mushtaq</title>
+<link>https://zainmushtaq9.github.io/blog/uk-epc-energy-ratings.html</link>
+<guid isPermaLink="true">https://zainmushtaq9.github.io/blog/uk-epc-energy-ratings.html</guid>
+<pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
+<description>Journal report by Muhammad Zain Mushtaq — Direct 7-class EPC-band prediction on 200,000 homes: XGBoost test accuracy 0.7296 / macro-F1 0.5821, co-reported with LightGBM at 0.7439 / 0.5862, which wins on test.</description>
+</item>
+<item>
+<title>Classical ML Benchmark on Synthetic Clinical Conversations — Project Report — Muhammad Zain Mushtaq</title>
+<link>https://zainmushtaq9.github.io/blog/tonicai-clinical-conversations.html</link>
+<guid isPermaLink="true">https://zainmushtaq9.github.io/blog/tonicai-clinical-conversations.html</guid>
+<pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
+<description>Journal report by Muhammad Zain Mushtaq — Classical ML on synthetic clinical conversations collapses across generators: encounter-type validation 0.165, clinical-domain 0.265 (canonical LogReg, full validation n = 200), extractor micro-F1 0.6915.</description>
+</item>
+<item>
+<title>Skin Disease Classification — Project Report — Muhammad Zain Mushtaq</title>
+<link>https://zainmushtaq9.github.io/blog/skin-disease-classification.html</link>
+<guid isPermaLink="true">https://zainmushtaq9.github.io/blog/skin-disease-classification.html</guid>
+<pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+<description>Journal report by Muhammad Zain Mushtaq — ExtraTrees on 59 hand-crafted features classifies 23 skin disease classes — test accuracy 0.3736 (n = 3,381), macro-F1 0.3351. No model reaches 90%.</description>
+</item>
+<item>
+<title>Satellite Land Cover Classification — Project Report — Muhammad Zain Mushtaq</title>
+<link>https://zainmushtaq9.github.io/blog/satellite-land-cover-classification.html</link>
+<guid isPermaLink="true">https://zainmushtaq9.github.io/blog/satellite-land-cover-classification.html</guid>
+<pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+<description>Journal report by Muhammad Zain Mushtaq — Sentinel-2 land-cover classification with regularised XGBoost — 0.9673 test accuracy on 367 grouped hold-out patches, macro-F1 0.9677.</description>
+</item>
+<item>
+<title>SEC Company Restatement Prediction — Project Report — Muhammad Zain Mushtaq</title>
+<link>https://zainmushtaq9.github.io/blog/sec-company-restatement-prediction.html</link>
+<guid isPermaLink="true">https://zainmushtaq9.github.io/blog/sec-company-restatement-prediction.html</guid>
+<pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+<description>Journal report by Muhammad Zain Mushtaq — Predicting SEC company restatements from as-filed fundamentals — XGBoost scores 0.8627 test accuracy and ROC-AUC 0.9438 on 20,787 held-out company-years.</description>
+</item>
+<item>
+<title>Papaya Ripeness Classification — Project Report — Muhammad Zain Mushtaq</title>
+<link>https://zainmushtaq9.github.io/blog/papaya-ripeness-classification.html</link>
+<guid isPermaLink="true">https://zainmushtaq9.github.io/blog/papaya-ripeness-classification.html</guid>
+<pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+<description>Journal report by Muhammad Zain Mushtaq — LightGBM on 59 hand-crafted colour and texture features classifies ripe and unripe papaya photos — test accuracy 0.9597 (n = 745), ROC-AUC 0.9909, grouped split.</description>
+</item>
+<item>
+<title>Mango Leaf Disease Classification — Project Report — Muhammad Zain Mushtaq</title>
+<link>https://zainmushtaq9.github.io/blog/mango-leaf-disease-classification.html</link>
+<guid isPermaLink="true">https://zainmushtaq9.github.io/blog/mango-leaf-disease-classification.html</guid>
+<pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+<description>Journal report by Muhammad Zain Mushtaq — Logistic regression on 50 hand-crafted features classifies six mango leaf disease classes — test accuracy 0.7654 (n = 827), macro-F1 0.7413. 90% was not honestly reachable.</description>
+</item>
+<item>
+<title>Insider Trading Buy vs Sell Prediction — Project Report — Muhammad Zain Mushtaq</title>
+<link>https://zainmushtaq9.github.io/blog/insider-trading-buy-vs-sell-prediction.html</link>
+<guid isPermaLink="true">https://zainmushtaq9.github.io/blog/insider-trading-buy-vs-sell-prediction.html</guid>
+<pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+<description>Journal report by Muhammad Zain Mushtaq — Predicting whether an insider filing is a buy or a sell — XGBoost scores 0.8419 test accuracy and ROC-AUC 0.9371 on 31,930 time-based hold-out filings.</description>
+</item>
+<item>
+<title>Facial Skin Conditions Classification — Project Report — Muhammad Zain Mushtaq</title>
+<link>https://zainmushtaq9.github.io/blog/facial-skin-conditions-classification.html</link>
+<guid isPermaLink="true">https://zainmushtaq9.github.io/blog/facial-skin-conditions-classification.html</guid>
+<pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+<description>Journal report by Muhammad Zain Mushtaq — SVM (RBF, C=10) on 27 hand-crafted features classifies six facial skin conditions — test accuracy 0.8555 (n = 533), macro-F1 0.8262. No model reaches 90%.</description>
+</item>
+<item>
+<title>Cotton Leaf Disease Classification — Project Report — Muhammad Zain Mushtaq</title>
+<link>https://zainmushtaq9.github.io/blog/cotton-leaf-disease-classification.html</link>
+<guid isPermaLink="true">https://zainmushtaq9.github.io/blog/cotton-leaf-disease-classification.html</guid>
+<pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+<description>Journal report by Muhammad Zain Mushtaq — Random forest on 227 hand-crafted features classifies five cotton leaf disease classes — test accuracy 0.9191 (n = 173), macro-F1 0.9203.</description>
+</item>
+<item>
+<title>Zero-Trust Network Scoring — Project Report — Muhammad Zain Mushtaq</title>
+<link>https://zainmushtaq9.github.io/blog/zero-trust-network-scoring.html</link>
+<guid isPermaLink="true">https://zainmushtaq9.github.io/blog/zero-trust-network-scoring.html</guid>
+<pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+<description>Trust scoring for network flows on a 20,000-flow subsample of UNSW-NB15 — measured test metrics, cross-validation and trust outcomes.</description>
+</item>
+<item>
+<title>Heart Disease Prediction — Project Report — Muhammad Zain Mushtaq</title>
+<link>https://zainmushtaq9.github.io/blog/heart-disease-prediction.html</link>
+<guid isPermaLink="true">https://zainmushtaq9.github.io/blog/heart-disease-prediction.html</guid>
+<pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+<description>Four imbalance-handling approaches compared on heart-disease prediction, with an honest hold-out check of what the headline number is worth.</description>
+</item>
+<item>
+<title>Gallstone Risk Prediction — Project Report — Muhammad Zain Mushtaq</title>
+<link>https://zainmushtaq9.github.io/blog/gallstone-risk-prediction.html</link>
+<guid isPermaLink="true">https://zainmushtaq9.github.io/blog/gallstone-risk-prediction.html</guid>
+<pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+<description>Gallstone status predicted with Calibrated XGBoost selected by ROC-AUC — test accuracy 0.8281, ROC-AUC 0.9258 on 64 held-out patients.</description>
+</item>
+<item>
+<title>Aiclinix: Building a Multi-Disease Detection System with Python and Flask — Muhammad Zain Mushtaq</title>
+<link>https://zainmushtaq9.github.io/blog/aiclinix-multi-disease-detection-system.html</link>
+<guid isPermaLink="true">https://zainmushtaq9.github.io/blog/aiclinix-multi-disease-detection-system.html</guid>
+<pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+<description>How my BS thesis at BZU Multan became a Flask-powered system that predicts five diseases — and what held-out validation really taught me.</description>
+</item>
+</channel>
+</rss>
