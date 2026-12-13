@@ -23,7 +23,7 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
 <meta property="og:site_name" content="Muhammad Zain Mushtaq" />
 <meta property="article:author" content="https://zainmushtaq9.github.io/" />
 <meta property="article:published_time" content="2026-12-12" />
-<meta property="article:modified_time" content="2026-12-12" />
+<meta property="article:modified_time" content="2026-12-13" />
 <meta property="article:section" content="Journal Reports" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Direct 7-Class EPC-Band Prediction in England and Wales — Project Report — Muhammad Zain Mushtaq" />
@@ -48,7 +48,7 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
   "image": "https://zainmushtaq9.github.io/assets/img/blog-banners/uk-epc-energy-ratings-banner.jpg",
   "url": "https://zainmushtaq9.github.io/blog/uk-epc-energy-ratings.html",
   "@id": "https://zainmushtaq9.github.io/blog/uk-epc-energy-ratings.html#article",
-  "dateModified": "2026-12-12",
+  "dateModified": "2026-12-13",
   "inLanguage": "en",
   "mainEntityOfPage": {
     "@type": "WebPage",
@@ -934,6 +934,7 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
       <p class="post-meta">12 December 2026 · Muhammad Zain Mushtaq — Bahauddin Zakariya University, Multan</p>
       <p><em>Direct 7-Class EPC-Band Prediction on a 200,000-Home Sample of the England and Wales Register: A Diagnostic Benchmark with a Quantified Drift Penalty and a Subgroup Error Audit</em></p>
       <ul class="tags"><li>EPC Bands</li><li>XGBoost</li><li>LightGBM</li></ul>
+      <div class="note expert-review-status" role="note"><strong>Expert review status: Pending.</strong> I have prepared this report for independent expert review; verified corrections will be recorded here with the date received.</div>
             <figure class="post-banner reveal"><img src="../assets/img/blog-banners/uk-epc-energy-ratings-banner.jpg" alt="Model comparison (test n = 71,232): test accuracy, test macro-F1, and CV macro-F1 (the panel that selects the headline)." loading="lazy" decoding="async"></figure>
 <div class="post-body"><p><strong>Abstract.</strong> On a 200,000-home sample of the England and Wales EPC register (certificates lodged 2020–2025; Open Government Licence v3.0; sample documented non-representative, no geographic field), this study benchmarks gradient-boosted-tree classifiers for direct 7-class EPC-band prediction from assessor-recorded fabric and heating descriptions without SAP-derived outputs, using year-disjoint expanding-window cross-validation for model selection and a chronological 2024–2025 test set — finding XGBoost selected by the pre-registered CV-macro-F1 rule (test accuracy 0.7296, macro-F1 0.5821; LightGBM co-reported at test 0.7439 / 0.5862 and winning test macro-F1 at 5/5 seeds), a drift penalty of 0.0124 accuracy, a fuel subgroup gap of 0.4430, and a MEES ≥C screening F1-fail of 0.8302. No model honestly reached 90%. This is a diagnostic benchmark of failure modes and drift on one sample, not a deployment model. Manuscript status as stated in the repo: not submitted.</p></div>
 <div class="detail-sec"><h2>1. Objective</h2><p>Benchmark direct EPC-band classification without SAP outputs under chronological evaluation, quantify temporal drift, and audit subgroup errors.</p></div>
