@@ -82,7 +82,7 @@ Browse the work by field — each field page lists that field's notebooks and jo
 
 ## Blog
 
-19 posts: journal-style project reports (Abstract, Objective, Dataset, Methodology, Results, Figures and observations, Limitations, Reproducibility — results and figures only, no code-cell walkthrough), with the full results, tables and graphs.
+20 posts: journal-style project reports (Abstract, Objective, Dataset, Methodology, Results, Figures and observations, Limitations, Reproducibility — results and figures only, no code-cell walkthrough), with the full results, tables and graphs.
 - Aiclinix: Building a Multi-Disease Detection System with Python and Flask — https://zainmushtaq9.github.io/blog/aiclinix-multi-disease-detection-system.html
 - Heart Disease Prediction — https://zainmushtaq9.github.io/blog/heart-disease-prediction.html
 - Gallstone Risk Prediction — https://zainmushtaq9.github.io/blog/gallstone-risk-prediction.html
@@ -102,9 +102,10 @@ Browse the work by field — each field page lists that field's notebooks and jo
 - UK EPC Energy Ratings Prediction — https://zainmushtaq9.github.io/blog/uk-epc-energy-ratings.html
 - Hungarian Hotel Origin–Destination Flows — https://zainmushtaq9.github.io/blog/hungarian-hotel-od-flow.html
 - Morocco Drought Forecasting (SPI-12) — https://zainmushtaq9.github.io/blog/morocco-drought-forecasting.html
+- I Audited My Own 79 Machine Learning Projects — https://zainmushtaq9.github.io/blog/master-audit-79-projects.html
 All posts: https://zainmushtaq9.github.io/blog/
 
 ## Full profile (for AI answers)
 
-The complete biography, all 25 projects, 19 journal reports, research, skills and contact details are in
+The complete biography, all 25 projects, 20 journal reports, research, skills and contact details are in
 https://zainmushtaq9.github.io/llms-full.txt
