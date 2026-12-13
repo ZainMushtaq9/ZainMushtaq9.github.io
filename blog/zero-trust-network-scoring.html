@@ -7,12 +7,12 @@
 <script>/* theme before first paint: stored choice, else OS preference, else dark */
 try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTheme!=="light"){__zmTheme=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.setAttribute("data-theme",__zmTheme)}catch(__zmErr){document.documentElement.setAttribute("data-theme","dark")}</script>
 <title>Zero-Trust Network Scoring — Project Report — Muhammad Zain Mushtaq</title>
-<meta name="description" content="Trust scoring for network flows on a 20,000-flow subsample of UNSW-NB15 — measured test metrics, cross-validation and trust outcomes." />
+<meta name="description" content="Trust scoring for network flows on a 20,000-flow subsample of UNSW-NB15 — measured test metrics, cross-validation and trust outcomes. Manuscript in progress, unpublished." />
 <link rel="canonical" href="https://zainmushtaq9.github.io/blog/zero-trust-network-scoring.html" />
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
 <meta name="author" content="Muhammad Zain Mushtaq" />
 <meta property="og:title" content="Zero-Trust Network Scoring — Project Report — Muhammad Zain Mushtaq" />
-<meta property="og:description" content="Trust scoring for network flows on a 20,000-flow subsample of UNSW-NB15 — measured test metrics, cross-validation and trust outcomes." />
+<meta property="og:description" content="Trust scoring for network flows on a 20,000-flow subsample of UNSW-NB15 — measured test metrics, cross-validation and trust outcomes. Manuscript in progress, unpublished." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://zainmushtaq9.github.io/blog/zero-trust-network-scoring.html" />
 <meta property="og:image" content="https://zainmushtaq9.github.io/assets/img/projects/p38.jpg" />
@@ -23,11 +23,11 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
 <meta property="og:site_name" content="Muhammad Zain Mushtaq" />
 <meta property="article:author" content="https://zainmushtaq9.github.io/" />
 <meta property="article:published_time" content="2026-12-03" />
-<meta property="article:modified_time" content="2026-12-12" />
+<meta property="article:modified_time" content="2026-12-13" />
 <meta property="article:section" content="Journal Reports" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Zero-Trust Network Scoring — Project Report — Muhammad Zain Mushtaq" />
-<meta name="twitter:description" content="Trust scoring for network flows on a 20,000-flow subsample of UNSW-NB15 — measured test metrics, cross-validation and trust outcomes." />
+<meta name="twitter:description" content="Trust scoring for network flows on a 20,000-flow subsample of UNSW-NB15 — measured test metrics, cross-validation and trust outcomes. Manuscript in progress, unpublished." />
 <meta name="twitter:image" content="https://zainmushtaq9.github.io/assets/img/projects/p38.jpg" />
 <meta name="twitter:image:alt" content="Zero-Trust Network Scoring — Project Report — Muhammad Zain Mushtaq — preview image" />
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon.png" />
@@ -37,7 +37,7 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "Zero-Trust Network Scoring — Project Report",
-  "description": "Trust scoring for network flows on a 20,000-flow subsample of UNSW-NB15 — measured test metrics, cross-validation and trust outcomes.",
+  "description": "Trust scoring for network flows on a 20,000-flow subsample of UNSW-NB15 — measured test metrics, cross-validation and trust outcomes. Manuscript in progress, unpublished.",
   "author": {
     "@type": "Person",
     "name": "Muhammad Zain Mushtaq",
@@ -48,7 +48,7 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
   "image": "https://zainmushtaq9.github.io/assets/img/projects/p38.jpg",
   "url": "https://zainmushtaq9.github.io/blog/zero-trust-network-scoring.html",
   "@id": "https://zainmushtaq9.github.io/blog/zero-trust-network-scoring.html#article",
-  "dateModified": "2026-12-12",
+  "dateModified": "2026-12-13",
   "inLanguage": "en",
   "mainEntityOfPage": {
     "@type": "WebPage",
@@ -933,8 +933,9 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
       <p class="version-note" style="margin:10px 0 0;padding:10px 14px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;color:var(--muted);font-size:.92rem">Updated December 2026 with the rebuilt notebook results. <a href="zero-trust-network-scoring-archive.html">Previous version &rarr;</a></p>
       <p class="post-meta">3 December 2026 · Muhammad Zain Mushtaq — Bahauddin Zakariya University, Multan</p>
       <ul class="tags"><li>Security</li><li>Zero-Trust</li></ul>
+      <div class="note expert-review-status" role="note"><strong>Expert review status: Pending.</strong> I have prepared this report for independent expert review; verified corrections will be recorded here with the date received.</div>
             <figure class="post-banner reveal"><img src="../assets/img/blog-banners/zero-trust-network-scoring-banner.jpg" alt="Cybersecurity shield and network nodes on a dark background" loading="lazy" decoding="async"></figure>
-<div class="post-body"><p><strong>Abstract.</strong> This report documents trust scoring for network flows on a stratified 20,000-flow subsample of the UNSW-NB15 training set. XGBoost scores 0.9695 accuracy and HistGradientBoosting 0.9679 on a 3,084-flow test set, against a 0.5668 majority-class baseline. A per-flow trust score comes from the classifier’s predicted probability of being normal; trust is scored per flow and per service group, not per host, because the file carries no IP columns.</p></div>
+<div class="post-body"><p><strong>Abstract.</strong> This report documents trust scoring for network flows on a stratified 20,000-flow subsample of the UNSW-NB15 training set. XGBoost scores 0.9695 accuracy and HistGradientBoosting 0.9679 on a 3,084-flow test set, against a 0.5668 majority-class baseline. A per-flow trust score comes from the classifier’s predicted probability of being normal; trust is scored per flow and per service group, not per host, because the file carries no IP columns. This work is a manuscript in progress and is unpublished; the figures in this report come from my working draft, not from a peer-reviewed publication.</p></div>
 <div class="detail-sec"><h2>1. Objective</h2><p>To score trust for network flows and classify them as normal or attack, and to record the measured test metrics, cross-validation and trust-scoring outcomes. The rebuild drops id and attack_cat, removes 4,581 exact-duplicate rows before the split (20,000 → 15,419 flows), and trains four models (Logistic Regression, Random Forest, HistGradientBoosting, XGBoost) on the 80/20 stratified split with seed 42.</p></div>
 <div class="detail-sec"><h2>2. Dataset</h2><p class="table-cap">Table 1. Dataset, target, features and trust scoring.</p><div class="table-scroll"><table class="data-table" aria-label="Table 1. Dataset, target, features and trust scoring"><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>Dataset used</td><td>UNSW-NB15 network traffic, training set — stratified subsample of 20,000 flows by attack category (seed 42) from the full 82,332-row training file</td></tr><tr><td>Model</td><td>Logistic Regression, Random Forest (150 trees), HistGradientBoosting, XGBoost (200 trees, max depth 6, learning rate 0.1), binary normal vs attack</td></tr><tr><td>Target</td><td><code>label</code>: 1 = attack (11,012 flows, 55.06%), 0 = normal (8,988 flows, 44.94%) before dedup; after dedup 15,419 flows, attack rate 0.4332</td></tr><tr><td>Features (42)</td><td>39 numeric flow features (dur, spkts, dpkts, sbytes, dbytes, rate, sttl, dttl, sload, dload, sloss, dloss, sinpkt, dinpkt, sjit, djit, swin, stcpb, dtcpb, dwin, tcprtt, synack, ackdat, smean, dmean, trans_depth, response_body_len, ct_srv_src, ct_state_ttl, ct_dst_ltm, ct_src_dport_ltm, ct_dst_sport_ltm, ct_dst_src_ltm, is_ftp_login, ct_ftp_cmd, ct_flw_http_mthd, ct_src_ltm, ct_srv_dst, is_sm_ips_ports) + ordinal-encoded proto, service, state</td></tr><tr><td>Trust scoring</td><td>Per-flow trust = classifier’s predicted P(normal); trust is scored per flow and per service group, not per host (no IP columns)</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p><p>The shipped file has no IP address columns, so trust is scored per flow and per service group, not per host IP (see Section 6).</p></div>
 <div class="detail-sec"><h2>3. Methodology</h2><p class="table-cap">Table 2. Method settings (exactly as the baseline).</p><div class="table-scroll"><table class="data-table" aria-label="Table 2. Method settings"><thead><tr><th>Step</th><th>Settings (exactly as the baseline)</th></tr></thead><tbody><tr><td>Features</td><td>39 numeric flow features + ordinal-encoded proto, service, state (42 features); id and attack_cat dropped before modelling</td></tr><tr><td>Target</td><td>Binary <code>label</code> (1 = attack, 0 = normal)</td></tr><tr><td>Train / test split</td><td>80/20, <code>random_state=42</code>, stratified → train 12,335, test 3,084</td></tr><tr><td>Models</td><td><code>LogisticRegression(max_iter=1000, scaled)</code>; <code>RandomForestClassifier(n_estimators=150, random_state=42)</code>; <code>HistGradientBoostingClassifier(random_state=42)</code>; <code>XGBClassifier(n_estimators=200, max_depth=6, learning_rate=0.1, subsample=0.9, colsample_bytree=0.9, random_state=42)</code>; <code>DummyClassifier(strategy="most_frequent")</code> baseline</td></tr><tr><td>Trust scoring</td><td>Per-flow trust = XGBoost predicted P(normal)</td></tr><tr><td>Validation</td><td>Manual <code>StratifiedKFold(n_splits=3, shuffle=True, random_state=42)</code> on the training set (n=12,335)</td></tr></tbody></table></div><p class="scroll-hint">Swipe &rarr;</p></div>
