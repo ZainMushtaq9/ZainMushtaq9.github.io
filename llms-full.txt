@@ -102,26 +102,26 @@ Browse the work by field — each field page lists that field's notebooks and jo
 
 ## Blog
 
-Notes from the work, at https://zainmushtaq9.github.io/blog/ — 20 posts: journal-style project reports (Abstract, Objective, Dataset, Methodology, Results, Figures and observations, Limitations, Reproducibility — results and figures only, no code-cell walkthrough):
-- Aiclinix: Building a Multi-Disease Detection System with Python and Flask — https://zainmushtaq9.github.io/blog/aiclinix-multi-disease-detection-system.html
-- Heart Disease Prediction — https://zainmushtaq9.github.io/blog/heart-disease-prediction.html
+Notes from the work, at https://zainmushtaq9.github.io/blog/ — 20 posts, medical AI first (expert review pending): journal-style project reports (Abstract, Objective, Dataset, Methodology, Results, Figures and observations, Limitations, Reproducibility — results and figures only, no code-cell walkthrough):
 - Gallstone Risk Prediction — https://zainmushtaq9.github.io/blog/gallstone-risk-prediction.html
-- Zero-Trust Network Scoring — https://zainmushtaq9.github.io/blog/zero-trust-network-scoring.html
+- Heart Disease Prediction — https://zainmushtaq9.github.io/blog/heart-disease-prediction.html
 - Skin Disease Classification — https://zainmushtaq9.github.io/blog/skin-disease-classification.html
 - Facial Skin Conditions Classification — https://zainmushtaq9.github.io/blog/facial-skin-conditions-classification.html
-- Satellite Land Cover Classification — https://zainmushtaq9.github.io/blog/satellite-land-cover-classification.html
-- Insider Trading Buy vs Sell Prediction — https://zainmushtaq9.github.io/blog/insider-trading-buy-vs-sell-prediction.html
-- SEC Company Restatement Prediction — https://zainmushtaq9.github.io/blog/sec-company-restatement-prediction.html
-- Papaya Ripeness Classification — https://zainmushtaq9.github.io/blog/papaya-ripeness-classification.html
-- Mango Leaf Disease Classification — https://zainmushtaq9.github.io/blog/mango-leaf-disease-classification.html
-- Cotton Leaf Disease Classification — https://zainmushtaq9.github.io/blog/cotton-leaf-disease-classification.html
 - Synthetic Clinical Conversations Benchmark — https://zainmushtaq9.github.io/blog/tonicai-clinical-conversations.html
-- 3GPP Telecom Knowledge Graph — https://zainmushtaq9.github.io/blog/3gpp-telecom-knowledge-graph.html
-- Indonesia Village Development Index (IDM) — https://zainmushtaq9.github.io/blog/idm-indonesia-village-development.html
-- WRI Power Plant Knowledge Graph — https://zainmushtaq9.github.io/blog/wri-power-plant-knowledge-graph.html
-- UK EPC Energy Ratings Prediction — https://zainmushtaq9.github.io/blog/uk-epc-energy-ratings.html
-- Hungarian Hotel Origin–Destination Flows — https://zainmushtaq9.github.io/blog/hungarian-hotel-od-flow.html
+- Aiclinix: Building a Multi-Disease Detection System with Python and Flask — https://zainmushtaq9.github.io/blog/aiclinix-multi-disease-detection-system.html
+- Cotton Leaf Disease Classification — https://zainmushtaq9.github.io/blog/cotton-leaf-disease-classification.html
+- Mango Leaf Disease Classification — https://zainmushtaq9.github.io/blog/mango-leaf-disease-classification.html
+- Papaya Ripeness Classification — https://zainmushtaq9.github.io/blog/papaya-ripeness-classification.html
 - Morocco Drought Forecasting (SPI-12) — https://zainmushtaq9.github.io/blog/morocco-drought-forecasting.html
+- SEC Company Restatement Prediction — https://zainmushtaq9.github.io/blog/sec-company-restatement-prediction.html
+- Insider Trading Buy vs Sell Prediction — https://zainmushtaq9.github.io/blog/insider-trading-buy-vs-sell-prediction.html
+- Zero-Trust Network Scoring — https://zainmushtaq9.github.io/blog/zero-trust-network-scoring.html
+- 3GPP Telecom Knowledge Graph — https://zainmushtaq9.github.io/blog/3gpp-telecom-knowledge-graph.html
+- WRI Power Plant Knowledge Graph — https://zainmushtaq9.github.io/blog/wri-power-plant-knowledge-graph.html
+- Indonesia Village Development Index (IDM) — https://zainmushtaq9.github.io/blog/idm-indonesia-village-development.html
+- UK EPC Energy Ratings Prediction — https://zainmushtaq9.github.io/blog/uk-epc-energy-ratings.html
+- Satellite Land Cover Classification — https://zainmushtaq9.github.io/blog/satellite-land-cover-classification.html
+- Hungarian Hotel Origin–Destination Flows — https://zainmushtaq9.github.io/blog/hungarian-hotel-od-flow.html
 - I Audited My Own 79 Machine Learning Projects — https://zainmushtaq9.github.io/blog/master-audit-79-projects.html
 The full list is at
 https://zainmushtaq9.github.io/blog/.
