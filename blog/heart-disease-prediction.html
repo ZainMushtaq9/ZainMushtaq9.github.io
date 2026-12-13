@@ -23,7 +23,7 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
 <meta property="og:site_name" content="Muhammad Zain Mushtaq" />
 <meta property="article:author" content="https://zainmushtaq9.github.io/" />
 <meta property="article:published_time" content="2026-12-03" />
-<meta property="article:modified_time" content="2026-12-12" />
+<meta property="article:modified_time" content="2026-12-13" />
 <meta property="article:section" content="Journal Reports" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Heart Disease Prediction — Project Report — Muhammad Zain Mushtaq" />
@@ -48,7 +48,7 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
   "image": "https://zainmushtaq9.github.io/assets/img/projects/p06.jpg",
   "url": "https://zainmushtaq9.github.io/blog/heart-disease-prediction.html",
   "@id": "https://zainmushtaq9.github.io/blog/heart-disease-prediction.html#article",
-  "dateModified": "2026-12-12",
+  "dateModified": "2026-12-13",
   "inLanguage": "en",
   "mainEntityOfPage": {
     "@type": "WebPage",
@@ -933,6 +933,7 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
       <p class="version-note" style="margin:10px 0 0;padding:10px 14px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;color:var(--muted);font-size:.92rem">Updated December 2026 with the rebuilt notebook results. <a href="heart-disease-prediction-archive.html">Previous version &rarr;</a></p>
       <p class="post-meta">3 December 2026 · Muhammad Zain Mushtaq — Bahauddin Zakariya University, Multan</p>
       <ul class="tags"><li>Scikit-learn</li><li>Classification</li></ul>
+      <div class="note expert-review-status" role="note"><strong>Expert review status: Pending.</strong> I have prepared this report for independent expert review; verified corrections will be recorded here with the date received.</div>
             <figure class="post-banner reveal"><img src="../assets/img/blog-banners/heart-disease-prediction-banner.jpg" alt="Cardiology monitor showing an ECG heartbeat trace, stethoscope beside it" loading="lazy" decoding="async"></figure>
 <div class="post-body"><p><strong>Abstract.</strong> This report tests four imbalance-handling approaches on the CDC BRFSS 2020 heart-disease indicators (301,717 rows after de-duplication), with five models per approach. The notebook&rsquo;s &ldquo;97%&rdquo; exists only in its title. The best pipeline number — Random Forest on the upsampled test set, 0.9664 accuracy — is inflated: the split happens after resampling, so the test set contains exact copies of training rows (recall 0.9997). On the untouched imbalanced test set (stratified 80/20 split, n = 60,344, with 5,452 cases) the best model, XGBoost, scores 0.9114 accuracy, 0.5636 precision, 0.0853 recall, 0.1482 F1 and 0.8359 ROC-AUC — below the do-nothing dummy&rsquo;s 0.9098 accuracy. The real performance on new patients is an F1 of 0.24 and an AUC of 0.78, not 97%.</p></div>
 <div class="detail-sec"><h2>1. Objective</h2><p>To compare four imbalance-handling approaches (resample upsample, resample downsample, SMOTE, BalancedBagging) on heart-disease prediction, and to measure, with an honest hold-out check, what the headline number is really worth. Seed 42 throughout.</p></div>
