@@ -6,7 +6,14 @@
 <atom:link href="https://zainmushtaq9.github.io/feed.xml" rel="self" type="application/rss+xml"/>
 <description>Journal reports by Muhammad Zain Mushtaq, AI/ML Engineer and Data Scientist from Multan, Pakistan: measured machine-learning benchmarks with verified results and stated limitations.</description>
 <language>en</language>
-<lastBuildDate>Sun, 13 Dec 2026 00:00:00 +0000</lastBuildDate>
+<lastBuildDate>Sun, 13 Dec 2026 12:00:00 +0000</lastBuildDate>
+<item>
+<title>I Audited My Own 79 Machine Learning Projects — Journal Report — Muhammad Zain Mushtaq</title>
+<link>https://zainmushtaq9.github.io/blog/master-audit-79-projects.html</link>
+<guid isPermaLink="true">https://zainmushtaq9.github.io/blog/master-audit-79-projects.html</guid>
+<pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
+<description>Journal report by Muhammad Zain Mushtaq — I audited my own 79 machine learning projects: 75 verified with limitations, 1 not verified, 3 blocked, 0 plain verified. Leakage and test-set selection inflated the old headlines; here are the corrected numbers.</description>
+</item>
 <item>
 <title>WRI Power Plant Knowledge Graph Benchmark — Project Report — Muhammad Zain Mushtaq</title>
 <link>https://zainmushtaq9.github.io/blog/wri-power-plant-knowledge-graph.html</link>
