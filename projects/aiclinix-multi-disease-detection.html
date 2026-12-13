@@ -7,19 +7,19 @@
 <script>/* theme before first paint: stored choice, else OS preference, else dark */
 try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTheme!=="light"){__zmTheme=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.setAttribute("data-theme",__zmTheme)}catch(__zmErr){document.documentElement.setAttribute("data-theme","dark")}</script>
 <title>Aiclinix — Multi-Disease Detection — Muhammad Zain Mushtaq</title>
-<meta name="description" content="BS thesis system predicting heart disease, stroke, liver disease, pneumonia and diabetes, served via a Flask API — up to 99% accuracy." />
+<meta name="description" content="BS thesis system predicting heart disease, stroke, liver disease, pneumonia and diabetes, served via a Flask API — documented accuracy: pneumonia 92%, stroke 88%." />
 <link rel="canonical" href="https://zainmushtaq9.github.io/projects/aiclinix-multi-disease-detection.html" />
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
 <meta name="author" content="Muhammad Zain Mushtaq" />
 <meta property="og:title" content="Aiclinix — Multi-Disease Detection — Muhammad Zain Mushtaq" />
-<meta property="og:description" content="BS thesis system predicting heart disease, stroke, liver disease, pneumonia and diabetes, served via a Flask API — up to 99% accuracy." />
+<meta property="og:description" content="BS thesis system predicting heart disease, stroke, liver disease, pneumonia and diabetes, served via a Flask API — documented accuracy: pneumonia 92%, stroke 88%." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://zainmushtaq9.github.io/projects/aiclinix-multi-disease-detection.html" />
 <meta property="og:image" content="https://zainmushtaq9.github.io/assets/img/projects/p01.jpg" />
 <meta property="og:locale" content="en_PK" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Aiclinix — Multi-Disease Detection — Muhammad Zain Mushtaq" />
-<meta name="twitter:description" content="BS thesis system predicting heart disease, stroke, liver disease, pneumonia and diabetes, served via a Flask API — up to 99% accuracy." />
+<meta name="twitter:description" content="BS thesis system predicting heart disease, stroke, liver disease, pneumonia and diabetes, served via a Flask API — documented accuracy: pneumonia 92%, stroke 88%." />
 <meta name="twitter:image" content="https://zainmushtaq9.github.io/assets/img/projects/p01.jpg" />
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon.png" />
 <link rel="apple-touch-icon" sizes="192x192" href="/assets/img/favicon.png" />
@@ -28,7 +28,7 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
   "@context": "https://schema.org",
   "@type": "SoftwareSourceCode",
   "name": "Aiclinix — Multi-Disease Detection",
-  "description": "BS thesis system predicting heart disease, stroke, liver disease, pneumonia and diabetes, served via a Flask API — up to 99% accuracy.",
+  "description": "BS thesis system predicting heart disease, stroke, liver disease, pneumonia and diabetes, served via a Flask API — documented accuracy: pneumonia 92%, stroke 88%.",
   "author": {
     "@type": "Person",
     "name": "Muhammad Zain Mushtaq",
@@ -853,11 +853,11 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
       <h1>Aiclinix — Multi-Disease Detection</h1>
       <p class="byline">Muhammad Zain Mushtaq — Bahauddin Zakariya University, Multan</p>
             <ul class="tags"><li>Python</li><li>Flask</li><li>CNN</li></ul>
-      <div class="detail-sec abstract rv"><h2>1. Abstract</h2><p>Thesis system predicting heart disease, stroke, liver disease, pneumonia and diabetes from clinical inputs. EDA-driven feature checks per disease, models trained and validated on held-out splits, served through a Flask API for real-time diagnostics at up to 99% accuracy. Clinical values and chest imaging were checked per disease — heart, stroke, liver, pneumonia and diabetes — before any model was trained. A separate classifier or CNN was trained for each condition, using the features relevant to that disease. Validation used held-out splits, with accuracy up to 99% across the disease models. Because each disease was validated on data the model had not seen during training, the reported results reflect performance on new cases rather than on the training data itself.</p></div>
+      <div class="detail-sec abstract rv"><h2>1. Abstract</h2><p>Thesis system predicting heart disease, stroke, liver disease, pneumonia and diabetes from clinical inputs. EDA-driven feature checks per disease, models trained and validated on held-out splits, served through a Flask API for real-time diagnostics with documented accuracy of 92% for pneumonia and 88% for stroke. Clinical values and chest imaging were checked per disease — heart, stroke, liver, pneumonia and diabetes — before any model was trained. A separate classifier or CNN was trained for each condition, using the features relevant to that disease. Validation used held-out splits, with documented accuracy of 92% for pneumonia and 88% for stroke; the wider accuracy claim was withdrawn in the December 2026 audit because the full training records are unavailable. Because each disease was validated on data the model had not seen during training, the reported results reflect performance on new cases rather than on the training data itself.</p></div>
       <div class="detail-sec rv"><h2>2. Exploratory Data Analysis (EDA)</h2><p>Clinical values and chest imaging were checked per disease — heart, stroke, liver, pneumonia and diabetes — before any model was trained. Each condition&#x27;s features, value ranges and class balance were understood first, so the modelling choices fit the data for that disease. This exploratory step was repeated for every condition the system covers.</p></div>
       <div class="detail-sec rv"><h2>3. Methodology</h2><p>No separate notebook report for this project was found in the workspace, so the pipeline below is the standard workflow used across this portfolio — stated on the home page — rather than a project-specific pipeline.</p><ol class="method"><li>Explore the data first — ranges, missing values and class balance — before any model is trained.</li><li>Clean and prepare the features the model needs, keeping the preparation inside the training pipeline so no information leaks from the test set.</li><li>Train the model on the training split only, using the features and target described above.</li><li>Evaluate on held-out data the model has never seen, and report only what that evaluation supports.</li><li>Record the result with its limits — what was tested, and what was not.</li></ol></div>
       <div class="detail-sec rv"><h2>4. Model Training</h2><p>A separate classifier or CNN was trained for each condition, using the features relevant to that disease. The trained models were then served through a Flask API so predictions could be made in real time. The system was built as the author&#x27;s BS thesis at Bahauddin Zakariya University.</p></div>
-      <div class="detail-sec rv"><h2>5. Validation &amp; Results</h2><p>Validation used held-out splits, with accuracy up to 99% across the disease models. Because each disease was validated on data the model had not seen during training, the reported results reflect performance on new cases rather than on the training data itself.</p><p><strong>No verified results table exists for this project in the workspace.</strong> The validation above is the full record: no accuracy, precision or other metric is claimed here beyond what it states.</p></div>
+      <div class="detail-sec rv"><h2>5. Validation &amp; Results</h2><p>Validation used held-out splits, with documented accuracy of 92% for pneumonia and 88% for stroke; the wider accuracy claim was withdrawn in the December 2026 audit because the full training records are unavailable. Because each disease was validated on data the model had not seen during training, the reported results reflect performance on new cases rather than on the training data itself.</p><p><strong>No verified results table exists for this project in the workspace.</strong> The validation above is the full record: no accuracy, precision or other metric is claimed here beyond what it states.</p></div>
       <div class="detail-sec rv"><h2>6. Limitations</h2><p>This page reports only what the portfolio&#x27;s project notes and, where one exists, the notebook report verify — it is a project record, not a published paper. The dataset, split and metrics are not published in detail here, so the result should be read as a record of work done, not as a claim about general performance. Re-running the project on new data, a different split, or a different population could change the result; that test has not been done.</p></div>
       <p class="tech"><strong>Tech stack:</strong> Python · Flask · CNN</p>
       <div class="page-actions">
