@@ -23,7 +23,7 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
 <meta property="og:site_name" content="Muhammad Zain Mushtaq" />
 <meta property="article:author" content="https://zainmushtaq9.github.io/" />
 <meta property="article:published_time" content="2026-12-12" />
-<meta property="article:modified_time" content="2026-12-12" />
+<meta property="article:modified_time" content="2026-12-13" />
 <meta property="article:section" content="Journal Reports" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Link Prediction and Two-Hop QA on the 3GPP Telecom Knowledge Graph — Project Report — Muhammad Zain Mushtaq" />
@@ -48,7 +48,7 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
   "image": "https://zainmushtaq9.github.io/assets/img/blog-banners/3gpp-telecom-knowledge-graph-banner.jpg",
   "url": "https://zainmushtaq9.github.io/blog/3gpp-telecom-knowledge-graph.html",
   "@id": "https://zainmushtaq9.github.io/blog/3gpp-telecom-knowledge-graph.html#article",
-  "dateModified": "2026-12-12",
+  "dateModified": "2026-12-13",
   "inLanguage": "en",
   "mainEntityOfPage": {
     "@type": "WebPage",
@@ -934,6 +934,7 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
       <p class="post-meta">12 December 2026 · Muhammad Zain Mushtaq — Bahauddin Zakariya University, Multan</p>
       <p><em>Link Prediction and Two-Hop Question Answering on the 3GPP Release 19 Telecom Knowledge Graph: A First Benchmark and a Measured Negative Result</em></p>
       <ul class="tags"><li>Knowledge Graph</li><li>TransE</li><li>Link Prediction</li></ul>
+      <div class="note expert-review-status" role="note"><strong>Expert review status: Pending.</strong> I have prepared this report for independent expert review; verified corrections will be recorded here with the date received.</div>
             <figure class="post-banner reveal"><img src="../assets/img/blog-banners/3gpp-telecom-knowledge-graph-banner.jpg" alt="Proximity controls: TransE (true relation) 0.0741, relation-free proximity 0.0721, shuffled relation 0.0754 (mean of 3 permutations), n = 2,560 queries." loading="lazy" decoding="async"></figure>
 <div class="post-body"><p><strong>Abstract.</strong> On the 3GPP Release 19 telecom knowledge graph published by GSMA (21,540 nodes / 31,718 edges as published, cleaned to 12,914 triples / 4,977 nodes / 611 relations; licence CC BY-NC 4.0 as resolved in the paper), TransE (dim 64, fixed configuration, selected by validation MRR 0.0768) scores test MRR 0.0741 (bootstrap 95% CI 0.0685–0.0799, n = 2,560 queries) and Hits@10 0.2383 — but a relation-free entity-proximity ranking scores 0.0721 and a shuffled relation scores 0.0754, so the relation labels contribute ~0.002 MRR points; the top-1 prediction is the query entity itself in 98% of test queries; and on 200 two-hop questions the KG method scores 0.00/0.20 against TF-IDF's 0.11/0.275 (acc@1/acc@5). This is a first benchmark on this exact dataset as far as search can establish (audit-verified, not peer-reviewed) and a measured negative result — not a telecom QA system, not a deployment, and not evidence that any model learned telecom relation semantics. Manuscript status as stated in the repo: not submitted.</p></div>
 <div class="detail-sec"><h2>1. Objective</h2><p>Establish the first link-prediction and two-hop question-answering benchmark on this exact graph, audit the dataset's own published claims, and measure whether models learn relation semantics or only entity proximity.</p></div>
