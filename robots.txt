@@ -9,6 +9,7 @@ User-agent: ClaudeBot
 User-agent: PerplexityBot
 User-agent: Perplexity-User
 User-agent: Google-Extended
+User-agent: Bingbot
 Allow: /
 
 User-agent: *
