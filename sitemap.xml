@@ -321,6 +321,11 @@
     <loc>https://zainmushtaq9.github.io/about/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/muhammad-zain-mushtaq.jpg</image:loc>
+      <image:title>Muhammad Zain Mushtaq — Data Scientist and Machine Learning Engineer</image:title>
+      <image:caption>Portrait of Muhammad Zain Mushtaq (Zain Mushtaq), Data Scientist and Machine Learning Engineer from Multan, Pakistan.</image:caption>
+    </image:image>
   </url>
 </urlset>

@@ -72,6 +72,7 @@ Browse the work by field — each field page lists that field's notebooks and jo
 ## Contact
 
 - Website: https://zainmushtaq9.github.io/
+- About Muhammad Zain Mushtaq: https://zainmushtaq9.github.io/about/
 - Email: zainmushtaq5439@gmail.com
 - GitHub: https://github.com/ZainMushtaq9 — 42 repositories
 - LinkedIn: https://www.linkedin.com/in/muhammad-zain-mushtaq-ab54871b2
