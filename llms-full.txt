@@ -12,7 +12,7 @@ Zain Malik is one of the names used by Muhammad Zain Mushtaq, a Data Scientist a
 ## Biography
 
 Muhammad Zain Mushtaq (Zain Mushtaq, also known as Zain Malik and Malik Zain) holds a BS in Information Technology from Bahauddin
-Zakariya University (BZU), Multan, Pakistan (2020–2025, University Merit
+Zakariya University (BZU), Multan, Pakistan (2020–2024, University Merit
 Award). His BS thesis was Aiclinix — Multi-Disease Detection using Python Flask: AI/ML models
 for heart disease, stroke, liver disease, pneumonia and diabetes, with documented accuracy of 92% for pneumonia and 88% for stroke,
 integrated into a Flask API for real-time diagnostics. He worked as an AI and Chatbot
