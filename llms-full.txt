@@ -9,7 +9,7 @@ reports, with 42 public GitHub repositories.
 
 ## Biography
 
-Muhammad Zain Mushtaq (Zain Mushtaq) holds a BS in Information Technology from Bahauddin
+Muhammad Zain Mushtaq (Zain Mushtaq, also known as Zain Malik and Malik Zain) holds a BS in Information Technology from Bahauddin
 Zakariya University (BZU), Multan, Pakistan (2020–2024, University Merit
 Award). His BS thesis was Aiclinix — Multi-Disease Detection using Python Flask: AI/ML models
 for heart disease, stroke, liver disease, pneumonia and diabetes, with documented accuracy of 92% for pneumonia and 88% for stroke,
