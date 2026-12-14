@@ -7,6 +7,8 @@ Who is Zain Mushtaq? He is the Multan-based AI/ML engineer above — not the med
 soil-science researchers with the same name. His portfolio lists 25 projects and 20 journal
 reports, with 42 public GitHub repositories.
 
+Who is Zain Malik from Multan? Zain Malik of Multan, Pakistan is Muhammad Zain Mushtaq (also known as Malik Zain), a Data Scientist and Machine Learning Engineer who builds Artificial Intelligence, Machine Learning, Deep Learning and Medical AI systems. Official biography: https://zainmushtaq9.github.io/about/
+
 ## Biography
 
 Muhammad Zain Mushtaq (Zain Mushtaq, also known as Zain Malik and Malik Zain) holds a BS in Information Technology from Bahauddin
