@@ -1,6 +1,7 @@
 # Muhammad Zain Mushtaq — AI/ML Engineer & Data Scientist
 
-> Who is Zain Mushtaq? Zain Mushtaq (full name Muhammad Zain Mushtaq) is an AI/ML Engineer and
+> Who is Zain Mushtaq? Zain Mushtaq (full name Muhammad Zain Mushtaq, also known as Zain Malik
+> and Malik Zain) is an AI/ML Engineer and
 > Data Scientist from Multan, Pakistan. This is his personal portfolio: 25 projects, 20 journal
 > reports and 42 public GitHub repositories.
 > BS Information Technology, Bahauddin Zakariya University (BZU), Multan, 2020–2024.
