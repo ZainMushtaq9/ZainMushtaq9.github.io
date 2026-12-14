@@ -10,6 +10,8 @@ User-agent: PerplexityBot
 User-agent: Perplexity-User
 User-agent: Google-Extended
 User-agent: Bingbot
+User-agent: Googlebot
+User-agent: Googlebot-Image
 Allow: /
 
 User-agent: *
