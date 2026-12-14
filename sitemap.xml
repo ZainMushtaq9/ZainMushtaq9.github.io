@@ -2,13 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://zainmushtaq9.github.io/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/social-preview.jpg</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://zainmushtaq9.github.io/assets/img/muhammad-zain-mushtaq.jpg</image:loc>
-      <image:title>Muhammad Zain Mushtaq — AI/ML Engineer &amp; Data Scientist</image:title>
-      <image:caption>Portrait of Muhammad Zain Mushtaq (Zain Mushtaq), AI/ML Engineer and Data Scientist from Multan, Pakistan.</image:caption>
     </image:image>
   </url>
   <url>
@@ -16,306 +17,459 @@
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/projects/p01.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/fields/healthcare-ai.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/social-preview.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/fields/data-science-business-ml.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/social-preview.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/fields/agriculture-ai.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/social-preview.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/fields/cybersecurity-ml.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/social-preview.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/fields/genai-chatbots-apps.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/social-preview.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/projects/aiclinix-multi-disease-detection.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/projects/p01.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/projects/heart-disease-prediction.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/projects/p06.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/projects/gallstone-risk-prediction.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/projects/p04.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/projects/brain-age-estimation-adni.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/projects/p10.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/projects/skin-disease-classification.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/projects/p52.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/projects/facial-skin-conditions-classification.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/projects/p53.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/projects/tonicai-clinical-conversations.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/blog-banners/tonicai-clinical-conversations-banner.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/projects/satellite-land-cover-classification.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/projects/p54.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/projects/insider-trading-buy-vs-sell-prediction.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/projects/p55.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/projects/sec-company-restatement-prediction.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/projects/p56.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/projects/3gpp-telecom-knowledge-graph.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/blog-banners/3gpp-telecom-knowledge-graph-banner.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/projects/idm-indonesia-village-development.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/blog-banners/idm-indonesia-village-development-banner.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/projects/wri-power-plant-knowledge-graph.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/blog-banners/wri-power-plant-knowledge-graph-banner.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/projects/uk-epc-energy-ratings.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/blog-banners/uk-epc-energy-ratings-banner.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/projects/hungarian-hotel-od-flow.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/blog-banners/hungarian-hotel-od-flow-banner.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/projects/papaya-ripeness-classification.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/projects/p57.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/projects/mango-leaf-disease-classification.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/projects/p58.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/projects/cotton-leaf-disease-classification.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/projects/p59.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/projects/morocco-drought-forecasting.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/blog-banners/morocco-drought-forecasting-banner.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/projects/zero-trust-network-scoring.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/projects/p38.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/projects/sql-query-agent.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/projects/p35.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/projects/university-helpdesk-bot.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/projects/p36.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/projects/erp-mrp-automation-assistant.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/projects/erp-mrp-automation-assistant.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/projects/aiclinix-web-application.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/projects/p01.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/projects/ai-study-assistant-chatbot.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/projects/ai-study-assistant-chatbot.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/blog/aiclinix-multi-disease-detection-system.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/projects/p01.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/blog/heart-disease-prediction.html</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/projects/p06.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/blog/gallstone-risk-prediction.html</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/projects/p04.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/blog/skin-disease-classification.html</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/blog-banners/skin-disease-classification-banner.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/blog/facial-skin-conditions-classification.html</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/blog-banners/facial-skin-conditions-classification-banner.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/blog/tonicai-clinical-conversations.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/blog-banners/tonicai-clinical-conversations-banner.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/blog/satellite-land-cover-classification.html</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/projects/p54.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/blog/insider-trading-buy-vs-sell-prediction.html</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/projects/p55.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/blog/sec-company-restatement-prediction.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/projects/p56.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/blog/3gpp-telecom-knowledge-graph.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/blog-banners/3gpp-telecom-knowledge-graph-banner.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/blog/idm-indonesia-village-development.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/blog-banners/idm-indonesia-village-development-banner.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/blog/wri-power-plant-knowledge-graph.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/blog-banners/wri-power-plant-knowledge-graph-banner.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/blog/uk-epc-energy-ratings.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/blog-banners/uk-epc-energy-ratings-banner.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/blog/hungarian-hotel-od-flow.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/blog-banners/hungarian-hotel-od-flow-banner.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/blog/papaya-ripeness-classification.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/projects/p57.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/blog/mango-leaf-disease-classification.html</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/projects/p58.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/blog/cotton-leaf-disease-classification.html</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/projects/p59.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/blog/morocco-drought-forecasting.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/blog-banners/morocco-drought-forecasting-banner.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/blog/zero-trust-network-scoring.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/projects/p38.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/blog/master-audit-79-projects.html</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/social-preview.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/about/</loc>
@@ -324,8 +478,6 @@
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://zainmushtaq9.github.io/assets/img/muhammad-zain-mushtaq.jpg</image:loc>
-      <image:title>Muhammad Zain Mushtaq — Data Scientist and Machine Learning Engineer</image:title>
-      <image:caption>Portrait of Muhammad Zain Mushtaq (Zain Mushtaq), Data Scientist and Machine Learning Engineer from Multan, Pakistan.</image:caption>
     </image:image>
   </url>
 </urlset>
