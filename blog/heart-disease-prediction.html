@@ -951,6 +951,11 @@ heart-disease-97.ipynb \
 --output heart-disease-97.ipynb \
 --ExecutePreprocessor.timeout=3600</code></pre><p>The notebook reads <code>data/heart_2020_cleaned.csv</code> if present; if the file is missing it downloads the dataset. Running it regenerates all files under <code>outputs/figures/</code> and <code>outputs/tables/</code>. Runtime is long: the EDA takes ~15 minutes and the four training approaches (Random Forests on ~411,000 rows, three times over, plus SMOTE and a 10-bag BalancedBagging ensemble) take much longer on a small machine — allow an hour or more. Seed 42 throughout.</p></div>
 
+      <div class="detail-sec"><h2>Related medical reports</h2><ul>
+        <li><a href="gallstone-risk-prediction.html">Gallstone Risk Prediction</a></li>
+        <li><a href="facial-skin-conditions-classification.html">Facial Skin Conditions Classification</a></li>
+      </ul></div>
+
       <div class="page-actions">
         <a class="btn ghost" href="./">&larr; Back to blog</a>
       </div>
