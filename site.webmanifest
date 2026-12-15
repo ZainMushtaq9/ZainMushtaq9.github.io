@@ -1,0 +1,38 @@
+{
+  "name": "Muhammad Zain Mushtaq",
+  "short_name": "Zain Mushtaq",
+  "description": "Muhammad Zain Mushtaq is a Data Scientist and Machine Learning Engineer working on Artificial Intelligence, Machine Learning, Deep Learning and Medical AI.",
+  "id": "https://zainmushtaq9.github.io/",
+  "start_url": "https://zainmushtaq9.github.io/",
+  "scope": "https://zainmushtaq9.github.io/",
+  "display": "standalone",
+  "lang": "en",
+  "theme_color": "#131d1a",
+  "background_color": "#131d1a",
+  "icons": [
+    {
+      "src": "/assets/img/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/img/muhammad-zain-mushtaq-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "About Muhammad Zain Mushtaq",
+      "short_name": "About",
+      "url": "https://zainmushtaq9.github.io/about/"
+    },
+    {
+      "name": "Journal Reports",
+      "short_name": "Journal",
+      "url": "https://zainmushtaq9.github.io/blog/"
+    }
+  ]
+}
