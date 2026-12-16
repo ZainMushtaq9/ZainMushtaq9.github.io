@@ -87,6 +87,7 @@ Browse the work by field — each field page lists that field's notebooks and jo
 - Official portrait, larger version (696x696): https://zainmushtaq9.github.io/assets/img/muhammad-zain-mushtaq-portrait-large.jpg
 - Official portrait, 4:3 version: https://zainmushtaq9.github.io/assets/img/zain-mushtaq-ai-profile.webp
 - Official portrait, 16:9 social version: https://zainmushtaq9.github.io/assets/img/muhammad-zain-mushtaq-data-scientist.webp
+- Official photographs (GitHub-hosted): https://zainmushtaq9.github.io/ZainMushtaq9/ — professional portrait https://zainmushtaq9.github.io/ZainMushtaq9/muhammad-zain-mushtaq-official-portrait.html and working on AI https://zainmushtaq9.github.io/ZainMushtaq9/muhammad-zain-mushtaq-working-on-ai.html
 
 ## Blog
 
