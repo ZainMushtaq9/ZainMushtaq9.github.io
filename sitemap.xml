@@ -11,6 +11,9 @@
     <image:image>
       <image:loc>https://zainmushtaq9.github.io/assets/img/muhammad-zain-mushtaq.jpg</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/muhammad-zain-mushtaq-portrait-large.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://zainmushtaq9.github.io/blog/</loc>
@@ -478,6 +481,9 @@
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://zainmushtaq9.github.io/assets/img/muhammad-zain-mushtaq.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://zainmushtaq9.github.io/assets/img/muhammad-zain-mushtaq-portrait-large.jpg</image:loc>
     </image:image>
   </url>
 </urlset>
