@@ -10,7 +10,7 @@
     </image:image>
     <image:image>
       <image:loc>https://zainmushtaq9.github.io/assets/img/muhammad-zain-mushtaq.jpg</image:loc>
-    </image:image>
+    </image:image><image:image><image:loc>https://zainmushtaq9.github.io/assets/img/zain-mushtaq-ai-profile.webp</image:loc></image:image><image:image><image:loc>https://zainmushtaq9.github.io/assets/img/muhammad-zain-mushtaq-data-scientist.webp</image:loc></image:image>
     <image:image>
       <image:loc>https://zainmushtaq9.github.io/assets/img/muhammad-zain-mushtaq-portrait-large.jpg</image:loc>
     </image:image>
@@ -23,7 +23,7 @@
     <image:image>
       <image:loc>https://zainmushtaq9.github.io/assets/img/projects/p01.jpg</image:loc>
     </image:image>
-  <image:image><image:loc>https://zainmushtaq9.github.io/assets/img/muhammad-zain-mushtaq.jpg</image:loc></image:image></url>
+  <image:image><image:loc>https://zainmushtaq9.github.io/assets/img/muhammad-zain-mushtaq.jpg</image:loc></image:image><image:image><image:loc>https://zainmushtaq9.github.io/assets/img/zain-mushtaq-ai-profile.webp</image:loc></image:image><image:image><image:loc>https://zainmushtaq9.github.io/assets/img/muhammad-zain-mushtaq-data-scientist.webp</image:loc></image:image></url>
   <url>
     <loc>https://zainmushtaq9.github.io/fields/healthcare-ai.html</loc>
     <lastmod>2026-12-12</lastmod>

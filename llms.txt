@@ -85,6 +85,8 @@ Browse the work by field — each field page lists that field's notebooks and jo
 - CV (PDF): https://zainmushtaq9.github.io/assets/files/Muhammad_Zain_Mushtaq_CV.pdf
 - Official portrait of Muhammad Zain Mushtaq: https://zainmushtaq9.github.io/assets/img/muhammad-zain-mushtaq.jpg
 - Official portrait, larger version (696x696): https://zainmushtaq9.github.io/assets/img/muhammad-zain-mushtaq-portrait-large.jpg
+- Official portrait, 4:3 version: https://zainmushtaq9.github.io/assets/img/zain-mushtaq-ai-profile.webp
+- Official portrait, 16:9 social version: https://zainmushtaq9.github.io/assets/img/muhammad-zain-mushtaq-data-scientist.webp
 
 ## Blog
 
