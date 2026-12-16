@@ -12,6 +12,8 @@ User-agent: Google-Extended
 User-agent: Bingbot
 User-agent: Googlebot
 User-agent: Googlebot-Image
+User-agent: Meta-WebIndexer
+User-agent: meta-externalfetcher
 User-agent: Meta-ExternalAgent
 User-agent: facebookexternalhit
 User-agent: Applebot
