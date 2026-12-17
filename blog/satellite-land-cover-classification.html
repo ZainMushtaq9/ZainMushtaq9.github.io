@@ -950,6 +950,11 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
 <div class="detail-sec"><h2>6. Limitations</h2><div class="note"><strong>Read this honestly:</strong> This does NOT beat the previously reported fine-tuned ResNet-18 (97.00%); the honest ceiling at 64&times;64 is 0.9673. No ROC-AUC and no majority/dummy baseline are stated in the report, so neither is claimed here. Train accuracy 1.0000 is memorisation — the headline rests on the grouped test set and CV.</div><ol><li><strong>The honest ceiling at 64&times;64 is 0.9673:</strong> the fine-tuned ResNet-18 bar is 97.00%, and this classical model does not beat it.</li><li><strong>Train accuracy 1.0000 is memorisation</strong> — regularisation narrows the train&ndash;test gap (XGBoost 0.0354 to 0.0327) but does not close it.</li><li><strong>Tree Cover is the weakest class</strong> (0.9296, 5 errors); Built-up is perfect at 68/68.</li><li><strong>The demo is 3 of 3 on a single class:</strong> the first 3 test samples are all Bare/Sparse Vegetation.</li><li><strong>The dataset is a single-country snapshot</strong> (Pakistan, Sentinel-2); results may not transfer to other regions or sensors.</li></ol><hr /></div>
 <div class="detail-sec"><h2>7. Reproducibility</h2><pre><code class="language-bash">python 58-satellite-land-cover-classification-github.ipynb  # run with Jupyter/nbconvert; seed 42, 38 code cells, fully executed</code></pre><p>Requirements: Python 3, pandas, numpy, matplotlib, seaborn, scikit-learn, xgboost. The notebook is <code>58-satellite-land-cover-classification-github.ipynb</code> in the repository, run with seed 42.</p></div>
 
+      <div class="detail-sec"><h2>Related agriculture reports</h2><ul>
+        <li><a href="cotton-leaf-disease-classification.html">Cotton Leaf Disease Classification</a></li>
+        <li><a href="mango-leaf-disease-classification.html">Mango Leaf Disease Classification</a></li>
+      </ul></div>
+
       <div class="page-actions">
         <a class="btn ghost" href="../projects/satellite-land-cover-classification.html">&larr; View the project page</a>
         <a class="btn ghost" href="./">&larr; Back to blog</a>
