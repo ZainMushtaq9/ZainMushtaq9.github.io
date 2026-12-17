@@ -51,7 +51,7 @@ The owner said the professorial redesign had made the animated site static, so m
 ## Features
 
 - **5 field sections** (Healthcare AI 17, Data Science & Business ML 9, Agriculture AI 4, Cybersecurity ML 4, GenAI / Chatbots / Apps 7) with **6 filter buttons** (All + 5 fields)
-- **Project images, no Ken Burns** — all 41 cards use the photorealistic photographs; numbered sections 01–06; Gallstone corrected to test accuracy 0.86 / AUROC 0.76 (the old 0.91 was the majority-baseline accuracy)
+- **Project images, no Ken Burns** — all 41 cards use the photorealistic photographs; numbered sections 01–06; Gallstone corrected to AUROC 0.76 / accuracy 83.38% at the sensitivity ≥ 0.40 threshold (the old 0.91 was the majority-baseline accuracy)
 - **41 dedicated full-paper project pages** (`projects/<slug>.html`) — Abstract, EDA, Methodology, Model Training, Validation & Results (tables + SVG charts on 20 pages), Limitations, References; 21 pages prose-only where no notebook report exists (no fabricated numbers); "Read this honestly" caveats from each report; cards link to them, no modal
 - **Blog** — listing page + 3 posts (Aiclinix, Healthcare AI in Pakistan, Notebooks to Production), each with its own cover photo, SEO head and JSON-LD BlogPosting; linked from the main nav
 - **Ask Zain AI** chatbot (client-side, answers only from the site's professional content)
