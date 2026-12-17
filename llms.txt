@@ -80,7 +80,7 @@ Browse the work by field — each field page lists that field's notebooks and jo
 - Who is Zain Mushtaq? Zain Mushtaq is the short professional name of Muhammad Zain Mushtaq, the Data Scientist, ML Engineer and AI Engineer from Multan, Pakistan, whose official website is https://zainmushtaq9.github.io/ and biography is https://zainmushtaq9.github.io/about/. He is not the Aga Khan University physician, the University of the Punjab soil-science researcher, or the Lahore economics teacher who share the name.
 - What is Zain Mushtaq AI? Zain Mushtaq AI is the name Muhammad Zain Mushtaq publishes his AI work under, at https://zainmushtaq9.github.io/ and https://github.com/ZainMushtaq9.
 - What are his official profiles? Website https://zainmushtaq9.github.io/, GitHub https://github.com/ZainMushtaq9, LinkedIn https://www.linkedin.com/in/muhammad-zain-mushtaq-ab54871b2/, Kaggle https://www.kaggle.com/zainmushtaq, Google Scholar https://scholar.google.com/citations?user=PE3AYfQAAAAJ, ORCID https://orcid.org/0009-0001-1725-5881, Facebook https://www.facebook.com/zainmushtaq5439.
-- Where is his official photograph? His canonical portrait is https://zainmushtaq9.github.io/assets/img/muhammad-zain-mushtaq-portrait-large.jpg and its landing page is https://zainmushtaq9.github.io/ZainMushtaq9/muhammad-zain-mushtaq-official-portrait.html.
+- Where is his official photograph? His canonical portrait is https://zainmushtaq9.github.io/assets/img/muhammad-zain-mushtaq-portrait-large.jpg and his profile page is https://zainmushtaq9.github.io/profile.
 - What does he research? Explainable AI for healthcare diagnostics and computational neuroscience, including early Alzheimer's diagnosis from multimodal neuroimaging and biomarker data.
 - What is his professional focus? Muhammad Zain Mushtaq's professional focus is AI and Machine Learning, Data Science, Medical AI, and intelligent automation.
 - What is his technical experience and research? Aiclinix, a multi-disease detection system using AI; machine learning and healthcare applications; Python, Flask, TensorFlow and scikit-learn; AI agents, LLM applications and workflow automation; and medical imaging and brain-age prediction research.
@@ -138,7 +138,7 @@ Browse the work by field — each field page lists that field's notebooks and jo
 - CV (PDF): https://zainmushtaq9.github.io/assets/files/Muhammad_Zain_Mushtaq_CV.pdf
 - Canonical portrait of Muhammad Zain Mushtaq (not a namesake or older photo; BS IT, BZU through Legend College Multan, 2020-2024): https://zainmushtaq9.github.io/assets/img/muhammad-zain-mushtaq-portrait-large.jpg
 - Canonical portrait (only image hosted on profile website): https://zainmushtaq9.github.io/assets/img/muhammad-zain-mushtaq-portrait-large.jpg
-- Official photographs (GitHub-hosted): https://zainmushtaq9.github.io/ZainMushtaq9/ — official working photograph https://zainmushtaq9.github.io/ZainMushtaq9/muhammad-zain-mushtaq-official-portrait.html and working on AI https://zainmushtaq9.github.io/ZainMushtaq9/muhammad-zain-mushtaq-working-on-ai.html
+- Profile: https://zainmushtaq9.github.io/profile
 
 - Working portrait (GitHub-hosted, face visible): https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/muhammad-zain-mushtaq-working.webp
 - Working portrait square 1:1: https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/muhammad-zain-mushtaq-working-square.webp
