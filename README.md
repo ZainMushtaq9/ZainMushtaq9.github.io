@@ -45,9 +45,9 @@ The owner said the professorial redesign had made the animated site static, so m
 - `assets/css/style.css` — fresh v2 stylesheet (off-white / indigo, serif headings, gallery grid)
 - `assets/js/main.js` — 41-project data array, category filters, cards linking to per-project pages, 4-role typewriter cycle, count-up counters, reveal, hamburger nav
 - `assets/js/chatbot.js` — free client-side "Ask Zain AI"
-- `assets/img/profile.jpg` — professional headshot (suit + tie, white background)
+- `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/profile.jpg` — professional headshot (suit + tie, white background)
 - `assets/img/projects/` — 54 photorealistic photograph JPGs (1200×800, quality 75) + `MANIFEST.md` (title → file map)
-- `assets/img/projects-per-field.svg` — bar chart used in `REPORT.md`
+- `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects-per-field.svg` — bar chart used in `REPORT.md`
 - `assets/files/Muhammad_Zain_Mushtaq_CV.pdf` — fresh 2-page CV (new photo, ABIT Mar–Aug 2025)
 
 ## Features
@@ -68,7 +68,7 @@ The owner said the professorial redesign had made the animated site static, so m
 
 - Text / projects: edit the `PROJECTS` array in `assets/js/main.js` **and** the matching `FIELDS` + `IMG_MAP` + `GH_MAP` + `DETAILS` in `index.html`.
 - Colours: change `--bg`, `--ink`, `--accent` at the top of `assets/css/style.css` (and the matching inlined tokens in `index.html`).
-- Photo: replace `assets/img/profile.jpg` (keep the same filename).
+- Photo: replace `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/profile.jpg` (keep the same filename).
 - CV: rebuild the PDF and replace `assets/files/Muhammad_Zain_Mushtaq_CV.pdf` (keep the same filename).
 - Project images: add the JPG to `assets/img/projects/`, record it in `MANIFEST.md` and in `IMG_MAP`.
 
@@ -85,3 +85,8 @@ Animation restoration complete locally: hamburger menu on mobile, 4-role typewri
 ---
 
 **Free tools:** [CreatorToolbox](https://zainmushtaq9.github.io/creator-toolbox/) — 60 free online tools for creators, no sign-up
+
+
+## One-image rule (17 Dec 2026)
+
+The profile website hosts one image only: `assets/img/muhammad-zain-mushtaq-portrait-large.jpg`. All other website images are deployed from `ZainMushtaq9/ZainMushtaq9` under `assets/website-images/` and referenced by raw GitHub URLs.

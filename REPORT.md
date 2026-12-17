@@ -86,9 +86,9 @@ Every file in the source folder, with the size measured on disk on 3 Dec 2026.
 | `assets/css/style.css` | 20,657 bytes (20.2 KB), 458 lines | Professorial mirror stylesheet (serif body + headings, flat, 0 gradients, 0 animations, 0 shadows, radius 4px) — restyled 3 Dec 2026 to match `index.html` in its own selectors |
 | `assets/js/main.js` | 18,971 bytes (18.5 KB), 138 lines | 41-project data array (rewritten to the canonical `index.html` titles), filters, card links to project pages, static role text (typewriter removed), counters render final values, reveal, intro is a no-op. Gallstone card corrected to AUROC 0.76 (3 Dec 2026). `imgSrc` uses the per-project `IMG_MAP` file. Note: `index.html` does not load this file (fully self-contained) — kept in sync so both copies agree. |
 | `assets/js/chatbot.js` | 4,142 bytes (4.0 KB), 39 lines | Free client-side "Ask Zain AI" chatbot — QA fixes + full certification names; input placeholder shortened to "Ask about my work…" (was truncated); gallstone answer corrected to AUROC 0.76 (3 Dec 2026) |
-| `assets/img/profile.jpg` | 32,677 bytes (31.9 KB), 696×696 | Professional headshot (suit + tie, white background) |
-| `assets/img/blog/notebooks-to-production-cover.jpg` | 449,203 bytes (438.7 KB), 1920×1280 | Photorealistic cover for blog post 3 (developer desk with notebooks + laptop) — post 3 no longer reuses the Aiclinix photo |
-| `assets/img/projects-per-field.svg` | 1,533 bytes | Bar chart for this report (Section 4) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/profile.jpg` | 32,677 bytes (31.9 KB), 696×696 | Professional headshot (suit + tie, white background) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/blog/notebooks-to-production-cover.jpg` | 449,203 bytes (438.7 KB), 1920×1280 | Photorealistic cover for blog post 3 (developer desk with notebooks + laptop) — post 3 no longer reuses the Aiclinix photo |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects-per-field.svg` | 1,533 bytes | Bar chart for this report (Section 4) |
 | `assets/img/projects/MANIFEST.md` | 4,336 bytes | Title → image file mapping for all 41 cards; records the 3 Dec 2026 photorealistic regeneration (54/54) |
 | `assets/files/Muhammad_Zain_Mushtaq_CV.pdf` | 55,642 bytes (54.3 KB), 2 pages A4 | Fresh general-purpose CV (new photo, ABIT Mar–Aug 2025), built with WeasyPrint 70.0 — live, downloadable from the site |
 
@@ -96,60 +96,60 @@ Every file in the source folder, with the size measured on disk on 3 Dec 2026.
 
 All 54 files were **regenerated on 3 Dec 2026 as photorealistic professional photographs** (DSLR style — natural light, realistic depth of field, real-world scenes, like photos taken with a camera), replacing the previous flat scientific illustrations. 49 files were regenerated first, then the last 5 (crop-recommendation-system, fruit-quality-grading, erp-mrp-automation-assistant, urdu-text-classification, ai-study-assistant-chatbot) after an HTTP 429 rate limit cleared — MANIFEST.md records 54/54 photorealistic. Same filenames, same title → file mapping, all 1920×1280 JPG, no text overlays, no watermarks, no faces. 41 `pNN.jpg` files in `main.js` PROJECTS order (p01 = Aiclinix … p41 = AI Resume Analyzer) plus 13 slug-named files for `index.html` titles with no close `pNN` match. Two files are intentionally reused for a close-topic second card (`p01.jpg` for the Aiclinix Web Application, `p25.jpg` for Drug Review Sentiment Analysis and the Sentiment Analysis Dashboard), so the 41 titles map to **39 distinct files** (26 `pNN.jpg` files + 13 slug-named files). The other 15 `pNN.jpg` files on disk (`p02.jpg`, `p13.jpg`, `p14.jpg`, `p15.jpg`, `p16.jpg`, `p19.jpg`, `p22.jpg`, `p26.jpg`, `p29.jpg`, `p30.jpg`, `p37.jpg`, `p38.jpg`, `p39.jpg`, `p40.jpg`, `p41.jpg`) belong to the `main.js` title list and are used by the `assets/` copy of the site, not by `index.html`. All 41 mapped files were verified to exist on disk (0 missing). Total of the 54 JPGs on disk: **25,904,646 bytes (24.7 MB)**.
 
-| `assets/img/projects/ai-study-assistant-chatbot.jpg` | 492,724 bytes (481.2 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/air-quality-prediction.jpg` | 448,777 bytes (438.3 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/crop-recommendation-system.jpg` | 766,691 bytes (748.7 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/customer-segmentation.jpg` | 501,582 bytes (489.8 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/ecommerce-recommendation.jpg` | 461,473 bytes (450.7 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/erp-mrp-automation-assistant.jpg` | 710,759 bytes (694.1 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/fruit-quality-grading.jpg` | 510,428 bytes (498.5 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/hospital-readmission-risk.jpg` | 428,535 bytes (418.5 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/medical-insurance-cost-regression.jpg` | 410,619 bytes (401.0 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/mental-health-text-screening.jpg` | 455,907 bytes (445.2 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/p01.jpg` | 460,203 bytes (449.4 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/p02.jpg` | 423,408 bytes (413.5 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/p03.jpg` | 342,440 bytes (334.4 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/p04.jpg` | 426,373 bytes (416.4 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/p05.jpg` | 432,220 bytes (422.1 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/p06.jpg` | 394,921 bytes (385.7 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/p07.jpg` | 374,108 bytes (365.3 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/p08.jpg` | 451,631 bytes (441.0 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/p09.jpg` | 427,735 bytes (417.7 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/p10.jpg` | 582,543 bytes (568.9 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/p11.jpg` | 398,475 bytes (389.1 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/p12.jpg` | 497,585 bytes (485.9 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/p13.jpg` | 417,882 bytes (408.1 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/p14.jpg` | 336,328 bytes (328.4 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/p15.jpg` | 443,681 bytes (433.3 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/p16.jpg` | 367,186 bytes (358.6 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/p17.jpg` | 483,765 bytes (472.4 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/p18.jpg` | 378,049 bytes (369.2 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/p19.jpg` | 362,066 bytes (353.6 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/p20.jpg` | 432,068 bytes (421.9 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/p21.jpg` | 499,077 bytes (487.4 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/p22.jpg` | 407,707 bytes (398.2 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/p23.jpg` | 764,742 bytes (746.8 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/p24.jpg` | 517,524 bytes (505.4 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/p25.jpg` | 405,222 bytes (395.7 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/p26.jpg` | 359,714 bytes (351.3 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/p27.jpg` | 1,070,228 bytes (1045.1 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/p28.jpg` | 558,711 bytes (545.6 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/p29.jpg` | 581,251 bytes (567.6 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/p30.jpg` | 736,029 bytes (718.8 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/p31.jpg` | 598,853 bytes (584.8 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/p32.jpg` | 333,287 bytes (325.5 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/p33.jpg` | 338,771 bytes (330.8 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/p34.jpg` | 526,309 bytes (514.0 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/p35.jpg` | 403,663 bytes (394.2 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/p36.jpg` | 516,744 bytes (504.6 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/p37.jpg` | 418,979 bytes (409.2 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/p38.jpg` | 409,556 bytes (400.0 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/p39.jpg` | 574,600 bytes (561.1 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/p40.jpg` | 440,268 bytes (429.9 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/p41.jpg` | 417,691 bytes (407.9 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/parkinsons-voice-classification.jpg` | 363,039 bytes (354.5 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/stock-trend-classification.jpg` | 473,454 bytes (462.4 KB) | Photorealistic photograph (1920×1280 JPG) |
-| `assets/img/projects/urdu-text-classification.jpg` | 569,065 bytes (555.7 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/ai-study-assistant-chatbot.jpg` | 492,724 bytes (481.2 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/air-quality-prediction.jpg` | 448,777 bytes (438.3 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/crop-recommendation-system.jpg` | 766,691 bytes (748.7 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/customer-segmentation.jpg` | 501,582 bytes (489.8 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/ecommerce-recommendation.jpg` | 461,473 bytes (450.7 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/erp-mrp-automation-assistant.jpg` | 710,759 bytes (694.1 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/fruit-quality-grading.jpg` | 510,428 bytes (498.5 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/hospital-readmission-risk.jpg` | 428,535 bytes (418.5 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/medical-insurance-cost-regression.jpg` | 410,619 bytes (401.0 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/mental-health-text-screening.jpg` | 455,907 bytes (445.2 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/p01.jpg` | 460,203 bytes (449.4 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/p02.jpg` | 423,408 bytes (413.5 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/p03.jpg` | 342,440 bytes (334.4 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/p04.jpg` | 426,373 bytes (416.4 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/p05.jpg` | 432,220 bytes (422.1 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/p06.jpg` | 394,921 bytes (385.7 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/p07.jpg` | 374,108 bytes (365.3 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/p08.jpg` | 451,631 bytes (441.0 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/p09.jpg` | 427,735 bytes (417.7 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/p10.jpg` | 582,543 bytes (568.9 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/p11.jpg` | 398,475 bytes (389.1 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/p12.jpg` | 497,585 bytes (485.9 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/p13.jpg` | 417,882 bytes (408.1 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/p14.jpg` | 336,328 bytes (328.4 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/p15.jpg` | 443,681 bytes (433.3 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/p16.jpg` | 367,186 bytes (358.6 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/p17.jpg` | 483,765 bytes (472.4 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/p18.jpg` | 378,049 bytes (369.2 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/p19.jpg` | 362,066 bytes (353.6 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/p20.jpg` | 432,068 bytes (421.9 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/p21.jpg` | 499,077 bytes (487.4 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/p22.jpg` | 407,707 bytes (398.2 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/p23.jpg` | 764,742 bytes (746.8 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/p24.jpg` | 517,524 bytes (505.4 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/p25.jpg` | 405,222 bytes (395.7 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/p26.jpg` | 359,714 bytes (351.3 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/p27.jpg` | 1,070,228 bytes (1045.1 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/p28.jpg` | 558,711 bytes (545.6 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/p29.jpg` | 581,251 bytes (567.6 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/p30.jpg` | 736,029 bytes (718.8 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/p31.jpg` | 598,853 bytes (584.8 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/p32.jpg` | 333,287 bytes (325.5 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/p33.jpg` | 338,771 bytes (330.8 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/p34.jpg` | 526,309 bytes (514.0 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/p35.jpg` | 403,663 bytes (394.2 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/p36.jpg` | 516,744 bytes (504.6 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/p37.jpg` | 418,979 bytes (409.2 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/p38.jpg` | 409,556 bytes (400.0 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/p39.jpg` | 574,600 bytes (561.1 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/p40.jpg` | 440,268 bytes (429.9 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/p41.jpg` | 417,691 bytes (407.9 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/parkinsons-voice-classification.jpg` | 363,039 bytes (354.5 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/stock-trend-classification.jpg` | 473,454 bytes (462.4 KB) | Photorealistic photograph (1920×1280 JPG) |
+| `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/urdu-text-classification.jpg` | 569,065 bytes (555.7 KB) | Photorealistic photograph (1920×1280 JPG) |
 
 ---
 
@@ -218,7 +218,7 @@ Each project also has a **dedicated report page** under `projects/` — the full
 
 ## 4. Projects per field — chart
 
-![Projects per field — Healthcare AI 17, Data Science & Business ML 9, Agriculture AI 4, Cybersecurity ML 4, GenAI / Chatbots / Apps 7](assets/img/projects-per-field.svg)
+![Projects per field — Healthcare AI 17, Data Science & Business ML 9, Agriculture AI 4, Cybersecurity ML 4, GenAI / Chatbots / Apps 7](https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects-per-field.svg)
 
 *Bar lengths are proportional to project count (17 = full width). Healthcare AI is the largest field at 41.5% of all projects; the two smallest fields (Agriculture AI and Cybersecurity ML) are 4 projects each.*
 
@@ -234,7 +234,7 @@ Each project also has a **dedicated report page** under `projects/` — the full
 | Project card images + animation | ✅ Live | Every card shows a **photorealistic professional photograph** (1920×1280 JPG, DSLR style), not initials/monograms and no longer flat illustrations (regenerated 3 Dec 2026, 54/54). Ken Burns animation (`@keyframes kenburns`, 14 s, alternate direction on alternate cards, pauses on hover, disabled under `prefers-reduced-motion`). All images carry descriptive alt text (verified: 45 rendered images, 0 without alt). |
 | Per-project report pages | ✅ Live | Each of the 41 projects has its **own page** under `projects/<slug>.html` — hero photo with alt text, field, title, tags, full report (Overview + Exploratory Data Analysis (EDA) + Model Training + Validation, 2–3 sentences per section, verified: 41 `DETAILS` entries, 123 sections, all within 2–4 sentences, nothing invented), tech stack, and **"View on GitHub →"** as the last element (per-project repo for 28 projects, repositories tab for 13) + "← Back to all projects". Own SEO head (title, description, canonical, Open Graph) + JSON-LD `SoftwareSourceCode` per page. Cards on the homepage are links to these pages; the old modal detail overlay, `openDetail`/`closeDetail` and the `#projectDetail` div were removed. |
 | Click a card → new page | ✅ Live | Whole card body is one link (`<a class="card-link" href="projects/<slug>.html">`); the GitHub link is a sibling, not nested (nested `<a>` is invalid HTML). 41 `SLUG` entries, 0 missing pages (verified). |
-| Blog | ✅ Live | `blog/` — listing page + 3 posts (see table below), each with its own photorealistic cover image, SEO head and JSON-LD `BlogPosting`; "Blog" link in the main nav (after Research). Post 3's cover is `assets/img/blog/notebooks-to-production-cover.jpg` (its own photo — it no longer reuses the Aiclinix image). |
+| Blog | ✅ Live | `blog/` — listing page + 3 posts (see table below), each with its own photorealistic cover image, SEO head and JSON-LD `BlogPosting`; "Blog" link in the main nav (after Research). Post 3's cover is `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/blog/notebooks-to-production-cover.jpg` (its own photo — it no longer reuses the Aiclinix image). |
 | Ask Zain AI chatbot | ✅ Live | Free, client-side, answers only from the site's professional content; refuses personal questions. Answers "What is Aiclinix?" and contact questions correctly (verified in headless tests and in the final live QA). Input placeholder shortened to "Ask about my work…" (the longer text was truncated in the field). |
 | Animated counters | ✅ Live | 42 GitHub repositories · 20 journal reports · Aiclinix multi-disease system · +20% ERP/MRP efficiency gain. Known minor: at exactly 1000 px viewport height the counters sit 77 px below the fold (fully visible at 1080 px+). |
 | Typewriter role line | ✅ Live | Rotates whole phrases with a fade (ML Engineer → Data Scientist → Healthcare AI Researcher → Python & Flask Developer). Fixed 3 Dec 2026: the old char-by-char typing was frequently caught mid-word ("Data Scient"). |
@@ -249,7 +249,7 @@ Each project also has a **dedicated report page** under `projects/` — the full
 |---|---|---|
 | Aiclinix: Building a Multi-Disease Detection System with Python and Flask | 455 | Aiclinix project photo (`p01.jpg`) |
 | Healthcare AI in Pakistan: What I Learned Building 17 Medical ML Projects | 475 | Brain-age project photo (`p10.jpg`) |
-| From Notebooks to Production: What I Learned Shipping Real-World ML Projects | 451 | Own cover: `assets/img/blog/notebooks-to-production-cover.jpg` |
+| From Notebooks to Production: What I Learned Shipping Real-World ML Projects | 451 | Own cover: `https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/blog/notebooks-to-production-cover.jpg` |
 
 \* Words counted in the `<article>` paragraphs on 3 Dec 2026. All three posts use verified facts only; in-progress work (e.g. the ADNI brain-age study) is labelled as such; no results are invented.
 
@@ -369,3 +369,8 @@ The final live QA flagged two card images as flat illustrations, not photographs
 ## Blog posts from repo reports (3 Dec 2026)
 
 30 complete blog posts (blog/<slug>.html), one per mapped project, written from its GitHub repo REPORT.md + README.md (verbatim numbers, README graphs copied to blog/<slug>/figures/, lazy-loaded). Project pages untouched; no post links to any REPORT.md / README.md file. 208 images, 26.51 MB. Builder: build_blog_posts.py; manifest: blog_posts_manifest.json. Blog index, sitemap.xml and llms.txt list all 30 posts.
+
+
+## One-image rule (17 Dec 2026)
+
+The profile website hosts one image only: `assets/img/muhammad-zain-mushtaq-portrait-large.jpg`. All other website images are deployed from `ZainMushtaq9/ZainMushtaq9` under `assets/website-images/` and referenced by raw GitHub URLs.

@@ -36,7 +36,7 @@ const FIELD_ORDER=["health","data","agri","cyber","genai"];
 const FIELD_DESC={health:"Explainable AI for diagnostics, medical imaging, clinical text and neurodegenerative disease.",data:"Knowledge graphs, satellite and geospatial ML, finance and business analytics.",agri:"AI for crops, plant health, soil, irrigation and drought forecasting.",cyber:"ML for attack detection and network defence.",genai:"LLM apps, chatbots and retrieval-grounded assistants."};
 /* Project image file (IMG_MAP in index.html); one file per project. */
 function imgSrc(p){
-  return "assets/img/projects/"+p.img;
+  return "https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/projects/"+p.img;
 }
 /* Fallback: hide a missing img so the solid colour behind shows. */
 function imgFallback(img){

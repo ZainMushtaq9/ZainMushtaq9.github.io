@@ -1,3 +1,7 @@
+# One-image rule: the only image hosted on this profile website is the canonical portrait:
+# https://zainmushtaq9.github.io/assets/img/muhammad-zain-mushtaq-portrait-large.jpg
+# All other website images are deployed from the GitHub profile repository:
+# https://github.com/ZainMushtaq9/ZainMushtaq9/tree/main/assets/website-images
 # AI search and answer crawlers are explicitly welcome: this portfolio is
 # public and should be discoverable and citable in AI answers.
 User-agent: OAI-SearchBot
