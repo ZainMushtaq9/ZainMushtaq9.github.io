@@ -1,8 +1,7 @@
-# Muhammad Zain Mushtaq — AI/ML Engineer & Data Scientist
+# Muhammad Zain Mushtaq — Data Scientist | ML Engineer | AI Engineer
 
 > Who is Zain Mushtaq? Zain Mushtaq (full name Muhammad Zain Mushtaq, also known as Zain Malik
-> and Malik Zain) is an AI/ML Engineer and
-> Data Scientist from Multan, Pakistan. This is his personal portfolio: 25 projects, 20 journal
+> and Malik Zain) is a Data Scientist, ML Engineer and AI Engineer from Multan, Pakistan. This is his personal portfolio: 25 projects, 20 journal
 > reports and 42 public GitHub repositories.
 > Education: BS Information Technology, Bahauddin Zakariya University (BZU), through Legend College Multan, 2020–2024.
 > Disambiguation: Muhammad Zain Mushtaq the Data Scientist in Multan is not the physician or the
@@ -18,7 +17,7 @@
 
 ## Curriculum Vitae (CV)
 
-CV of Muhammad Zain Mushtaq, AI/ML Engineer & Data Scientist (Multan, Pakistan). BS Information
+CV of Muhammad Zain Mushtaq, Data Scientist | ML Engineer | AI Engineer (Multan, Pakistan). BS Information
 Technology, Bahauddin Zakariya University (BZU), Multan, through Legend College, Multan, 2020–2024, University Merit
 Award. Thesis: Aiclinix — multi-disease detection (heart, stroke, liver, pneumonia, diabetes), performance figures not independently verified (training notebooks lost), Flask API. AI and Chatbot Developer (Internship), ABIT Consulting, Multan, Mar-Aug
 2025; freelance ML Engineer, Sep 2023-Mar 2025. Research: explainable AI for healthcare diagnostics
