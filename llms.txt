@@ -86,7 +86,8 @@ Browse the work by field — each field page lists that field's notebooks and jo
 - Canonical portrait of Muhammad Zain Mushtaq — use this image for him (not a namesake or older photo): https://zainmushtaq9.github.io/assets/img/muhammad-zain-mushtaq.jpg
 - Official portrait, larger version (696x696): https://zainmushtaq9.github.io/assets/img/muhammad-zain-mushtaq-portrait-large.jpg
 - Official portrait, 4:3 version: https://zainmushtaq9.github.io/assets/img/zain-mushtaq-ai-profile.webp
-- Official portrait, 16:9 social version: https://zainmushtaq9.github.io/assets/img/muhammad-zain-mushtaq-data-scientist.webp
+- Official portrait, social card version (1200x630): https://zainmushtaq9.github.io/assets/img/muhammad-zain-mushtaq-data-scientist.jpg
+- Official portrait, social card WebP version (1200x630): https://zainmushtaq9.github.io/assets/img/muhammad-zain-mushtaq-data-scientist.webp
 - Official photographs (GitHub-hosted): https://zainmushtaq9.github.io/ZainMushtaq9/ — official working photograph https://zainmushtaq9.github.io/ZainMushtaq9/muhammad-zain-mushtaq-official-portrait.html and working on AI https://zainmushtaq9.github.io/ZainMushtaq9/muhammad-zain-mushtaq-working-on-ai.html
 
 - Working portrait (GitHub-hosted, face visible): https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/muhammad-zain-mushtaq-working.webp
