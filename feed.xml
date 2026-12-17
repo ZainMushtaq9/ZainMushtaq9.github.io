@@ -138,7 +138,7 @@
 <link>https://zainmushtaq9.github.io/blog/gallstone-risk-prediction.html</link>
 <guid isPermaLink="true">https://zainmushtaq9.github.io/blog/gallstone-risk-prediction.html</guid>
 <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
-<description>Gallstone status predicted with Calibrated XGBoost selected by ROC-AUC — test accuracy 0.8281, ROC-AUC 0.9258 on 64 held-out patients.</description>
+<description>Gallstone risk prediction with machine learning on NHANES: stacking ensemble AUROC 0.7600 internal and 0.7071 external validation; UCI companion study ROC-AUC 0.9258 on 64 held-out patients, reported separately.</description>
 </item>
 <item>
 <title>Aiclinix: Building a Multi-Disease Detection System with Python and Flask — Muhammad Zain Mushtaq</title>

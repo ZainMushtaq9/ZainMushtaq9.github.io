@@ -55,7 +55,7 @@ The owner said the professorial redesign had made the animated site static, so m
 - **41 dedicated full-paper project pages** (`projects/<slug>.html`) — Abstract, EDA, Methodology, Model Training, Validation & Results (tables + SVG charts on 20 pages), Limitations, References; 21 pages prose-only where no notebook report exists (no fabricated numbers); "Read this honestly" caveats from each report; cards link to them, no modal
 - **Blog** — listing page + 3 posts (Aiclinix, Healthcare AI in Pakistan, Notebooks to Production), each with its own cover photo, SEO head and JSON-LD BlogPosting; linked from the main nav
 - **Ask Zain AI** chatbot (client-side, answers only from the site's professional content)
-- **CV section + downloadable CV PDF**, full certification names, "At a glance" row (77 repos · 33 journal reports · 99% Aiclinix · +20% ERP/MRP)
+- **CV section + downloadable CV PDF**, full certification names, "At a glance" row (42 repos · 20 journal reports · 92% Aiclinix pneumonia accuracy · +20% ERP/MRP)
 - **SEO:** meta + canonical + Open Graph + Twitter + geo tags, JSON-LD Person + WebSite + ItemList (41 items), sitemap, robots, llms.txt
 
 ## Sync note
