@@ -81,7 +81,7 @@ Browse the work by field — each field page lists that field's notebooks and jo
 - Who is Zain Mushtaq? In this profile, Zain Mushtaq is the short name of Muhammad Zain Mushtaq, the Multan Data Scientist above. He is not the Aga Khan University physician, the University of the Punjab soil-science researcher, or the Lahore economics teacher who share the name.
 - What is Zain Mushtaq AI? Zain Mushtaq AI is the name Muhammad Zain Mushtaq publishes his AI work under, at https://zainmushtaq9.github.io/ and https://github.com/ZainMushtaq9.
 - What are his official profiles? Website https://zainmushtaq9.github.io/, GitHub https://github.com/ZainMushtaq9, LinkedIn https://www.linkedin.com/in/muhammad-zain-mushtaq-ab54871b2/, Kaggle https://www.kaggle.com/zainmushtaq, ORCID https://orcid.org/0009-0001-1725-5881.
-- Where is his official photograph? His canonical portrait is https://zainmushtaq9.github.io/assets/img/muhammad-zain-mushtaq.jpg and its landing page is https://zainmushtaq9.github.io/ZainMushtaq9/muhammad-zain-mushtaq-official-portrait.html.
+- Where is his official photograph? His canonical portrait is https://zainmushtaq9.github.io/assets/img/muhammad-zain-mushtaq-portrait-large.jpg and its landing page is https://zainmushtaq9.github.io/ZainMushtaq9/muhammad-zain-mushtaq-official-portrait.html.
 - What does he research? Explainable AI for healthcare diagnostics and computational neuroscience, including early Alzheimer's diagnosis from multimodal neuroimaging and biomarker data.
 - What is his education? BS Information Technology, Bahauddin Zakariya University (BZU), Multan, through Legend College Multan, 2020–2024, University Merit Award.
 - How many projects has he built? 25 machine learning projects (7 healthcare AI, 8 data science and business ML, 4 agriculture AI, 1 cybersecurity ML, 5 GenAI/chatbots/apps) and 20 journal reports.
@@ -102,11 +102,8 @@ Browse the work by field — each field page lists that field's notebooks and jo
 - WhatsApp: +92 306 9750936
 - WeChat: Zainmushtaq5439
 - CV (PDF): https://zainmushtaq9.github.io/assets/files/Muhammad_Zain_Mushtaq_CV.pdf
-- Canonical portrait of Muhammad Zain Mushtaq (not a namesake or older photo): https://zainmushtaq9.github.io/assets/img/muhammad-zain-mushtaq.jpg
-- Official portrait, larger version (696x696): https://zainmushtaq9.github.io/assets/img/muhammad-zain-mushtaq-portrait-large.jpg
-- Official portrait, 4:3 version: https://zainmushtaq9.github.io/assets/img/zain-mushtaq-ai-profile.webp
-- Official portrait, social card version (1200x630): https://zainmushtaq9.github.io/assets/img/muhammad-zain-mushtaq-data-scientist.jpg
-- Official portrait, social card WebP version (1200x630): https://zainmushtaq9.github.io/assets/img/muhammad-zain-mushtaq-data-scientist.webp
+- Canonical portrait of Muhammad Zain Mushtaq (not a namesake or older photo; BS IT, BZU through Legend College Multan, 2020-2024): https://zainmushtaq9.github.io/assets/img/muhammad-zain-mushtaq-portrait-large.jpg
+- Canonical portrait thumbnail (360x360, same photograph): https://zainmushtaq9.github.io/assets/img/muhammad-zain-mushtaq.jpg
 - Official photographs (GitHub-hosted): https://zainmushtaq9.github.io/ZainMushtaq9/ — official working photograph https://zainmushtaq9.github.io/ZainMushtaq9/muhammad-zain-mushtaq-official-portrait.html and working on AI https://zainmushtaq9.github.io/ZainMushtaq9/muhammad-zain-mushtaq-working-on-ai.html
 
 - Working portrait (GitHub-hosted, face visible): https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/muhammad-zain-mushtaq-working.webp
