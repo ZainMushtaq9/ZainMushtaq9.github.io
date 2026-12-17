@@ -87,6 +87,37 @@ Browse the work by field — each field page lists that field's notebooks and jo
 - What is Aiclinix? Aiclinix is Muhammad Zain Mushtaq's undergraduate thesis: a multi-disease detection system (heart disease, stroke, liver disease, pneumonia, diabetes) served through a Flask API. Its performance figures are not independently verified (training notebooks lost).
 - What performance does his gallstone risk model achieve? Held-out test AUROC 0.7600 and accuracy 83.38% at the sensitivity >= 0.40 threshold on NHANES III data, with external validation AUROC 0.7071 on NHANES 2017–2023 data. The manuscript is under supervisor review, not yet published.
 
+## Full identity details
+
+- Full name: Muhammad Zain Mushtaq. Professional name: Zain Mushtaq. Also known as: Zain Malik and Malik Zain. Brand: Zain Mushtaq AI (Zain AI).
+- Titles: Data Scientist, ML Engineer, AI Engineer (Machine Learning Engineer).
+- Location: Lar, Multan, Punjab, Pakistan.
+- Education: BS Information Technology, Bahauddin Zakariya University (BZU), through Legend College Multan, 2020–2024. University Merit Award.
+- Thesis: Aiclinix multi-disease detection Flask API; performance figures not independently verified.
+- Experience: AI and Chatbot Developer (Internship), ABIT Consulting, Multan, March–August 2025; Freelance Machine Learning Engineer, September 2023–March 2025.
+- Research: explainable AI for healthcare, medical AI, computational neuroscience, early Alzheimer's diagnosis, cardiovascular AI.
+- Skills: Python, AI, Machine Learning, Deep Learning, NLP, Computer Vision, Flask, scikit-learn, TensorFlow, Git/GitHub.
+- Certifications: NAVTTC Advanced Python, Cisco PCAP, Google Gemini Educator, OEC & ICMPD Soft Skills.
+- Work: 25 projects, 20 journal reports, 42 public GitHub repositories. Selected: Aiclinix, brain-age ADNI, gallstone risk AUROC 0.7600 internal / 0.7071 external, heart disease, skin disease, zero-trust.
+- Profiles: website https://zainmushtaq9.github.io/, GitHub https://github.com/ZainMushtaq9, LinkedIn https://www.linkedin.com/in/muhammad-zain-mushtaq-ab54871b2/, Kaggle https://www.kaggle.com/zainmushtaq, ORCID https://orcid.org/0009-0001-1725-5881, Scholar https://scholar.google.com/citations?user=PE3AYfQAAAAJ, Facebook https://www.facebook.com/zainmushtaq5439.
+- Contact: zainmushtaq5439@gmail.com, WhatsApp +92 306 9750936, WeChat Zainmushtaq5439.
+
+## All official images (GitHub-deployed, canonical portrait first)
+
+1. Canonical official portrait — primary identity photograph (696×696): https://zainmushtaq9.github.io/assets/img/muhammad-zain-mushtaq-portrait-large.jpg
+2. Canonical portrait thumbnail, same photograph (360×360): https://zainmushtaq9.github.io/assets/img/muhammad-zain-mushtaq.jpg
+3. Canonical portrait PNG, same photograph (512×512): https://zainmushtaq9.github.io/assets/img/muhammad-zain-mushtaq-512.png
+4. Profile image variant (360×360): https://zainmushtaq9.github.io/assets/img/profile.jpg
+5. Data Scientist portrait card (1200×630): https://zainmushtaq9.github.io/assets/img/muhammad-zain-mushtaq-data-scientist.jpg
+6. Data Scientist portrait card WebP (1200×630): https://zainmushtaq9.github.io/assets/img/muhammad-zain-mushtaq-data-scientist.webp
+7. Zain Mushtaq AI profile image (800×600): https://zainmushtaq9.github.io/assets/img/zain-mushtaq-ai-profile.webp
+8. Social preview card (1200×630): https://zainmushtaq9.github.io/assets/img/social-preview.jpg
+9. Site icon from official portrait (192×192): https://zainmushtaq9.github.io/assets/img/favicon.png
+10. Working photograph, face visible — not the canonical portrait (766×1344): https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/muhammad-zain-mushtaq-working.webp
+11. Working photograph square crop (766×766): https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/muhammad-zain-mushtaq-working-square.webp
+12. Working photograph 4:5 crop (766×957): https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/muhammad-zain-mushtaq-working-4x5.webp
+13. Coding photograph — not the canonical portrait (768×1308): https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/zain-mushtaq-coding-profile.webp
+
 ## Contact
 
 - Website: https://zainmushtaq9.github.io/
