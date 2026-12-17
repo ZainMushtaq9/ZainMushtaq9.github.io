@@ -5,14 +5,14 @@ Every page: Abstract, EDA, Methodology, Model Training, Validation & Results, Li
 | # | Project | Page | Results | Source report |
 |---|---------|------|---------|---------------|
 | 01 | Aiclinix — Multi-Disease Detection | projects/aiclinix-multi-disease-detection.html | Prose-only | — |
-| 02 | Heart Disease Prediction | projects/heart-disease-prediction.html | Table + chart | github-200-notebooks/08-heart-disease-97/REPORT.md |
+| 02 | Heart Disease Prediction | projects/heart-disease-prediction.html | Table + chart | github-200-notebooks/08-heart-disease-prediction/REPORT.md |
 | 03 | Stroke Risk Prediction | projects/stroke-risk-prediction.html | Table + chart | github-200-notebooks/10-brain-stroke-f1-97/REPORT.md; github-200-notebooks/11-stroke-xgboost-97/REPORT.md |
 | 04 | Liver Disease Classification | projects/liver-disease-classification.html | Table + chart | github-200-notebooks/21-liver-disease-prediction/REPORT.md |
 | 05 | Pneumonia Detection from Chest X-rays | projects/pneumonia-detection-from-chest-x-rays.html | Table + chart | github-200-notebooks/18-pneumonia-cnn-94-38/REPORT.md; github-200-notebooks/19-chest-xray-convnexttiny-98/REPORT.md |
 | 06 | Diabetes Prediction | projects/diabetes-prediction.html | Table + chart | github-200-notebooks/01-diabetes-risk-prediction-pima/REPORT.md; github-200-notebooks/03-diabetes-prediction-100k-97/REPORT.md |
 | 07 | Gallstone Risk Prediction | projects/gallstone-risk-prediction.html | Table + chart | goals/gallstone-prediction-nhanes-external-validation-and-publication/files/Gallstone_NHANES_Final/step12_summary.md; goals/gallstone-prediction-nhanes-external-validation-and-publication/files/Gallstone_NHANES_Final/step15_summary.md; github-200-notebooks/27-gallstone-xgboost-87-5/REPORT.md |
 | 08 | Brain-Age Estimation (ADNI) | projects/brain-age-estimation-adni.html | Prose-only | — |
-| 09 | Brain Tumour Segmentation | projects/brain-tumour-segmentation.html | Table + chart | github-200-notebooks/14-brain-tumor-vgg16-svm-98-7/REPORT.md; github-200-notebooks/15-brain-tumor-pytorch-99-7/REPORT.md |
+| 09 | Brain Tumour Segmentation | projects/brain-tumour-segmentation.html | Table + chart | github-200-notebooks/14-brain-tumor-vgg16-svm-98-7/REPORT.md; github-200-notebooks/15-brain-tumor-pytorch/REPORT.md |
 | 10 | COVID-19 Chest Imaging Classifier | projects/covid-19-chest-imaging-classifier.html | Prose-only | — |
 | 11 | Breast Cancer Classification | projects/breast-cancer-classification.html | Table + chart | github-200-notebooks/02-breast-cancer-wisconsin-97/REPORT.md |
 | 12 | Chronic Kidney Disease Prediction | projects/chronic-kidney-disease-prediction.html | Table + chart | github-200-notebooks/09-ckd-prediction-97/REPORT.md; github-200-notebooks/20-kidney-disease-99/REPORT.md |
