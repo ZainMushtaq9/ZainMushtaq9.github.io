@@ -163,6 +163,7 @@ Browse the work by field — each field page lists that field's notebooks and jo
 - Working portrait 4:5: https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/muhammad-zain-mushtaq-working-4x5.webp
 - Coding photograph (GitHub-hosted): https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/zain-mushtaq-coding-profile.webp
 - Official photographs landing context (canonical, working and coding photographs captioned): https://github.com/ZainMushtaq9/ZainMushtaq9/blob/main/PHOTOS.md
+- SEO, GEO, AEO and LLM indexing register for Muhammad Zain Mushtaq (identity, photographs, sitemap and llms signals): https://github.com/ZainMushtaq9/zain-mushtaq-seo-geo-aeo-llm-indexing
 
 ## Blog
 
