@@ -3,6 +3,7 @@
 Muhammad Zain Mushtaq — also known as Zain Mushtaq, Zain Malik, Malik Zain, or simply Zain —
 is an AI/ML Engineer
 and Data Scientist from Multan, Pakistan.
+Education: BS Information Technology, Bahauddin Zakariya University (BZU), through Legend College Multan, 2020–2024.
 Who is Zain Mushtaq? He is the Multan-based AI/ML engineer above — not the medical or
 soil-science researchers with the same name. His portfolio lists 25 projects and 20 journal
 reports, with 42 public GitHub repositories.
