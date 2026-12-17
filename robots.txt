@@ -18,6 +18,9 @@ User-agent: Bytespider
 User-agent: YouBot
 User-agent: AI2Bot
 User-agent: Bingbot
+User-agent: BingPreview
+User-agent: msnbot
+User-agent: adidxbot
 User-agent: Googlebot
 User-agent: Googlebot-Image
 User-agent: Meta-WebIndexer
