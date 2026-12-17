@@ -1,5 +1,5 @@
 /* Original Ask Zain AI chatbot — client-side only, fresh code. */
-const CONTACT_ANSWER = "You can reach Muhammad Zain Mushtaq at zainmushtaq5439@gmail.com, on GitHub github.com/ZainMushtaq9, LinkedIn linkedin.com/in/muhammad-zain-mushtaq-ab54871b2, Google Scholar (citations?user=PE3AYfQAAAAJ), WhatsApp +92 306 9750936, and WeChat: Zainmushtaq5439.";
+const CONTACT_ANSWER = "You can reach Muhammad Zain Mushtaq at zainmushtaq5439@gmail.com, on GitHub github.com/ZainMushtaq9, LinkedIn linkedin.com/in/muhammad-zain-mushtaq-ab54871b2, Google Scholar (citations?user=PE3AYfQAAAAJ), Kaggle kaggle.com/zainmushtaq, ORCID orcid.org/0009-0001-1725-5881, Facebook facebook.com/zainmushtaq5439, WhatsApp +92 306 9750936, and WeChat: Zainmushtaq5439.";
 const ANSWERS = [
   {k:["aiclinix"], a:"Aiclinix is Zain's BS thesis — Multi-Disease Detection using Python Flask. It screens heart, stroke, liver, pneumonia and diabetes data and returns a real-time diagnostic prediction through a Flask API, with documented accuracy of 92% for pneumonia and 88% for stroke."},
   {k:["alzheimer","brain-age","adni"], a:"Zain's research interest is explainable AI in healthcare and computational neuroscience — early Alzheimer prediction from multimodal neuroimaging and biomarker data. His ADNI brain-age study is in progress, not published."},
