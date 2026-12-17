@@ -167,7 +167,7 @@ Each project also has a **dedicated report page** under `projects/` — the full
 | 6 | Diabetes Prediction | Healthcare AI | `p05.jpg` | [https://github.com/ZainMushtaq9/diabetes-prediction-modernnca](https://github.com/ZainMushtaq9/diabetes-prediction-modernnca) |
 | 7 | Gallstone Risk Prediction | Healthcare AI | `p04.jpg` | [https://github.com/ZainMushtaq9/gallstone-prediction](https://github.com/ZainMushtaq9/gallstone-prediction) |
 | 8 | Brain-Age Estimation (ADNI) | Healthcare AI | `p10.jpg` | [https://github.com/ZainMushtaq9/adni-brain-age](https://github.com/ZainMushtaq9/adni-brain-age) |
-| 9 | Brain Tumour Segmentation | Healthcare AI | `p03.jpg` | [https://github.com/ZainMushtaq9/brain-tumor-pytorch-99-7](https://github.com/ZainMushtaq9/brain-tumor-pytorch-99-7) |
+| 9 | Brain Tumour Segmentation | Healthcare AI | `p03.jpg` | [https://github.com/ZainMushtaq9/brain-tumor-pytorch](https://github.com/ZainMushtaq9/brain-tumor-pytorch) |
 | 10 | COVID-19 Chest Imaging Classifier | Healthcare AI | `p17.jpg` | [https://github.com/ZainMushtaq9/covid-xray-detection](https://github.com/ZainMushtaq9/covid-xray-detection) |
 | 11 | Breast Cancer Classification | Healthcare AI | `p11.jpg` | [https://github.com/ZainMushtaq9/breast-cancer-classification](https://github.com/ZainMushtaq9/breast-cancer-classification) |
 | 12 | Chronic Kidney Disease Prediction | Healthcare AI | `p12.jpg` | [https://github.com/ZainMushtaq9/kidney-disease-prediction](https://github.com/ZainMushtaq9/kidney-disease-prediction) |
