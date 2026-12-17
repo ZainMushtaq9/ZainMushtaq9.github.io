@@ -142,3 +142,4 @@ Notes from the work, at https://zainmushtaq9.github.io/blog/ — 20 posts, medic
 - I Audited My Own 79 Machine Learning Projects — https://zainmushtaq9.github.io/blog/master-audit-79-projects.html
 The full list is at
 https://zainmushtaq9.github.io/blog/.
+- ORCID: https://orcid.org/0009-0001-1725-5881
