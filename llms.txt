@@ -128,3 +128,4 @@ All posts: https://zainmushtaq9.github.io/blog/
 
 The complete biography, all 25 projects, 20 journal reports, research, skills and contact details are in
 https://zainmushtaq9.github.io/llms-full.txt
+- ORCID: https://orcid.org/0009-0001-1725-5881
