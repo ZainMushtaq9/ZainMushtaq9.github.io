@@ -151,4 +151,4 @@ Notes from the work, at https://zainmushtaq9.github.io/blog/ — 20 posts, medic
 - Hungarian Hotel Origin–Destination Flows — https://zainmushtaq9.github.io/blog/hungarian-hotel-od-flow.html
 - I Audited My Own 79 Machine Learning Projects — https://zainmushtaq9.github.io/blog/master-audit-79-projects.html
 The full list is at
-https://zainmushtaq9.github.io/blog/.
+https://zainmushtaq9.github.io/blog/

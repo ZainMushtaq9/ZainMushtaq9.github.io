@@ -30,6 +30,8 @@ User-agent: facebookexternalhit
 User-agent: Applebot
 User-agent: YandexBot
 User-agent: DuckDuckBot
+User-agent: DuckAssistBot
+User-agent: MistralAI-User
 User-agent: CCBot
 Allow: /
 

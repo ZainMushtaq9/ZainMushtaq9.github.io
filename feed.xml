@@ -7,14 +7,14 @@
 <description>Journal reports by Muhammad Zain Mushtaq, AI/ML Engineer and Data Scientist from Multan, Pakistan (BS Information Technology, BZU, through Legend College Multan, 2020-2024): measured machine-learning benchmarks with verified results and stated limitations.</description>
 <language>en</language>
 <image><url>https://zainmushtaq9.github.io/assets/img/muhammad-zain-mushtaq.jpg</url><title>Muhammad Zain Mushtaq</title><link>https://zainmushtaq9.github.io/about/</link></image>
-<lastBuildDate>Thu, 17 Dec 2026 04:20:00 +0000</lastBuildDate>
+<lastBuildDate>Thu, 17 Dec 2026 06:34:03 +0000</lastBuildDate>
 <item>
 <title>I Audited My Own 79 Machine Learning Projects — Journal Report — Muhammad Zain Mushtaq</title>
 <link>https://zainmushtaq9.github.io/blog/master-audit-79-projects.html</link>
 <guid isPermaLink="true">https://zainmushtaq9.github.io/blog/master-audit-79-projects.html</guid>
 <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
 <description>Journal report by Muhammad Zain Mushtaq — I audited my own 79 machine learning projects: 75 verified with limitations, 1 not verified, 3 blocked, 0 plain verified. Leakage and test-set selection inflated the old headlines; here are the corrected numbers.</description>
-<enclosure url="https://zainmushtaq9.github.io/assets/img/social-preview.jpg" type="image/jpeg" length="0"/>
+<enclosure url="https://zainmushtaq9.github.io/assets/img/social-preview.jpg" type="image/jpeg" length="92577"/>
 <media:content url="https://zainmushtaq9.github.io/assets/img/social-preview.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
@@ -23,7 +23,7 @@
 <guid isPermaLink="true">https://zainmushtaq9.github.io/blog/wri-power-plant-knowledge-graph.html</guid>
 <pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
 <description>Journal report by Muhammad Zain Mushtaq — On 33,397 power plants, tabular HistGradientBoosting predicts 14-class primary fuel at 0.9316 test accuracy, and the knowledge-graph features do not help (−0.0057).</description>
-<enclosure url="https://zainmushtaq9.github.io/assets/img/blog-banners/wri-power-plant-knowledge-graph-banner.jpg" type="image/jpeg" length="0"/>
+<enclosure url="https://zainmushtaq9.github.io/assets/img/blog-banners/wri-power-plant-knowledge-graph-banner.jpg" type="image/jpeg" length="82538"/>
 <media:content url="https://zainmushtaq9.github.io/assets/img/blog-banners/wri-power-plant-knowledge-graph-banner.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
@@ -32,7 +32,7 @@
 <guid isPermaLink="true">https://zainmushtaq9.github.io/blog/morocco-drought-forecasting.html</guid>
 <pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
 <description>Journal report by Muhammad Zain Mushtaq — Forecasting SPI-12 drought in 75 Morocco provinces: AR-Ridge reaches test R² 0.8767 at 1 month, but persistence wins drought-event F1 at every horizon.</description>
-<enclosure url="https://zainmushtaq9.github.io/assets/img/blog-banners/morocco-drought-forecasting-banner.jpg" type="image/jpeg" length="0"/>
+<enclosure url="https://zainmushtaq9.github.io/assets/img/blog-banners/morocco-drought-forecasting-banner.jpg" type="image/jpeg" length="72700"/>
 <media:content url="https://zainmushtaq9.github.io/assets/img/blog-banners/morocco-drought-forecasting-banner.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
@@ -41,7 +41,7 @@
 <guid isPermaLink="true">https://zainmushtaq9.github.io/blog/3gpp-telecom-knowledge-graph.html</guid>
 <pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
 <description>Journal report by Muhammad Zain Mushtaq — First link-prediction and two-hop QA benchmark on the GSMA 3GPP Release 19 telecom knowledge graph: TransE test MRR 0.0741, with relation labels adding only about 0.002 MRR.</description>
-<enclosure url="https://zainmushtaq9.github.io/assets/img/blog-banners/3gpp-telecom-knowledge-graph-banner.jpg" type="image/jpeg" length="0"/>
+<enclosure url="https://zainmushtaq9.github.io/assets/img/blog-banners/3gpp-telecom-knowledge-graph-banner.jpg" type="image/jpeg" length="60212"/>
 <media:content url="https://zainmushtaq9.github.io/assets/img/blog-banners/3gpp-telecom-knowledge-graph-banner.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
@@ -50,7 +50,7 @@
 <guid isPermaLink="true">https://zainmushtaq9.github.io/blog/idm-indonesia-village-development.html</guid>
 <pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
 <description>Journal report by Muhammad Zain Mushtaq — Predicting Indonesia's village development index for 67,554 villages from satellite embeddings: XGBoost test R² 0.4537, but most of the signal is geography.</description>
-<enclosure url="https://zainmushtaq9.github.io/assets/img/blog-banners/idm-indonesia-village-development-banner.jpg" type="image/jpeg" length="0"/>
+<enclosure url="https://zainmushtaq9.github.io/assets/img/blog-banners/idm-indonesia-village-development-banner.jpg" type="image/jpeg" length="82492"/>
 <media:content url="https://zainmushtaq9.github.io/assets/img/blog-banners/idm-indonesia-village-development-banner.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
@@ -59,7 +59,7 @@
 <guid isPermaLink="true">https://zainmushtaq9.github.io/blog/hungarian-hotel-od-flow.html</guid>
 <pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
 <description>Journal report by Muhammad Zain Mushtaq — First ML benchmark on the Hungarian KSH hotel origin–destination panel by Muhammad Zain Mushtaq: a regularised random forest reaches 0.9390 held-out test accuracy (2023–2025).</description>
-<enclosure url="https://zainmushtaq9.github.io/assets/img/blog-banners/hungarian-hotel-od-flow-banner.jpg" type="image/jpeg" length="0"/>
+<enclosure url="https://zainmushtaq9.github.io/assets/img/blog-banners/hungarian-hotel-od-flow-banner.jpg" type="image/jpeg" length="70698"/>
 <media:content url="https://zainmushtaq9.github.io/assets/img/blog-banners/hungarian-hotel-od-flow-banner.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
@@ -68,7 +68,7 @@
 <guid isPermaLink="true">https://zainmushtaq9.github.io/blog/uk-epc-energy-ratings.html</guid>
 <pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
 <description>Journal report by Muhammad Zain Mushtaq — Direct 7-class EPC-band prediction on 200,000 homes: XGBoost test accuracy 0.7296 / macro-F1 0.5821, co-reported with LightGBM at 0.7439 / 0.5862, which wins on test.</description>
-<enclosure url="https://zainmushtaq9.github.io/assets/img/blog-banners/uk-epc-energy-ratings-banner.jpg" type="image/jpeg" length="0"/>
+<enclosure url="https://zainmushtaq9.github.io/assets/img/blog-banners/uk-epc-energy-ratings-banner.jpg" type="image/jpeg" length="88350"/>
 <media:content url="https://zainmushtaq9.github.io/assets/img/blog-banners/uk-epc-energy-ratings-banner.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
@@ -77,7 +77,7 @@
 <guid isPermaLink="true">https://zainmushtaq9.github.io/blog/tonicai-clinical-conversations.html</guid>
 <pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
 <description>Journal report by Muhammad Zain Mushtaq — Classical ML on synthetic clinical conversations collapses across generators: encounter-type validation 0.165, clinical-domain 0.265 (canonical LogReg, full validation n = 200), extractor micro-F1 0.6915.</description>
-<enclosure url="https://zainmushtaq9.github.io/assets/img/blog-banners/tonicai-clinical-conversations-banner.jpg" type="image/jpeg" length="0"/>
+<enclosure url="https://zainmushtaq9.github.io/assets/img/blog-banners/tonicai-clinical-conversations-banner.jpg" type="image/jpeg" length="68897"/>
 <media:content url="https://zainmushtaq9.github.io/assets/img/blog-banners/tonicai-clinical-conversations-banner.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
@@ -86,7 +86,7 @@
 <guid isPermaLink="true">https://zainmushtaq9.github.io/blog/skin-disease-classification.html</guid>
 <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
 <description>Journal report by Muhammad Zain Mushtaq — ExtraTrees on 59 hand-crafted features classifies 23 skin disease classes — test accuracy 0.3736 (n = 3,381), macro-F1 0.3351. No model reaches 90%.</description>
-<enclosure url="https://zainmushtaq9.github.io/assets/img/blog-banners/skin-disease-classification-banner.jpg" type="image/jpeg" length="0"/>
+<enclosure url="https://zainmushtaq9.github.io/assets/img/blog-banners/skin-disease-classification-banner.jpg" type="image/jpeg" length="62747"/>
 <media:content url="https://zainmushtaq9.github.io/assets/img/blog-banners/skin-disease-classification-banner.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
@@ -95,7 +95,7 @@
 <guid isPermaLink="true">https://zainmushtaq9.github.io/blog/satellite-land-cover-classification.html</guid>
 <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
 <description>Journal report by Muhammad Zain Mushtaq — Sentinel-2 land-cover classification with regularised XGBoost — 0.9673 test accuracy on 367 grouped hold-out patches, macro-F1 0.9677.</description>
-<enclosure url="https://zainmushtaq9.github.io/assets/img/projects/p54.jpg" type="image/jpeg" length="0"/>
+<enclosure url="https://zainmushtaq9.github.io/assets/img/projects/p54.jpg" type="image/jpeg" length="143176"/>
 <media:content url="https://zainmushtaq9.github.io/assets/img/projects/p54.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
@@ -104,7 +104,7 @@
 <guid isPermaLink="true">https://zainmushtaq9.github.io/blog/sec-company-restatement-prediction.html</guid>
 <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
 <description>Journal report by Muhammad Zain Mushtaq — Predicting SEC company restatements from as-filed fundamentals — XGBoost scores 0.8627 test accuracy and ROC-AUC 0.9438 on 20,787 held-out company-years.</description>
-<enclosure url="https://zainmushtaq9.github.io/assets/img/projects/p56.jpg" type="image/jpeg" length="0"/>
+<enclosure url="https://zainmushtaq9.github.io/assets/img/projects/p56.jpg" type="image/jpeg" length="75448"/>
 <media:content url="https://zainmushtaq9.github.io/assets/img/projects/p56.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
@@ -113,7 +113,7 @@
 <guid isPermaLink="true">https://zainmushtaq9.github.io/blog/papaya-ripeness-classification.html</guid>
 <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
 <description>Journal report by Muhammad Zain Mushtaq — LightGBM on 59 hand-crafted colour and texture features classifies ripe and unripe papaya photos — test accuracy 0.9597 (n = 745), ROC-AUC 0.9909, grouped split.</description>
-<enclosure url="https://zainmushtaq9.github.io/assets/img/projects/p57.jpg" type="image/jpeg" length="0"/>
+<enclosure url="https://zainmushtaq9.github.io/assets/img/projects/p57.jpg" type="image/jpeg" length="78524"/>
 <media:content url="https://zainmushtaq9.github.io/assets/img/projects/p57.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
@@ -122,7 +122,7 @@
 <guid isPermaLink="true">https://zainmushtaq9.github.io/blog/mango-leaf-disease-classification.html</guid>
 <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
 <description>Journal report by Muhammad Zain Mushtaq — Logistic regression on 50 hand-crafted features classifies six mango leaf disease classes — test accuracy 0.7654 (n = 827), macro-F1 0.7413. 90% was not honestly reachable.</description>
-<enclosure url="https://zainmushtaq9.github.io/assets/img/projects/p58.jpg" type="image/jpeg" length="0"/>
+<enclosure url="https://zainmushtaq9.github.io/assets/img/projects/p58.jpg" type="image/jpeg" length="75090"/>
 <media:content url="https://zainmushtaq9.github.io/assets/img/projects/p58.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
@@ -131,7 +131,7 @@
 <guid isPermaLink="true">https://zainmushtaq9.github.io/blog/insider-trading-buy-vs-sell-prediction.html</guid>
 <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
 <description>Journal report by Muhammad Zain Mushtaq — Predicting whether an insider filing is a buy or a sell — XGBoost scores 0.8419 test accuracy and ROC-AUC 0.9371 on 31,930 time-based hold-out filings.</description>
-<enclosure url="https://zainmushtaq9.github.io/assets/img/projects/p55.jpg" type="image/jpeg" length="0"/>
+<enclosure url="https://zainmushtaq9.github.io/assets/img/projects/p55.jpg" type="image/jpeg" length="49095"/>
 <media:content url="https://zainmushtaq9.github.io/assets/img/projects/p55.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
@@ -140,8 +140,8 @@
 <guid isPermaLink="true">https://zainmushtaq9.github.io/blog/facial-skin-conditions-classification.html</guid>
 <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
 <description>Journal report by Muhammad Zain Mushtaq — SVM (RBF, C=10) on 27 hand-crafted features classifies six facial skin conditions — test accuracy 0.8555 (n = 533), macro-F1 0.8262. No model reaches 90%.</description>
-<enclosure url="https://zainmushtaq9.github.io/assets/img/blog-banners/facial-skin-conditions-classification-banner.jpg" type="image/jpeg" length="0"/>
-<media:content url="https://zainmushtaq9.github.io/assets/img/blog-banners/facial-skin-conditions-classification-banner.jpg" medium="image" type="image/jpeg"/>
+<enclosure url="https://zainmushtaq9.github.io/assets/img/projects/p53.jpg" type="image/jpeg" length="65962"/>
+<media:content url="https://zainmushtaq9.github.io/assets/img/projects/p53.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
 <title>Cotton Leaf Disease Classification — Project Report — Muhammad Zain Mushtaq</title>
@@ -149,7 +149,7 @@
 <guid isPermaLink="true">https://zainmushtaq9.github.io/blog/cotton-leaf-disease-classification.html</guid>
 <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
 <description>Journal report by Muhammad Zain Mushtaq — Random forest on 227 hand-crafted features classifies five cotton leaf disease classes — test accuracy 0.9191 (n = 173), macro-F1 0.9203.</description>
-<enclosure url="https://zainmushtaq9.github.io/assets/img/projects/p59.jpg" type="image/jpeg" length="0"/>
+<enclosure url="https://zainmushtaq9.github.io/assets/img/projects/p59.jpg" type="image/jpeg" length="75392"/>
 <media:content url="https://zainmushtaq9.github.io/assets/img/projects/p59.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
@@ -158,7 +158,7 @@
 <guid isPermaLink="true">https://zainmushtaq9.github.io/blog/zero-trust-network-scoring.html</guid>
 <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
 <description>Trust scoring for network flows on a 20,000-flow subsample of UNSW-NB15 — measured test metrics, cross-validation and trust outcomes.</description>
-<enclosure url="https://zainmushtaq9.github.io/assets/img/projects/p38.jpg" type="image/jpeg" length="0"/>
+<enclosure url="https://zainmushtaq9.github.io/assets/img/projects/p38.jpg" type="image/jpeg" length="45567"/>
 <media:content url="https://zainmushtaq9.github.io/assets/img/projects/p38.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
@@ -167,7 +167,7 @@
 <guid isPermaLink="true">https://zainmushtaq9.github.io/blog/heart-disease-prediction.html</guid>
 <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
 <description>Four imbalance-handling approaches compared on heart-disease prediction, with an honest hold-out check of what the headline number is worth.</description>
-<enclosure url="https://zainmushtaq9.github.io/assets/img/projects/p06.jpg" type="image/jpeg" length="0"/>
+<enclosure url="https://zainmushtaq9.github.io/assets/img/projects/p06.jpg" type="image/jpeg" length="43265"/>
 <media:content url="https://zainmushtaq9.github.io/assets/img/projects/p06.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
@@ -176,7 +176,7 @@
 <guid isPermaLink="true">https://zainmushtaq9.github.io/blog/gallstone-risk-prediction.html</guid>
 <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
 <description>Gallstone risk prediction with machine learning on NHANES: stacking ensemble AUROC 0.7600 internal and 0.7071 external validation; UCI companion study ROC-AUC 0.9258 on 64 held-out patients, reported separately.</description>
-<enclosure url="https://zainmushtaq9.github.io/assets/img/projects/p04.jpg" type="image/jpeg" length="0"/>
+<enclosure url="https://zainmushtaq9.github.io/assets/img/projects/p04.jpg" type="image/jpeg" length="43283"/>
 <media:content url="https://zainmushtaq9.github.io/assets/img/projects/p04.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
@@ -185,7 +185,7 @@
 <guid isPermaLink="true">https://zainmushtaq9.github.io/blog/aiclinix-multi-disease-detection-system.html</guid>
 <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
 <description>How my BS thesis at BZU Multan became a Flask-powered system that predicts five diseases — and what held-out validation really taught me.</description>
-<enclosure url="https://zainmushtaq9.github.io/assets/img/projects/p01.jpg" type="image/jpeg" length="0"/>
+<enclosure url="https://zainmushtaq9.github.io/assets/img/projects/p01.jpg" type="image/jpeg" length="44773"/>
 <media:content url="https://zainmushtaq9.github.io/assets/img/projects/p01.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>

@@ -29,20 +29,20 @@ the full CV summary is on the site's CV section.
 ## Projects (25)
 
 ### Healthcare AI (7)
-- Aiclinix — Multi-Disease Detection
-- Heart Disease Prediction
-- Gallstone Risk Prediction
-- Brain-Age Estimation (ADNI)
+- Aiclinix — Multi-Disease Detection — https://zainmushtaq9.github.io/projects/aiclinix-multi-disease-detection.html
+- Heart Disease Prediction — https://zainmushtaq9.github.io/projects/heart-disease-prediction.html
+- Gallstone Risk Prediction — https://zainmushtaq9.github.io/projects/gallstone-risk-prediction.html
+- Brain-Age Estimation (ADNI) — https://zainmushtaq9.github.io/projects/brain-age-estimation-adni.html
 
-- Skin Disease Classification
-- Facial Skin Conditions Classification
+- Skin Disease Classification — https://zainmushtaq9.github.io/projects/skin-disease-classification.html
+- Facial Skin Conditions Classification — https://zainmushtaq9.github.io/projects/facial-skin-conditions-classification.html
 - Synthetic Clinical Conversations Benchmark — TF-IDF classifiers memorise the train renderer (train accuracy 1.0) and collapse cross-generator on synthetic clinical conversations, while a rule-based extractor reaches F1 0.6915 but misses attribute-level counterfactual flips. (https://zainmushtaq9.github.io/projects/tonicai-clinical-conversations.html)
 
 ### Data Science & Business ML (8)
 
-- Satellite Land Cover Classification
-- Insider Trading Buy vs Sell Prediction
-- SEC Company Restatement Prediction
+- Satellite Land Cover Classification — https://zainmushtaq9.github.io/projects/satellite-land-cover-classification.html
+- Insider Trading Buy vs Sell Prediction — https://zainmushtaq9.github.io/projects/insider-trading-buy-vs-sell-prediction.html
+- SEC Company Restatement Prediction — https://zainmushtaq9.github.io/projects/sec-company-restatement-prediction.html
 - 3GPP Telecom Knowledge Graph — First link-prediction and two-hop QA benchmark on the GSMA 3GPP Release 19 telecom knowledge graph: TransE reaches test MRR 0.0741, but relation labels add only ~0.002 MRR and a TF-IDF baseline wins the QA task. (https://zainmushtaq9.github.io/projects/3gpp-telecom-knowledge-graph.html)
 - Indonesia Village Development Index (IDM) — Predicting Indonesia's village development index for 67,554 villages from satellite embeddings and geospatial covariates reaches test R² 0.4537 — but a province-only model already scores 0.3106 and embeddings add only +0.0058 R². (https://zainmushtaq9.github.io/projects/idm-indonesia-village-development.html)
 - WRI Power Plant Knowledge Graph — On 33,397 power plants, tabular HistGradientBoosting predicts 14-class primary fuel at 0.9316 test accuracy and knowledge-graph features do not help (−0.0057); the headline is largely a capacity-factor mapping. (https://zainmushtaq9.github.io/projects/wri-power-plant-knowledge-graph.html)
@@ -51,20 +51,20 @@ the full CV summary is on the site's CV section.
 
 ### Agriculture AI (4)
 
-- Papaya Ripeness Classification
-- Mango Leaf Disease Classification
-- Cotton Leaf Disease Classification
+- Papaya Ripeness Classification — https://zainmushtaq9.github.io/projects/papaya-ripeness-classification.html
+- Mango Leaf Disease Classification — https://zainmushtaq9.github.io/projects/mango-leaf-disease-classification.html
+- Cotton Leaf Disease Classification — https://zainmushtaq9.github.io/projects/cotton-leaf-disease-classification.html
 - Morocco Drought Forecasting (SPI-12) — Autoregressive ridge on 8 SPI-12 lags forecasts Morocco drought one month ahead at test R² 0.8767 across 75 provinces; skill collapses by 12 months (−0.6195), and simple persistence beats every learned model on drought-event F1. (https://zainmushtaq9.github.io/projects/morocco-drought-forecasting.html)
 
 ### Cybersecurity ML (1)
-- Zero-Trust Network Scoring
+- Zero-Trust Network Scoring — https://zainmushtaq9.github.io/projects/zero-trust-network-scoring.html
 
 ### GenAI / Chatbots / Apps (5)
-- SQL Query Agent
-- University Helpdesk Bot
-- ERP/MRP Automation Assistant
-- Aiclinix Web Application
-- AI Study Assistant Chatbot
+- SQL Query Agent — https://zainmushtaq9.github.io/projects/sql-query-agent.html
+- University Helpdesk Bot — https://zainmushtaq9.github.io/projects/university-helpdesk-bot.html
+- ERP/MRP Automation Assistant — https://zainmushtaq9.github.io/projects/erp-mrp-automation-assistant.html
+- Aiclinix Web Application — https://zainmushtaq9.github.io/projects/aiclinix-web-application.html
+- AI Study Assistant Chatbot — https://zainmushtaq9.github.io/projects/ai-study-assistant-chatbot.html
 
 ## Field pages (5)
 
