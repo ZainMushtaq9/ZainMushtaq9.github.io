@@ -89,6 +89,11 @@ Browse the work by field — each field page lists that field's notebooks and jo
 - Official portrait, 16:9 social version: https://zainmushtaq9.github.io/assets/img/muhammad-zain-mushtaq-data-scientist.webp
 - Official photographs (GitHub-hosted): https://zainmushtaq9.github.io/ZainMushtaq9/ — professional portrait https://zainmushtaq9.github.io/ZainMushtaq9/muhammad-zain-mushtaq-official-portrait.html and working on AI https://zainmushtaq9.github.io/ZainMushtaq9/muhammad-zain-mushtaq-working-on-ai.html
 
+- Working portrait (GitHub-hosted, face visible): https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/muhammad-zain-mushtaq-working.webp
+- Working portrait square 1:1: https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/muhammad-zain-mushtaq-working-square.webp
+- Working portrait 4:5: https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/muhammad-zain-mushtaq-working-4x5.webp
+- Coding photograph (GitHub-hosted): https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/zain-mushtaq-coding-profile.webp
+
 ## Blog
 
 20 posts, medical AI first (expert review pending): journal-style project reports (Abstract, Objective, Dataset, Methodology, Results, Figures and observations, Limitations, Reproducibility — results and figures only, no code-cell walkthrough), with the full results, tables and graphs.
