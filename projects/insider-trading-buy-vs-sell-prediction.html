@@ -7,12 +7,12 @@
 <script>/* theme before first paint: stored choice, else OS preference, else dark */
 try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTheme!=="light"){__zmTheme=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.setAttribute("data-theme",__zmTheme)}catch(__zmErr){document.documentElement.setAttribute("data-theme","dark")}</script>
 <title>Insider Trading Buy vs Sell Prediction — Muhammad Zain Mushtaq</title>
-<meta name="description" content="Predicting whether an insider filing is a buy or a sell — XGBoost scores 0.8419 test accuracy and ROC-AUC 0.9371 on 31,930 time-based hold-out filings." />
+<meta name="description" content="Predicting whether an insider filing is a buy or a sell — audit LightGBM scores 0.7935 test accuracy (published 0.8419 same-batch leakage, superseded) on 31,930 time-based hold-out filings." />
 <link rel="canonical" href="https://zainmushtaq9.github.io/projects/insider-trading-buy-vs-sell-prediction.html" />
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
 <meta name="author" content="Muhammad Zain Mushtaq" />
 <meta property="og:title" content="Insider Trading Buy vs Sell Prediction — Muhammad Zain Mushtaq" />
-<meta property="og:description" content="Predicting whether an insider filing is a buy or a sell — XGBoost scores 0.8419 test accuracy and ROC-AUC 0.9371 on 31,930 time-based hold-out filings." />
+<meta property="og:description" content="Predicting whether an insider filing is a buy or a sell — audit LightGBM scores 0.7935 test accuracy (published 0.8419 same-batch leakage, superseded) on 31,930 time-based hold-out filings." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://zainmushtaq9.github.io/projects/insider-trading-buy-vs-sell-prediction.html" />
 <meta property="og:image" content="https://zainmushtaq9.github.io/assets/img/projects/p55.jpg" />
@@ -23,7 +23,7 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
 <meta property="og:site_name" content="Muhammad Zain Mushtaq" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Insider Trading Buy vs Sell Prediction — Muhammad Zain Mushtaq" />
-<meta name="twitter:description" content="Predicting whether an insider filing is a buy or a sell — XGBoost scores 0.8419 test accuracy and ROC-AUC 0.9371 on 31,930 time-based hold-out filings." />
+<meta name="twitter:description" content="Predicting whether an insider filing is a buy or a sell — audit LightGBM scores 0.7935 test accuracy (published 0.8419 same-batch leakage, superseded) on 31,930 time-based hold-out filings." />
 <meta name="twitter:image" content="https://zainmushtaq9.github.io/assets/img/projects/p55.jpg" />
 <meta name="twitter:image:alt" content="Insider Trading Buy vs Sell Prediction — Muhammad Zain Mushtaq — preview image" />
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon.png" />
@@ -33,7 +33,7 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
   "@context": "https://schema.org",
   "@type": "SoftwareSourceCode",
   "name": "Insider Trading Buy vs Sell Prediction",
-  "description": "Predicting whether an insider filing is a buy or a sell — XGBoost scores 0.8419 test accuracy and ROC-AUC 0.9371 on 31,930 time-based hold-out filings.",
+  "description": "Predicting whether an insider filing is a buy or a sell — audit LightGBM scores 0.7935 test accuracy (published 0.8419 same-batch leakage, superseded) on 31,930 time-based hold-out filings.",
   "author": {
     "@type": "Person",
     "name": "Muhammad Zain Mushtaq",
@@ -855,7 +855,7 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
   <div class="wrap page">
     <p class="crumb"><a href="https://zainmushtaq9.github.io/#projects">&larr; Back to all projects</a></p>
     
-    <article class="report">
+    <article class="report"><p><strong>Audit correction (17 Dec 2026):</strong> published 0.8419 / ROC-AUC 0.9371 has same-batch leakage and is superseded. Audit result: LightGBM 0.7935. Tables below are the original run record.</p>
       <div class="detail-art page-hero"><img src="../assets/img/projects/p55.jpg" alt="Insider Trading Buy vs Sell Prediction — Data Science &amp; Business ML machine learning project" width="1200" height="800" decoding="async" fetchpriority="high" /></div>
       <span class="detail-field">Data Science &amp; Business ML</span>
       <h1>Insider Trading Buy vs Sell Prediction</h1>
