@@ -7,12 +7,12 @@
 <script>/* theme before first paint: stored choice, else OS preference, else dark */
 try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTheme!=="light"){__zmTheme=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.setAttribute("data-theme",__zmTheme)}catch(__zmErr){document.documentElement.setAttribute("data-theme","dark")}</script>
 <title>Papaya Ripeness Classification — Muhammad Zain Mushtaq</title>
-<meta name="description" content="LightGBM on 59 hand-crafted colour and texture features classifies ripe and unripe papaya — test accuracy 0.9597 (n = 745), ROC-AUC 0.9909." />
+<meta name="description" content="LightGBM on 59 colour and texture features classifies ripe and unripe papaya photos — test accuracy 0.9597 (n = 745), ROC-AUC 0.9909, grouped split." />
 <link rel="canonical" href="https://zainmushtaq9.github.io/projects/papaya-ripeness-classification.html" />
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
 <meta name="author" content="Muhammad Zain Mushtaq" />
 <meta property="og:title" content="Papaya Ripeness Classification — Muhammad Zain Mushtaq" />
-<meta property="og:description" content="LightGBM on 59 hand-crafted colour and texture features classifies ripe and unripe papaya — test accuracy 0.9597 (n = 745), ROC-AUC 0.9909." />
+<meta property="og:description" content="LightGBM on 59 colour and texture features classifies ripe and unripe papaya photos — test accuracy 0.9597 (n = 745), ROC-AUC 0.9909, grouped split." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://zainmushtaq9.github.io/projects/papaya-ripeness-classification.html" />
 <meta property="og:image" content="https://zainmushtaq9.github.io/assets/img/projects/p57.jpg" />
@@ -24,7 +24,7 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
 <meta property="og:site_name" content="Muhammad Zain Mushtaq" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Papaya Ripeness Classification — Muhammad Zain Mushtaq" />
-<meta name="twitter:description" content="LightGBM on 59 hand-crafted colour and texture features classifies ripe and unripe papaya — test accuracy 0.9597 (n = 745), ROC-AUC 0.9909." />
+<meta name="twitter:description" content="LightGBM on 59 colour and texture features classifies ripe and unripe papaya photos — test accuracy 0.9597 (n = 745), ROC-AUC 0.9909, grouped split." />
 <meta name="twitter:image" content="https://zainmushtaq9.github.io/assets/img/projects/p57.jpg" />
 <meta name="twitter:image:alt" content="Papaya Ripeness Classification — Muhammad Zain Mushtaq — preview image" />
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon.png" />
@@ -33,11 +33,13 @@ try{var __zmTheme=localStorage.getItem("zm-theme");if(__zmTheme!=="dark"&&__zmTh
 {
   "@context": "https://schema.org",
   "@type": "SoftwareSourceCode",
+  "image": {"@type": "ImageObject", "url": "https://zainmushtaq9.github.io/assets/img/projects/p57.jpg", "contentUrl": "https://zainmushtaq9.github.io/assets/img/projects/p57.jpg", "caption": "Papaya Ripeness Classification — Muhammad Zain Mushtaq — preview image", "width": 800, "height": 533},
   "name": "Papaya Ripeness Classification",
-  "description": "LightGBM on 59 hand-crafted colour and texture features classifies ripe and unripe papaya photos — test accuracy 0.9597 (n = 745), ROC-AUC 0.9909, grouped split.",
+  "description": "LightGBM on 59 colour and texture features classifies ripe and unripe papaya photos — test accuracy 0.9597 (n = 745), ROC-AUC 0.9909, grouped split.",
   "author": {
     "@type": "Person",
     "name": "Muhammad Zain Mushtaq",
+    "@id": "https://zainmushtaq9.github.io/#person",
     "url": "https://zainmushtaq9.github.io/"
   },
   "url": "https://zainmushtaq9.github.io/projects/papaya-ripeness-classification.html",
