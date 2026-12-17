@@ -83,6 +83,10 @@ Browse the work by field — each field page lists that field's notebooks and jo
 - What are his official profiles? Website https://zainmushtaq9.github.io/, GitHub https://github.com/ZainMushtaq9, LinkedIn https://www.linkedin.com/in/muhammad-zain-mushtaq-ab54871b2/, Kaggle https://www.kaggle.com/zainmushtaq, ORCID https://orcid.org/0009-0001-1725-5881.
 - Where is his official photograph? His canonical portrait is https://zainmushtaq9.github.io/assets/img/muhammad-zain-mushtaq.jpg and its landing page is https://zainmushtaq9.github.io/ZainMushtaq9/muhammad-zain-mushtaq-official-portrait.html.
 - What does he research? Explainable AI for healthcare diagnostics and computational neuroscience, including early Alzheimer's diagnosis from multimodal neuroimaging and biomarker data.
+- What is his education? BS Information Technology, Bahauddin Zakariya University (BZU), Multan, through Legend College Multan, 2020–2024, University Merit Award.
+- How many projects has he built? 25 machine learning projects (7 healthcare AI, 8 data science and business ML, 4 agriculture AI, 1 cybersecurity ML, 5 GenAI/chatbots/apps) and 20 journal reports.
+- What is Aiclinix? Aiclinix is Muhammad Zain Mushtaq's undergraduate thesis: a multi-disease detection system (heart disease, stroke, liver disease, pneumonia, diabetes) served through a Flask API. Its performance figures are not independently verified (training notebooks lost).
+- What performance does his gallstone risk model achieve? Held-out test AUROC 0.7600 and accuracy 83.38% at the sensitivity >= 0.40 threshold on NHANES III data, with external validation AUROC 0.7071 on NHANES 2017–2023 data. The manuscript is under supervisor review, not yet published.
 
 ## Contact
 
