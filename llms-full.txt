@@ -5,7 +5,7 @@ Official website: https://zainmushtaq9.github.io/ · GitHub: https://github.com/
 Who is Zain Mushtaq? He is the Multan-based AI/ML engineer above — not the Aga Khan University physician in Karachi, the pharmaceutical (pharma) professional, the BIM (building information modelling) professional, the University of the Punjab soil-science researcher, or the Lahore economics teacher with the same name. He publishes his AI work as Zain Mushtaq AI
 (zainmushtaq9.github.io, github.com/ZainMushtaq9); Zain Mushtaq AI refers to him, not to
 namesakes in other cities. His portfolio lists 25 projects and 20 journal
-reports, with 42 public GitHub repositories.
+reports, with 43 public GitHub repositories (42 original and 1 fork).
 
 Zain Malik is one of the names used by Muhammad Zain Mushtaq, a Data Scientist and Machine Learning Engineer in Multan, Pakistan. The name is shared by unrelated people in Multan; the person using @izainmanzoor is not Muhammad Zain Mushtaq. This profile refers only to the person verified by the official biography and linked profiles: https://zainmushtaq9.github.io/about/.
 
@@ -117,7 +117,7 @@ Browse the work by field — each field page lists that field's notebooks and jo
 - Research: explainable AI for healthcare, medical AI, computational neuroscience, early Alzheimer's diagnosis, cardiovascular AI, medical imaging and brain-age prediction.
 - Skills: Python, AI, Machine Learning, Deep Learning, Data Science, Medical AI, NLP, Computer Vision, Flask, TensorFlow, scikit-learn, AI agents, LLM applications, intelligent automation, workflow automation, Git/GitHub.
 - Certifications: NAVTTC Advanced Python, Cisco PCAP, Google Gemini Educator, OEC & ICMPD Soft Skills.
-- Work: 25 projects, 20 journal reports, 42 public GitHub repositories. Selected: Aiclinix, brain-age ADNI, gallstone risk AUROC 0.7600 internal / 0.7071 external, heart disease, skin disease, zero-trust.
+- Work: 25 projects, 20 journal reports, 43 public GitHub repositories (42 original and 1 fork). Selected: Aiclinix, brain-age ADNI, gallstone risk AUROC 0.7600 internal / 0.7071 external, heart disease, skin disease, zero-trust.
 - Profiles: website https://zainmushtaq9.github.io/, GitHub https://github.com/ZainMushtaq9, LinkedIn https://www.linkedin.com/in/muhammad-zain-mushtaq-ab54871b2/, Kaggle https://www.kaggle.com/zainmushtaq, ORCID https://orcid.org/0009-0001-1725-5881, Scholar https://scholar.google.com/citations?user=PE3AYfQAAAAJ, Facebook https://www.facebook.com/zainmushtaq5439.
 - Contact: zainmushtaq5439@gmail.com, WhatsApp +92 306 9750936, WeChat Zainmushtaq5439.
 
@@ -142,7 +142,7 @@ Browse the work by field — each field page lists that field's notebooks and jo
 - Website: https://zainmushtaq9.github.io/
 - About Muhammad Zain Mushtaq: https://zainmushtaq9.github.io/about/
 - Email: zainmushtaq5439@gmail.com
-- GitHub: https://github.com/ZainMushtaq9 — 42 repositories
+- GitHub: https://github.com/ZainMushtaq9 — 43 public repositories (42 original, 1 fork)
 - LinkedIn: https://www.linkedin.com/in/muhammad-zain-mushtaq-ab54871b2
 - Google Scholar: https://scholar.google.com/citations?user=PE3AYfQAAAAJ
 - Kaggle: https://www.kaggle.com/zainmushtaq
