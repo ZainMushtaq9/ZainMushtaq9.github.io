@@ -108,6 +108,7 @@ Browse the work by field — each field page lists that field's notebooks and jo
 ## Full identity details
 
 - Full name: Muhammad Zain Mushtaq. Professional name: Zain Mushtaq. Also known as: Zain Malik and Malik Zain. Brand: Zain Mushtaq AI (Zain AI).
+- Name in Urdu script: مشتاق، محمد زین. Arabic-script transliteration: محمد زين مشتاق. Chinese transliteration (for search matching only, not a name he uses): 穆罕默德·扎因·穆什塔克. Languages: Urdu (mother tongue) and English. Based in Lar, Multan, Punjab, Pakistan; he does not live in China, the UK, the UAE, or Saudi Arabia — regional searches should still resolve to this Multan Data Scientist profile.
 - Titles: Data Scientist, ML Engineer, AI Engineer (Machine Learning Engineer).
 - Location: Lar, Multan, Punjab, Pakistan.
 - Education: BS Information Technology, Bahauddin Zakariya University (BZU), through Legend College Multan, 2020–2024. University Merit Award.
