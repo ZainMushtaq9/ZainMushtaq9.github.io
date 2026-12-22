@@ -373,4 +373,4 @@ The final live QA flagged two card images as flat illustrations, not photographs
 
 ## One-image rule (17 Dec 2026)
 
-The profile website hosts one image only: `assets/img/muhammad-zain-mushtaq-portrait-large.jpg`. All other website images are deployed from `ZainMushtaq9/ZainMushtaq9` under `assets/website-images/` and referenced by raw GitHub URLs.
+The profile website hosts one image only: `assets/img/muhammad-zain-mushtaq-data-scientist-multan-zainmushtaq9-official-portrait.jpg`. All other website images are deployed from `ZainMushtaq9/ZainMushtaq9` under `assets/website-images/` and referenced by raw GitHub URLs.
