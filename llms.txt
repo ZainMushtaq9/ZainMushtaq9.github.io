@@ -130,10 +130,10 @@ Browse the work by field — each field page lists that field's notebooks and jo
 7. Zain Mushtaq AI profile image (800×600): https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/zain-mushtaq-ai-profile.webp
 8. Social preview card (1200×630): https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/social-preview.jpg
 9. Site icon from official portrait (192×192): https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/website-images/assets/img/favicon.png
-10. Working photograph, face visible — not the canonical portrait (766×1344): https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/muhammad-zain-mushtaq-working.webp
-11. Working photograph square crop (766×766): https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/muhammad-zain-mushtaq-working-square.webp
-12. Working photograph 4:5 crop (766×957): https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/muhammad-zain-mushtaq-working-4x5.webp
-13. Coding photograph — not the canonical portrait (768×1308): https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/zain-mushtaq-coding-profile.webp
+10. Working photograph, face visible — not the canonical portrait (766×1344): https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/muhammad-zain-mushtaq-data-scientist-multan-zainmushtaq9-working.webp
+11. Working photograph square crop (766×766): https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/muhammad-zain-mushtaq-data-scientist-multan-zainmushtaq9-working-square.webp
+12. Working photograph 4:5 crop (766×957): https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/muhammad-zain-mushtaq-data-scientist-multan-zainmushtaq9-working-4x5.webp
+13. Coding photograph — not the canonical portrait (768×1308): https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/muhammad-zain-mushtaq-data-scientist-multan-zainmushtaq9-coding.webp
 
 ## Contact
 
@@ -153,10 +153,10 @@ Browse the work by field — each field page lists that field's notebooks and jo
 - Canonical portrait (only image hosted on profile website): https://zainmushtaq9.github.io/assets/img/muhammad-zain-mushtaq-data-scientist-multan-zainmushtaq9-official-portrait.jpg
 - Profile: https://zainmushtaq9.github.io/profile
 
-- Working portrait (GitHub-hosted, face visible): https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/muhammad-zain-mushtaq-working.webp
-- Working portrait square 1:1: https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/muhammad-zain-mushtaq-working-square.webp
-- Working portrait 4:5: https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/muhammad-zain-mushtaq-working-4x5.webp
-- Coding photograph (GitHub-hosted): https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/zain-mushtaq-coding-profile.webp
+- Working portrait (GitHub-hosted, face visible): https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/muhammad-zain-mushtaq-data-scientist-multan-zainmushtaq9-working.webp
+- Working portrait square 1:1: https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/muhammad-zain-mushtaq-data-scientist-multan-zainmushtaq9-working-square.webp
+- Working portrait 4:5: https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/muhammad-zain-mushtaq-data-scientist-multan-zainmushtaq9-working-4x5.webp
+- Coding photograph (GitHub-hosted): https://raw.githubusercontent.com/ZainMushtaq9/ZainMushtaq9/main/assets/muhammad-zain-mushtaq-data-scientist-multan-zainmushtaq9-coding.webp
 - Official photographs landing context (canonical, working and coding photographs captioned): https://github.com/ZainMushtaq9/ZainMushtaq9/blob/main/PHOTOS.md
 - SEO, GEO, AEO and LLM indexing register for Muhammad Zain Mushtaq (identity, photographs, sitemap and llms signals): https://github.com/ZainMushtaq9/zain-mushtaq-seo-geo-aeo-llm-indexing
 
