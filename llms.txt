@@ -32,8 +32,7 @@ Official website: https://zainmushtaq9.github.io/ · GitHub: https://github.com/
 ## Curriculum Vitae (CV)
 
 CV of Muhammad Zain Mushtaq, Data Scientist | ML Engineer | AI Engineer (Multan, Pakistan). BS Information
-Technology, Bahauddin Zakariya University (BZU), Multan, through Legend College, Multan, University Merit
-Award. Thesis: Aiclinix — multi-disease detection (heart, stroke, liver, pneumonia, diabetes), performance figures not independently verified (training notebooks lost), Flask API. AI and Chatbot Developer (Internship), ABIT Consulting, Multan, Mar-Aug
+Technology, Bahauddin Zakariya University (BZU), Multan, through Legend College, Multan. Thesis: Aiclinix — multi-disease detection (heart, stroke, liver, pneumonia, diabetes), performance figures not independently verified (training notebooks lost), Flask API. AI and Chatbot Developer (Internship), ABIT Consulting, Multan, Mar-Aug
 2025; freelance ML Engineer, Sep 2023-Mar 2025. Research: explainable AI for healthcare diagnostics
 and neurodegenerative disease prediction, including early Alzheimer's diagnosis. A downloadable PDF
 of the CV is available at https://zainmushtaq9.github.io/assets/files/Muhammad_Zain_Mushtaq_CV.pdf;
