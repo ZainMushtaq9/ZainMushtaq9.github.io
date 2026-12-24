@@ -3,7 +3,7 @@
 **Live:** https://zainmushtaq9.github.io/ · **Repo:** `ZainMushtaq9/ZainMushtaq9.github.io` (main, GitHub Pages, `/` root, HTTPS)
 **Full report:** [`REPORT.md`](REPORT.md) — historical 3 Dec 2026 file inventory (41 projects then), chart, SEO, deploy history, verification. **Current counts (17 Dec 2026): 25 projects, 20 journal reports, 42 public GitHub repositories.**
 
-Personal branding portfolio for Muhammad Zain Mushtaq — AI/ML Engineer & Data Scientist (BS IT, BZU through Legend College Multan, 2020–2024). The current site showcases 25 curated ML projects and 20 journal reports, with 42 public GitHub repositories, honestly labelled research in progress, experience, skills, full certification names, a CV section with downloadable CV PDF, and a free client-side "Ask Zain AI" chatbot.
+Personal branding portfolio for Muhammad Zain Mushtaq — AI/ML Engineer & Data Scientist (BS IT, BZU through Legend College Multan). The current site showcases 25 curated ML projects and 20 journal reports, with 42 public GitHub repositories, honestly labelled research in progress, experience, skills, full certification names, a CV section with downloadable CV PDF, and a free client-side "Ask Zain AI" chatbot.
 
 > **Historical sections:** the Design, Files and Features sections below describe the 3 Dec 2026 build (41 projects at that time) and are kept as history, not as current counts. Current counts are 25 projects / 20 journal reports / 42 public GitHub repositories.
 
