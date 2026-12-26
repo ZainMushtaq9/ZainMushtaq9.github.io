@@ -84,7 +84,7 @@ Animation restoration complete locally: hamburger menu on mobile, 4-role typewri
 
 ---
 
-**Free tools:** [CreatorToolbox](https://zainmushtaq9.github.io/creator-toolbox/) — 60 free online tools for creators, no sign-up
+**Free tools:** [CreatorToolbox](https://zainmushtaq9.github.io/creator-toolbox/) — 65 free online tools for creators, no sign-up
 
 
 ## One-image rule (17 Dec 2026)
